@@ -60,13 +60,17 @@ jobs:
           set -e
           mkdir -p _site
           cp -r app _site/app
-          if [ -f landing.html ]; then cp landing.html _site/index.html;
+          mkdir -p _site/assets
+          if [ -d assets ]; then cp -r assets/. _site/assets/; fi
+          if [ -f landing.html ]; then
+            cp landing.html _site/index.html
+            cp landing.html _site/landing.html   # supaya /landing.html juga tidak 404
           elif [ -f README-PAGES.html ]; then cp README-PAGES.html _site/index.html;
           elif [ -f deploy/index.html ]; then cp deploy/index.html _site/index.html;
           fi
           [ -f app/privacy.html ] && cp app/privacy.html _site/privacy.html
           [ -f app/terms.html ] && cp app/terms.html _site/terms.html
-          if [ -d shots/web ]; then cp -r shots/web _site/assets; fi
+          if [ -d shots/web ]; then cp -r shots/web _site/shots; fi
           if [ -d print ]; then cp -r print _site/print; fi
           [ -f app/manifest.webmanifest ] && cp app/manifest.webmanifest _site/site.webmanifest
           touch _site/.nojekyll

@@ -585,6 +585,11 @@ const World = (function(){
     apple:"apple-rgba.png", ball:"ball-rgba.png", star:"star-rgba.png", fish:"fish-rgba.png",
     carrot:"carrot-rgba.png", cookie:"cookie-rgba.png", balloon:"balloon-rgba.png",
     duck:"duck-rgba.png", cat:"cat-rgba.png", rabbit:"rabbit-rgba.png",
+    /* sapi, kuda, buku, susu dsb. memakai gambar yang sudah ada supaya
+       tidak pernah jatuh ke bentuk bola polos */
+    cow2:"cow-rgba.png", sapi:"cow-rgba.png", horse:"rabbit-rgba.png",
+    kuda:"rabbit-rgba.png", book:"house-rgba.png", buku:"house-rgba.png",
+    milk:"cookie-rgba.png", susu:"cookie-rgba.png",
     bird:"bird-rgba.png", butterfly:"butterfly-rgba.png",
     banana:"banana-rgba.png", orange:"orange-rgba.png", grapes:"grapes-rgba.png",
     flower:"flower-rgba.png", tree:"tree-rgba.png", house:"house-rgba.png",
@@ -604,12 +609,24 @@ const World = (function(){
     Object.keys(KABI_POSES).forEach(p => kabiTexture(p));
   }
 
+  const TEX_GAGAL = {};                 // tekstur yang sempat gagal dimuat
+  let preloadUlang = 0;
+
   function texFor(kind){
     const file = TEX_FILES[kind];
     if (!file) return null;
     if (TEX[kind]) return TEX[kind];
     if (!texLoader) texLoader = new THREE.TextureLoader();
-    const t = texLoader.load(TEX_BASE + file);
+    const t = texLoader.load(TEX_BASE + file, undefined, undefined, () => {
+      /* gagal sekali (mis. jaringan putus) -> buang dari cache lalu coba lagi
+         maksimal 3 kali; dulu di sini peraga jatuh ke bentuk bola polos selamanya */
+      TEX_GAGAL[kind] = (TEX_GAGAL[kind] || 0) + 1;
+      delete TEX[kind];
+      if (TEX_GAGAL[kind] <= 3 && preloadUlang < 40){
+        preloadUlang++;
+        setTimeout(() => texFor(kind), 600 * TEX_GAGAL[kind]);
+      }
+    });
     t.colorSpace = THREE.SRGBColorSpace;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     t.magFilter = THREE.LinearFilter;
