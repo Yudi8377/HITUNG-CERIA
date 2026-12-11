@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Latihan Menulis — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--sky:#8fd3f4;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--blue:#2f9fd6;--sun:#f7b538;--paper:#fffdf8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:linear-gradient(#eaf7ff,#fffdf8);color:var(--ink);overflow:hidden}
+  .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08);position:relative;z-index:5}
+  .bar h1{font-size:17px;margin:0;flex:1}
+  .pill{border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;background:#eef6fb;color:var(--ink);cursor:pointer}
+  .pill.on{background:var(--mint);color:#fff}
+  .pill:active{transform:scale(.96)}
+  .wrap{display:flex;flex-direction:column;height:calc(100% - 56px)}
+  .strip{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .ch{flex:0 0 auto;min-width:48px;height:48px;border-radius:14px;border:2px solid #dbe9f2;background:#fff;font-size:20px;font-weight:800;color:var(--ink);cursor:pointer}
+  .ch.done{background:var(--mint);border-color:var(--mint);color:#fff}
+  .ch.now{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,123,107,.18)}
+  .stage{flex:1;position:relative;margin:0 12px 8px;border-radius:22px;background:var(--paper);box-shadow:inset 0 0 0 3px #e6f1f8,0 10px 26px rgba(20,60,90,.08);overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:14px;font-weight:700;color:#7d93a5}
+  .foot{display:flex;gap:10px;padding:0 12px 14px}
+  .foot button{flex:1;border:0;border-radius:16px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;color:#fff}
+  .undo{background:#cfe0ea;color:var(--ink)}
+  .clear{background:var(--coral)}
+  .next{background:var(--mint)}
+  .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);background:#fff;border-radius:24px;padding:22px 30px;font-size:22px;font-weight:900;color:var(--mint);box-shadow:0 18px 50px rgba(20,60,90,.25);opacity:0;pointer-events:none;transition:.28s}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="back">‹ Peta</button>
+  <h1>✍️ Latihan Menulis</h1>
+  <button class="pill on" id="modeL">ABC</button>
+  <button class="pill" id="modeN">123</button>
+</div>
+
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="hint" id="hint">Tebalkan huruf dengan jari ✏️</div>
+  </div>
+  <div class="foot">
+    <button class="undo" id="undo">↶ Hapus</button>
+    <button class="clear" id="clear">Bersihkan</button>
+    <button class="next" id="next">Berikutnya ›</button>
+  </div>
+</div>
+<div class="toast" id="toast">Hebat! ⭐</div>
+
+<script>
+(function(){
+  "use strict";
+  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const DIGITS  = "0123456789".split("");
+  const $ = id => document.getElementById(id);
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let mode = "L", idx = 0, done = new Set(), strokes = [], drawing = false, dpr = 1;
+
+  function items(){ return mode === "L" ? LETTERS : DIGITS; }
+  function glyph(){ return items()[idx]; }
+
+  function fit(){
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  window.addEventListener("resize", fit);
+
+  function guide(){
+    const r = cv.getBoundingClientRect(), W = r.width, H = r.height;
+    const size = Math.min(W*0.62, H*0.78);
+    ctx.font = "900 " + size + "px system-ui,'Segoe UI',Roboto,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    return {x: W/2, y: H/2, size};
+  }
+
+  function draw(){
+    const r = cv.getBoundingClientRect();
+    ctx.clearRect(0,0,r.width,r.height);
+    // garis bantu
+    const g = guide();
+    ctx.strokeStyle = "#e3eef6"; ctx.lineWidth = 2;
+    [g.y - g.size*0.36, g.y, g.y + g.size*0.36].forEach(y=>{
+      ctx.beginPath(); ctx.moveTo(r.width*0.06, y); ctx.lineTo(r.width*0.94, y); ctx.stroke();
+    });
+    // garis putus-putus huruf
+    ctx.setLineDash([6, 10]); ctx.lineWidth = Math.max(3, g.size*0.02);
+    ctx.strokeStyle = "#c4d7e4";
+    ctx.strokeText(glyph(), g.x, g.y);
+    ctx.setLineDash([]);
+    // goresan anak
+    ctx.lineWidth = Math.max(10, g.size*0.075);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "#2f9fd6";
+    strokes.forEach(s=>{
+      if (s.length < 2) return;
+      ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
+      for (let i=1;i<s.length;i++) ctx.lineTo(s[i].x, s[i].y);
+      ctx.stroke();
+    });
+  }
+
+  function pos(e){
+    const r = cv.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return {x: p.clientX - r.left, y: p.clientY - r.top};
+  }
+
+  function coverage(){
+    // perkiraan: berapa banyak sampel garis putus-putus yang tertutup goresan
+    const r = cv.getBoundingClientRect(), g = guide();
+    const off = document.createElement("canvas");
+    off.width = Math.max(2, Math.round(r.width)); off.height = Math.max(2, Math.round(r.height));
+    const o = off.getContext("2d");
+    o.font = ctx.font; o.textAlign = "center"; o.textBaseline = "middle";
+    o.fillStyle = "#000"; o.fillText(glyph(), g.x, g.y);
+    const target = o.getImageData(0,0,off.width,off.height).data;
+
+    const oc = document.createElement("canvas");
+    oc.width = off.width; oc.height = off.height;
+    const c2 = oc.getContext("2d");
+    c2.lineWidth = Math.max(12, g.size*0.09); c2.lineCap="round"; c2.lineJoin="round";
+    c2.strokeStyle = "#000";
+    strokes.forEach(s=>{ if(s.length<2) return;
+      c2.beginPath(); c2.moveTo(s[0].x,s[0].y);
+      for(let i=1;i<s.length;i++) c2.lineTo(s[i].x,s[i].y);
+      c2.stroke();
+    });
+    const drawn = c2.getImageData(0,0,oc.width,oc.height).data;
+
+    let need = 0, hit = 0;
+    for (let i=3;i<target.length;i+=4*7){          // sampling tiap 7 piksel
+      if (target[i] > 128){ need++; if (drawn[i] > 128) hit++; }
+    }
+    return need ? hit/need : 0;
+  }
+
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(()=>t.classList.remove("show"), 1100);
+  }
+
+  function beep(ok){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const a = new AC(); const o = a.createOscillator(), g = a.createGain();
+      o.type = "sine"; o.frequency.value = ok ? 880 : 320;
+      o.connect(g); g.connect(a.destination); g.gain.value = .06;
+      o.start(); o.stop(a.currentTime + (ok ? .18 : .12));
+      setTimeout(()=>a.close(), 500);
+    }catch(e){}
+  }
+
+  function finishStroke(){
+    if (!strokes.length) return;
+    const cov = coverage();
+    if (cov >= 0.30){
+      done.add(mode + glyph());
+      toast(cov > .65 ? "Sempurna! ⭐⭐⭐" : cov > .45 ? "Bagus! ⭐⭐" : "Hebat! ⭐");
+      beep(true); renderStrip(); draw();
+      if (cov > .45) setTimeout(()=>next(false), 900);
+    } else if (cov > 0.12){
+      $("hint").textContent = "Sedikit lagi — tebalkan seluruh huruf 💪";
+    }
+  }
+
+  function renderStrip(){
+    const st = $("strip"); st.innerHTML = "";
+    items().forEach((ch,i)=>{
+      const b = document.createElement("button");
+      b.className = "ch" + (done.has(mode+ch) ? " done" : "") + (i===idx ? " now" : "");
+      b.textContent = ch;
+      b.onclick = ()=>{ idx = i; strokes = []; $("hint").textContent = "Tebalkan huruf dengan jari ✏️"; renderStrip(); draw(); };
+      st.appendChild(b);
+    });
+  }
+
+  function next(auto){
+    strokes = [];
+    const list = items();
+    const start = idx;
+    const go = list.map((_,i)=>(i+idx+1)%list.length).find(k=>!done.has(mode+list[k]));
+    idx = (go === undefined) ? start : go;
+    $("hint").textContent = "Tebalkan huruf dengan jari ✏️";
+    renderStrip(); draw();
+    if (list.every(ch=>done.has(mode+ch))) toast("Semua selesai! 🎉");
+  }
+
+  // ---- input ----
+  cv.addEventListener("pointerdown", e=>{
+    drawing = true; cv.setPointerCapture(e.pointerId);
+    strokes.push([pos(e)]); draw();
+  });
+  cv.addEventListener("pointermove", e=>{
+    if (!drawing) return;
+    strokes[strokes.length-1].push(pos(e)); draw();
+  });
+  cv.addEventListener("pointerup", e=>{ drawing = false; finishStroke(); });
+  cv.addEventListener("pointercancel", ()=>{ drawing = false; });
+
+  $("undo").onclick = ()=>{ strokes.pop(); draw(); };
+  $("clear").onclick = ()=>{ strokes = []; $("hint").textContent = "Tebalkan huruf dengan jari ✏️"; draw(); };
+  $("next").onclick = ()=> next(false);
+  $("modeL").onclick = ()=>{ mode="L"; idx=0; strokes=[]; $("modeL").classList.add("on"); $("modeN").classList.remove("on"); renderStrip(); draw(); };
+  $("modeN").onclick = ()=>{ mode="N"; idx=0; strokes=[]; $("modeN").classList.add("on"); $("modeL").classList.remove("on"); renderStrip(); draw(); };
+  $("back").onclick = ()=>{ location.href = "index.html"; };
+
+  renderStrip(); fit();
+  window.TRACING_READY = true;
+})();
+</script>
+</body>
+</html>

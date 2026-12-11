@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcard 11 Bahasa — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--sky:#8fd3f4;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--sun:#f7b538;--blue:#2f9fd6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:linear-gradient(#eaf7ff,#fffdf8);overflow:hidden}
+  .bar{display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08)}
+  .bar h1{font-size:15.5px;margin:0 4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{border:0;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;background:#eef6fb;color:var(--ink);cursor:pointer}
+  .pill.on{background:var(--blue);color:#fff}
+  .pill.ar{background:#f3efff;color:var(--grape)}
+
+  .deck{display:flex;gap:6px;padding:8px 12px 2px;overflow-x:auto;scrollbar-width:none}
+  .deck::-webkit-scrollbar{display:none}
+  .deck button{flex:0 0 auto;border:2px solid #dbe9f2;background:#fff;border-radius:13px;padding:7px 12px;
+    font-size:13px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .deck button.on{background:var(--grape);border-color:var(--grape);color:#fff}
+
+  .langs{display:flex;gap:6px;padding:7px 12px 2px;overflow-x:auto;scrollbar-width:none}
+  .langs::-webkit-scrollbar{display:none}
+  .langs button{flex:0 0 auto;border:2px solid #e2ecf4;background:#fff;border-radius:999px;
+    padding:6px 11px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink);white-space:nowrap}
+  .langs button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .langs button small{font-weight:700;opacity:.75;margin-left:4px}
+
+  .stage{height:calc(100% - 186px);display:flex;align-items:center;justify-content:center;perspective:1500px;padding:6px 12px 10px}
+  .card{width:min(92vw,420px);height:min(58vh,520px);position:relative;transform-style:preserve-3d;
+    transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+  .card.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;
+    box-shadow:0 18px 44px rgba(20,60,90,.16);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px;text-align:center;background:#fff}
+  .back{background:linear-gradient(160deg,#fff7f2,#eefaf5);transform:rotateY(180deg)}
+  .big{font-size:clamp(56px,17vw,116px);font-weight:900;line-height:1;letter-spacing:-2px}
+  .kata{font-size:clamp(26px,7.4vw,40px);font-weight:900;margin-top:10px;line-height:1.15}
+  .kata.rtl{font-family:"NaskhBundel","Noto Naskh Arabic",serif;direction:rtl;font-size:clamp(30px,9vw,46px)}
+  .ucap{font-size:clamp(13px,3.6vw,16px);font-weight:800;color:var(--grape);margin-top:8px;letter-spacing:.2px}
+  .sub{font-size:12px;font-weight:800;letter-spacing:1.1px;color:#8aa2b4;margin-top:8px;text-transform:uppercase}
+  .flag{position:absolute;top:12px;left:14px;font-size:22px}
+  .idx{position:absolute;top:14px;right:16px;font-size:12px;font-weight:900;color:#b9cad8}
+  .art img{max-height:min(34vh,270px);max-width:86%;object-fit:contain;
+    filter:drop-shadow(0 10px 18px rgba(20,60,90,.18))}
+  .hint{position:fixed;left:0;right:0;bottom:84px;text-align:center;font-size:11.5px;color:#8aa2b4;font-weight:700;pointer-events:none}
+  .nav{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:9px;padding:0 14px}
+  .nav button{flex:1;border:0;border-radius:16px;padding:14px;font-size:15px;font-weight:900;cursor:pointer;color:#fff}
+  .nav .p{background:#cfe0ea;color:var(--ink)}
+  .nav .n{background:var(--mint)}
+  .nav .s{flex:0 0 60px;background:var(--sun)}
+  .badge11{position:fixed;right:12px;bottom:86px;background:rgba(255,255,255,.94);border:2px solid #e2ecf4;
+    border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;color:var(--grape);z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="home">‹ Menu</button>
+  <h1>🃏 Flashcard 11 Bahasa</h1>
+  <button class="pill" id="modeBelajar">Belajar</button>
+  <button class="pill ar" id="modeKuis">Kuis</button>
+</div>
+<div class="badge11" id="badge11">11 bahasa</div>
+<div class="deck" id="deck"></div>
+<div class="langs" id="langs"></div>
+<div class="stage">
+  <div class="card" id="card">
+    <div class="face" id="front"></div>
+    <div class="face back" id="back"></div>
+  </div>
+</div>
+<div class="hint" id="hint">Ketuk kartu untuk melihat arti · 🔊 untuk mendengar</div>
+<div class="nav">
+  <button class="p" id="prev">‹ Sebelumnya</button>
+  <button class="s" id="say">🔊</button>
+  <button class="n" id="next">Berikutnya ›</button>
+</div>
+
+<script src="js/kamus11.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  /* ---------- papan kartu ---------- */
+  const DECKS = {
+    benda: { label:"🧸 Benda & Buah", items: Object.keys(HC_BENDA).map(k=>({key:k, ...HC_BENDA[k]})) },
+    hewan: { label:"🐾 Hewan", items: Object.keys(HC_BENDA).filter(k=>["ikan","burung","kucing","kelinci","bebek","kupu","ayam","gajah","singa","kurakura","sapi"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
+    buah:  { label:"🍎 Buah", items: Object.keys(HC_BENDA).filter(k=>["apel","pisang","jeruk","anggur","ceri","semangka","nanas","mangga"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
+    angka: { label:"🔢 Angka", items: HC_ANGKA.map(a=>({key:"n"+a.n, n:a.n, v:a.v})) },
+    warna: { label:"🌈 Warna", items: Object.keys(HC_WARNA).map(k=>({key:k, hex:HC_WARNA[k].hex, ...HC_WARNA[k]})) }
+  };
+
+  let deckKey = "benda", i = 0, lang = "id", mode = "belajar";
+
+  function items(){ return DECKS[deckKey].items; }
+  function kini(){ return items()[i]; }
+
+  /* ---------- render pemilih ---------- */
+  function renderDeck(){
+    const d = $("deck"); d.innerHTML = "";
+    Object.keys(DECKS).forEach(k=>{
+      const b = document.createElement("button");
+      b.textContent = DECKS[k].label;
+      if (k === deckKey) b.classList.add("on");
+      b.onclick = ()=>{ deckKey = k; i = 0; renderDeck(); render(); };
+      d.appendChild(b);
+    });
+  }
+  function renderLangs(){
+    const d = $("langs"); d.innerHTML = "";
+    HC_URUT.forEach(k=>{
+      const b = document.createElement("button");
+      b.className = (k === lang ? "on" : "");
+      b.innerHTML = `${HC_LANG[k].bendera} ${HC_LANG[k].nama}`;
+      b.title = "Bahasa " + HC_LANG[k].nama;
+      b.onclick = ()=>{ lang = k; renderLangs(); render(); };
+      d.appendChild(b);
+    });
+  }
+
+  /* ---------- tampilan kartu ---------- */
+  function artHTML(it, big){
+    if (it.hex) {
+      return `<div style="width:min(42vw,190px);height:min(42vw,190px);border-radius:34px;
+        background:${it.hex};border:5px solid #fff;box-shadow:0 12px 30px rgba(20,60,90,.18)"></div>`;
+    }
+    if (it.n !== undefined) {
+      return `<div class="big">${it.n}</div><div class="art" style="font-size:clamp(18px,5vw,26px);letter-spacing:2px;color:#8b6cf0">
+        ${"●".repeat(it.n) || "○"}</div>`;
+    }
+    if (it.img) {
+      return `<div class="art"><img src="assets3d/${it.img}-rgba.png" alt="gambar"></div>`;
+    }
+    return "";
+  }
+  function kataHTML(text, langKey){
+    const rtl = HC_LANG[langKey] && HC_LANG[langKey].rtl;
+    return `<div class="kata${rtl ? " rtl" : ""}">${text}</div>`;
+  }
+
+  function render(){
+    const it = kini();
+    const [kata, ucap] = hcKata(it, lang);
+    const L = HC_LANG[lang];
+    const lain = HC_URUT.filter(k=>k!==lang).slice(0,3);
+
+    $("front").innerHTML = `<div class="flag">${L.bendera}</div>
+      <div class="idx">${i+1}/${items().length}</div>
+      ${artHTML(it,false)}
+      ${kataHTML(kata || "—", lang)}
+      ${ucap ? `<div class="ucap">dibaca: ${ucap}</div>` : `<div class="ucap">&nbsp;</div>`}
+      <div class="sub">${L.nama}</div>`;
+
+    $("back").innerHTML = `<div class="flag">${L.bendera}</div>
+      ${kataHTML(kata || "—", lang)}
+      ${ucap ? `<div class="ucap">dibaca: ${ucap}</div>` : ""}
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:800;color:#5c7b90">
+        ${lain.map(k=>{
+          const [t,u] = hcKata(it,k);
+          return `<div>${HC_LANG[k].bendera} ${t}${u?` <span style="color:#a9bccb;font-weight:700">(${u})</span>`:""}</div>`;
+        }).join("")}
+      </div>
+      <div class="sub" style="margin-top:12px">ketuk untuk kembali</div>`;
+    $("card").classList.remove("flip");
+    $("hint").textContent = mode === "kuis"
+      ? "Kuis 11 bahasa: pilih bahasa lain untuk membandingkan"
+      : "Ketuk kartu untuk melihat 3 bahasa lain · 🔊 untuk mendengar";
+  }
+
+  /* ---------- suara ----------
+     Setiap kata di setiap bahasa memakai REKAMAN MP3 sendiri
+     (audio/kamus/<bahasa>/<grup>-<kunci>.mp3) dari penutur asli bahasa itu.
+     Sebelumnya modul ini memutar rekaman kata Arab hijaiyah untuk kata
+     Indonesia (mis. "Apel" berbunyi تُفَّاحَة) dan memakai suara bawaan
+     perangkat untuk Inggris/Arab — yang sering tidak tersedia sehingga
+     suara tidak keluar. */
+  let audioEl = null;
+  function grupSuara(){
+    return deckKey === "angka" ? "angka" : deckKey === "warna" ? "warna" : "benda";
+  }
+  function say(){
+    const it = kini();
+    const [kata] = hcKata(it, lang);
+    if (!kata) return;
+    const src = `audio/kamus/${lang}/${grupSuara()}-${it.key}.mp3`;
+    try{
+      if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
+      audioEl = new Audio(src);
+      audioEl.onerror = ()=> bacaTTS(kata, lang);
+      audioEl.play().catch(()=> bacaTTS(kata, lang));
+    }catch(e){ bacaTTS(kata, lang); }
+  }
+  /* cadangan terakhir: suara perangkat, hanya bila MP3 belum tersedia */
+  function bacaTTS(kata, langKey){
+    try{
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(kata);
+      u.lang = HC_LANG[langKey].kode;
+      u.rate = 0.82; u.volume = .95;
+      const dasar = HC_LANG[langKey].kode.slice(0,2).toLowerCase();
+      const v = (speechSynthesis.getVoices()||[]).find(x=>x.lang && x.lang.toLowerCase().startsWith(dasar));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------- kendali ---------- */
+  $("card").onclick = ()=>{ $("card").classList.toggle("flip"); };
+  $("prev").onclick = ()=>{ i = (i - 1 + items().length) % items().length; render(); };
+  $("next").onclick = ()=>{ i = (i + 1) % items().length; render(); };
+  $("say").onclick = say;
+  $("home").onclick = ()=>{ location.href = "index.html"; };
+  $("modeBelajar").onclick = ()=>{ mode="belajar"; $("modeBelajar").classList.add("on"); $("modeKuis").classList.remove("on"); render(); };
+  $("modeKuis").onclick = ()=>{ mode="kuis"; $("modeKuis").classList.add("on"); $("modeBelajar").classList.remove("on");
+    lang = HC_URUT[Math.floor(Math.random()*HC_URUT.length)]; renderLangs(); render(); };
+  // geser kartu dengan jari
+  let sx=null;
+  $("card").addEventListener("pointerdown", e=>{ sx = e.clientX; });
+  $("card").addEventListener("pointerup", e=>{
+    if (sx === null) return;
+    const d = e.clientX - sx; sx = null;
+    if (Math.abs(d) > 60){ if (d < 0) $("next").click(); else $("prev").click(); }
+  });
+
+  renderDeck(); renderLangs(); render();
+  $("modeBelajar").classList.add("on");
+  window.FLASHCARD_READY = true;
+  window.__hcFlash = { setLang:(l)=>{ lang=l; renderLangs(); render(); }, lang:()=>lang, kata:()=>hcKata(kini(),lang)[0] };
+})();
+</script>
+</body>
+</html>

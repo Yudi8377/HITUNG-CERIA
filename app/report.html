@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laporan Perkembangan — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--mint:#2fbd8f;--coral:#ff7b6b;--grape:#8b6cf0;--blue:#2f9fd6;--sun:#f7b538;--line:#e3eef6}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(#eaf7ff,#fffdf8)}
+  .bar{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08);position:sticky;top:0;z-index:5}
+  .bar h1{font-size:16.5px;margin:0;flex:1}
+  .pill{border:0;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;background:#eef6fb;color:var(--ink);cursor:pointer}
+  .pill.on{background:var(--grape);color:#fff}
+  .wrap{max-width:900px;margin:0 auto;padding:14px 14px 44px}
+  .who{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .who select{border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;font-weight:700;background:#fff;color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(20,60,90,.07)}
+  .stat small{display:block;font-size:12px;color:#7d93a5;font-weight:700;margin-bottom:4px}
+  .stat b{font-size:26px;font-weight:900}
+  .stat span{font-size:13px;color:#5c7d8e}
+  .panel{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 26px rgba(20,60,90,.07);margin-bottom:14px}
+  .panel h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .bar-sk{margin-bottom:11px}
+  .bar-sk .lbl{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:5px}
+  .bar-sk .lbl em{font-style:normal;font-weight:700;color:#7d93a5;font-size:12.5px}
+  .track{height:11px;border-radius:99px;background:#eef4f8;overflow:hidden}
+  .fill{height:100%;border-radius:99px;transition:width .5s}
+  .narasi{font-size:15.5px;line-height:1.7}
+  .steps{display:grid;gap:9px}
+  .step{display:flex;gap:11px;align-items:flex-start;background:#f4fafd;border-radius:14px;padding:11px 13px}
+  .step .n{flex:0 0 26px;height:26px;border-radius:99px;background:var(--mint);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;font-size:14px}
+  .step small{color:#6d8899;font-size:12.5px;line-height:1.45}
+  .find{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f6fa}
+  .find:last-child{border:0}
+  .sev{flex:0 0 8px;border-radius:99px;margin-top:5px;height:8px;width:8px}
+  .s-tinggi{background:var(--coral)} .s-sedang{background:var(--sun)} .s-rendah{background:var(--blue)} .s-info{background:#c8d6e0}
+  .find b{font-size:14px;display:block}
+  .find small{color:#6d8899;font-size:12.5px;line-height:1.45}
+  ul.saran{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+  .btn{border:0;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;color:#fff;background:var(--blue)}
+  .btn.mint{background:var(--mint)} .btn.ghost{background:#eef6fb;color:var(--ink)}
+  .empty{text-align:center;color:#7d93a5;font-size:14px;padding:22px 10px;line-height:1.6}
+  .badge{display:inline-block;font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:#eefaf5;color:#15a06f;margin-left:6px}
+  @media print{.bar,.actions,.who{display:none}body{background:#fff}.panel{box-shadow:none;border:1px solid #dde} }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="home">‹ Menu</button>
+  <h1>🤖 Laporan Perkembangan <span class="badge" id="mode">offline</span></h1>
+  <button class="pill" id="aud">Untuk: Guru</button>
+</div>
+
+<div class="wrap">
+  <div class="who">
+    <label style="font-size:13px;font-weight:800;color:#6d8899">Anak:</label>
+    <select id="player"></select>
+    <button class="pill" id="btn-demo">Isi contoh data</button>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="actions">
+    <button class="btn mint" id="print">🖨 Cetak / Simpan PDF</button>
+    <button class="btn" id="copy">📋 Salin teks laporan</button>
+    <button class="btn ghost" id="json">⬇ Unduh JSON</button>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/ai-agents.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  let audience = "guru", lastReport = null;
+
+  // ---------- 1. Ubah data Store -> "attempts" untuk agen ----------
+  function attemptsFor(pid){
+    const out = [];
+    let pr;
+    try { pr = Store.progress(pid); } catch(e){ return out; }
+    if (!pr) return out;
+    // a) dari riwayat level (paling akurat: ada detik & skill)
+    (pr.history || []).forEach(h => {
+      const total = (h.correct || 0) + (h.wrong || 0);
+      if (!total) return;
+      const per = total ? Math.max(1, Math.round((h.seconds || 12) / total)) : 6;
+      for (let i = 0; i < (h.correct || 0); i++) out.push({ skill: h.skill, correct: true,  seconds: per, ts: h.ts });
+      for (let i = 0; i < (h.wrong   || 0); i++) out.push({ skill: h.skill, correct: false, seconds: per, ts: h.ts });
+    });
+    // b) tambahan dari agregat keterampilan (bila belum ada riwayat)
+    if (!out.length && pr.skills){
+      Object.entries(pr.skills).forEach(([skill, v]) => {
+        if (!v || !v.att) return;
+        for (let i = 0; i < v.corr; i++)                 out.push({ skill, correct: true,  seconds: 6, ts: Date.now() });
+        for (let i = 0; i < (v.att - v.corr); i++)       out.push({ skill, correct: false, seconds: 6, ts: Date.now() });
+      });
+    }
+    return out;
+  }
+
+  // ---------- 2. Daftar anak ----------
+  function players(){
+    try { return Store.players() || []; } catch(e){ return []; }
+  }
+  function fillSelect(){
+    const sel = $("player"); sel.innerHTML = "";
+    const list = players();
+    if (!list.length) return;
+    list.forEach(p => {
+      const o = document.createElement("option");
+      o.value = p.id; o.textContent = p.name || "Ananda";
+      sel.appendChild(o);
+    });
+    sel.onchange = render;
+  }
+
+  // ---------- 3. Render laporan ----------
+  const BAND_COL = { mahir:"#2fbd8f", berkembang:"#2f9fd6", mulai:"#f7b538", perlu:"#ff7b6b" };
+
+  function render(){
+    const list = players();
+    const pid = ($("player").value || (list[0] && list[0].id));
+    const anak = list.find(p => p.id === pid) || { name: "Ananda" };
+    const att = attemptsFor(pid);
+
+    if (!att.length){
+      $("content").innerHTML = `<div class="panel"><div class="empty">
+        Belum ada data belajar untuk <b>${anak.name || "ananda"}</b>.<br>
+        Ajak bermain 1–2 level dulu, atau tekan <b>“Isi contoh data”</b> untuk melihat contoh laporan.</div></div>`;
+      return;
+    }
+
+    lastReport = HitungAgents.run(att, {
+      nickname: anak.name, audience: audience,
+      period: "periode ini"
+    });
+    const r = lastReport, s = r.asesor;
+
+    const bars = s.skills.map(k => {
+      const pct = Math.round(k.score * 100);
+      const col = BAND_COL[k.band] || "#2f9fd6";
+      return `<div class="bar-sk">
+        <div class="lbl"><span>${k.emoji} ${k.label}</span><em>${pct}% · ${k.correct}/${k.attempts}</em></div>
+        <div class="track"><div class="fill" style="width:${pct}%;background:${col}"></div></div>
+      </div>`;
+    }).join("");
+
+    const steps = r.perencana.plan.map(p => `<div class="step">
+        <div class="n">${p.step}</div>
+        <div><b>${p.action} <em style="font-style:normal;color:#8aa2b4">· ${p.duration}</em></b>
+        <small>${p.detail}</small></div></div>`).join("");
+
+    const finds = r.diagnostik.findings.length
+      ? r.diagnostik.findings.map(f => `<div class="find">
+          <div class="sev s-${f.severity}"></div>
+          <div><b>${f.title}</b><small>${f.detail} → <b>${f.suggest}</b></small></div></div>`).join("")
+      : `<div class="empty">Tidak ada pola masalah yang menonjol. 👍</div>`;
+
+    $("content").innerHTML = `
+      <div class="cards">
+        <div class="stat"><small>Penguasaan keseluruhan</small>
+          <b style="color:${BAND_COL[s.overallBand]||"#2f9fd6"}">${Math.round(s.overall*100)}%</b>
+          <span>${s.skills.length} keterampilan dinilai</span></div>
+        <div class="stat"><small>Soal dikerjakan</small><b>${s.totalAttempts}</b>
+          <span>${r.student.nickname}</span></div>
+        <div class="stat"><small>Kekuatan</small><b style="font-size:17px">${s.strongest ? s.strongest.label : "–"}</b>
+          <span>${s.strongest ? Math.round(s.strongest.score*100)+"% penguasaan" : ""}</span></div>
+        <div class="stat"><small>Perlu didampingi</small><b style="font-size:17px">${s.weakest ? s.weakest.label : "–"}</b>
+          <span>${s.weakest ? Math.round(s.weakest.score*100)+"% penguasaan" : ""}</span></div>
+      </div>
+
+      <div class="panel"><h2>📊 Penguasaan per keterampilan</h2>${bars}</div>
+
+      <div class="panel"><h2>📝 Ringkasan untuk ${audience === "guru" ? "guru" : "orang tua"}</h2>
+        <div class="narasi">${r.pelapor.narasi}</div>
+        ${r.pelapor.catatan ? `<p style="font-size:13.5px;color:#6d8899;margin:10px 0 0">${r.pelapor.catatan}</p>` : ""}
+      </div>
+
+      <div class="panel"><h2>🎯 Rencana belajar berikutnya (${r.perencana.totalMinutes} menit)</h2>
+        <div class="steps">${steps}</div></div>
+
+      <div class="panel"><h2>🔍 Temuan diagnostik</h2>${finds}</div>
+
+      <div class="panel"><h2>💡 Saran praktis</h2>
+        <ul class="saran">${r.pelapor.saran.map(x => `<li>${x}</li>`).join("")}</ul></div>
+
+      <div class="panel"><h2>🧩 Usulan konten (agen kurikulum)</h2>
+        ${r.kurikulum.gaps.length
+          ? `<ul class="saran">${r.kurikulum.gaps.map(g => `<li><b>${g.label}</b> — ${g.proposal}</li>`).join("")}</ul>`
+          : `<div class="empty">Belum ada usulan. Data masih sedikit.</div>`}
+        <p style="font-size:12.5px;color:#8aa2b4;margin:10px 0 0">
+          Laporan dibuat otomatis dari <b>angka</b> hasil belajar (tanpa nama asli, tanpa foto).
+          Guru tetap pemutus akhir.</p>
+      </div>`;
+  }
+
+  // ---------- 4. Aksi ----------
+  $("home").onclick = () => location.href = "index.html";
+  $("aud").onclick = (e) => {
+    audience = audience === "guru" ? "orangtua" : "guru";
+    e.target.textContent = "Untuk: " + (audience === "guru" ? "Guru" : "Orang tua");
+    render();
+  };
+  $("print").onclick = () => window.print();
+  $("copy").onclick = async () => {
+    if (!lastReport) return;
+    const r = lastReport;
+    const txt = `${r.pelapor.title}\n\n${r.pelapor.narasi}\n\nRencana:\n` +
+      r.perencana.plan.map(p => `- ${p.action} (${p.duration}): ${p.detail}`).join("\n") +
+      `\n\nSaran:\n` + r.pelapor.saran.map(x => `- ${x}`).join("\n");
+    try { await navigator.clipboard.writeText(txt); $("copy").textContent = "✔ Tersalin"; }
+    catch(e){ $("copy").textContent = "Gagal menyalin"; }
+    setTimeout(() => $("copy").textContent = "📋 Salin teks laporan", 1600);
+  };
+  $("json").onclick = () => {
+    if (!lastReport) return;
+    const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "laporan-" + (lastReport.student.nickname || "ananda") + ".json";
+    a.click();
+  };
+  $("btn-demo").onclick = () => {
+    // Demostrasi: isi data contoh tanpa merusak data asli (disimpan di memori halaman)
+    const demo = [];
+    const now = Date.now();
+    const prof = [["count",9,1,6],["compare",7,3,8],["add",5,5,12],["letter",8,2,5],["shape",6,2,7]];
+    prof.forEach(([sk,c,w,sec],i) => {
+      for (let k=0;k<c;k++) demo.push({skill:sk, correct:true,  seconds:sec, ts:now-i*60000});
+      for (let k=0;k<w;k++) demo.push({skill:sk, correct:false, seconds:sec, ts:now-i*60000});
+    });
+    renderDemo(demo);
+  };
+
+  function renderDemo(att){
+    $("player").disabled = true;
+    lastReport = HitungAgents.run(att, { nickname: "Contoh: Aisyah", audience, period: "minggu ini" });
+    window.__demo = att;
+    // render ulang memakai jalur render yang sama
+    const orig = attemptsFor;
+    attemptsFor = () => att;
+    renderWith("Contoh: Aisyah", att);
+    attemptsFor = orig;
+  }
+
+  function renderWith(name, att){
+    const r = HitungAgents.run(att, { nickname: name, audience, period: "minggu ini" });
+    lastReport = r; const s = r.asesor;
+    const BAND_COL = { mahir:"#2fbd8f", berkembang:"#2f9fd6", mulai:"#f7b538", perlu:"#ff7b6b" };
+    const bars = s.skills.map(k => {
+      const pct = Math.round(k.score*100), col = BAND_COL[k.band]||"#2f9fd6";
+      return `<div class="bar-sk"><div class="lbl"><span>${k.emoji} ${k.label}</span>
+        <em>${pct}% · ${k.correct}/${k.attempts}</em></div>
+        <div class="track"><div class="fill" style="width:${pct}%;background:${col}"></div></div></div>`;
+    }).join("");
+    const steps = r.perencana.plan.map(p=>`<div class="step"><div class="n">${p.step}</div>
+        <div><b>${p.action} <em style="font-style:normal;color:#8aa2b4">· ${p.duration}</em></b>
+        <small>${p.detail}</small></div></div>`).join("");
+    const finds = r.diagnostik.findings.map(f=>`<div class="find"><div class="sev s-${f.severity}"></div>
+        <div><b>${f.title}</b><small>${f.detail} → <b>${f.suggest}</b></small></div></div>`).join("");
+    $("content").innerHTML = `
+      <div class="cards">
+        <div class="stat"><small>Penguasaan keseluruhan</small>
+          <b style="color:${BAND_COL[s.overallBand]}">${Math.round(s.overall*100)}%</b>
+          <span>${s.skills.length} keterampilan dinilai</span></div>
+        <div class="stat"><small>Soal dikerjakan</small><b>${s.totalAttempts}</b><span>${name}</span></div>
+        <div class="stat"><small>Kekuatan</small><b style="font-size:17px">${s.strongest.label}</b>
+          <span>${Math.round(s.strongest.score*100)}% penguasaan</span></div>
+        <div class="stat"><small>Perlu didampingi</small><b style="font-size:17px">${s.weakest.label}</b>
+          <span>${Math.round(s.weakest.score*100)}% penguasaan</span></div>
+      </div>
+      <div class="panel"><h2>📊 Penguasaan per keterampilan</h2>${bars}</div>
+      <div class="panel"><h2>📝 Ringkasan untuk ${audience==="guru"?"guru":"orang tua"}</h2>
+        <div class="narasi">${r.pelapor.narasi}</div>
+        <p style="font-size:13.5px;color:#6d8899;margin:10px 0 0">${r.pelapor.catatan}</p></div>
+      <div class="panel"><h2>🎯 Rencana belajar berikutnya (${r.perencana.totalMinutes} menit)</h2>
+        <div class="steps">${steps}</div></div>
+      <div class="panel"><h2>🔍 Temuan diagnostik</h2>${finds}</div>
+      <div class="panel"><h2>💡 Saran praktis</h2>
+        <ul class="saran">${r.pelapor.saran.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div class="panel"><h2>🧩 Usulan konten (agen kurikulum)</h2>
+        <ul class="saran">${r.kurikulum.gaps.map(g=>`<li><b>${g.label}</b> — ${g.proposal}</li>`).join("")}</ul></div>`;
+  }
+
+  $("mode").textContent = (typeof HitungAgents !== "undefined") ? "5 agen · offline" : "agen tidak termuat";
+  fillSelect(); render();
+  window.REPORT_READY = true;
+})();
+</script>
+</body>
+</html>

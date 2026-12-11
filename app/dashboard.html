@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbor Guru — Hitung Ceria</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--ink:#16324f;--soft:#54718c;--line:#dbe9f4;--blue:#2f9fd6;--blue-dark:#1d7fae;--mint:#2fbd8f;--coral:#ff7b6b;--sun:#f4a60d;--card:#fff;--bg:#f4fafe;--font:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--blue-dark)}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--blue)} .logo i{font-style:normal;color:var(--coral)}
+.mark{width:34px;height:34px}
+.spacer{margin-left:auto}
+.btn{border:none;border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-primary{background:linear-gradient(180deg,#43c79b,#2aa87d);color:#fff;box-shadow:0 4px 0 #1f8763}
+.btn-ghost{background:#eaf6ff;color:var(--blue-dark);box-shadow:0 4px 0 #cfe7f7}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--blue);letter-spacing:-1px}
+.stat span{font-size:12px;color:var(--soft);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:16px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #eef5fb}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--soft)}
+tr:hover td{background:#f8fcff}
+.bar{height:9px;background:#e8f2f9;border-radius:99px;overflow:hidden;min-width:70px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--mint))}
+.pill{display:inline-block;background:#eaf6ff;color:var(--blue-dark);border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700}
+.code{font-family:ui-monospace,Consolas,monospace;background:#f2f8fd;border:1px dashed #bfd8ea;border-radius:8px;padding:2px 8px;font-weight:700;letter-spacing:1px}
+.login{max-width:400px;margin:8vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 16px 40px rgba(20,60,90,.1)}
+.login h1{font-size:22px;margin-bottom:6px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--soft);margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:2px solid var(--line);border-radius:11px;font-weight:600}
+input:focus{outline:none;border-color:var(--blue)}
+.msg{font-size:13px;min-height:20px;margin-top:10px}
+.msg.err{color:#d9482f} .msg.ok{color:#1f8763}
+.hide{display:none !important}
+.foot{color:#8aa8bf;font-size:12px;text-align:center;padding:18px}
+@media (max-width:640px){.top .in{gap:8px}.logo span.lbl{display:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a class="logo" href="index.html">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#7cc8ef"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fdf7ee" stroke="#e3d9c8" stroke-width="1.4"><ellipse cx="24" cy="17" rx="4.2" ry="9"/><ellipse cx="40" cy="17" rx="4.2" ry="9"/><circle cx="32" cy="34" r="15"/></g><g fill="#ffb3bd"><ellipse cx="24" cy="18" rx="1.8" ry="5.4"/><ellipse cx="40" cy="18" rx="1.8" ry="5.4"/></g><g fill="#2b2b3a"><circle cx="26.5" cy="32" r="2.6"/><circle cx="37.5" cy="32" r="2.6"/></g><ellipse cx="32" cy="38" rx="2.6" ry="2.1" fill="#ff8fa3"/></svg>
+    <span><b>Hitung</b> <i>Ceria</i> <span class="lbl" style="font-weight:600;color:#8aa8bf;font-size:13px">&nbsp;Dasbor Guru</span></span>
+  </a>
+  <div class="spacer"></div>
+  <span id="who" class="pill hide"></span>
+  <button class="btn btn-ghost btn-sm" id="btn-refresh">↻ Segarkan</button>
+  <button class="btn btn-ghost btn-sm hide" id="btn-logout">Keluar</button>
+</div></div>
+
+<!-- ============ LOGIN ============ -->
+<div id="view-login" class="wrap">
+  <div class="login">
+    <h1>Masuk Dasbor Guru</h1>
+    <p class="sub" style="margin-bottom:6px">Gunakan akun guru yang dibuat di Supabase (Authentication → Users).</p>
+    <label>Email</label>
+    <input id="email" type="email" placeholder="guru@sekolah.sch.id" autocomplete="username">
+    <label>Kata sandi</label>
+    <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <div class="msg" id="login-msg"></div>
+    <button class="btn btn-primary" id="btn-login" style="width:100%;justify-content:center;margin-top:6px">Masuk</button>
+    <p style="font-size:11.5px;color:#8aa8bf;margin-top:14px">Belum punya akun? Minta admin sekolah menambahkannya di Supabase, lalu hubungkan ke tabel <code>teachers</code>.</p>
+  </div>
+</div>
+
+<!-- ============ DASBOR ============ -->
+<div id="view-dash" class="wrap hide">
+  <h1>Dasbor Kelas</h1>
+  <p class="sub" id="dash-sub">Ringkasan kemajuan anak di kelas Anda.</p>
+
+  <div class="cards" id="stats"></div>
+
+  <div class="panel">
+    <h2>Kelas &amp; kode untuk tablet</h2>
+    <table id="tbl-classes"><thead><tr><th>Kelas</th><th>Kode</th><th>Siswa</th><th>Total bintang</th><th>Akurasi</th><th>Aktivitas terakhir</th></tr></thead><tbody></tbody></table>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <input id="new-class" placeholder="Nama kelas baru (mis. TK B - Melati)" style="flex:1;min-width:200px">
+      <button class="btn btn-primary btn-sm" id="btn-new-class">+ Buat kelas</button>
+    </div>
+    <p style="font-size:12px;color:var(--soft);margin:10px 0 0">Bagikan <b>kode kelas</b> ke guru/tablet: buka aplikasi → ⚙ Pengaturan → <b>Kode kelas</b> → masukkan kode. Setelah itu hasil belajar anak otomatis masuk ke tabel di bawah.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Kemajuan per anak</h2>
+    <table id="tbl-students"><thead><tr><th>Anak</th><th>Kelas</th><th>Bintang</th><th>Sesi</th><th>Benar</th><th>Salah</th><th>Akurasi</th><th>Menit</th><th>Terakhir</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>Penguasaan keterampilan per anak</h2>
+    <div id="skills" style="font-size:13px;color:var(--soft)">Memuat…</div>
+  </div>
+
+  <div class="panel">
+    <h2>Aktivitas terakhir</h2>
+    <table id="tbl-results"><thead><tr><th>Waktu</th><th>Anak</th><th>Pulau</th><th>Level</th><th>Bintang</th><th>Benar/Salah</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>Ekspor</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" id="btn-csv">⬇ Unduh CSV (semua anak)</button>
+      <button class="btn btn-ghost btn-sm" id="btn-print">🖨 Cetak rapor</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">Hitung Ceria · Dasbor Guru · data disimpan di Supabase project sekolah Anda</div>
+
+<script src="js/config-cloud.js"></script>
+<script src="js/supabase.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+const SKILL_NAMES = {
+  count:"Berhitung", compare:"Membandingkan", add:"Penjumlahan", sub:"Pengurangan",
+  pattern:"Pola", shape:"Bentuk geometri", letter:"Huruf", spelling:"Menyusun kata"
+};
+let DATA = null;
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtDate(iso){
+  if (!iso) return "–";
+  const d = new Date(iso);
+  return d.toLocaleDateString("id-ID", {day:"2-digit",month:"short"}) + " " + d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+}
+
+/* ---------------- boot ---------------- */
+(function boot(){
+  Cloud.loadCfg();
+  if (!Cloud.isOn()){
+    $("login-msg").className = "msg err";
+    $("login-msg").innerHTML = "Cloud belum diatur. Isi <code>js/config-cloud.js</code> dengan URL &amp; anon key Supabase.";
+    return;
+  }
+  const ses = Cloud.session();
+  if (ses && ses.user) showDash();
+  else showLogin();
+})();
+
+function showLogin(){
+  $("view-login").classList.remove("hide");
+  $("view-dash").classList.add("hide");
+  $("btn-logout").classList.add("hide");
+  $("btn-login").onclick = doLogin;
+  $("pass").addEventListener("keydown", e=>{ if (e.key === "Enter") doLogin(); });
+}
+async function doLogin(){
+  const email = ($("email").value || "").trim();
+  const pass = ($("pass").value || "").trim();
+  if (!email || !pass) return;
+  $("login-msg").className = "msg";
+  $("login-msg").textContent = "Masuk…";
+  try{
+    await Cloud.signIn(email, pass);
+    $("login-msg").textContent = "";
+    showDash();
+  }catch(e){
+    $("login-msg").className = "msg err";
+    $("login-msg").textContent = "✕ " + e.message;
+  }
+}
+
+async function showDash(){
+  $("view-login").classList.add("hide");
+  $("view-dash").classList.remove("hide");
+  $("btn-logout").classList.remove("hide");
+  const ses = Cloud.session();
+  $("who").classList.remove("hide");
+  $("who").textContent = (ses.user && ses.user.email) || "guru";
+  $("btn-logout").onclick = ()=>{ Cloud.signOut(); showLogin(); };
+  $("btn-refresh").onclick = load;
+  $("btn-new-class").onclick = createClass;
+  $("btn-csv").onclick = exportCsv;
+  $("btn-print").onclick = printReport;
+  load();
+}
+
+async function load(){
+  $("dash-sub").textContent = "Memuat data…";
+  try{
+    DATA = await Cloud.teacherData();
+    render(DATA);
+    $("dash-sub").textContent = "Ringkasan kemajuan anak di kelas Anda. Diperbarui " + new Date().toLocaleString("id-ID");
+  }catch(e){
+    $("dash-sub").innerHTML = '<span style="color:#d9482f">Gagal memuat: ' + esc(e.message) + "</span>";
+  }
+}
+
+function render(d){
+  const cls = d.classes || [], sts = d.students || [], skills = d.skills || [], results = d.results || [];
+  const totalStars = cls.reduce((a,c)=> a + Number(c.total_stars || 0), 0);
+  const totalStudents = cls.reduce((a,c)=> a + Number(c.students || 0), 0);
+  const totalCorrect = sts.reduce((a,s)=> a + Number(s.correct || 0), 0);
+  const totalWrong = sts.reduce((a,s)=> a + Number(s.wrong || 0), 0);
+  const acc = (totalCorrect + totalWrong) ? Math.round(100*totalCorrect/(totalCorrect+totalWrong)) : 0;
+  const minutes = Math.round(sts.reduce((a,s)=> a + Number(s.seconds || 0), 0) / 60);
+
+  $("stats").innerHTML = [
+    ["Kelas", cls.length], ["Siswa", totalStudents], ["Total bintang", totalStars],
+    ["Akurasi kelas", acc + "%"], ["Total menit belajar", minutes], ["Jawaban benar", totalCorrect]
+  ].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+
+  $("tbl-classes").querySelector("tbody").innerHTML = cls.length
+    ? cls.map(c=>`<tr>
+        <td><b>${esc(c.class_name)}</b><br><small style="color:#8aa8bf">${esc(c.academic_year||"")}</small></td>
+        <td><span class="code">${esc(c.join_code)}</span></td>
+        <td>${c.students}</td><td>★ ${c.total_stars}</td>
+        <td><div style="display:flex;align-items:center;gap:7px"><div class="bar"><i style="width:${c.accuracy}%"></i></div>${c.accuracy}%</div></td>
+        <td>${fmtDate(c.last_activity)}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:#8aa8bf">Belum ada kelas. Buat kelas pertama di bawah.</td></tr>`;
+
+  $("tbl-students").querySelector("tbody").innerHTML = sts.length
+    ? sts.map(s=>`<tr>
+        <td>${esc(s.avatar||"🐰")} <b>${esc(s.nickname)}</b></td>
+        <td>${esc(s.class_name)}</td>
+        <td>★ ${s.stars}</td><td>${s.sessions}</td>
+        <td>${s.correct}</td><td>${s.wrong}</td>
+        <td><div style="display:flex;align-items:center;gap:7px"><div class="bar"><i style="width:${s.accuracy}%"></i></div>${s.accuracy}%</div></td>
+        <td>${Math.round((s.seconds||0)/60)}</td><td>${fmtDate(s.last_activity)}</td></tr>`).join("")
+    : `<tr><td colspan="9" style="color:#8aa8bf">Belum ada data anak. Hubungkan tablet ke kode kelas lalu mainkan beberapa level.</td></tr>`;
+
+  // penguasaan skill: matriks anak x keterampilan
+  const byStudent = {};
+  skills.forEach(k=>{ (byStudent[k.student_id] = byStudent[k.student_id] || {})[k.skill] = k; });
+  const skillKeys = Object.keys(SKILL_NAMES);
+  const rows = sts.map(s=>{
+    const cells = skillKeys.map(k=>{
+      const v = (byStudent[s.student_id]||{})[k];
+      const a = v ? Number(v.accuracy) : null;
+      const color = a == null ? "#e8f2f9" : a >= 80 ? "#43c79b" : a >= 60 ? "#f4a60d" : "#ff7b6b";
+      return `<td style="text-align:center"><span style="display:inline-block;min-width:38px;padding:2px 6px;border-radius:7px;background:${color}22;color:${color};font-weight:700;font-size:12px">${a == null ? "–" : a+"%"}</span></td>`;
+    }).join("");
+    return `<tr><td><b>${esc(s.nickname)}</b></td>${cells}</tr>`;
+  }).join("");
+  $("skills").innerHTML = sts.length
+    ? `<div style="overflow:auto"><table><thead><tr><th>Anak</th>${skillKeys.map(k=>`<th style="text-align:center">${SKILL_NAMES[k]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+       <p style="font-size:11.5px;margin:8px 0 0">Hijau ≥80% · Kuning 60–79% · Merah &lt;60% · (–) belum ada data</p>`
+    : `<span style="color:#8aa8bf">Belum ada data keterampilan.</span>`;
+
+  $("tbl-results").querySelector("tbody").innerHTML = results.length
+    ? results.map(r=>`<tr>
+        <td>${fmtDate(r.played_at)}</td>
+        <td>${esc((r.students && r.students.nickname) || "–")}</td>
+        <td><span class="pill">${esc(r.island)}</span></td>
+        <td>${r.level}</td>
+        <td>${"★".repeat(r.stars)}${"☆".repeat(3-r.stars)}</td>
+        <td>${r.correct} / ${r.wrong}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="color:#8aa8bf">Belum ada aktivitas.</td></tr>`;
+}
+
+async function createClass(){
+  const name = ($("new-class").value || "").trim();
+  if (!name) return;
+  $("btn-new-class").disabled = true;
+  try{
+    const c = await Cloud.createClass(name, "2026/2027");
+    $("new-class").value = "";
+    alert("Kelas dibuat!\nKode kelas: " + c.join_code + "\n\nMasukkan kode ini di tablet: ⚙ Pengaturan → Kode kelas.");
+    load();
+  }catch(e){
+    alert("Gagal membuat kelas: " + e.message);
+  }finally{
+    $("btn-new-class").disabled = false;
+  }
+}
+
+function exportCsv(){
+  if (!DATA) return;
+  const head = ["kelas","anak","bintang","sesi","benar","salah","akurasi","menit","terakhir"];
+  const rows = (DATA.students||[]).map(s=>[
+    s.class_name, s.nickname, s.stars, s.sessions, s.correct, s.wrong,
+    s.accuracy + "%", Math.round((s.seconds||0)/60), s.last_activity || ""
+  ]);
+  const csv = [head, ...rows].map(r=>r.map(v=>{
+    const t = String(v == null ? "" : v);
+    return /[",\n;]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t;
+  }).join(",")).join("\n");
+  const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "hitung-ceria-kelas-" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click();
+}
+
+function printReport(){
+  if (!DATA) return;
+  const cls = DATA.classes || [], sts = DATA.students || [], skills = DATA.skills || [];
+  const byStudent = {};
+  skills.forEach(k=>{ (byStudent[k.student_id] = byStudent[k.student_id] || {})[k.skill] = k; });
+  const skillKeys = Object.keys(SKILL_NAMES);
+  const school = cls[0] ? cls[0].school_name : "Sekolah";
+  const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Rapor Kelas — Hitung Ceria</title>
+  <style>
+    body{font-family:"Segoe UI",Arial,sans-serif;margin:24px;color:#16324f;font-size:11.5px}
+    h1{font-size:18px;margin:0 0 3px} .sub{color:#54718c;font-size:11.5px;margin-bottom:14px}
+    table{width:100%;border-collapse:collapse} th,td{border:1px solid #cfdfeb;padding:6px;text-align:center}
+    th{background:#eef5fc;font-size:10.5px} td:first-child,th:first-child{text-align:left}
+    .note{margin-top:16px;border:1px dashed #e3c07a;background:#fff8e5;border-radius:8px;padding:12px;font-size:11px;line-height:1.7}
+    .foot{margin-top:14px;font-size:10px;color:#8aa8bf}
+  </style></head><body>
+  <h1>Rapor Kemajuan Belajar — ${esc(school)}</h1>
+  <div class="sub">Dicetak ${new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})} · Hitung Ceria 3D</div>
+  <table><thead><tr><th>Nama anak</th><th>Kelas</th><th>Bintang</th><th>Sesi</th><th>Akurasi</th>
+  ${skillKeys.map(k=>`<th>${SKILL_NAMES[k]}</th>`).join("")}</tr></thead><tbody>
+  ${sts.map(s=>`<tr><td>${esc(s.nickname)}</td><td>${esc(s.class_name)}</td><td>${s.stars}</td><td>${s.sessions}</td><td>${s.accuracy}%</td>
+    ${skillKeys.map(k=>{ const v=(byStudent[s.student_id]||{})[k]; return `<td>${v ? v.accuracy+"%" : "–"}</td>`; }).join("")}</tr>`).join("")}
+  </tbody></table>
+  <div class="note"><b>Catatan guru:</b><br><br><br></div>
+  <div class="foot">Data dari dasbor Hitung Ceria (Supabase). Diperbanyak untuk keperluan kelas sekolah berlisensi.</div>
+  <p style="margin-top:14px"><button onclick="window.print()">🖨 Cetak</button></p>
+  </body></html>`;
+  const w = window.open("", "_blank");
+  if (w){ w.document.write(html); w.document.close(); }
+}
+</script>
+</body>
+</html>

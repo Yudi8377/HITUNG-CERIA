@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3f4">
+<title>Mewarnai — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--blue:#2f9fd6;--sun:#f7b538;--paper:#fffdf8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:linear-gradient(#eaf7ff,#fffdf8);overflow:hidden;overscroll-behavior:none}
+  .bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08);position:relative;z-index:6}
+  .bar h1{font-size:16px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{border:0;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:800;background:#eef6fb;color:var(--ink);cursor:pointer}
+  .pill.on{background:var(--mint);color:#fff}
+  .pill:active{transform:scale(.96)}
+  .wrap{display:flex;flex-direction:column;height:calc(100% - 54px)}
+  .strip{display:flex;gap:8px;padding:8px 12px 6px;overflow-x:auto;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .th{flex:0 0 auto;width:58px;height:58px;border-radius:14px;border:2px solid #dbe9f2;background:#fff;padding:0;overflow:hidden;cursor:pointer;position:relative}
+  .th img{width:100%;height:100%;object-fit:contain;display:block}
+  .th.now{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,123,107,.18)}
+  .th.done::after{content:"✓";position:absolute;right:2px;bottom:0;font-size:13px;font-weight:900;color:var(--mint)}
+
+  .stage{flex:1;position:relative;margin:0 10px 6px;border-radius:20px;background:var(--paper);
+    box-shadow:inset 0 0 0 3px #e6f1f8,0 10px 26px rgba(20,60,90,.08);overflow:hidden}
+  #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+  .tools{display:flex;align-items:center;gap:8px;padding:6px 12px 0;flex-wrap:wrap;justify-content:center}
+  .tlbl{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7d93a5}
+  .sizes{display:flex;gap:6px;align-items:center}
+  .sz{width:42px;height:42px;border-radius:13px;border:2.5px solid #dbe9f2;background:#fff;cursor:pointer;
+      display:grid;place-items:center;padding:0}
+  .sz.sel{border-color:var(--ink);box-shadow:0 0 0 3px rgba(22,50,79,.12)}
+  .sz i{display:block;background:var(--ink);border-radius:50%}
+  .sz.sel i{background:var(--coral)}
+  .picker{display:inline-flex;align-items:center;gap:7px;border-radius:13px;border:2.5px solid #dbe9f2;
+    background:#fff;padding:6px 11px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .picker input{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer}
+  .now{font-size:12.5px;font-weight:900;color:var(--coral);min-width:74px;text-align:center}
+  .palette{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 0;justify-content:center}
+  .sw{width:38px;height:38px;border-radius:12px;border:3px solid #fff;box-shadow:0 2px 8px rgba(20,60,90,.16);cursor:pointer;position:relative}
+  .sw.sel{transform:scale(1.14);box-shadow:0 0 0 3px var(--ink),0 4px 12px rgba(20,60,90,.25)}
+  .sw.eraser{background:#fff;display:grid;place-items:center;font-size:17px}
+  .foot{display:flex;gap:8px;padding:8px 12px 12px}
+  .foot button{flex:1;border:0;border-radius:15px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;color:#fff}
+  .undo{background:#cfe0ea;color:var(--ink)} .clear{background:var(--coral)} .save{background:var(--grape)} .next{background:var(--mint)}
+  .foot button:disabled{opacity:.45}
+  .toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.7);background:#fff;border-radius:24px;
+    padding:18px 26px;font-size:20px;font-weight:900;color:var(--mint);box-shadow:0 18px 50px rgba(20,60,90,.25);
+    opacity:0;pointer-events:none;transition:.28s;z-index:20;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  @media(max-width:420px){ .sw{width:34px;height:34px} .foot button{font-size:13.5px;padding:11px 6px} }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="back">‹ Peta</button>
+  <h1 id="judul">🎨 Mewarnai</h1>
+  <button class="pill on" id="modeBrush">🖌️</button>
+  <button class="pill" id="modeFill">🪣</button>
+  <button class="pill" id="modeErase">🧽</button>
+</div>
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <div class="tools" id="tools">
+    <span class="tlbl">Ukuran pensil</span>
+    <div class="sizes" id="sizes"></div>
+    <label class="picker" title="Warna bebas">
+      <input type="color" id="warnaBebas" value="#ff7b6b">
+      <span>🎨 Warna bebas</span>
+    </label>
+    <span class="now" id="nowWarna">Merah</span>
+  </div>
+  <div class="palette" id="palette"></div>
+  <div class="foot">
+    <button class="undo" id="undo">↶ Urungkan</button>
+    <button class="clear" id="clear">Bersihkan</button>
+    <button class="save" id="save">💾 Simpan</button>
+    <button class="next" id="next">Lanjut ›</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const GAMBAR = [
+    {f:"sketsa-apel.png",   n:"Apel",   kata:"apel"},
+    {f:"sketsa-ikan.png",   n:"Ikan",   kata:"ikan"},
+    {f:"sketsa-kucing.png", n:"Kucing", kata:"kucing"},
+    {f:"sketsa-kelinci.png",n:"Kelinci",kata:"kelinci"},
+    {f:"sketsa-bebek.png",  n:"Bebek",  kata:"bebek"},
+    {f:"sketsa-kupu.png",   n:"Kupu-kupu",kata:"kupu-kupu"},
+    {f:"sketsa-gajah.png",  n:"Gajah",  kata:"gajah"},
+    {f:"sketsa-singa.png",  n:"Singa",  kata:"singa"},
+    {f:"sketsa-mobil.png",  n:"Mobil",  kata:"mobil"},
+    {f:"sketsa-rumah.png",  n:"Rumah",  kata:"rumah"},
+    {f:"sketsa-bunga.png",  n:"Bunga",  kata:"bunga"},
+    {f:"sketsa-payung.png", n:"Payung", kata:"payung"}
+  ];
+  const WARNA = [
+    "#e63946","#ff7b6b","#ff5d8f","#e91e8c","#8b6cf0","#5b4bd6","#3f51b5","#2f9fd6",
+    "#26c6da","#2fbd8f","#4caf50","#a7d129","#d4e157","#ffe066","#f7b538","#ff9800",
+    "#ff7043","#8d5524","#a1663a","#5d4037","#3e2723","#16324f","#6d8899","#b0bec5",
+    "#ffffff","#f5efe6","#d7e3ea","#000000","#7a5c3e","#c9a227","#7b1fa2","#00897b"
+  ];
+  const NAMA_WARNA = {"#e63946":"Merah","#ff7b6b":"Salmon","#ff5d8f":"Merah muda","#e91e8c":"Magenta",
+    "#8b6cf0":"Ungu","#5b4bd6":"Indigo","#3f51b5":"Biru tua","#2f9fd6":"Biru","#26c6da":"Biru muda",
+    "#2fbd8f":"Hijau mint","#4caf50":"Hijau","#a7d129":"Hijau daun","#d4e157":"Hijau muda",
+    "#ffe066":"Kuning muda","#f7b538":"Kuning","#ff9800":"Jingga","#ff7043":"Oranye","#8d5524":"Cokelat",
+    "#a1663a":"Cokelat muda","#5d4037":"Cokelat tua","#3e2723":"Cokelat hitam","#16324f":"Biru malam",
+    "#6d8899":"Abu biru","#b0bec5":"Abu","#ffffff":"Putih","#f5efe6":"Krem","#d7e3ea":"Abu muda",
+    "#000000":"Hitam","#7a5c3e":"Tanah","#c9a227":"Emas","#7b1fa2":"Ungu tua","#00897b":"Teal"};
+
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const strip = document.getElementById("strip"), palette = document.getElementById("palette");
+  const toastEl = document.getElementById("toast");
+  let idx = 0, warna = "#e63946", mode = "brush", brush = 14;
+  let ukuranIdx = 1;                                    // 0 kecil … 3 sangat besar
+  const UKURAN = [0.011, 0.022, 0.036, 0.058];          // rasio terhadap lebar kanvas
+  let line = null, lines = [], drawing = false, dirty = false;
+  const done = new Set();
+  const cache = {};
+
+  /* ---------- ukuran kanvas (resolusi retina) ---------- */
+  function fit(){
+    const r = cv.parentElement.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.max(320, Math.round(r.width * dpr));
+    cv.height = Math.max(320, Math.round(r.height * dpr));
+    brush = Math.max(6, Math.round(cv.width * UKURAN[ukuranIdx]));
+    redraw();
+  }
+
+  function image(name){
+    if (!cache[name]){ const im = new Image(); im.src = "coloring/" + name; cache[name] = im; }
+    return cache[name];
+  }
+
+  /* ---------- gambar sketsa sebagai garis luar ---------- */
+  function strokeSketch(alpha){
+    const im = image(GAMBAR[idx].f);
+    const per = Math.min(cv.width / im.width, cv.height / im.height) * 0.99;
+    const w = im.width * per, h = im.height * per;
+    const x = (cv.width - w) / 2, y = (cv.height - h) / 2;
+    // garis sketsa (hitam) -> pakai sebagai stroke; warna muda agar tetap terlihat
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(im, x, y, w, h);
+    ctx.restore();
+  }
+
+  function redraw(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    // lapisan warna (di bawah garis) — sketsa digambar mode "lighter" dari putih:
+    // kita gambar sketsa dulu sebagai mask putih, lalu warna, lalu garis hitam di atas.
+    strokeSketch(0.10);          // bayangan tipis agar area terlihat
+    lines.forEach(l => drawLine(l));
+    strokeSketch(1);             // garis tegas di atas warna
+  }
+
+  function drawLine(l){
+    if (!l.pts.length) return;
+    ctx.save();
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = l.w;
+    if (l.eraser){ ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; }
+    else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = l.c; }
+    ctx.beginPath();
+    ctx.moveTo(l.pts[0].x, l.pts[0].y);
+    for (let i = 1; i < l.pts.length; i++) ctx.lineTo(l.pts[i].x, l.pts[i].y);
+    if (l.pts.length === 1){ ctx.lineTo(l.pts[0].x + 0.1, l.pts[0].y); }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- posisi jari/mouse ---------- */
+  function pos(e){
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  }
+
+  function start(e){
+    e.preventDefault();
+    drawing = true; dirty = true;
+    const p = pos(e);
+    if (mode === "fill"){ floodFill(p); drawing = false; return; }
+    line = { pts: [p], c: warna, w: mode === "erase" ? brush * 1.8 : brush, eraser: mode === "erase" };
+    lines.push(line);
+    redraw();
+  }
+  function move(e){
+    if (!drawing || !line) return;
+    e.preventDefault();
+    const p = pos(e);
+    const last = line.pts[line.pts.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) < 1.2) return;
+    line.pts.push(p);
+    // gambar bertahap (tanpa render ulang penuh, agar mulus)
+    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = line.w;
+    if (line.eraser){ ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; }
+    else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = line.c; }
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.restore();
+  }
+  function end(){ drawing = false; line = null; refreshButtons(); }
+
+  cv.addEventListener("pointerdown", start);
+  cv.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("touchstart", e => e.preventDefault(), { passive: false });
+
+  /* ---------- isi area (flood fill) ---------- */
+  function floodFill(p){
+    const W = cv.width, H = cv.height;
+    const img = ctx.getImageData(0, 0, W, H);
+    const d = img.data;
+    const sx = Math.round(p.x), sy = Math.round(p.y);
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+    const at = (x, y) => (y * W + x) * 4;
+    const i0 = at(sx, sy);
+    const target = [d[i0], d[i0+1], d[i0+2], d[i0+3]];
+    const hex = warna.replace("#","");
+    const nc = [parseInt(hex.slice(0,2),16), parseInt(hex.slice(2,4),16), parseInt(hex.slice(4,6),16), 255];
+    if (Math.abs(target[0]-nc[0]) + Math.abs(target[1]-nc[1]) + Math.abs(target[2]-nc[2]) < 20) return;
+    const tol = 46;
+    const match = (i) => Math.abs(d[i]-target[0]) <= tol && Math.abs(d[i+1]-target[1]) <= tol &&
+                         Math.abs(d[i+2]-target[2]) <= tol && Math.abs(d[i+3]-target[3]) <= tol;
+    const stack = [[sx, sy]];
+    const seen = new Uint8Array(W * H);
+    let guard = 0;
+    while (stack.length && guard < 3000000){
+      const [x, y] = stack.pop();
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const k = y * W + x;
+      if (seen[k]) continue; seen[k] = 1;
+      const i = k * 4;
+      if (!match(i)) continue;
+      d[i] = nc[0]; d[i+1] = nc[1]; d[i+2] = nc[2]; d[i+3] = nc[3];
+      guard++;
+      stack.push([x+1,y]); stack.push([x-1,y]); stack.push([x,y+1]); stack.push([x,y-1]);
+    }
+    ctx.putImageData(img, 0, 0);
+    // gambar ulang garis supaya tetap tajam di atas warna
+    strokeSketch(1);
+    dirty = true;
+    refreshButtons();
+  }
+
+  /* ---------- galeri gambar ---------- */
+  function buildStrip(){
+    strip.innerHTML = "";
+    GAMBAR.forEach((g, i) => {
+      const b = document.createElement("button");
+      b.className = "th" + (i === idx ? " now" : "") + (done.has(i) ? " done" : "");
+      b.title = g.n;
+      const im = document.createElement("img");
+      im.src = "coloring/" + g.f; im.alt = g.n; im.loading = "lazy";
+      b.appendChild(im);
+      b.addEventListener("click", () => buka(i));
+      strip.appendChild(b);
+    });
+  }
+
+  /* ---------- palet ---------- */
+  function buildPalette(){
+    palette.innerHTML = "";
+    WARNA.forEach(c => {
+      const b = document.createElement("button");
+      b.className = "sw" + (c === warna ? " sel" : "");
+      b.style.background = c;
+      b.setAttribute("aria-label", (NAMA_WARNA[c] || c));
+      b.title = NAMA_WARNA[c] || c;
+      b.addEventListener("click", () => { setWarna(c); mode = "brush"; syncMode(); });
+      palette.appendChild(b);
+    });
+  }
+  function setWarna(c){
+    warna = c;
+    const nm = document.getElementById("nowWarna");
+    if (nm) nm.textContent = NAMA_WARNA[c] || "Warna bebas";
+    buildPalette();
+  }
+  function buildSizes(){
+    const box = document.getElementById("sizes");
+    box.innerHTML = "";
+    UKURAN.forEach((r,i)=>{
+      const b = document.createElement("button");
+      b.className = "sz" + (i === ukuranIdx ? " sel" : "");
+      b.title = ["Kecil","Sedang","Besar","Sangat besar"][i];
+      b.setAttribute("aria-label", b.title);
+      const dot = document.createElement("i");
+      const px = [7, 12, 19, 27][i];
+      dot.style.width = px + "px"; dot.style.height = px + "px";
+      b.appendChild(dot);
+      b.addEventListener("click", ()=>{
+        ukuranIdx = i;
+        brush = Math.max(6, Math.round(cv.width * UKURAN[i]));
+        mode = "brush"; syncMode(); buildSizes();
+        toast("Pensil " + b.title.toLowerCase());
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function syncMode(){
+    document.getElementById("modeBrush").classList.toggle("on", mode === "brush");
+    document.getElementById("modeFill").classList.toggle("on", mode === "fill");
+    document.getElementById("modeErase").classList.toggle("on", mode === "erase");
+  }
+  document.getElementById("warnaBebas").addEventListener("input", (e)=>{
+    setWarna(e.target.value); mode = "brush"; syncMode();
+  });
+  document.getElementById("modeBrush").addEventListener("click", () => { mode = "brush"; syncMode(); });
+  document.getElementById("modeFill").addEventListener("click", () => { mode = "fill"; syncMode(); });
+  document.getElementById("modeErase").addEventListener("click", () => { mode = "erase"; syncMode(); });
+
+  function refreshButtons(){
+    document.getElementById("undo").disabled = lines.length === 0;
+  }
+
+  /* ---------- aksi ---------- */
+  document.getElementById("undo").addEventListener("click", () => { lines.pop(); redraw(); refreshButtons(); });
+  document.getElementById("clear").addEventListener("click", () => { lines = []; redraw(); refreshButtons(); });
+  document.getElementById("save").addEventListener("click", () => {
+    const out = document.createElement("canvas");
+    out.width = cv.width; out.height = cv.height;
+    const o = out.getContext("2d");
+    o.fillStyle = "#fffdf8"; o.fillRect(0, 0, out.width, out.height);
+    o.drawImage(cv, 0, 0);
+    const a = document.createElement("a");
+    a.download = "mewarnai-" + GAMBAR[idx].kata + ".png";
+    a.href = out.toDataURL("image/png");
+    a.click();
+    toast("Gambarmu tersimpan 💾");
+  });
+  document.getElementById("next").addEventListener("click", () => buka((idx + 1) % GAMBAR.length));
+  document.getElementById("back").addEventListener("click", () => { location.href = "index.html"; });
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 1400);
+  }
+
+  function buka(i){
+    if (dirty) done.add(idx);
+    idx = i; lines = []; dirty = false;
+    document.getElementById("judul").textContent = "🎨 Warnai " + GAMBAR[i].n;
+    buildStrip(); redraw(); refreshButtons();
+    // ucapkan nama objek (memperkuat kosakata) — Web Speech bawaan, tanpa internet
+    try {
+      if (window.speechSynthesis){
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance("Warnai " + GAMBAR[i].n);
+        u.lang = "id-ID"; u.rate = 0.92; u.pitch = 1.15;
+        speechSynthesis.speak(u);
+      }
+    } catch(e){}
+  }
+
+  /* ---------- mulai ---------- */
+  // untuk pengujian otomatis (tidak mengganggu pemakaian)
+  window.__hcMewarnai = { brush: ()=>brush, ukuran: ()=>ukuranIdx, warna: ()=>warna, mode: ()=>mode };
+
+  window.addEventListener("resize", () => { fit(); });
+  window.addEventListener("orientationchange", () => setTimeout(fit, 250));
+  const pre = new Image(); pre.src = "coloring/" + GAMBAR[0].f;
+  function mulai(){ fit(); buildPalette(); buildSizes(); setWarna(warna); syncMode(); buka(0); }
+  pre.onload = mulai;
+  if (pre.complete) mulai();
+})();
+</script>
+</body>
+</html>

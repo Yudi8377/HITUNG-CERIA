@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aset Siap Cetak — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--mint:#2fbd8f;--coral:#ff7b6b;--grape:#8b6cf0;--blue:#2f9fd6;--sun:#f7b538}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(#eaf7ff,#fffdf8)}
+  .bar{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08);position:sticky;top:0}
+  .bar h1{font-size:17px;margin:0;flex:1}
+  .pill{border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;background:#eef6fb;color:var(--ink);cursor:pointer}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 40px}
+  .lead{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(20,60,90,.07);font-size:15px;line-height:1.6}
+  .lead b{color:#15a06f}
+  .sec{margin-top:18px}
+  .sec h2{font-size:16px;margin:0 0 10px}
+  .row{background:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px rgba(20,60,90,.06);margin-bottom:10px}
+  .row .ico{font-size:26px;width:38px;text-align:center}
+  .row .t{flex:1}
+  .row .t b{display:block;font-size:15px}
+  .row .t span{font-size:12.5px;color:#7d93a5}
+  .row button{background:var(--mint);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:800;
+    font-size:13.5px;padding:11px 15px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 12px rgba(47,189,143,.3)}
+  .row button.alt{background:var(--blue);box-shadow:0 4px 12px rgba(47,159,214,.3)}
+  .row button:active{transform:scale(.97)}
+  .row a.dl{background:#eef6fb;color:#16324f;text-decoration:none;font-weight:800;font-size:14px;
+    padding:10px 12px;border-radius:12px;white-space:nowrap}
+  .row a.dl.alt{background:#eef6fb}
+  .lihat{display:none;position:fixed;inset:0;z-index:60;background:rgba(15,36,56,.72);
+    padding:14px;flex-direction:column;gap:10px}
+  .lihat.on{display:flex}
+  .lihat-bar{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px 14px 0 0;
+    padding:10px 12px;font-family:system-ui,sans-serif}
+  .lihat-bar b{font-size:13.5px;color:#16324f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw}
+  .lihat-bar .sp{flex:1}
+  .lb{background:#eef6fb;color:#16324f;border:0;border-radius:10px;padding:9px 12px;font:inherit;
+    font-weight:800;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .lb:active{transform:scale(.97)}
+  .lb-x{background:#ffe9e6;color:#c0392b;font-size:14px;padding:9px 13px}
+  .lihat-isi{flex:1;overflow:auto;background:#eef3f8;border-radius:0 0 14px 14px;padding:10px}
+  .halaman{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+  .halaman img{width:100%;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(15,36,56,.12)}
+  .halaman .kosong{grid-column:1/-1;text-align:center;color:#5b7186;font-size:13px;padding:24px}
+  .lihat-kaki{background:#fff;border-radius:0 0 14px 14px;margin-top:-10px;padding:10px 12px;
+    font-size:11.5px;color:#5b7186;line-height:1.5;text-align:center}
+  #gagal{display:none;background:#fff4f2;border:1.5px solid #ffc9c0;color:#a33;padding:12px 14px;
+    border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:12px}
+  #gagal a{color:#a33;font-weight:800}
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+  .spec div{background:#f4fafd;border-radius:12px;padding:11px 13px;font-size:13px;color:#42606f}
+  .spec b{display:block;color:var(--ink);font-size:14px}
+  .note{margin-top:16px;background:#fff7ee;border-left:4px solid var(--sun);border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="back">‹ Menu</button>
+  <h1>🖨️ Aset Siap Cetak</h1>
+</div>
+<div class="wrap">
+  <div id="lihat" class="lihat">
+    <div class="lihat-bar">
+      <b id="lihatJudul">PDF</b>
+      <span id="lihatInfo" style="font-size:11.5px;color:#7d93a5;font-weight:700"></span>
+      <span class="sp"></span>
+      <a id="lihatUnduh" href="#" download class="lb">⬇ Simpan</a>
+      <a id="lihatTab" href="#" target="_blank" rel="noopener" class="lb">↗ Tab baru</a>
+      <button id="lihatTutup" class="lb lb-x">✕</button>
+    </div>
+    <div class="lihat-isi" id="lihatIsi">
+      <div class="halaman" id="halamanBox"></div>
+    </div>
+    <div class="lihat-kaki">
+      Inilah isi yang akan tercetak. Untuk mencetak: <b>⬇ Simpan</b> berkas PDF → buka dengan
+      aplikasi PDF → <b>Cetak</b> ukuran A4 <b>100%</b> (jangan “Fit to page”).
+    </div>
+  </div>
+  <div id="gagal"></div>
+  <div class="lead">
+    Semua berkas di bawah <b>sudah beresolusi 300 DPI</b> — dicetak di kertas A4 hasilnya tajam,
+    tanpa perlu aplikasi desain. Kartu berukuran <b>A6 (105 × 148 mm)</b>, 4 kartu per lembar,
+    sudah ada garis potong.
+  </div>
+
+  <div class="sec">
+    <h2>Flashcard — kartu A6, 4 per lembar A4</h2>
+    <div id="fc"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Lembar latihan & mewarnai — A4</h2>
+    <div id="wb"></div>
+  </div>
+
+  <div class="sec">
+    <h2>Spesifikasi cetak</h2>
+    <div class="spec">
+      <div><b>Resolusi</b>300 DPI (cetak tajam)</div>
+      <div><b>Kartu</b>1240 × 1748 px (A6)</div>
+      <div><b>Lembar</b>2480 × 3508 px (A4)</div>
+      <div><b>Format</b>PDF multi-halaman + PNG per kartu</div>
+      <div><b>Warna</b>RGB (printer rumahan / kantor)</div>
+      <div><b>Garis potong</b>Ya, 2 × 2 per lembar</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Tips cetak:</b> pilih <i>Actual size / 100%</i> (jangan "Fit to page"), kertas <b>A4 100–160 gsm</b>,
+    lalu potong mengikuti garis abu-abu. Untuk hasil lebih awet, gunakan laminasi dingin.
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  /* halaman gambar tiap paket (dipakai penampil di dalam aplikasi) */
+  const HALAMAN = {
+  "print/flashcard/01-alfabet-indonesia-SEMUA.pdf": [
+    "print/flashcard/01-alfabet-indonesia-01.png",
+    "print/flashcard/01-alfabet-indonesia-02.png",
+    "print/flashcard/01-alfabet-indonesia-03.png",
+    "print/flashcard/01-alfabet-indonesia-04.png",
+    "print/flashcard/01-alfabet-indonesia-05.png",
+    "print/flashcard/01-alfabet-indonesia-06.png",
+    "print/flashcard/01-alfabet-indonesia-07.png",
+    "print/flashcard/01-alfabet-indonesia-08.png",
+    "print/flashcard/01-alfabet-indonesia-09.png",
+    "print/flashcard/01-alfabet-indonesia-10.png",
+    "print/flashcard/01-alfabet-indonesia-11.png",
+    "print/flashcard/01-alfabet-indonesia-12.png",
+    "print/flashcard/01-alfabet-indonesia-13.png",
+    "print/flashcard/01-alfabet-indonesia-14.png",
+    "print/flashcard/01-alfabet-indonesia-15.png",
+    "print/flashcard/01-alfabet-indonesia-16.png",
+    "print/flashcard/01-alfabet-indonesia-17.png",
+    "print/flashcard/01-alfabet-indonesia-18.png",
+    "print/flashcard/01-alfabet-indonesia-19.png",
+    "print/flashcard/01-alfabet-indonesia-20.png",
+    "print/flashcard/01-alfabet-indonesia-21.png",
+    "print/flashcard/01-alfabet-indonesia-22.png",
+    "print/flashcard/01-alfabet-indonesia-23.png",
+    "print/flashcard/01-alfabet-indonesia-24.png",
+    "print/flashcard/01-alfabet-indonesia-25.png",
+    "print/flashcard/01-alfabet-indonesia-26.png"
+  ],
+  "print/flashcard/02-angka-0-20-SEMUA.pdf": [
+    "print/flashcard/02-angka-0-20-01.png",
+    "print/flashcard/02-angka-0-20-02.png",
+    "print/flashcard/02-angka-0-20-03.png",
+    "print/flashcard/02-angka-0-20-04.png",
+    "print/flashcard/02-angka-0-20-05.png",
+    "print/flashcard/02-angka-0-20-06.png",
+    "print/flashcard/02-angka-0-20-07.png",
+    "print/flashcard/02-angka-0-20-08.png",
+    "print/flashcard/02-angka-0-20-09.png",
+    "print/flashcard/02-angka-0-20-10.png",
+    "print/flashcard/02-angka-0-20-11.png",
+    "print/flashcard/02-angka-0-20-12.png",
+    "print/flashcard/02-angka-0-20-13.png",
+    "print/flashcard/02-angka-0-20-14.png",
+    "print/flashcard/02-angka-0-20-15.png",
+    "print/flashcard/02-angka-0-20-16.png",
+    "print/flashcard/02-angka-0-20-17.png",
+    "print/flashcard/02-angka-0-20-18.png",
+    "print/flashcard/02-angka-0-20-19.png",
+    "print/flashcard/02-angka-0-20-20.png",
+    "print/flashcard/02-angka-0-20-21.png"
+  ],
+  "print/flashcard/03-buah-SEMUA.pdf": [
+    "print/flashcard/03-buah-01.png",
+    "print/flashcard/03-buah-02.png",
+    "print/flashcard/03-buah-03.png",
+    "print/flashcard/03-buah-04.png",
+    "print/flashcard/03-buah-05.png",
+    "print/flashcard/03-buah-06.png",
+    "print/flashcard/03-buah-07.png",
+    "print/flashcard/03-buah-08.png"
+  ],
+  "print/flashcard/04-hewan-SEMUA.pdf": [
+    "print/flashcard/04-hewan-01.png",
+    "print/flashcard/04-hewan-02.png",
+    "print/flashcard/04-hewan-03.png",
+    "print/flashcard/04-hewan-04.png",
+    "print/flashcard/04-hewan-05.png",
+    "print/flashcard/04-hewan-06.png",
+    "print/flashcard/04-hewan-07.png",
+    "print/flashcard/04-hewan-08.png",
+    "print/flashcard/04-hewan-09.png",
+    "print/flashcard/04-hewan-10.png",
+    "print/flashcard/04-hewan-11.png",
+    "print/flashcard/04-hewan-12.png"
+  ],
+  "print/flashcard/05-bentuk-SEMUA.pdf": [
+    "print/flashcard/05-bentuk-01.png",
+    "print/flashcard/05-bentuk-02.png",
+    "print/flashcard/05-bentuk-03.png",
+    "print/flashcard/05-bentuk-04.png",
+    "print/flashcard/05-bentuk-05.png",
+    "print/flashcard/05-bentuk-06.png"
+  ],
+  "print/flashcard/08-hijaiyah-arab-SEMUA.pdf": [
+    "print/flashcard/08-hijaiyah-arab-01.png",
+    "print/flashcard/08-hijaiyah-arab-02.png",
+    "print/flashcard/08-hijaiyah-arab-03.png",
+    "print/flashcard/08-hijaiyah-arab-04.png",
+    "print/flashcard/08-hijaiyah-arab-05.png",
+    "print/flashcard/08-hijaiyah-arab-06.png",
+    "print/flashcard/08-hijaiyah-arab-07.png",
+    "print/flashcard/08-hijaiyah-arab-08.png",
+    "print/flashcard/08-hijaiyah-arab-09.png",
+    "print/flashcard/08-hijaiyah-arab-10.png",
+    "print/flashcard/08-hijaiyah-arab-11.png",
+    "print/flashcard/08-hijaiyah-arab-12.png",
+    "print/flashcard/08-hijaiyah-arab-13.png",
+    "print/flashcard/08-hijaiyah-arab-14.png",
+    "print/flashcard/08-hijaiyah-arab-15.png",
+    "print/flashcard/08-hijaiyah-arab-16.png",
+    "print/flashcard/08-hijaiyah-arab-17.png",
+    "print/flashcard/08-hijaiyah-arab-18.png",
+    "print/flashcard/08-hijaiyah-arab-19.png",
+    "print/flashcard/08-hijaiyah-arab-20.png",
+    "print/flashcard/08-hijaiyah-arab-21.png",
+    "print/flashcard/08-hijaiyah-arab-22.png",
+    "print/flashcard/08-hijaiyah-arab-23.png",
+    "print/flashcard/08-hijaiyah-arab-24.png",
+    "print/flashcard/08-hijaiyah-arab-25.png",
+    "print/flashcard/08-hijaiyah-arab-26.png",
+    "print/flashcard/08-hijaiyah-arab-27.png",
+    "print/flashcard/08-hijaiyah-arab-28.png"
+  ],
+  "print/menulis/MENULIS-A-Z-SEMUA.pdf": [
+    "print/menulis/menulis-01-Aa.png",
+    "print/menulis/menulis-02-Bb.png",
+    "print/menulis/menulis-03-Cc.png",
+    "print/menulis/menulis-04-Dd.png",
+    "print/menulis/menulis-05-Ee.png",
+    "print/menulis/menulis-06-Ff.png",
+    "print/menulis/menulis-07-Gg.png",
+    "print/menulis/menulis-08-Hh.png",
+    "print/menulis/menulis-09-Ii.png",
+    "print/menulis/menulis-10-Jj.png",
+    "print/menulis/menulis-11-Kk.png",
+    "print/menulis/menulis-12-Ll.png",
+    "print/menulis/menulis-13-Mm.png",
+    "print/menulis/menulis-14-Nn.png",
+    "print/menulis/menulis-15-Oo.png",
+    "print/menulis/menulis-16-Pp.png",
+    "print/menulis/menulis-17-Qq.png",
+    "print/menulis/menulis-18-Rr.png",
+    "print/menulis/menulis-19-Ss.png",
+    "print/menulis/menulis-20-Tt.png",
+    "print/menulis/menulis-21-Uu.png",
+    "print/menulis/menulis-22-Vv.png",
+    "print/menulis/menulis-23-Ww.png",
+    "print/menulis/menulis-24-Xx.png",
+    "print/menulis/menulis-25-Yy.png",
+    "print/menulis/menulis-26-Zz.png"
+  ],
+  "print/mewarnai/MEWARNAI-SEMUA.pdf": [
+    "print/mewarnai/mewarnai-01-apel.png",
+    "print/mewarnai/mewarnai-02-ikan.png",
+    "print/mewarnai/mewarnai-03-kucing.png",
+    "print/mewarnai/mewarnai-04-bunga.png",
+    "print/mewarnai/mewarnai-05-rumah.png",
+    "print/mewarnai/mewarnai-06-mobil.png",
+    "print/mewarnai/mewarnai-07-bintang.png",
+    "print/mewarnai/mewarnai-08-payung.png",
+    "print/mewarnai/mewarnai-09-pohon.png",
+    "print/mewarnai/mewarnai-10-burung.png",
+    "print/mewarnai/mewarnai-11-eskrim.png",
+    "print/mewarnai/mewarnai-12-hati.png"
+  ]
+};
+  const FILES = [
+    { ico:"🔤", t:"Alfabet Indonesia", s:"26 kartu · 7 lembar A4", f:"print/flashcard/01-alfabet-indonesia-SEMUA.pdf" },
+    { ico:"🔢", t:"Angka 0–20", s:"21 kartu · 6 lembar A4", f:"print/flashcard/02-angka-0-20-SEMUA.pdf" },
+    { ico:"🍎", t:"Buah", s:"8 kartu · 2 lembar A4", f:"print/flashcard/03-buah-SEMUA.pdf" },
+    { ico:"🐾", t:"Hewan", s:"12 kartu · 3 lembar A4", f:"print/flashcard/04-hewan-SEMUA.pdf" },
+    { ico:"🔺", t:"Bentuk", s:"6 kartu · 2 lembar A4", f:"print/flashcard/05-bentuk-SEMUA.pdf" },
+    { ico:"🕌", t:"Hijaiyah Arab", s:"28 kartu · 7 lembar A4", f:"print/flashcard/08-hijaiyah-arab-SEMUA.pdf" }
+  ];
+  const WB = [
+    { ico:"✍️", t:"Latihan Menulis A–Z", s:"26 lembar A4 siap jiplak", f:"print/menulis/MENULIS-A-Z-SEMUA.pdf" },
+    { ico:"🎨", t:"Lembar Mewarnai", s:"12 gambar garis A4", f:"print/mewarnai/MEWARNAI-SEMUA.pdf" }
+  ];
+  function row(o, cls){
+    const id = o.f.replace(/[^a-z0-9]/gi,"_");
+    return `<div class="row"><div class="ico">${o.ico}</div>
+      <div class="t"><b>${o.t}</b><span>${o.s}</span></div>
+      <button class="${cls||''}" data-f="${o.f}" id="b_${id}">Buka PDF</button>
+      <a class="${cls||''} dl" href="${o.f}" download title="Simpan ke perangkat">⬇</a></div>`;
+  }
+  $("fc").innerHTML = FILES.map(o=>row(o)).join("");
+  $("wb").innerHTML = WB.map(o=>row(o,"alt")).join("");
+
+  /* ---------- buka PDF: penampil DI DALAM aplikasi ----------
+     Sebelumnya tombol memakai window.open(url,"_blank","noopener") yang
+     menghasilkan tab KOSONG (tab tanpa opener tidak menerima navigasi),
+     sehingga terlihat "tidak bisa tampil". Sekarang:
+       1) PDF tampil langsung di jendela dalam aplikasi (iframe)
+       2) tersedia ⬇ Simpan untuk membuka di aplikasi PDF & mencetak
+       3) tersedia ↗ Tab baru sebagai jalan lain bila iframe diblokir
+  */
+  function tampilkanPdf(f, judul){
+    const box = document.getElementById("lihat");
+    document.getElementById("lihatJudul").textContent = judul || "Berkas cetak";
+    const daftar = HALAMAN[f] || [];
+    const wadah = document.getElementById("halamanBox");
+    wadah.innerHTML = daftar.length
+      ? daftar.map((src,i)=>`<img src="${src}" alt="Halaman ${i+1}" loading="lazy">`).join("")
+      : '<div class="kosong">Pratinjau halaman belum tersedia untuk paket ini.<br>Gunakan tombol ⬇ Simpan untuk membuka PDF.</div>';
+    document.getElementById("lihatUnduh").href = f;
+    document.getElementById("lihatTab").href = f;
+    document.getElementById("lihatInfo").textContent = daftar.length ? `${daftar.length} halaman` : "PDF siap unduh";
+    box.classList.add("on");
+    document.body.style.overflow = "hidden";
+    cekBerkas(f).then(ada=>{ if(!ada) console.warn("Berkas PDF belum tersedia:", f); });
+    return true;
+  }
+  function tutupPdf(){
+    document.getElementById("lihat").classList.remove("on");
+    document.getElementById("halamanBox").innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lihatTutup").onclick = tutupPdf;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tutupPdf(); });
+  document.getElementById("lihatTab").addEventListener("click", ()=>{ tutupPdf(); });
+
+  /* pasang aksi pada semua tombol PDF */
+  document.querySelectorAll("[data-f]").forEach(btn=>{
+    btn.onclick = (e)=>{
+      e.preventDefault();
+      const f = btn.dataset.f;
+      btn.disabled = true;
+      setTimeout(()=>{ btn.disabled = false; }, 1200);
+      tampilkanPdf(f, btn.closest(".row").querySelector(".t b").textContent);
+    };
+  });
+  /* Cek keberadaan berkas dilakukan saat paket dibuka (bukan saat halaman dimuat),
+     supaya pemuatan awal tetap ringan dan offline-first. Gagal cek = tetap dicoba. */
+  async function cekBerkas(f){
+    try{
+      const r = await fetch(f, { method:"HEAD", cache:"no-store" });
+      return r.ok;
+    }catch(e){ return true; }   // offline: biarkan penampil halaman tetap jalan
+  }
+  $("back").onclick = ()=>{ location.href = "index.html"; };
+})();
+</script>
+</body>
+</html>

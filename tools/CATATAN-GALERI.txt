@@ -1,0 +1,10 @@
+Cara memperbarui gambar galeri di landing.html
+=============================================
+1. Jalankan server aplikasi:  python3 tools/serve8080.py   (port 8080)
+2. Tangkap layar:             node tools/tangkap-galeri.cjs      -> shots/web/gal-*.png
+                              node tools/tangkap-bintang.cjs     -> shots/web/gal-stars.png
+                              node tools/tangkap-hasil.cjs       -> shots/web/gal-result.png
+3. Ubah ke JPG 810x1440 dan salin ke repo-push/assets/ (map, count, numbers, add,
+   sub, shapes, build, stars, result, dashboard).
+4. Cek tidak ada gambar hilang:  node tools/cek-aset-landing.js  (dijalankan di repo-push)
+5. Uji di peramban: symlink repo-push ke app/_cek lalu modul uji-landing-*.cjs.

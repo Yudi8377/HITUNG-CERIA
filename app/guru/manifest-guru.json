@@ -1,0 +1,14 @@
+{
+  "name": "Hitung Ceria — Dashboard Guru",
+  "short_name": "HC Guru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#2fbd8f",
+  "description": "Dashboard guru Hitung Ceria: siswa, kelas, kemajuan, CMS kelas, CRM orang tua, dan pengajuan menu tambahan.",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

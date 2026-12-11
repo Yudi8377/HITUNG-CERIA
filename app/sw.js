@@ -1,0 +1,131 @@
+/* Hitung Ceria — service worker
+   Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
+   disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
+const VERSI = "v35";
+const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
+const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
+
+const INTI = [
+  "./admin/manifest-admin.json",
+  "./admin/index.html",
+  "./admin/js/admin-data.js",
+  "./admin/js/admin-sync.js",
+  "./admin/js/admin-ai.js",
+  "./admin/js/jembatan-guru.js",
+  "./guru/index.html",
+  "./guru/manifest-guru.json",
+  "./guru/js/guru-data.js",
+  "./index.html",
+  "./mewarnai.html",
+  "./hijaiyah.html",
+  "./situs.html",
+  "./flashcard.html",
+  "./tracing.html",
+  "./story.html",
+  "./print.html",
+  "./report.html",
+  "./dashboard.html",
+  "./js/ai-agents.js",
+  "./js/kamus11.js",
+  "./css/app.css",
+  "./fonts/baloo2-extrabold.woff2",
+  "./fonts/baloo2-bold.woff2",
+  "./js/three.min.js",
+  "./js/i18n.js",
+  "./js/audio.js",
+  "./js/store.js",
+  "./js/world.js",
+  "./js/curriculum.js",
+  "./js/game.js",
+  "./js/supabase.js",
+  "./js/config-cloud.js",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "././flashcard.html",
+  "././tracing.html",
+  "././story.html",
+  "./js/cerita.js",
+  "./cerita/halaman/manifest.js",
+  "././print.html",
+  "././guru/index.html",
+  "././report.html",
+  "././dashboard.html",
+  "././js/ai-agents.js",
+  "././mewarnai.html",
+  "././hijaiyah.html",
+  "././situs.html",
+  "./fonts/naskh-regular.ttf",
+  "./fonts/naskh-bold.ttf",
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE_INTI);
+    // simpan satu per satu agar satu berkas gagal tidak membatalkan semuanya
+    await Promise.all(INTI.map(u => c.add(new Request(u, {cache:"reload"})).catch(()=>{})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE_INTI && k !== CACHE_ASET).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+const POLA_ASET = /\/(assets3d|audio|cerita|coloring|hijaiyah|print|fonts|icons)\//;
+
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // navigasi: coba jaringan, jatuh ke cache (aplikasi tetap jalan offline)
+  if (req.mode === "navigate") {
+    e.respondWith((async () => {
+      try {
+        const r = await fetch(req);
+        const c = await caches.open(CACHE_INTI); c.put(req, r.clone());
+        return r;
+      } catch (err) {
+        return (await caches.match(req)) || (await caches.match("./index.html")) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // aset besar: pakai cache dulu, perbarui di latar belakang
+  if (POLA_ASET.test(url.pathname)) {
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE_ASET);
+      const hit = await c.match(req);
+      if (hit) {
+        fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()); }).catch(()=>{});
+        return hit;
+      }
+      try {
+        const r = await fetch(req);
+        if (r && r.ok) c.put(req, r.clone());
+        return r;
+      } catch (err) {
+        return hit || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // sisanya: cache dulu, lalu jaringan
+  e.respondWith((async () => {
+    const hit = await caches.match(req);
+    if (hit) return hit;
+    try {
+      const r = await fetch(req);
+      if (r && r.ok) { const c = await caches.open(CACHE_INTI); c.put(req, r.clone()); }
+      return r;
+    } catch (err) { return Response.error(); }
+  })());
+});

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8b6cf0">
+<title>Hijaiyah — Hitung Ceria</title>
+<style>
+  @font-face{
+    font-family:"NaskhBundel";
+    src:url("fonts/naskh-bold.ttf") format("truetype");
+    font-weight:700; font-display:swap;
+  }
+  @font-face{
+    font-family:"NaskhBundel";
+    src:url("fonts/naskh-regular.ttf") format("truetype");
+    font-weight:400; font-display:swap;
+  }
+  :root{--ink:#16324f;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--blue:#2f9fd6;--sun:#f7b538;--paper:#fffdf8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+    background:linear-gradient(#f2edff,#fffdf8);overflow:hidden;overscroll-behavior:none}
+  .ar{font-family:"NaskhBundel","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.85}
+  .bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;box-shadow:0 2px 12px rgba(20,60,90,.08);position:relative;z-index:6}
+  .bar h1{font-size:16px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{border:0;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:800;background:#f1eeff;color:var(--ink);cursor:pointer}
+  .pill.on{background:var(--grape);color:#fff}
+  .pill:active{transform:scale(.96)}
+  .wrap{display:flex;flex-direction:column;height:calc(100% - 54px)}
+  .strip{display:flex;gap:7px;padding:8px 12px 8px;overflow-x:auto;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .ch{flex:0 0 auto;width:52px;height:52px;border-radius:14px;border:2px solid #ded6ff;background:#fff;
+      font-family:"NaskhBundel",serif;font-size:26px;font-weight:700;color:var(--ink);cursor:pointer;
+      display:grid;place-items:center;padding:0}
+  .ch.done{background:var(--mint);border-color:var(--mint);color:#fff}
+  .ch.now{border-color:var(--coral);box-shadow:0 0 0 4px rgba(255,123,107,.18)}
+
+  .stage{flex:1;position:relative;margin:0 10px 8px;border-radius:22px;background:var(--paper);
+    box-shadow:inset 0 0 0 3px #efeaff,0 10px 26px rgba(20,60,90,.08);overflow:auto;
+    padding:12px 14px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .stage > .hero, .stage > .kartu{width:100%;max-width:560px}
+  .hero{display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .huruf-besar{font-family:"NaskhBundel",serif;font-size:clamp(92px,30vw,168px);font-weight:700;
+    line-height:1.25;color:var(--grape);text-shadow:0 6px 0 rgba(139,108,240,.16);direction:rtl}
+  .nama .latin{font-size:23px;font-weight:900;letter-spacing:.3px}
+  .nama .bunyi{font-size:14px;color:#6d8899;font-weight:700;margin-top:2px}
+  .kartu{display:flex;gap:12px;align-items:stretch;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .kotak{background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 6px 18px rgba(20,60,90,.10);
+    display:flex;flex-direction:column;align-items:center;gap:6px;min-width:132px}
+  .kotak img{max-height:140px;max-width:180px;object-fit:contain;display:block}
+  #badgeKata{min-height:64px;min-width:96px;image-rendering:auto}
+  .kotak .arti{font-size:13.5px;font-weight:800;color:#4b6b80}
+  .kotak .label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#9aabc0;text-transform:uppercase}
+
+  .foot{display:flex;gap:8px;padding:8px 12px 12px}
+  .foot button{flex:1;border:0;border-radius:15px;padding:13px;font-size:14.5px;font-weight:800;cursor:pointer;color:#fff}
+  .dengar{background:var(--blue)} .ulang{background:#cfe0ea;color:var(--ink)} .kuis{background:var(--grape)} .next{background:var(--mint)}
+  .toast{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) scale(.7);background:#fff;border-radius:24px;
+    padding:18px 26px;font-size:20px;font-weight:900;color:var(--mint);box-shadow:0 18px 50px rgba(20,60,90,.25);
+    opacity:0;pointer-events:none;transition:.28s;z-index:20;text-align:center;max-width:80vw}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  /* kuis */
+  .kuis-tutup{position:absolute;inset:0;background:rgba(255,253,248,.98);border-radius:22px;display:none;
+    flex-direction:column;padding:16px;z-index:5}
+  .kuis-tutup.on{display:flex}
+  .kuis-tanya{text-align:center;font-size:16px;font-weight:900;margin:4px 0 12px}
+  .kuis-kata{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
+  .kuis-kata img{max-height:120px;object-fit:contain}
+  .pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pilih button{border:3px solid #ded6ff;background:#fff;border-radius:18px;padding:12px;cursor:pointer;
+    font-family:"NaskhBundel",serif;font-size:40px;font-weight:700;color:var(--ink);direction:rtl;min-height:76px}
+  .pilih button:active{transform:scale(.97)}
+  .pilih button.benar{border-color:var(--mint);background:#e9fbf3;color:var(--mint)}
+  .pilih button.salah{border-color:var(--coral);background:#fff0ee;color:var(--coral)}
+  .kuis-info{margin-top:10px;text-align:center;font-size:13.5px;font-weight:800;color:#6d8899}
+  @media(max-width:400px){ .ch{width:46px;height:46px;font-size:23px} .kotak{min-width:110px} .foot button{font-size:13px;padding:12px 5px} }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="back">‹ Peta</button>
+  <h1>🕌 Belajar Hijaiyah</h1>
+  <button class="pill on" id="tabBelajar">Belajar</button>
+  <button class="pill" id="tabKuis">Kuis</button>
+</div>
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="stage" id="stage">
+    <div class="hero">
+      <div class="huruf-besar ar" id="hurufBesar">ا</div>
+      <div class="nama"><div class="latin" id="namaLatin">Alif</div><div class="bunyi" id="bunyi">bunyi: a</div></div>
+    </div>
+    <div class="kartu">
+      <div class="kotak">
+        <span class="label">Kata</span>
+        <img id="badgeKata" alt="kata arab" src="hijaiyah/kata-00.png">
+        <span class="arti" id="artiKata">singa</span>
+      </div>
+      <div class="kotak">
+        <span class="label">Gambar</span>
+        <img id="gambarObjek" alt="objek" src="assets3d/lion-rgba.png">
+        <span class="arti" id="artiGambar">singa</span>
+      </div>
+    </div>
+    <div class="kuis-tutup" id="kuisTutup">
+      <div class="kuis-tanya">Huruf awal kata ini apa?</div>
+      <div class="kuis-kata"><img id="kuisGambar" alt="soal"><span class="ar" id="kuisKata" style="font-size:26px"></span></div>
+      <div class="pilih" id="pilihHuruf"></div>
+      <div class="kuis-info" id="kuisInfo">Soal 1 dari 5</div>
+    </div>
+  </div>
+  <div class="foot">
+    <button class="ulang" id="btnUlang">‹ Sebelum</button>
+    <button class="dengar" id="btnDengar">🔊 Dengar</button>
+    <button class="kuis" id="btnKuis">❓ Kuis</button>
+    <button class="next" id="btnNext">Lanjut ›</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* huruf, nama, bunyi, kata arab, transliterasi, arti Indonesia, jenis aset 3D */
+  /* [huruf, nama huruf, bunyi, kata Arab berharakat, transliterasi, arti Indonesia, aset gambar, arti Arab]
+     Catatan: gambar objek DIPILIH hanya dari aset yang benar-benar tersedia,
+     dan setiap kata Arab sudah diperiksa harakat & artinya. */
+  const HURUF = [
+    ["ا","Alif","a","أَسَد","asad","singa","lion","أَسَد"],
+    ["ب","Ba","b","بَطَّة","batthah","bebek","duck","بَطَّة"],
+    ["ت","Ta","t","تُفَّاحَة","tuffahah","apel","apple","تُفَّاحَة"],
+    ["ث","Tsa","ts","ثَوْر","tsaur","sapi","cow","ثَوْر"],
+    ["ج","Jim","j","جَزَر","jazar","wortel","carrot","جَزَر"],
+    ["ح","Ha","h","حُوت","hut","ikan besar","fish","حُوت"],
+    ["خ","Kho","kh","خُبْز","khubz","roti","cookie","خُبْز"],
+    ["د","Dal","d","دُبّ","dubb","beruang","lion","دُبّ"],
+    ["ذ","Dzal","dz","ذُرَة","dzurah","jagung","carrot","ذُرَة"],
+    ["ر","Ra","r","رُمَّان","rumman","delima","cherry","رُمَّان"],
+    ["ز","Zai","z","زَهْرَة","zahrah","bunga","flower","زَهْرَة"],
+    ["س","Sin","s","سَمَكَة","samakah","ikan","fish","سَمَكَة"],
+    ["ش","Syin","sy","شَمْس","syams","matahari","sun","شَمْس"],
+    ["ص","Shad","sh","صَقْر","shaqr","burung elang","bird","صَقْر"],
+    ["ض","Dhad","dh","ضِفْدَع","dhifda'","katak","turtle","ضِفْدَع"],
+    ["ط","Tha","th","طَائِر","tha'ir","burung","bird","طَائِر"],
+    ["ظ","Zha","zh","ظَرْف","zharf","amplop","kite","ظَرْف"],
+    ["ع","'Ain","'a","عِنَب","'inab","anggur","grapes","عِنَب"],
+    ["غ","Ghain","gh","غَيْم","ghaim","awan","balloon","غَيْم"],
+    ["ف","Fa","f","فِيل","fil","gajah","elephant","فِيل"],
+    ["ق","Qaf","q","قَمَر","qamar","bulan","moon","قَمَر"],
+    ["ك","Kaf","k","كِتَاب","kitab","buku","cookie","كِتَاب"],
+    ["ل","Lam","l","لَيْمُون","laimun","jeruk nipis","orange","لَيْمُون"],
+    ["م","Mim","m","مَوْز","mauz","pisang","banana","مَوْز"],
+    ["ن","Nun","n","نَمِر","namir","harimau","lion","نَمِر"],
+    ["و","Wau","w","وَرْدَة","wardah","bunga mawar","flower","وَرْدَة"],
+    ["ه","Ha","h","هِلَال","hilal","bulan sabit","moon","هِلَال"],
+    ["ي","Ya","y","يَد","yad","tangan","heart","يَد"]
+  ];
+  const KEY = "hc-hijaiyah-v1";
+  const strip = document.getElementById("strip");
+  const stage = document.getElementById("stage");
+  const toastEl = document.getElementById("toast");
+  let idx = 0, kuisAktif = false, kuisIdx = 0, kuisBenar = 0, kuisSoal = [];
+  let done = new Set();
+
+  function simpan(){ try{ localStorage.setItem(KEY, JSON.stringify([...done])); }catch(e){} }
+  function muat(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"[]"); done=new Set(s); }catch(e){} }
+
+  /* ---------- suara: MP3 lokal (56 rekaman), TTS hanya cadangan ---------- */
+  let audioEl = null;
+  function putar(src, cadangan){
+    try{
+      if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+      audioEl = new Audio(src);
+      audioEl.preload = "auto";
+      const gagal = () => { if (cadangan) ucap(cadangan, "ar-SA"); };
+      audioEl.onerror = gagal;
+      const pr = audioEl.play();
+      if (pr && pr.catch) pr.catch(gagal);
+      return true;
+    }catch(e){ if (cadangan) ucap(cadangan,"ar-SA"); return false; }
+  }
+  let voiAr = null;
+  function pilihSuara(){
+    if (!window.speechSynthesis) return null;
+    const v = speechSynthesis.getVoices() || [];
+    voiAr = v.find(x => x.lang && x.lang.toLowerCase().startsWith("ar")) || null;
+    return voiAr;
+  }
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pilihSuara;
+  function ucap(teks, lang){
+    try{
+      if (!window.speechSynthesis) return false;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(teks);
+      u.lang = lang || "ar-SA"; u.rate = 0.82; u.pitch = 1.05;
+      const v = pilihSuara();
+      if (v && (lang||"ar").startsWith("ar")) u.voice = v;
+      speechSynthesis.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(()=>toastEl.classList.remove("show"), 1500);
+  }
+
+  /* ---------- tampilan ---------- */
+  function buildStrip(){
+    strip.innerHTML = "";
+    HURUF.forEach((h,i)=>{
+      const b = document.createElement("button");
+      b.className = "ch" + (i===idx?" now":"") + (done.has(i)?" done":"");
+      b.textContent = h[0];
+      b.setAttribute("aria-label", h[1]);
+      b.addEventListener("click", ()=>buka(i));
+      strip.appendChild(b);
+    });
+  }
+
+  function buka(i){
+    idx = i;
+    const h = HURUF[i];
+    document.getElementById("hurufBesar").textContent = h[0];
+    document.getElementById("namaLatin").textContent = h[1];
+    document.getElementById("bunyi").textContent = "bunyi: " + h[2];
+    const badge = document.getElementById("badgeKata");
+    badge.src = "hijaiyah/kata-" + String(i).padStart(2,"0") + ".png";
+    badge.alt = h[3];
+    document.getElementById("artiKata").textContent = h[4] + " · " + h[5];
+    const g = document.getElementById("gambarObjek");
+    g.src = "assets3d/" + h[6] + "-rgba.png";
+    g.alt = h[5];
+    document.getElementById("artiGambar").textContent = h[5];
+    done.add(i); simpan(); buildStrip();
+    tutupKuis();
+    if (window.__hcSuaraSiap) dengarHuruf();
+  }
+
+  function lanjut(step){
+    buka((idx + step + HURUF.length) % HURUF.length);
+  }
+  document.getElementById("btnNext").addEventListener("click", ()=>lanjut(1));
+  document.getElementById("btnUlang").addEventListener("click", ()=>lanjut(-1));
+  document.getElementById("back").addEventListener("click", ()=>{ location.href = "index.html"; });
+
+  function dengarHuruf(){
+    const n = String(idx+1).padStart(2,"0");
+    putar("audio/hijaiyah/huruf-"+n+".mp3", HURUF[idx][1]);
+    const tg = document.getElementById("btnDengar");
+    tg.classList.add("on");
+    setTimeout(()=>tg.classList.remove("on"), 1200);
+    toast(HURUF[idx][1] + " — bunyi " + HURUF[idx][2]);
+  }
+  function dengarKata(){
+    const n = String(idx+1).padStart(2,"0");
+    putar("audio/hijaiyah/kata-"+n+".mp3", HURUF[idx][3]);
+    toast(HURUF[idx][3] + " · " + HURUF[idx][5]);
+  }
+  document.getElementById("btnDengar").addEventListener("click", ()=>{
+    dengarHuruf();
+    setTimeout(dengarKata, 950);        // huruf lalu kata
+  });
+  // ketuk huruf besar / kartu kata = langsung bersuara
+  document.getElementById("hurufBesar").addEventListener("click", dengarHuruf);
+  document.getElementById("badgeKata").addEventListener("click", dengarKata);
+
+  /* ---------- kuis ---------- */
+  function acak(n){ const a=[...Array(n).keys()]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  function mulaiKuis(){
+    kuisAktif = true; kuisIdx = 0; kuisBenar = 0;
+    kuisSoal = acak(HURUF.length).slice(0,5);
+    document.getElementById("kuisTutup").classList.add("on");
+    tampilSoal();
+  }
+  function tutupKuis(){
+    kuisAktif = false;
+    document.getElementById("kuisTutup").classList.remove("on");
+  }
+  function tampilSoal(){
+    const i = kuisSoal[kuisIdx];
+    const h = HURUF[i];
+    document.getElementById("kuisGambar").src = "assets3d/" + h[6] + "-rgba.png";
+    document.getElementById("kuisKata").textContent = h[3];
+    document.getElementById("kuisInfo").textContent = "Soal " + (kuisIdx+1) + " dari 5 · benar " + kuisBenar;
+    // pilihan: huruf benar + 3 pengecoh
+    const salah = acak(HURUF.length).filter(x=>x!==i).slice(0,3);
+    const pilihan = acak(4).length ? [i, ...salah] : [i, ...salah];
+    const campur = [i, ...salah].sort(()=>Math.random()-0.5);
+    const box = document.getElementById("pilihHuruf");
+    box.innerHTML = "";
+    campur.forEach(j=>{
+      const b = document.createElement("button");
+      b.textContent = HURUF[j][0];
+      b.setAttribute("aria-label", HURUF[j][1]);
+      b.addEventListener("click", ()=>jawab(b, j, i, box));
+      box.appendChild(b);
+    });
+  }
+  function jawab(tombol, dipilih, benar, box){
+    if (box.dataset.locked === "1") return;
+    box.dataset.locked = "1";
+    if (dipilih === benar){
+      tombol.classList.add("benar");
+      kuisBenar++;
+      putar("audio/hijaiyah/huruf-"+String(benar+1).padStart(2,"0")+".mp3", "أَحْسَنْت");
+      toast("Hebat! ⭐");
+    } else {
+      tombol.classList.add("salah");
+      [...box.children].forEach((b,k)=>{ if (HURUF[kuisSoal[kuisIdx]][0] === b.textContent) b.classList.add("benar"); });
+    }
+    setTimeout(()=>{
+      box.dataset.locked = "0";
+      kuisIdx++;
+      if (kuisIdx >= 5){
+        tutupKuis();
+        toast(kuisBenar >= 4 ? "Luar biasa! " + kuisBenar + "/5 ⭐" : "Bagus! " + kuisBenar + "/5");
+        try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
+      } else tampilSoal();
+    }, 900);
+  }
+
+  document.getElementById("btnKuis").addEventListener("click", mulaiKuis);
+  document.getElementById("tabKuis").addEventListener("click", mulaiKuis);
+  document.getElementById("tabBelajar").addEventListener("click", tutupKuis);
+
+  /* ---------- mulai ---------- */
+  muat(); buildStrip(); buka(0); pilihSuara();
+  const aktifkan = () => { window.__hcSuaraSiap = true; document.removeEventListener("pointerdown", aktifkan); };
+  document.addEventListener("pointerdown", aktifkan);
+})();
+</script>
+</body>
+</html>

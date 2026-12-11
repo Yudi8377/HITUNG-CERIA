@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#5bc0eb" />
+<meta name="description" content="Hitung Ceria — simulasi 3D belajar berhitung, bentuk, pola dan membaca untuk anak TK/PAUD. Aman tanpa iklan, dengan dasbor guru." />
+<title>Hitung Ceria 3D — Belajar Berhitung & Membaca TK/PAUD</title>
+<link rel="stylesheet" href="css/app.css" />
+<style>
+  .learn-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+  .lm-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:18px;
+    text-decoration:none;color:#16324f;background:#f4fafd;box-shadow:0 6px 16px rgba(20,60,90,.08);
+    border:2px solid transparent;transition:transform .14s,box-shadow .14s}
+  .lm-card:active{transform:scale(.97)}
+  .lm-ico{font-size:24px;line-height:1.1}
+  .lm-card b{font-size:14.5px;font-weight:800}
+  .lm-card small{font-size:11.5px;color:#6d8899;line-height:1.3}
+  .lm-flash{background:#fff2ef;border-color:#ffd8d1}
+  .lm-trace{background:#eefaf5;border-color:#c8ecdd}
+  .lm-story{background:#f3efff;border-color:#ddd2ff}
+  .lm-print{background:#eff8ff;border-color:#cfe7f8}
+  .lm-color{background:#fff9e8;border-color:#ffe6a8}
+  .lm-arab{background:#f2edff;border-color:#ded6ff}
+  .lm-ai{background:#f0f6ff;border-color:#d3e2fb;grid-column:1 / -1}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="screen-orientation" content="any" />
+</head>
+<body>
+<div id="app">
+  <canvas id="stage" aria-label="Panggung 3D"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <header id="hud" class="hud hidden">
+    <button class="hud-btn" id="btn-back" aria-label="Kembali">‹</button>
+    <div class="hud-center">
+      <div class="hud-title" id="hud-title">Hitung Ceria</div>
+      <div class="hud-sub" id="hud-sub"></div>
+    </div>
+    <div class="hud-right">
+      <div class="pill" id="pill-stars" title="Bintang"><span class="ico">★</span><span id="star-count">0</span></div>
+      <button class="hud-btn" id="btn-voice" aria-label="Suara">🔊</button>
+      <button class="hud-btn" id="btn-settings" aria-label="Pengaturan">⚙</button>
+    </div>
+  </header>
+
+  <!-- ============ LAYAR: PILIH PROFIL ============ -->
+  <section class="screen hidden" id="scr-profiles">
+    <div class="panel">
+      <h1 class="brand"><span class="brand-1">Hitung</span> <span class="brand-2">Ceria</span></h1>
+      <p class="tagline" data-i18n="tagline">Belajar berhitung &amp; membaca di dunia 3D</p>
+      <h2 class="sec-title" data-i18n="whoPlays">Siapa yang mau bermain?</h2>
+      <div class="profile-grid" id="profile-grid"></div>
+      <button class="btn btn-ghost btn-block" id="btn-new-profile">＋ <span data-i18n="newPlayer">Pemain baru</span></button>
+
+      <div class="learn-menu" id="learn-menu">
+        <a class="lm-card lm-flash" href="flashcard.html">
+          <span class="lm-ico">🃏</span><b>Flashcard</b><small>11 bahasa · huruf · angka · hewan</small>
+        </a>
+        <a class="lm-card lm-trace" href="tracing.html">
+          <span class="lm-ico">✍️</span><b>Latihan Menulis</b><small>A–Z &amp; angka, pakai jari</small>
+        </a>
+        <a class="lm-card lm-story" href="story.html">
+          <span class="lm-ico">📖</span><b>Cerita Rakyat</b><small>17 cerita · buku interaktif · narasi</small>
+        </a>
+        <a class="lm-card lm-print" href="print.html">
+          <span class="lm-ico">🖨️</span><b>Aset Cetak</b><small>Kartu 300 DPI siap print</small>
+        </a>
+        <a class="lm-card lm-color" href="mewarnai.html">
+          <span class="lm-ico">🎨</span><b>Mewarnai</b><small>12 gambar · 4 ukuran pensil · 32 warna</small>
+        </a>
+        <a class="lm-card lm-arab" href="hijaiyah.html">
+          <span class="lm-ico">🕌</span><b>Hijaiyah</b><small>28 huruf Arab + kuis</small>
+        </a>
+      </div>
+      <div class="row-links">
+        <button class="link" id="btn-teacher-gate" data-i18n="teacherArea">Area Guru / Orang Tua</button>
+        <a class="link" href="#" id="btnAdminGate" style="text-decoration:none">🏢 Dashboard Admin (terpisah)</a>
+        <a class="link" href="situs.html" style="text-decoration:none">🏫 Tentang &amp; penawaran sekolah</a>
+        <button class="link" id="btn-lang">🌐 <span id="lang-label">Indonesia</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR: PETA PETUALANGAN ============ -->
+  <section class="screen screen-map hidden" id="scr-map">
+    <div class="panel panel-wide">
+      <h2 class="sec-title" data-i18n="whereTo">Mau belajar apa hari ini?</h2>
+      <div class="island-grid" id="island-grid"></div>
+      <div class="map-footer">
+        <div class="mini-stat"><span class="ico">★</span> <span id="map-stars">0</span> <small data-i18n="stars">bintang</small></div>
+        <div class="mini-stat"><span class="ico">🎯</span> <span id="map-accuracy">–</span> <small data-i18n="accuracy">akurasi</small></div>
+        <div class="mini-stat"><span class="ico">⏱</span> <span id="map-minutes">0</span> <small data-i18n="minutes">menit</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR: PETA LEVEL ============ -->
+  <section class="screen screen-levels hidden" id="scr-levels">
+    <div class="panel">
+      <h2 class="sec-title" id="levels-title">Pulau Angka</h2>
+      <div class="level-path" id="level-path"></div>
+      <button class="btn btn-ghost" id="btn-map-back">‹ <span data-i18n="backToMap">Peta petualangan</span></button>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR: BERMAIN ============ -->
+  <section class="screen hidden" id="scr-play">
+    <div class="play-top">
+      <div class="task-card">
+        <div class="task-instruction" id="task-instruction">Ayo hitung!</div>
+        <div class="task-equation" id="task-equation"></div>
+      </div>
+    </div>
+
+    <!-- area tombol jawaban & alat -->
+    <div class="play-bottom">
+      <div class="tools" id="play-tools"></div>
+      <div class="answer-bar" id="answer-bar"></div>
+      <div class="hint-row" id="hint-row">
+        <button class="btn btn-ghost btn-sm" id="btn-hint">💡 <span data-i18n="hint">Bantuan</span></button>
+        <button class="btn btn-ghost btn-sm" id="btn-repeat">🔁 <span data-i18n="repeat">Ulangi</span></button>
+      </div>
+    </div>
+    <div class="progress-dots" id="progress-dots"></div>
+  </section>
+
+  <!-- ============ LAYAR: HASIL LEVEL ============ -->
+  <section class="screen hidden" id="scr-result">
+    <div class="panel panel-center">
+      <div class="big-stars" id="result-stars"></div>
+      <h2 class="sec-title" id="result-title">Hebat!</h2>
+      <p id="result-line" class="result-line"></p>
+      <div class="result-breakdown" id="result-breakdown"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btn-result-map">🗺 <span data-i18n="backToMap">Peta petualangan</span></button>
+        <button class="btn btn-primary" id="btn-result-again">▶ <span data-i18n="playAgain">Main lagi</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR: DASBOR GURU ============ -->
+  <section class="screen hidden" id="scr-teacher">
+    <div class="panel panel-wide dash">
+      <div class="dash-head">
+        <h2 class="sec-title" data-i18n="teacherDash">Dasbor Guru / Orang Tua</h2>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" id="btn-export">⬇ <span data-i18n="exportCsv">Ekspor CSV</span></button>
+          <button class="btn btn-ghost btn-sm" id="btn-print-report">🖨 <span data-i18n="printReport">Rapor</span></button>
+          <button class="btn btn-ghost btn-sm" id="btn-reset">🗑 <span data-i18n="resetData">Reset data</span></button>
+          <button class="btn btn-ghost btn-sm" id="btn-teacher-close">✕</button>
+        </div>
+      </div>
+      <div class="dash-stats" id="dash-stats"></div>
+      <h3 class="dash-h3" data-i18n="masteryPerSkill">Penguasaan per keterampilan</h3>
+      <div class="skill-table" id="skill-table"></div>
+      <h3 class="dash-h3" data-i18n="recent">Aktivitas terakhir</h3>
+      <div class="activity-list" id="activity-list"></div>
+      <h3 class="dash-h3" data-i18n="recommendation">Rekomendasi untuk guru</h3>
+      <div id="dash-reco" class="reco-box"></div>
+      <h3 class="dash-h3" data-i18n="allPlayers">Semua pemain di perangkat ini</h3>
+      <div id="dash-players" class="skill-table"></div>
+      <p class="fineprint" data-i18n="offlineNote"></p>
+    </div>
+  </section>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-veil hidden" id="modal-veil">
+    <div class="modal" id="modal">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <div class="btn-row" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="fx" class="fx"></div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/config-cloud.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ai-agents.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/world.js"></script>
+<script src="js/curriculum.js"></script>
+<script src="js/admin-data.js"></script>
+<script src="js/game.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  }
+</script>
+<script>
+/* Gerbang singkat: aplikasi admin terpisah di folder /admin (PIN diminta di sana juga) */
+(function(){
+  const btn = document.getElementById("btnAdminGate");
+  if (!btn) return;
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    const pesan = "Dashboard Admin adalah aplikasi terpisah untuk pengelola sekolah.\n\nPIN diminta di halaman admin. Lanjutkan?";
+    if (window.confirm(pesan)) location.href = "admin/index.html";
+  });
+})();
+</script>
+</body>
+</html>

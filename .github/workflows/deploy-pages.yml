@@ -1,0 +1,94 @@
+# ============================================================
+# Deploy situs + aplikasi ke GitHub Pages setiap push ke main
+#   Situs   : https://yudi8377.github.io/HITUNG-CERIA/
+#   Aplikasi: https://yudi8377.github.io/HITUNG-CERIA/app/index.html
+#   Dasbor  : https://yudi8377.github.io/HITUNG-CERIA/app/dashboard.html
+#
+# Sekali saja di GitHub:
+#   Settings -> Pages -> Source: GitHub Actions
+#   Settings -> Secrets and variables -> Actions:
+#       SUPABASE_URL      = https://zwnmvxxeslgebocqkwwv.supabase.co
+#       SUPABASE_ANON_KEY = <anon public key>
+# ============================================================
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dapatkan aplikasi (folder app/)
+        run: |
+          set -e
+          if [ -d app ]; then
+            echo "app/ sudah ada di repo"
+          else
+            echo "app/ belum ada -> ambil dari release aplikasi"
+            URL="https://github.com/Yudi8377/HITUNG-CERIA/releases/download/app-latest/app.zip"
+            curl -fsSL -o /tmp/app.zip "$URL"
+            mkdir -p app && unzip -q -o /tmp/app.zip -d app
+            echo "app/ diambil: $(find app -type f | wc -l) file"
+          fi
+
+      - name: Uji kurikulum
+        run: |
+          if [ -f test/curriculum-test.js ]; then node test/curriculum-test.js; else echo "uji dilewati"; fi
+
+      - name: Susun _site
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -e
+          mkdir -p _site
+          cp -r app _site/app
+          if [ -f landing.html ]; then cp landing.html _site/index.html;
+          elif [ -f README-PAGES.html ]; then cp README-PAGES.html _site/index.html;
+          elif [ -f deploy/index.html ]; then cp deploy/index.html _site/index.html;
+          fi
+          [ -f app/privacy.html ] && cp app/privacy.html _site/privacy.html
+          [ -f app/terms.html ] && cp app/terms.html _site/terms.html
+          if [ -d shots/web ]; then cp -r shots/web _site/assets; fi
+          if [ -d print ]; then cp -r print _site/print; fi
+          [ -f app/manifest.webmanifest ] && cp app/manifest.webmanifest _site/site.webmanifest
+          touch _site/.nojekyll
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            sed -i "s|url: \"\"|url: \"$SUPABASE_URL\"|; s|key: \"\"|key: \"$SUPABASE_ANON_KEY\"|" _site/app/js/config-cloud.js
+            echo "Supabase terpasang"
+          else
+            echo "::warning::SUPABASE_URL / SUPABASE_ANON_KEY belum diisi - aplikasi mode offline"
+          fi
+          ls -la _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

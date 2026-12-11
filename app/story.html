@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cerita Rakyat — Hitung Ceria</title>
+<style>
+  :root{--ink:#16324f;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--sun:#f7b538;--blue:#2f9fd6;
+        --paper:#fffdf6;--edge:#e8dcc8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+    background:radial-gradient(circle at 50% 0%,#fff6e2,#f2e6d0 70%,#e7d8bf);overflow:hidden}
+
+  /* ---------- daftar cerita ---------- */
+  .rak{position:absolute;inset:0;overflow-y:auto;padding:0 0 30px}
+  .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:9px;padding:10px 13px;
+    background:rgba(255,253,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+  .bar h1{margin:0;font-size:17px;flex:1;font-family:system-ui,sans-serif}
+  .pill{border:0;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800;cursor:pointer;
+    background:#f0e7d6;color:var(--ink);font-family:system-ui,sans-serif}
+  .pill.on{background:var(--grape);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;padding:15px}
+  .kartu{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;
+    box-shadow:0 10px 24px rgba(90,60,20,.14);transition:transform .16s;font-family:system-ui,sans-serif}
+  .kartu:active{transform:scale(.975)}
+  .kartu .foto{height:104px;background:#e8dcc8 center/cover no-repeat;position:relative}
+  .kartu .foto span{position:absolute;inset:auto 0 0 0;padding:16px 9px 7px;color:#fff;font-size:11px;
+    font-weight:800;letter-spacing:.4px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .kartu .isi{padding:9px 11px 12px}
+  .kartu b{display:block;font-size:13.5px;line-height:1.25;color:var(--ink);font-weight:800}
+  .kartu small{font-size:11px;color:#9a8a72;font-weight:700}
+
+  /* ---------- pembaca buku ---------- */
+  .baca{position:absolute;inset:0;display:none;flex-direction:column}
+  .baca.on{display:flex}
+  .top{display:flex;align-items:center;gap:8px;padding:9px 12px;font-family:system-ui,sans-serif}
+  .top b{flex:1;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scene{flex:1;position:relative;perspective:2200px;display:flex;align-items:center;justify-content:center;
+    padding:4px 10px 6px;overflow:hidden}
+  .book{position:relative;width:min(96vw,760px);height:100%;max-height:100%}
+
+  .lembar{position:absolute;inset:0;border-radius:10px 18px 18px 10px;background:var(--paper);
+    box-shadow:0 16px 40px rgba(80,50,10,.22),inset 26px 0 34px -26px rgba(90,60,20,.34);
+    padding:12px 16px 14px 26px;display:flex;flex-direction:column;gap:9px;
+    transform-origin:left center;backface-visibility:hidden;overflow:hidden}
+  .lembar .foto{flex:0 0 49%;border-radius:10px;background:#e8dcc8 center/cover no-repeat;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+  .lembar .teks{flex:1;overflow:auto;display:flex;align-items:center;line-height:1.85;letter-spacing:.2px;font-size:clamp(16px,4.6vw,22px);
+    line-height:1.66;color:#3b2f22;padding:2px 2px 0}
+  .lembar .teks::first-letter{font-size:1.55em;font-weight:700;color:#8a5a2b}
+  .lembar .kaki{display:flex;align-items:center;gap:8px;font-family:system-ui,sans-serif;font-size:11.5px;color:#9a8a72}
+  .lembar .kaki .sp{flex:1}
+  .lembar::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:repeating-linear-gradient(0deg,rgba(150,120,70,.045) 0 1px,transparent 1px 26px)}
+  .lembar.cover .foto{position:absolute;inset:0;border-radius:0}
+  .lembar.cover::after{display:none}
+  .lembar.cover .judul{position:absolute;inset:auto 0 0 0;padding:22px 20px 20px;color:#fff;
+    background:linear-gradient(transparent,rgba(20,15,8,.82))}
+  .lembar.cover .judul h2{margin:0;font-size:clamp(22px,6.4vw,34px);line-height:1.08;
+    font-family:system-ui,sans-serif;letter-spacing:-.02em}
+  .lembar.cover .judul p{margin:6px 0 0;font-size:12px;font-weight:800;letter-spacing:1.4px;
+    text-transform:uppercase;opacity:.9;font-family:system-ui,sans-serif}
+  .lembar.cover .moral{position:absolute;top:12px;left:12px;right:12px;background:rgba(255,255,255,.94);
+    border-radius:12px;padding:8px 11px;font-size:11.5px;font-family:system-ui,sans-serif;color:#4c3b26;
+    line-height:1.4}
+
+  /* ---------- animasi balik halaman ---------- */
+  @keyframes keKiri{
+    0%{transform:rotateY(0deg);box-shadow:0 16px 40px rgba(80,50,10,.22)}
+    100%{transform:rotateY(-172deg);box-shadow:0 26px 60px rgba(80,50,10,.34)}
+  }
+  @keyframes keKanan{
+    0%{transform:rotateY(-172deg);box-shadow:0 26px 60px rgba(80,50,10,.34)}
+    100%{transform:rotateY(0deg);box-shadow:0 16px 40px rgba(80,50,10,.22)}
+  }
+  .lembar.maju{animation:keKiri .62s cubic-bezier(.5,.05,.35,1) forwards;z-index:6}
+  .lembar.mundur{animation:keKanan .62s cubic-bezier(.5,.05,.35,1) forwards;z-index:6}
+  .bayang{position:absolute;inset:0;border-radius:10px 18px 18px 10px;pointer-events:none;z-index:7;
+    background:linear-gradient(90deg,rgba(60,40,10,.30),transparent 42%);opacity:0}
+  .bayang.on{animation:gelap .62s ease-out}
+
+  /* ---------- kendali ---------- */
+  .nav{display:flex;gap:9px;padding:8px 12px 14px;font-family:system-ui,sans-serif}
+  .nav button{flex:1;border:0;border-radius:15px;padding:13px;font-size:14.5px;font-weight:900;cursor:pointer;color:#fff}
+  .nav .p{background:#cdbda3;color:#3d3021}
+  .nav .n{background:var(--sun);color:#4a3208}
+  .nav .d{flex:0 0 58px;background:var(--blue)}
+  .nav button:disabled{opacity:.42}
+  .titik{display:flex;gap:5px;justify-content:center;padding:0 0 6px}
+  .titik i{width:7px;height:7px;border-radius:50%;background:#d5c6ab}
+  .titik i.on{background:var(--grape);transform:scale(1.25)}
+  .toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.7);background:#fff;border-radius:22px;
+    padding:16px 24px;font-size:18px;font-weight:900;color:var(--mint);box-shadow:0 18px 50px rgba(20,60,90,.25);
+    opacity:0;pointer-events:none;transition:.28s;z-index:30;font-family:system-ui,sans-serif;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .kotak-video{margin-top:10px;font-family:system-ui,sans-serif;font-size:12.5px;color:#7a6a52;
+    background:#f7f0e2;border-radius:12px;padding:9px 11px;line-height:1.45}
+  .kotak-video a{color:#2f9fd6;font-weight:800}
+</style>
+</head>
+<body>
+
+<!-- ===== RAK CERITA ===== -->
+<div class="rak" id="rak">
+  <div class="bar">
+    <button class="pill" id="keMenu">‹ Menu</button>
+    <h1>📖 Cerita Rakyat Nusantara</h1>
+    <button class="pill on" id="jml">17 cerita</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ===== PEMBACA ===== -->
+<div class="baca" id="baca">
+  <div class="top">
+    <button class="pill" id="keRak">‹ Daftar</button>
+    <b id="judulBuku">—</b>
+    <button class="pill" id="btnVideo">🎬</button>
+    <button class="pill" id="btnSuara">🔊</button>
+  </div>
+  <div class="scene"><div class="book" id="book"></div></div>
+  <div class="titik" id="titik"></div>
+  <div class="nav">
+    <button class="p" id="btnPrev">‹ Sebelumnya</button>
+    <button class="d" id="btnDengar">🔊</button>
+    <button class="n" id="btnNext">Berikutnya ›</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="cerita/halaman/manifest.js"></script>
+<script src="js/cerita.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const C = window.HC_CERITA || [];
+  let cur = null, page = 0, animasi = false, audioEl = null;
+  /* narasi otomatis: default AKTIF (anak tidak perlu menekan tombol speaker) */
+  let autoBaca = localStorage.getItem("hc-narasi-auto") !== "0";
+  let sudahDengar = false;
+
+  /* ---------- rak ---------- */
+  function renderRak(){
+    $("jml").textContent = C.length + " cerita";
+    const g = $("grid"); g.innerHTML = "";
+    C.forEach((c, i)=>{
+      const b = document.createElement("button");
+      b.className = "kartu";
+      b.innerHTML = `<div class="foto" style="background-image:url('cerita/gambar/${c.img.replace('cerita-','')}.jpg'),linear-gradient(150deg,${c.warna},#123) ">
+          <span>${c.asal}</span></div>
+        <div class="isi"><b>${c.judul}</b><small>${c.halaman.length} halaman · ±${Math.max(3, Math.round(c.halaman.join(" ").split(/\s+/).length/95))} menit · 🔊</small></div>`;
+      b.onclick = ()=>buka(i);
+      g.appendChild(b);
+    });
+  }
+
+  /* ---------- pembaca ---------- */
+  function buka(i){
+    cur = C[i]; page = 0;
+    $("rak").style.display = "none";
+    $("baca").classList.add("on");
+    $("judulBuku").textContent = cur.judul + " · " + cur.asal;
+    gambarHalaman(false);
+    // langsung bacakan judul + halaman 1 tanpa perlu menekan apa pun
+    if (autoBaca) setTimeout(()=>{ if (autoBaca) dengar(); }, 380);
+  }
+  function keRak(){
+    hentikanSuara();
+    $("baca").classList.remove("on");
+    $("rak").style.display = "block";
+  }
+
+  /* gambar per halaman: cerita/halaman/<id>-NN.jpg — dibuat khusus mengikuti
+     narasi halaman itu. Bila belum tersedia, kembali ke gambar utama cerita. */
+  /* Halaman yang sudah bergambar didaftar di cerita/halaman/manifest.js
+     (dibuat tools/gen-manifest-cerita.py). Halaman yang belum selesai
+     memakai gambar cerita sebagai cadangan — tanpa permintaan 404. */
+  function adaGambar(c, p){
+    const daftar = (window.HC_HALAMAN && window.HC_HALAMAN[c.id]) || [];
+    return p >= 1 && daftar.indexOf(p) !== -1;
+  }
+  function gambarUntuk(c, p){
+    if (adaGambar(c, p)) return `cerita/halaman/${c.id}-${String(p).padStart(2,"0")}.jpg`;
+    return `cerita/gambar/${c.img.replace("cerita-","")}.jpg`;
+  }
+  function latarGambar(c, p){
+    const utama = `cerita/gambar/${c.img.replace("cerita-","")}.jpg`;
+    const khusus = adaGambar(c, p) ? `cerita/halaman/${c.id}-${String(p).padStart(2,"0")}.jpg` : utama;
+    return `url('${khusus}'), url('${utama}'), linear-gradient(150deg,${c.warna},#123)`;
+  }
+
+  function htmlHalaman(c, p){
+    if (p === 0){
+      return `<div class="lembar cover">
+        <div class="foto" style="background-image:${latarGambar(c,0)}"></div>
+        <div class="moral">💡 <b>Pesan cerita:</b> ${c.moral}</div>
+        <div class="judul"><h2>${c.judul}</h2><p>${c.asal} · ketuk “Berikutnya”</p></div>
+      </div>`;
+    }
+    return `<div class="lembar">
+      <div class="foto" style="background-image:${latarGambar(c,p)}"></div>
+      <div class="teks">${c.halaman[p-1]}</div>
+      <div class="kaki"><span>${c.judul}</span><span class="sp"></span>
+        <span>Halaman ${p} / ${c.halaman.length}</span></div>
+    </div>`;
+  }
+
+  function gambarHalaman(anim, arah){
+    const book = $("book");
+    const lama = book.querySelector(".lembar");
+    if (!anim || !lama){
+      book.innerHTML = htmlHalaman(cur, page);
+    } else {
+      // lembar baru di bawah, lembar lama berputar
+      const baru = document.createElement("div");
+      baru.innerHTML = htmlHalaman(cur, page);
+      const el = baru.firstElementChild;
+      book.appendChild(el);
+      lama.classList.add(arah === -1 ? "mundur" : "maju");
+      animasi = true;
+      setTimeout(()=>{ lama.remove(); animasi = false; }, 640);
+    }
+    renderTitik();
+    perbaruiNav();
+    if (autoBaca){
+      if (page > 0) setTimeout(()=>{ if (autoBaca) dengar(); }, 420);
+      else if (sudahDengar) setTimeout(()=>{ if (autoBaca) dengar(); }, 300);
+    }
+    sudahDengar = true;
+  }
+
+  function renderTitik(){
+    const t = $("titik"); t.innerHTML = "";
+    for (let i = 0; i <= cur.halaman.length; i++){
+      const d = document.createElement("i");
+      if (i === page) d.className = "on";
+      t.appendChild(d);
+    }
+  }
+  function perbaruiNav(){
+    $("btnPrev").disabled = page === 0;
+    $("btnNext").textContent = page === cur.halaman.length ? "Selesai ✓" : "Berikutnya ›";
+  }
+
+  function ganti(arah){
+    if (animasi) return;
+    const max = cur.halaman.length;
+    if (arah > 0 && page === max){
+      toast("Cerita selesai! Pilih cerita lain ya 📚");
+      return;
+    }
+    const next = page + arah;
+    if (next < 0 || next > max) return;
+    page = next;
+    gambarHalaman(true, arah);
+  }
+
+  /* ---------- suara narasi (MP3 lokal) ---------- */
+  function hentikanSuara(){
+    if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; audioEl = null; }
+    try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  }
+  function dengar(){
+    hentikanSuara();
+    /* pembuka (halaman 0 / sampul) memakai rekaman 00 — NARATOR YANG SAMA
+       dengan halaman berikutnya, bukan suara bawaan perangkat lagi */
+    const src = `audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`;
+    const teks = page === 0 ? (cur.judul + ". " + cur.asal) : cur.halaman[page-1];
+    audioEl = new Audio(src);
+    audioEl.onerror = ()=> bacaTeks(teks);
+    audioEl.play().catch(()=> bacaTeks(teks));
+  }
+  function bacaTeks(teks){
+    try{
+      if (!window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(teks);
+      u.lang = "id-ID"; u.rate = .90; u.pitch = 1.06; u.volume = .92;
+      const v = (speechSynthesis.getVoices()||[]).find(x=>x.lang && x.lang.toLowerCase().startsWith("id"));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------- video cerita (hanya lisensi terbuka) ---------- */
+  const VIDEO = {
+    timun: { judul:"Timun Mas — From Folklore to Future", sumber:"Wikimedia Commons",
+      lisensi:"CC BY 4.0", url:"https://upload.wikimedia.org/wikipedia/commons/e/ed/From_Folklore_to_Future_Reviving_Timun_Mas_for_a_New_Generation_of_Readers_and_Dreamers_%282018%29_01.webm",
+      halaman:"https://commons.wikimedia.org/wiki/File:From_Folklore_to_Future_Reviving_Timun_Mas_for_a_New_Generation_of_Readers_and_Dreamers_(2018)_01.webm" },
+    toba: { judul:"Suasana Danau Toba (rekaman alam)", sumber:"Wikimedia Commons",
+      lisensi:"CC BY 4.0", url:"https://upload.wikimedia.org/wikipedia/commons/f/f1/Sunset_in_Lake_Toba.webm",
+      halaman:"https://commons.wikimedia.org/wiki/File:Sunset_in_Lake_Toba.webm" }
+  };
+  function bukaVideo(){
+    const v = VIDEO[cur.id];
+    if (!v){ toast("Belum ada video berlisensi terbuka untuk cerita ini"); return; }
+    hentikanSuara();
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;background:rgba(20,14,6,.9);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px;font-family:system-ui,sans-serif";
+    box.innerHTML = `<div style="width:min(96vw,760px);background:#000;border-radius:14px;overflow:hidden">
+        <video src="${v.url}" controls playsinline style="width:100%;display:block;max-height:62vh;background:#000"></video>
+      </div>
+      <div style="color:#fff;font-size:12.5px;text-align:center;max-width:520px;line-height:1.5">
+        <b>${v.judul}</b><br>${v.sumber} · lisensi ${v.lisensi}
+        <a href="${v.halaman}" target="_blank" rel="noopener" style="color:#8fd3f4">buka sumber</a>
+      </div>
+      <button style="border:0;border-radius:12px;padding:11px 22px;font-weight:900;font-size:14px;background:#fff;color:#16324f;cursor:pointer">Tutup</button>`;
+    box.querySelector("button").onclick = ()=>{ box.querySelector("video").pause(); box.remove(); };
+    document.body.appendChild(box);
+  }
+
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._x); toast._x = setTimeout(()=>t.classList.remove("show"), 1700);
+  }
+
+  /* ---------- kendali ---------- */
+  $("btnPrev").onclick = ()=>{ hentikanSuara(); ganti(-1); };
+  $("btnNext").onclick = ()=>{ hentikanSuara(); ganti(1); };
+  $("btnDengar").onclick = ()=>{ if (audioEl || (window.speechSynthesis && speechSynthesis.speaking)) { hentikanSuara(); toast("Suara dihentikan"); } else dengar(); };
+  function perbaruiTombolSuara(){
+    const b = $("btnSuara");
+    b.classList.toggle("on", autoBaca);
+    b.textContent = autoBaca ? "🔊" : "🔇";
+    b.setAttribute("aria-label", autoBaca ? "Narasi otomatis aktif" : "Narasi otomatis mati");
+  }
+  $("btnSuara").onclick = ()=>{
+    autoBaca = !autoBaca;
+    localStorage.setItem("hc-narasi-auto", autoBaca ? "1" : "0");
+    perbaruiTombolSuara();
+    toast(autoBaca ? "Narasi otomatis: aktif" : "Narasi otomatis: mati");
+    if (autoBaca) dengar(); else hentikanSuara();
+  };
+  perbaruiTombolSuara();
+  $("btnVideo").onclick = bukaVideo;
+  $("keRak").onclick = keRak;
+  $("keMenu").onclick = ()=>{ location.href = "index.html"; };
+
+  // geser kiri/kanan di area buku
+  let sx = null;
+  $("book").addEventListener("pointerdown", e=>{ sx = e.clientX; });
+  $("book").addEventListener("pointerup", e=>{
+    if (sx === null) return;
+    const d = e.clientX - sx; sx = null;
+    if (Math.abs(d) > 55){ hentikanSuara(); ganti(d < 0 ? 1 : -1); }
+  });
+  // tutup dengan Escape
+  document.addEventListener("keydown", e=>{
+    if ($("baca").classList.contains("on")){
+      if (e.key === "ArrowRight") { hentikanSuara(); ganti(1); }
+      if (e.key === "ArrowLeft") { hentikanSuara(); ganti(-1); }
+      if (e.key === "Escape") keRak();
+    }
+  });
+
+  renderRak();
+  window.__hcCerita = { buka, jumlah: C.length, halaman: ()=>page, judul: ()=>cur && cur.judul };
+})();
+</script>
+</body>
+</html>

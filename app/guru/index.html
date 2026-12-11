@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dashboard Guru — Hitung Ceria</title>
+<link rel="manifest" href="manifest-guru.json">
+<meta name="theme-color" content="#2fbd8f">
+<style>
+  :root{
+    --ink:#0f2438; --ink2:#4a6478; --line:#e3ebf2; --bg:#f4f8fb; --card:#fff;
+    --mint:#2fbd8f; --grape:#8b6cf0; --coral:#ff7b6b; --sun:#f7b538; --blue:#2f9fd6; --red:#e63946;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:14px;-webkit-tap-highlight-color:transparent}
+  .app{display:flex;min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  aside{width:232px;flex:0 0 232px;background:linear-gradient(175deg,#0f2438,#173a56 62%,#1b4a63);
+    color:#cfe3f2;padding:16px 12px 18px;display:flex;flex-direction:column;gap:5px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
+  .brand img{width:36px;height:36px;border-radius:10px;background:#fff}
+  .brand b{display:block;color:#fff;font-size:14.5px;line-height:1.15}
+  .brand small{font-size:10.5px;letter-spacing:.14em;color:#7fa6c2;font-weight:700}
+  .kel{font-size:9.5px;letter-spacing:.16em;font-weight:800;color:#6b8faa;padding:11px 8px 5px;text-transform:uppercase}
+  .nav a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;color:#cfe3f2;
+    text-decoration:none;font-weight:700;font-size:12.5px;cursor:pointer}
+  .nav a i{font-style:normal;width:16px;text-align:center;font-size:13.5px;opacity:.85}
+  .nav a:hover{background:rgba(255,255,255,.07)}
+  .nav a.on{background:linear-gradient(100deg,var(--mint),#25a97e);color:#fff;box-shadow:0 6px 16px rgba(47,189,143,.3)}
+  .sidefoot{margin-top:auto;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 11px;font-size:11.5px;line-height:1.5}
+  .sidefoot b{color:#fff}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ce0a8;margin-right:6px;
+    box-shadow:0 0 0 3px rgba(60,224,168,.18)}
+
+  /* ---------- main ---------- */
+  main{flex:1;min-width:0;padding:20px 22px 40px}
+  .head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .head h1{margin:0;font-size:23px;letter-spacing:-.3px}
+  .head p{margin:3px 0 0;color:var(--ink2);font-size:12.5px}
+  .sp{flex:1}
+  .btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;font-size:12.5px;cursor:pointer;
+    background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,36,56,.08)}
+  .btn.pri{background:var(--mint);color:#fff;box-shadow:0 6px 16px rgba(47,189,143,.32)}
+  .btn.grape{background:var(--grape);color:#fff}
+  .btn.ghost{background:transparent;box-shadow:none;border:1.5px solid var(--line)}
+  .btn:active{transform:scale(.98)}
+
+  .panel{display:none;animation:masuk .22s ease}
+  .panel.on{display:block}
+  @keyframes masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:14px}
+  .k{background:var(--card);border-radius:16px;padding:14px 15px;box-shadow:0 6px 18px rgba(15,36,56,.06)}
+  .k small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8ba3b6;font-weight:800}
+  .k b{display:block;font-size:26px;line-height:1.15;margin:5px 0 1px}
+  .k span{font-size:11.5px;color:#7d93a5}
+  .k.m{background:linear-gradient(150deg,#e9fbf4,#fff);border:1px solid #cdeee2}
+  .k.g{background:linear-gradient(150deg,#f3efff,#fff);border:1px solid #e0d8fb}
+  .k.c{background:linear-gradient(150deg,#fff1ee,#fff);border:1px solid #ffd9d2}
+  .k.b{background:linear-gradient(150deg,#eaf6fd,#fff);border:1px solid #d3e9f7}
+
+  .card{background:var(--card);border-radius:18px;padding:17px 18px;box-shadow:0 6px 18px rgba(15,36,56,.06);margin-bottom:14px}
+  .card h2{margin:0 0 2px;font-size:15.5px}
+  .card .sub{margin:0 0 13px;color:#7d93a5;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8ba3b6;
+    padding:0 8px 8px;border-bottom:1.5px solid var(--line);font-weight:800}
+  td{padding:9px 8px;border-bottom:1px solid #f0f5f9;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+  .pill.ok{background:#e4f8f1;color:#1d8a67}
+  .pill.wait{background:#fff6e3;color:#a8781b}
+  .pill.no{background:#fdeceb;color:#c0392b}
+  .pill.info{background:#eaf2fb;color:#2b6ea8}
+
+  .bar{height:8px;border-radius:99px;background:#eef3f8;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#26a87e)}
+
+  .f label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8ba3b6;font-weight:800;margin-bottom:5px}
+  .f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;
+    font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #b7f0da;border-color:#8fe0c2}
+  .f .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+
+  .menu-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
+  .mk{border:1.5px solid var(--line);border-radius:15px;padding:14px}
+  .mk b{display:block;font-size:13.5px;margin-bottom:3px}
+  .mk .harga{color:var(--mint);font-weight:900;font-size:15px;margin:6px 0 3px}
+  .mk small{color:#7d93a5;font-size:11.5px;line-height:1.45;display:block}
+  .mk button{margin-top:10px;width:100%}
+
+  .kosong{color:#7d93a5;font-size:12.5px;padding:14px 4px;text-align:center}
+  .cek{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:5px 0}
+  .cek .ok{color:var(--mint);font-weight:900}
+  .cek .warn{color:var(--sun);font-weight:900}
+
+  #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#0f2438;color:#fff;
+    padding:11px 18px;border-radius:12px;font-weight:700;font-size:12.5px;opacity:0;pointer-events:none;
+    transition:.22s;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:860px){
+    .app{flex-direction:column}
+    aside{width:100%;flex:none;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+    .brand{padding:0 10px 0 2px;flex:none}
+    .brand small{display:none}
+    .kel{display:none}
+    .nav{display:flex;gap:6px}
+    .nav a{white-space:nowrap;padding:8px 11px}
+    .sidefoot{display:none}
+    main{padding:14px 13px 40px}
+    .grid2{grid-template-columns:1fr}
+    .head h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <img src="../icons/icon-192.png" alt="">
+      <div><b>Hitung Ceria</b><small>DASHBOARD GURU</small></div>
+    </div>
+    <div class="nav" id="nav">
+      <div class="kel">Kelas saya</div>
+      <a data-p="ringkas" class="on"><i>◲</i>Ringkasan</a>
+      <a data-p="siswa"><i>☺</i>Siswa</a>
+      <a data-p="kelas"><i>▤</i>Kelas</a>
+      <a data-p="kemajuan"><i>▲</i>Kemajuan</a>
+      <div class="kel">Konten &amp; layanan</div>
+      <a data-p="cms"><i>✎</i>CMS Kelas</a>
+      <a data-p="crm"><i>♟</i>Orang Tua</a>
+      <a data-p="paket"><i>✦</i>Paket Saya</a>
+      <a data-p="ajukan"><i>＋</i>Ajukan Menu</a>
+      <div class="kel">Sistem</div>
+      <a data-p="pengaturan"><i>⚙</i>Pengaturan</a>
+    </div>
+    <div class="sidefoot">
+      <div><span class="dot"></span><b id="sekolahNama">Sekolah</b></div>
+      <div style="margin-top:5px;color:#8fa8bd" id="paketInfo">—</div>
+      <div style="margin-top:8px"><a href="../index.html" style="color:#8fd3f4;font-weight:800;font-size:11.5px;text-decoration:none">← Buka aplikasi anak</a></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div>
+        <h1 id="judul">Ringkasan</h1>
+        <p id="ket">Kondisi kelas hari ini</p>
+      </div>
+      <div class="sp"></div>
+      <button class="btn ghost" id="btnCsv">⬇ CSV siswa</button>
+      <button class="btn pri" id="btnAjukan">＋ Ajukan menu baru</button>
+    </div>
+
+    <!-- ===== RINGKASAN ===== -->
+    <section class="panel on" id="p-ringkas">
+      <div class="kpi" id="kpiBox"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Ketepatan per kelas</h2>
+          <div class="sub">Rata-rata jawaban benar anak di kelas Anda</div>
+          <div id="kelasBar"></div>
+        </div>
+        <div class="card">
+          <h2>Perlu perhatian</h2>
+          <div class="sub">Anak yang belum banyak berlatih</div>
+          <div id="perhatian"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pengumuman dari Dashboard Admin</h2>
+        <div class="sub">Dibaca dari CMS pusat — hanya yang aktif</div>
+        <div id="pengumumanAdmin"></div>
+      </div>
+    </section>
+
+    <!-- ===== SISWA ===== -->
+    <section class="panel" id="p-siswa">
+      <div class="card">
+        <h2>Tambah siswa</h2>
+        <div class="sub">Cukup nama panggilan &amp; avatar — tanpa data pribadi anak</div>
+        <div class="f">
+          <div class="g2">
+            <div><label>Nama panggilan</label><input id="fNama" placeholder="mis. Nara" maxlength="16"></div>
+            <div><label>Kelas</label><select id="fKelas"></select></div>
+          </div>
+          <div class="g2" style="margin-top:9px">
+            <div><label>Avatar</label><select id="fAvatar">
+              <option value="rabbit">🐰 Kelinci</option><option value="cat">🐱 Kucing</option>
+              <option value="duck">🦆 Bebek</option><option value="lion">🦁 Singa</option>
+              <option value="bird">🐦 Burung</option><option value="fish">🐟 Ikan</option>
+            </select></div>
+            <div><label>Tahun lahir</label><input id="fLahir" type="number" min="2015" max="2024" value="2020"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="fSimpan">Simpan siswa</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Daftar siswa</h2>
+        <div class="sub" id="siswaSub">—</div>
+        <div id="siswaTabel"></div>
+      </div>
+    </section>
+
+    <!-- ===== KELAS ===== -->
+    <section class="panel" id="p-kelas">
+      <div class="card">
+        <h2>Tambah kelas</h2>
+        <div class="sub">Kuota mengikuti paket sekolah Anda</div>
+        <div class="f">
+          <div class="g2">
+            <div><label>Nama kelas</label><input id="kNama" placeholder="mis. TK B — Kenanga"></div>
+            <div><label>Guru pengampu</label><input id="kGuru" placeholder="Nama guru"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="kSimpan">Simpan kelas</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Daftar kelas</h2>
+        <div class="sub">Kapasitas &amp; pemakaian</div>
+        <div id="kelasTabel"></div>
+      </div>
+    </section>
+
+    <!-- ===== KEMAJUAN ===== -->
+    <section class="panel" id="p-kemajuan">
+      <div class="card">
+        <h2>Kemajuan belajar</h2>
+        <div class="sub">8 pulau pembelajaran · ketepatan &amp; bintang dari sesi anak</div>
+        <div id="kemajuanTabel"></div>
+      </div>
+      <div class="card">
+        <h2>Rekap per pulau</h2>
+        <div class="sub">Rata-rata level tertinggi yang dicapai kelas Anda</div>
+        <div id="pulauRekap"></div>
+      </div>
+    </section>
+
+    <!-- ===== CMS ===== -->
+    <section class="panel" id="p-cms">
+      <div class="card">
+        <h2>Buat pengumuman / tugas kelas</h2>
+        <div class="sub">Tampil di aplikasi anak untuk kelas Anda</div>
+        <div class="f">
+          <div class="g2">
+            <div><label>Judul</label><input id="cJudul" placeholder="mis. Tugas rumah: hitung 5 benda"></div>
+            <div><label>Jenis</label><select id="cTipe">
+              <option value="pengumuman">Pengumuman</option>
+              <option value="tugas">Tugas</option>
+              <option value="acara">Acara</option>
+            </select></div>
+          </div>
+          <div style="margin-top:9px"><label>Isi</label><textarea id="cIsi" rows="3" placeholder="Tulis pesan singkat untuk anak / orang tua"></textarea></div>
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="cSimpan">Simpan</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Konten aktif</h2>
+        <div class="sub">Bisa diaktifkan / dimatikan kapan saja</div>
+        <div id="cmsTabel"></div>
+      </div>
+    </section>
+
+    <!-- ===== CRM ORANG TUA ===== -->
+    <section class="panel" id="p-crm">
+      <div class="kpi" id="crmKpi"></div>
+      <div class="card">
+        <h2>Komunikasi orang tua</h2>
+        <div class="sub">Catatan kontak &amp; tindak lanjut (tanpa nomor telepon pribadi anak)</div>
+        <div class="f">
+          <div class="g2">
+            <div><label>Nama orang tua / wali</label><input id="rNama" placeholder="mis. Ibu Rina"></div>
+            <div><label>Nama anak</label><select id="rAnak"></select></div>
+          </div>
+          <div class="g2" style="margin-top:9px">
+            <div><label>Topik</label><select id="rTopik">
+              <option>Perkembangan belajar</option><option>Kehadiran</option>
+              <option>Tagihan</option><option>Permintaan fitur</option><option>Lainnya</option>
+            </select></div>
+            <div><label>Status</label><select id="rStatus">
+              <option value="baru">Baru</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option>
+            </select></div>
+          </div>
+          <div style="margin-top:9px"><label>Catatan</label><textarea id="rCatatan" rows="2"></textarea></div>
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="rSimpan">Simpan catatan</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Daftar tindak lanjut</h2>
+        <div class="sub" id="crmSub">—</div>
+        <div id="crmTabel"></div>
+      </div>
+    </section>
+
+    <!-- ===== PAKET ===== -->
+    <section class="panel" id="p-paket">
+      <div class="kpi" id="paketKpi"></div>
+      <div class="card">
+        <h2>Paket sekolah Anda</h2>
+        <div class="sub">Kuota &amp; masa berlaku</div>
+        <div id="paketBox"></div>
+      </div>
+      <div class="card">
+        <h2>Riwayat pengajuan</h2>
+        <div class="sub">Semua menu tambahan yang pernah diajukan ke admin</div>
+        <div id="paketRiwayat"></div>
+      </div>
+    </section>
+
+    <!-- ===== AJUKAN MENU ===== -->
+    <section class="panel" id="p-ajukan">
+      <div class="card">
+        <h2>Ajukan menu / fitur tambahan</h2>
+        <div class="sub">Pengajuan diteruskan ke Dashboard Admin. Setiap penambahan dikenakan biaya sesuai katalog.</div>
+        <div class="menu-kartu" id="katalogBox"></div>
+      </div>
+      <div class="card">
+        <h2>Cara kerja</h2>
+        <div class="cek"><span class="ok">1</span> Guru memilih menu dari katalog dan menuliskan alasannya.</div>
+        <div class="cek"><span class="ok">2</span> Pengajuan masuk ke <b>Dashboard Admin</b> sebagai tiket penjualan.</div>
+        <div class="cek"><span class="ok">3</span> Admin menyetujui, menerbitkan penawaran/invoice, lalu mengaktifkan menu.</div>
+        <div class="cek"><span class="ok">4</span> Status berubah menjadi <b>disetujui</b> dan kuota sekolah bertambah.</div>
+        <div class="cek"><span class="warn">!</span> Menu <b>Modul Khusus</b> harganya “sesuai penawaran” karena bergantung lingkup pekerjaan.</div>
+      </div>
+    </section>
+
+    <!-- ===== PENGATURAN ===== -->
+    <section class="panel" id="p-pengaturan">
+      <div class="grid2">
+        <div class="card">
+          <h2>Profil sekolah</h2>
+          <div class="sub">Perubahan diterapkan langsung</div>
+          <div class="f">
+            <label>Nama sekolah</label><input id="sNama">
+            <label style="margin-top:9px">Kota</label><input id="sKota">
+            <label style="margin-top:9px">Narahubung</label><input id="sKontak">
+            <label style="margin-top:9px">Kode sekolah (untuk tablet)</label><input id="sKode" maxlength="8">
+            <div class="row" style="margin-top:11px"><button class="btn pri" id="sSimpan">Simpan profil</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Cadangan &amp; privasi</h2>
+          <div class="sub">Data kelas tersimpan di perangkat ini</div>
+          <div class="row"><button class="btn ghost" id="btnEkspor">⬇ Ekspor JSON</button>
+            <button class="btn ghost" id="btnReset">Kembalikan data contoh</button></div>
+          <div style="margin-top:14px">
+            <div class="cek"><span class="ok">✓</span> Tidak ada email, telepon, alamat, atau foto anak</div>
+            <div class="cek"><span class="ok">✓</span> Hanya nama panggilan &amp; avatar</div>
+            <div class="cek"><span class="ok">✓</span> Pengajuan menu tidak mengirim data anak</div>
+            <div class="cek"><span class="ok">✓</span> Bisa diekspor/dihapus kapan saja oleh sekolah</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Info sistem</h2>
+        <div id="sistemBox" style="font-size:12.5px;line-height:1.8"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/guru-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const G = window.GuruData;
+  const esc = s => String(s===undefined||s===null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const rupiah = n => "Rp " + (n||0).toLocaleString("id-ID");
+  let panel = "ringkas";
+
+  const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("on");
+    clearTimeout(toast._x); toast._x=setTimeout(()=>t.classList.remove("on"),1900); };
+  function isi(el, html){ const t = typeof el==="string"?$(el):el; if(!t) return;
+    try{ t.innerHTML = html; }catch(e){ setTimeout(()=>{ try{t.innerHTML=html;}catch(_){} },30); } }
+
+  const JUDUL = {
+    ringkas:["Ringkasan","Kondisi kelas hari ini"],
+    siswa:["Siswa","Daftar anak & data belajar"],
+    kelas:["Kelas","Rombongan belajar & kapasitas"],
+    kemajuan:["Kemajuan Belajar","Capaian per anak & per pulau"],
+    cms:["CMS Kelas","Pengumuman & tugas untuk aplikasi anak"],
+    crm:["Orang Tua","Catatan komunikasi & tindak lanjut"],
+    paket:["Paket Saya","Kuota, masa berlaku & riwayat"],
+    ajukan:["Ajukan Menu","Penambahan fitur (biaya tambahan)"],
+    pengaturan:["Pengaturan","Profil sekolah & cadangan"]
+  };
+  function pindah(p){
+    panel = p;
+    document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on", a.dataset.p===p));
+    document.querySelectorAll(".panel").forEach(s=>s.classList.toggle("on", s.id==="p-"+p));
+    const t = JUDUL[p] || ["Dashboard",""];
+    $("judul").textContent = t[0]; $("ket").textContent = t[1];
+    if (p==="ringkas") gambarRingkas();
+    if (p==="siswa") gambarSiswa();
+    if (p==="kelas") gambarKelas();
+    if (p==="kemajuan") gambarKemajuan();
+    if (p==="cms") gambarCms();
+    if (p==="crm") gambarCrm();
+    if (p==="paket") gambarPaket();
+    if (p==="ajukan") gambarKatalog();
+    if (p==="pengaturan") gambarSistem();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll(".nav a").forEach(a=>a.onclick = e=>{ e.preventDefault(); pindah(a.dataset.p); });
+
+  /* ---------- RINGKASAN ---------- */
+  function gambarRingkas(){
+    const k = G.hitungKpi();
+    isi("kpiBox", `
+      <div class="k m"><small>Siswa aktif</small><b>${k.siswaAktif}</b><span>dari kuota ${k.maksSiswa} (${k.persenKuota}%)</span></div>
+      <div class="k b"><small>Kelas</small><b>${k.kelasAktif}</b><span>rombongan belajar</span></div>
+      <div class="k g"><small>Ketepatan</small><b>${k.ketepatan}%</b><span>rata-rata jawaban benar</span></div>
+      <div class="k c"><small>Pengajuan baru</small><b>${k.pengajuanBaru}</b><span>${k.pengajuanDisetujui} disetujui</span></div>
+      <div class="k"><small>Masa berlaku</small><b>${k.sisaHari}</b><span>hari lagi</span></div>`);
+
+    const kelas = G.rekapKelas();
+    isi("kelasBar", kelas.length ? kelas.map(x=>`
+      <div style="margin-bottom:11px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+          <b>${esc(x.nama)}</b><span style="color:#7d93a5">${x.jumlah}/${x.kuota} anak · ${x.ketepatan}%</span>
+        </div>
+        <div class="bar"><i style="width:${x.ketepatan}%"></i></div>
+      </div>`).join("") : '<div class="kosong">Belum ada kelas.</div>');
+
+    const anak = G.rekapSiswa();
+    const perlu = anak.filter(a=>a.jumlahSesi < 2).slice(0,5);
+    isi("perhatian", perlu.length ? perlu.map(a=>`
+      <div class="cek"><span class="warn">!</span>
+        <div><b>${esc(a.panggilan)}</b> — baru ${a.jumlahSesi} sesi.
+          <span style="color:#7d93a5">Ajak mencoba Pulau Angka lagi.</span></div></div>`).join("")
+      : '<div class="cek"><span class="ok">✓</span> Semua anak sudah aktif berlatih.</div>');
+
+    const dari = G.dariAdmin();
+    isi("pengumumanAdmin", dari.pengumuman.length ? dari.pengumuman.map(p=>`
+      <div class="cek"><span class="ok">📣</span><div>${esc(p.teks)}</div></div>`).join("")
+      : '<div class="kosong">Belum ada pengumuman dari admin.</div>');
+  }
+
+  /* ---------- SISWA ---------- */
+  function isiPilihanKelas(){
+    const kelas = G.rekapKelas();
+    ["fKelas","rAnak"].forEach((id,k)=>{
+      const el = $(id); if (!el) return;
+      el.innerHTML = (k===0 ? kelas.map(x=>`<option value="${x.id}">${esc(x.nama)}</option>`).join("")
+                           : G.rekapSiswa().map(a=>`<option value="${a.id}">${esc(a.panggilan)}</option>`).join(""));
+    });
+  }
+  function gambarSiswa(){
+    isiPilihanKelas();
+    const anak = G.rekapSiswa();
+    const k = G.hitungKpi();
+    $("siswaSub").textContent = `${anak.length} anak terdaftar · kuota ${k.maksSiswa} · sisa ${Math.max(0,k.maksSiswa-k.siswaAktif)}`;
+    const kelas = G.rekapKelas();
+    isi("siswaTabel", anak.length ? `<table><thead><tr>
+        <th>Nama</th><th>Kelas</th><th>Sesi</th><th>Ketepatan</th><th>Bintang</th><th></th>
+      </tr></thead><tbody>${anak.map(a=>{
+        const nm = (kelas.find(x=>x.id===a.kelas)||{}).nama || a.kelas;
+        return `<tr>
+          <td><b>${esc(a.panggilan)}</b>${a.aktif?"":' <span class="pill no">nonaktif</span>'}</td>
+          <td>${esc(nm)}</td><td>${a.jumlahSesi}</td>
+          <td><span class="pill ${a.ketepatan>=80?"ok":a.ketepatan>=60?"wait":"no"}">${a.ketepatan}%</span></td>
+          <td>⭐ ${a.bintang}</td>
+          <td style="text-align:right">
+            <button class="btn ghost" style="padding:6px 10px;font-size:11.5px" data-hapus="${a.id}">Hapus</button>
+          </td></tr>`;
+      }).join("")}</tbody></table>` : '<div class="kosong">Belum ada siswa.</div>');
+
+    document.querySelectorAll("[data-hapus]").forEach(b=>{
+      b.onclick = ()=>{
+        if (!confirm("Hapus siswa ini dari daftar?")) return;
+        G.hapus("siswa", b.dataset.hapus); gambarSiswa(); toast("Siswa dihapus");
+      };
+    });
+  }
+  $("fSimpan").onclick = ()=>{
+    const nama = $("fNama").value.trim();
+    if (!nama){ toast("Nama panggilan wajib diisi"); return; }
+    const k = G.hitungKpi();
+    if (k.siswaAktif >= k.maksSiswa){ toast("Kuota siswa penuh — ajukan tambahan kuota"); return; }
+    G.tambah("siswa", { panggilan:nama, kelas:$("fKelas").value, avatar:$("fAvatar").value,
+                        lahir:+$("fLahir").value, aktif:true });
+    $("fNama").value = "";
+    gambarSiswa(); toast("Siswa ditambahkan");
+  };
+
+  /* ---------- KELAS ---------- */
+  function gambarKelas(){
+    const kelas = G.rekapKelas();
+    isi("kelasTabel", kelas.length ? `<table><thead><tr>
+        <th>Kelas</th><th>Guru</th><th>Anak</th><th>Ketepatan</th><th>Sisa kuota</th><th></th>
+      </tr></thead><tbody>${kelas.map(x=>`<tr>
+        <td><b>${esc(x.nama)}</b></td><td>${esc(x.guru||"-")}</td>
+        <td>${x.jumlah}/${x.kuota}</td>
+        <td><span class="pill ${x.ketepatan>=80?"ok":x.ketepatan>=60?"wait":"no"}">${x.ketepatan}%</span></td>
+        <td>${x.sisaKuota}</td>
+        <td style="text-align:right"><button class="btn ghost" style="padding:6px 10px;font-size:11.5px" data-hkelas="${x.id}">Hapus</button></td>
+      </tr>`).join("")}</tbody></table>` : '<div class="kosong">Belum ada kelas.</div>');
+    document.querySelectorAll("[data-hkelas]").forEach(b=>{
+      b.onclick = ()=>{
+        const dipakai = G.rekapSiswa().some(a=>a.kelas===b.dataset.hkelas);
+        if (dipakai){ toast("Kelas masih punya siswa — pindahkan dulu"); return; }
+        if (!confirm("Hapus kelas ini?")) return;
+        G.hapus("kelas", b.dataset.hkelas); gambarKelas(); toast("Kelas dihapus");
+      };
+    });
+  }
+  $("kSimpan").onclick = ()=>{
+    const nama = $("kNama").value.trim();
+    if (!nama){ toast("Nama kelas wajib diisi"); return; }
+    G.tambah("kelas", { nama, guru:$("kGuru").value.trim(), kuota:25 });
+    $("kNama").value=""; $("kGuru").value="";
+    gambarKelas(); toast("Kelas ditambahkan");
+  };
+
+  /* ---------- KEMAJUAN ---------- */
+  const NAMA_PULAU = { count:"Pulau Angka", compare:"Bukit Banding", add:"Gua Tambah",
+    sub:"Sungai Kurang", pattern:"Hutan Pola", shape:"Kota Bentuk", letters:"Pulau Huruf", story:"Pasar Cerita" };
+  function gambarKemajuan(){
+    const anak = G.rekapSiswa();
+    isi("kemajuanTabel", anak.length ? `<table><thead><tr>
+        <th>Nama</th><th>Sesi</th><th>Ketepatan</th><th>Bintang</th><th>Pulau tertinggi</th><th>Terakhir</th>
+      </tr></thead><tbody>${anak.map(a=>{
+        const p = Object.entries(a.pulau).sort((x,y)=>y[1]-x[1])[0];
+        return `<tr><td><b>${esc(a.panggilan)}</b></td><td>${a.jumlahSesi}</td>
+          <td><span class="pill ${a.ketepatan>=80?"ok":a.ketepatan>=60?"wait":"no"}">${a.ketepatan}%</span></td>
+          <td>⭐ ${a.bintang}</td>
+          <td>${p ? esc(NAMA_PULAU[p[0]]||p[0]) + " · level " + p[1] : "-"}</td>
+          <td style="color:#7d93a5;font-size:11.5px">${a.terakhir ? a.terakhir.slice(0,10) : "-"}</td></tr>`;
+      }).join("")}</tbody></table>` : '<div class="kosong">Belum ada data kemajuan.</div>');
+
+    const d = G.muat();
+    const pulau = {};
+    d.kemajuan.forEach(k=>{ (pulau[k.pulau] = pulau[k.pulau] || []).push(k.level); });
+    isi("pulauRekap", Object.keys(pulau).length ? Object.entries(pulau).map(([p,arr])=>{
+      const rata = arr.reduce((a,b)=>a+b,0)/arr.length;
+      return `<div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">
+          <b>${esc(NAMA_PULAU[p]||p)}</b>
+          <span style="color:#7d93a5">rata-rata level ${rata.toFixed(1)} · ${arr.length} catatan</span></div>
+        <div class="bar"><i style="width:${Math.min(100,(rata/6)*100)}%"></i></div></div>`;
+    }).join("") : '<div class="kosong">Belum ada data.</div>');
+  }
+
+  /* ---------- CMS ---------- */
+  function gambarCms(){
+    const d = G.muat();
+    isi("cmsTabel", d.konten.length ? `<table><thead><tr>
+        <th>Judul</th><th>Jenis</th><th>Status</th><th>Dibuat</th><th></th>
+      </tr></thead><tbody>${d.konten.map(k=>`<tr>
+        <td><b>${esc(k.judul)}</b><br><span style="color:#7d93a5;font-size:11.5px">${esc((k.isi||"").slice(0,70))}</span></td>
+        <td><span class="pill info">${esc(k.tipe)}</span></td>
+        <td><span class="pill ${k.aktif?"ok":"no"}">${k.aktif?"aktif":"nonaktif"}</span></td>
+        <td style="color:#7d93a5;font-size:11.5px">${k.dibuat||"-"}</td>
+        <td style="text-align:right;white-space:nowrap">
+          <button class="btn ghost" style="padding:6px 10px;font-size:11.5px" data-toggle="${k.id}">${k.aktif?"Matikan":"Aktifkan"}</button>
+          <button class="btn ghost" style="padding:6px 10px;font-size:11.5px" data-hkonten="${k.id}">Hapus</button></td>
+      </tr>`).join("")}</tbody></table>` : '<div class="kosong">Belum ada konten.</div>');
+    document.querySelectorAll("[data-toggle]").forEach(b=>{
+      b.onclick = ()=>{
+        const d2 = G.muat(); const k = d2.konten.find(x=>x.id===b.dataset.toggle);
+        if (k){ G.ubah("konten", k.id, {aktif:!k.aktif}); gambarCms(); toast("Status diubah"); }
+      };
+    });
+    document.querySelectorAll("[data-hkonten]").forEach(b=>{
+      b.onclick = ()=>{ if(!confirm("Hapus konten ini?")) return;
+        G.hapus("konten", b.dataset.hkonten); gambarCms(); toast("Konten dihapus"); };
+    });
+  }
+  $("cSimpan").onclick = ()=>{
+    const judul = $("cJudul").value.trim();
+    if (!judul){ toast("Judul wajib diisi"); return; }
+    G.tambah("konten", { judul, tipe:$("cTipe").value, isi:$("cIsi").value.trim(), aktif:true,
+                         dibuat:new Date().toISOString().slice(0,10) });
+    $("cJudul").value=""; $("cIsi").value="";
+    gambarCms(); toast("Konten disimpan");
+  };
+
+  /* ---------- CRM ---------- */
+  function gambarCrm(){
+    const d = G.muat();
+    const daftar = d.orangtua || [];
+    isi("crmKpi", `
+      <div class="k b"><small>Total catatan</small><b>${daftar.length}</b><span>komunikasi</span></div>
+      <div class="k c"><small>Baru</small><b>${daftar.filter(x=>x.status==="baru").length}</b><span>belum ditangani</span></div>
+      <div class="k m"><small>Selesai</small><b>${daftar.filter(x=>x.status==="selesai").length}</b><span>sudah tuntas</span></div>`);
+    $("crmSub").textContent = daftar.length + " catatan tersimpan (tanpa nomor telepon)";
+    isi("crmTabel", daftar.length ? `<table><thead><tr>
+        <th>Orang tua</th><th>Anak</th><th>Topik</th><th>Status</th><th>Catatan</th><th></th>
+      </tr></thead><tbody>${daftar.map(x=>{
+        const anak = (d.siswa.find(s=>s.id===x.anakId)||{}).panggilan || "-";
+        return `<tr><td><b>${esc(x.nama)}</b></td><td>${esc(anak)}</td><td>${esc(x.topik)}</td>
+          <td><span class="pill ${x.status==="selesai"?"ok":x.status==="baru"?"no":"wait"}">${esc(x.status)}</span></td>
+          <td style="color:#5b7186;font-size:11.5px">${esc((x.catatan||"").slice(0,50))}</td>
+          <td style="text-align:right"><button class="btn ghost" style="padding:6px 10px;font-size:11.5px" data-hcrm="${x.id}">Hapus</button></td></tr>`;
+      }).join("")}</tbody></table>` : '<div class="kosong">Belum ada catatan.</div>');
+    document.querySelectorAll("[data-hcrm]").forEach(b=>{
+      b.onclick = ()=>{ if(!confirm("Hapus catatan ini?")) return;
+        G.hapus("orangtua", b.dataset.hcrm); gambarCrm(); toast("Catatan dihapus"); };
+    });
+    isiPilihanKelas();
+  }
+  $("rSimpan").onclick = ()=>{
+    const nama = $("rNama").value.trim();
+    if (!nama){ toast("Nama orang tua wajib diisi"); return; }
+    G.tambah("orangtua", { nama, anakId:$("rAnak").value, topik:$("rTopik").value,
+      status:$("rStatus").value, catatan:$("rCatatan").value.trim(),
+      dibuat:new Date().toISOString().slice(0,10) });
+    $("rNama").value=""; $("rCatatan").value="";
+    gambarCrm(); toast("Catatan disimpan");
+  };
+
+  /* ---------- PAKET ---------- */
+  function gambarPaket(){
+    const d = G.muat(), k = G.hitungKpi();
+    isi("paketKpi", `
+      <div class="k m"><small>Paket</small><b style="font-size:20px;text-transform:capitalize">${esc(d.sekolah.paket)}</b><span>aktif sampai ${d.sekolah.berlakuSampai}</span></div>
+      <div class="k b"><small>Sisa hari</small><b>${k.sisaHari}</b><span>masa berlaku</span></div>
+      <div class="k g"><small>Kuota siswa</small><b>${k.siswaAktif}/${k.maksSiswa}</b><span>terpakai</span></div>
+      <div class="k c"><small>Nilai pengajuan</small><b style="font-size:19px">${rupiah(k.nilaiPengajuan)}</b><span>menunggu keputusan</span></div>`);
+    isi("paketBox", `
+      <div class="cek"><span class="ok">✓</span> Kode sekolah: <b>${esc(d.sekolah.kodeSekolah)}</b> — dipakai untuk menghubungkan tablet ke kelas.</div>
+      <div class="cek"><span class="ok">✓</span> Kelas terpakai: <b>${d.kelas.length}</b> · Guru: <b>${d.sekolah.maksGuru}</b> akun.</div>
+      <div class="cek"><span class="ok">✓</span> Semua modul inti (8 pulau, hijaiyah, cerita, flashcard, aset cetak) aktif.</div>
+      <div style="margin-top:12px"><button class="btn pri" id="btnAjukan2">＋ Ajukan penambahan menu</button></div>`);
+    $("btnAjukan2").onclick = ()=> pindah("ajukan");
+
+    const riwayat = d.pengajuan || [];
+    isi("paketRiwayat", riwayat.length ? `<table><thead><tr>
+        <th>Menu</th><th>Biaya</th><th>Status</th><th>Diajukan</th><th>Catatan admin</th>
+      </tr></thead><tbody>${riwayat.map(p=>`<tr>
+        <td><b>${esc(p.nama)}</b><br><span style="color:#7d93a5;font-size:11.5px">${esc((p.alasan||"").slice(0,60))}</span></td>
+        <td>${p.harga?rupiah(p.harga):"penawaran"}</td>
+        <td><span class="pill ${p.status==="disetujui"?"ok":p.status==="ditolak"?"no":"wait"}">${esc(p.status)}</span></td>
+        <td style="color:#7d93a5;font-size:11.5px">${(p.dibuat||"").slice(0,10)}</td>
+        <td style="color:#5b7186;font-size:11.5px">${esc(p.catatanAdmin||"-")}</td>
+      </tr>`).join("")}</tbody></table>` : '<div class="kosong">Belum ada pengajuan.</div>');
+  }
+
+  /* ---------- AJUKAN MENU ---------- */
+  function gambarKatalog(){
+    isi("katalogBox", G.KATALOG.map(m=>`
+      <div class="mk">
+        <b>${esc(m.nama)}</b>
+        <small>${esc(m.ket)}</small>
+        <div class="harga">${m.harga ? rupiah(m.harga) : "Sesuai penawaran"}</div>
+        <small>${esc(m.unit)}</small>
+        <button class="btn pri" data-ajukan="${m.id}">Ajukan</button>
+      </div>`).join(""));
+    document.querySelectorAll("[data-ajukan]").forEach(b=>{
+      b.onclick = ()=>{
+        const m = G.KATALOG.find(x=>x.id===b.dataset.ajukan);
+        const alasan = prompt(`Ajukan "${m.nama}" (${m.harga?rupiah(m.harga):"sesuai penawaran"})?\n\nTuliskan alasan singkat:`, "");
+        if (alasan === null) return;
+        G.ajukanMenu(m.id, alasan.trim());
+        toast("Pengajuan terkirim ke admin");
+        gambarKatalog();
+      };
+    });
+  }
+  $("btnAjukan").onclick = ()=> pindah("ajukan");
+
+  /* ---------- PENGATURAN ---------- */
+  function gambarSistem(){
+    const d = G.muat(), k = G.hitungKpi();
+    $("sNama").value = d.sekolah.nama; $("sKota").value = d.sekolah.kota || "";
+    $("sKontak").value = d.sekolah.narahubung || ""; $("sKode").value = d.sekolah.kodeSekolah || "";
+    $("sekolahNama").textContent = d.sekolah.nama;
+    $("paketInfo").textContent = `Paket ${d.sekolah.paket} · sisa ${k.sisaHari} hari · ${k.siswaAktif}/${k.maksSiswa} siswa`;
+    isi("sistemBox", `
+      <div><b>Dashboard Guru</b> — aplikasi terpisah dari dashboard admin &amp; aplikasi anak.</div>
+      <div>Data: ${d.siswa.length} siswa · ${d.kelas.length} kelas · ${d.kemajuan.length} catatan kemajuan · ${(d.pengajuan||[]).length} pengajuan.</div>
+      <div>Penyimpanan: localStorage perangkat ini. Bisa diekspor kapan saja.</div>
+      <div>Aplikasi anak: <a href="../index.html">../index.html</a> · Dashboard admin: <a href="../admin/index.html">../admin/index.html</a></div>`);
+  }
+  $("sSimpan").onclick = ()=>{
+    const d = G.muat();
+    d.sekolah.nama = $("sNama").value.trim() || d.sekolah.nama;
+    d.sekolah.kota = $("sKota").value.trim();
+    d.sekolah.narahubung = $("sKontak").value.trim();
+    d.sekolah.kodeSekolah = ($("sKode").value.trim() || d.sekolah.kodeSekolah).toUpperCase();
+    G.simpan(); G.catat("ubah","profil sekolah"); gambarSistem(); toast("Profil disimpan");
+  };
+
+  /* ---------- ekspor ---------- */
+  function unduh(nama, isi, tipe){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([isi], {type:tipe||"application/json"}));
+    a.download = nama; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  }
+  $("btnCsv").onclick = ()=>{ unduh("siswa-kelas.csv", G.csvSiswa(), "text/csv"); toast("CSV diunduh"); };
+  $("btnEkspor").onclick = ()=>{ unduh("guru-hitung-ceria.json", G.ekspor()); toast("Data diekspor"); };
+  $("btnReset").onclick = ()=>{ if(!confirm("Kembalikan ke data contoh? Data saat ini akan diganti.")) return;
+    G.reset(); pindah("ringkas"); toast("Data contoh dipulihkan"); };
+
+  /* ---------- mulai ---------- */
+  G.muat();
+  pindah("ringkas");
+  gambarSistem();
+  window.__hcGuru = { pindah, G, gambarKatalog, gambarSiswa };
+})();
+</script>
+</body>
+</html>

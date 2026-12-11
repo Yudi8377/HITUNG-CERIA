@@ -1,0 +1,25 @@
+{
+  "name": "Hitung Ceria 3D — Belajar Berhitung & Membaca TK/PAUD",
+  "short_name": "Hitung Ceria",
+  "description": "Simulasi 3D belajar berhitung, bentuk, pola, dan membaca untuk anak TK/PAUD. Aman tanpa iklan, dengan dasbor guru dan rapor cetak.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#8fd3f4",
+  "theme_color": "#5bc0eb",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pulau Angka", "url": "./index.html#count", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Area Guru", "url": "./index.html#teacher", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

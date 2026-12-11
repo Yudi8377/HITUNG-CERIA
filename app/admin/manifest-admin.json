@@ -1,0 +1,15 @@
+{
+  "name": "Hitung Ceria — Admin Enterprise",
+  "short_name": "HC Admin",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f2438",
+  "theme_color": "#16324f",
+  "description": "Panel admin Hitung Ceria: CMS, CRM sekolah, paket, tiket, multi-agen AI, laporan bulanan.",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

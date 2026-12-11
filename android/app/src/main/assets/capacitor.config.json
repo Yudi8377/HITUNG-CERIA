@@ -1,0 +1,25 @@
+{
+	"appId": "id.hitungceria.app",
+	"appName": "Hitung Ceria",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": false,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 1200,
+			"backgroundColor": "#8fd3f4",
+			"androidScaleType": "CENTER_CROP",
+			"showSpinner": false,
+			"splashFullScreen": true
+		},
+		"StatusBar": {
+			"style": "LIGHT",
+			"backgroundColor": "#8fd3f4",
+			"overlaysWebView": false
+		}
+	}
+}
