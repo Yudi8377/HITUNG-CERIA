@@ -229,6 +229,7 @@
       else if (sudahDengar) setTimeout(()=>{ if (autoBaca) dengar(); }, 300);
     }
     sudahDengar = true;
+    setTimeout(pramuat, 700);
   }
 
   function renderTitik(){
@@ -262,26 +263,39 @@
     if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; audioEl = null; }
     try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   }
+  /* SATU NARATOR SAJA.
+     Dulu: bila MP3 gagal dimuat, aplikasi memanggil suara bawaan perangkat
+     (speechSynthesis) → muncul SUARA KEDUA yang berbeda. Sekarang kegagalan
+     hanya dicoba ulang dengan MP3 pembuka cerita (00) yang naratornya sama.
+     Tidak ada lagi suara perangkat. */
+  let cobaUlang = 0;
   function dengar(){
     hentikanSuara();
-    /* pembuka (halaman 0 / sampul) memakai rekaman 00 — NARATOR YANG SAMA
-       dengan halaman berikutnya, bukan suara bawaan perangkat lagi */
     const src = `audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`;
-    const teks = page === 0 ? (cur.judul + ". " + cur.asal) : cur.halaman[page-1];
     audioEl = new Audio(src);
-    audioEl.onerror = ()=> bacaTeks(teks);
-    audioEl.play().catch(()=> bacaTeks(teks));
+    audioEl.preload = "auto";
+    audioEl.onerror = () => {
+      if (cobaUlang++ < 2){
+        audioEl = new Audio(`audio/cerita/${cur.id}-00.mp3`);
+        audioEl.play().catch(()=> toast("Narasi belum bisa dimuat, coba lagi ya"));
+      } else {
+        toast("Narasi belum bisa dimuat, coba lagi ya");
+      }
+    };
+    audioEl.play().catch(()=>{ /* diblokir autoplay: anak menekan tombol dengar */ });
+    cobaUlang = 0;
   }
-  function bacaTeks(teks){
-    try{
-      if (!window.speechSynthesis) return;
-      const u = new SpeechSynthesisUtterance(teks);
-      u.lang = "id-ID"; u.rate = .90; u.pitch = 1.06; u.volume = .92;
-      const v = (speechSynthesis.getVoices()||[]).find(x=>x.lang && x.lang.toLowerCase().startsWith("id"));
-      if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    }catch(e){}
+  /* pramuat halaman berikutnya supaya tidak pernah jatuh ke cadangan */
+  function pramuat(){
+    if (!cur) return;
+    [page + 1, page + 2].forEach(p => {
+      if (p >= 0 && p <= cur.halaman.length){
+        const a = new Audio(`audio/cerita/${cur.id}-${String(p).padStart(2,"0")}.mp3`);
+        a.preload = "auto"; a.load();
+      }
+    });
   }
+  let bacaTeks = null;   /* tidak dipakai lagi: narator hanya MP3 */
 
   /* ---------- video cerita (hanya lisensi terbuka) ---------- */
   const VIDEO = {
