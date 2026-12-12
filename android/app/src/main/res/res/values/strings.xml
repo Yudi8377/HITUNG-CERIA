@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Hitung Ceria</string>
-    <string name="title_activity_main">Hitung Ceria</string>
-    <string name="package_name">id.hitungceria.app</string>
-    <string name="custom_url_scheme">id.hitungceria.app</string>
-</resources>
