@@ -60,7 +60,17 @@ for (const isl of Curriculum.islands) {
         eq(new Set(s.groups).size === 3, `${isl.id}-${li}: kelompok urut duplikat`);
       }
       if (q.mode === 'build') {
-        eq(q.letters.slice().sort().join('') === q.answer.split('').sort().join(''), `${isl.id}-${li}: huruf susun tidak cocok`);
+        /* kartu huruf boleh memuat huruf pengecoh (supaya anak berpikir),
+           jadi yang diperiksa: jawaban memakai huruf yang tersedia di kartu
+           dan jumlah hurufnya cukup. */
+        const hitung = {};
+        q.letters.forEach(c => { hitung[c] = (hitung[c] || 0) + 1; });
+        const cukup = q.answer.split('').every(c => {
+          if (!hitung[c]) return false;
+          hitung[c]--; return true;
+        });
+        eq(cukup, `${isl.id}-${li}: huruf susun tidak dapat disusun (${q.answer} dari ${q.letters.join('')})`);
+        eq(q.letters.length >= q.answer.length, `${isl.id}-${li}: kartu huruf kurang`);
       }
       if (q.mode === 'tapAll') eq(q.answer >= 2 && q.answer <= 6, `${isl.id}-${li}: tapAll di luar rentang`);
     }

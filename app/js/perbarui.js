@@ -6,6 +6,8 @@
         simpanan lama (cache) lalu memuat ulang — untuk mengatasi tampilan basi.
    Tidak perlu Ctrl+Shift+R lagi. */
 (function(){
+  /* versi kode yang sedang dipasang (dipakai sebagai label bila sw belum menjawab) */
+  var VERSI_APLIKASI = "v50";
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
   var kunci = "hc-muat-ulang-otomatis";
@@ -31,6 +33,7 @@
       muatUlangSekali();
     }
     if (d.jenis === "hc-versi"){
+      window.__hcVersiAktif = d.versi;
       var el = document.getElementById("hcVersi");
       if (el) el.textContent = "versi aplikasi: " + d.versi;
     }
@@ -59,8 +62,13 @@
     }
   });
 
-  /* ---------- tombol mengambang ---------- */
+  /* ---------- tombol mengambang ----------
+     Hanya muncul di layar lebar (komputer/laptop). Di HP tombol ini tidak
+     ditampilkan karena menutupi permainan; pembaruan di HP tetap otomatis. */
+  function layarLebar(){ return window.innerWidth >= 820; }
+
   function pasangTombol(){
+    if (!layarLebar()) return;
     if (document.getElementById("hcPerbarui")) return;      /* halaman sudah punya sendiri */
     var kotak = document.createElement("div");
     kotak.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;text-align:right;" +
@@ -95,7 +103,12 @@
           .catch(function(){}).then(function(){ setTimeout(ulang, 600); });
       }catch(e){ ulang(); }
     });
+    var ket = document.createElement("div");
+    ket.id = "hcVersi";
+    ket.style.cssText = "margin-top:4px;font-size:10.5px;font-weight:700;color:rgba(22,50,79,.55)";
+    ket.textContent = "versi aplikasi: " + (window.__hcVersiAktif || VERSI_APLIKASI);
     kotak.appendChild(b);
+    kotak.appendChild(ket);
     document.body.appendChild(kotak);
   }
   if (document.readyState === "complete" || document.readyState === "interactive"){
