@@ -66,7 +66,7 @@
 
     const cms = {
       pengumuman: [
-        { id:"pg-1", teks:"Selamat datang! Modul Hijaiyah & 17 Cerita Rakyat sudah tersedia.", aktif:true, mulai:hari(-3), akhir:hari(30) }
+        { id:"pg-1", teks:"Modul baru: Belajar Huruf A–Z (kapital & kecil) dan Kosakata Arab 127 kata!", aktif:true, mulai:hari(-3), akhir:hari(30) }
       ],
       cerita: [],       // diisi dari HC_CERITA saat pertama kali dimuat
       flashcard: { aktif:true, catatan:"34 benda × 11 bahasa · 583 entri" },

@@ -52,4 +52,4 @@ Kami **tidak menjual** dan **tidak membagikan** data ke pihak ketiga. Aplikasi t
 Perubahan akan diumumkan di halaman ini beserta tanggal berlaku baru. Perubahan yang memengaruhi data anak akan meminta persetujuan ulang sekolah.
 
 ## 9. Kontak
-Pertanyaan privasi: **privasi@hitungceria.id** (ganti dengan email resmi Anda sebelum publikasi).
+Pertanyaan privasi: **dwahyudi8377@gmail.com**.

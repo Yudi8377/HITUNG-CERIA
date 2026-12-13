@@ -69,6 +69,35 @@ const App = (function(){
   }
   function fmtSec(s){ return s < 60 ? s + "s" : Math.floor(s/60) + "m " + (s%60) + "s"; }
 
+  /* nama benda untuk diucapkan saat anak menyentuh peraga */
+  const NAMA_BENDA = {
+    apple:bi2("apel","apple"), ball:bi2("bola","ball"), star:bi2("bintang","star"),
+    fish:bi2("ikan","fish"), carrot:bi2("wortel","carrot"), cookie:bi2("kue","cookie"),
+    balloon:bi2("balon","balloon"), duck:bi2("bebek","duck"), cat:bi2("kucing","cat"),
+    rabbit:bi2("kelinci","rabbit"), bird:bi2("burung","bird"), butterfly:bi2("kupu-kupu","butterfly"),
+    banana:bi2("pisang","banana"), orange:bi2("jeruk","orange"), grapes:bi2("anggur","grapes"),
+    flower:bi2("bunga","flower"), tree:bi2("pohon","tree"), house:bi2("rumah","house"),
+    car:bi2("mobil","car"), icecream:bi2("es krim","ice cream"), cherry:bi2("ceri","cherry"),
+    watermelon:bi2("semangka","watermelon"), pineapple:bi2("nanas","pineapple"), mango:bi2("mangga","mango"),
+    chicken:bi2("ayam","chicken"), elephant:bi2("gajah","elephant"), lion:bi2("singa","lion"),
+    turtle:bi2("kura-kura","turtle"), cow:bi2("sapi","cow"), sun:bi2("matahari","sun"),
+    moon:bi2("bulan","moon"), heart:bi2("hati","heart"), umbrella:bi2("payung","umbrella"),
+    kite:bi2("layangan","kite")
+  };
+  function bi2(id, en){ return {id:id, en:en}; }
+  function namaBentuk(s){
+    const n = {circle:bi2("lingkaran","circle"), square:bi2("persegi","square"),
+      triangle:bi2("segitiga","triangle"), rectangle:bi2("persegi panjang","rectangle"),
+      star:bi2("bintang","star"), hexagon:bi2("segi enam","hexagon"), heart:bi2("hati","heart")}[s];
+    if (!n) return String(s);
+    return Store.settings().lang === "en" ? n.en : n.id;
+  }
+  function namaBenda(kind){
+    const n = NAMA_BENDA[kind];
+    if (!n) return String(kind || "benda");
+    return Store.settings().lang === "en" ? n.en : n.id;
+  }
+
   /* teks dua bahasa */
   function TX(v){
     if (v == null) return "";
@@ -169,6 +198,7 @@ const App = (function(){
     $("btn-map-back").addEventListener("click", ()=> openMap());
     $("btn-result-again").addEventListener("click", ()=> startLevel(state.islandId, state.levelIndex));
     $("btn-result-map").addEventListener("click", ()=> openMap());
+    $("btn-result-next").addEventListener("click", ()=> nextLevel());
 
     /* saat bermain */
     $("btn-hint").addEventListener("click", giveHint);
@@ -443,6 +473,10 @@ const App = (function(){
 
     /* narasi suara */
     setTimeout(()=> speakCurrent(), 260);
+    /* soal kata: putar rekaman kata (mp3) setelah narasi instruksi */
+    if (q.scene && (q.scene.t === "wordPicture" || q.scene.t === "wordbuild")){
+      setTimeout(()=>{ if (!state.busy) bunyiKataSusun(q); }, 1900);
+    }
     startTimer(q);
   }
 
@@ -536,14 +570,23 @@ const App = (function(){
       World.showShapes(s.kinds);
     }
     else if (s.t === "letters"){
-      World.showLetters(s.chars, {scale: window.innerWidth < window.innerHeight ? 1.1 : 1.3, spacing: window.innerWidth < window.innerHeight ? 1.45 : 1.7});
+      World.showLetters(s.chars, {scale: window.innerWidth < window.innerHeight ? 1.1 : 1.3,
+        spacing: window.innerWidth < window.innerHeight ? 1.45 : 1.7});
+      /* soal huruf besar<->kecil: tampilkan huruf yang ditanya di atas */
+      if (s.target){
+        const badge = World.showBadge(s.target, 0, 3.35, 0.2,
+          s.jenis === "kecil" ? "#2f9fd6" : "#ff7b6b");
+        badge.scale.setScalar(2.1);
+      }
     }
     else if (s.t === "wordPicture"){
-      if (s.kind) World.showCounters(s.kind, 1, {scale: 2.0, spacing: 0});
+      /* gambar kata: pakai aset 3D, kalau tidak ada pakai emoji besar */
+      World.showPicture(s.kind, s.emoji, {size: 2.2, z: 0.4});
     }
     else if (s.t === "wordbuild"){
+      World.showPicture(s.kind, s.emoji, {size: 1.5, z: -0.6});
       state.slots = World.showWordSlots(s.word.length, new Array(s.word.length).fill(null));
-      World.showLetters(s.letters, {y: 1.2});
+      World.showLetters(s.letters, {y: 1.35, z: 1.0});
     }
     else if (s.t === "dice"){
       World.showDicePair(s.a, s.b);
@@ -700,11 +743,33 @@ const App = (function(){
     resolve(correct, value);
   }
 
+  /* umpan balik sentuh yang konsisten untuk SEMUA modul */
+  function animasiSentuh(payload, target){
+    if (!target) return;
+    try{
+      if (payload.type === "prop" || payload.type === "dice") World.hopProp(target, 0.5, 640);
+      else World.pressTile(target, 250);
+      if (payload.groupIndex != null) World.goyang(target, 0.06);
+    }catch(e){}
+    /* sebut nama benda sekali (ramah anak yang belum bisa membaca) */
+    if (payload.type === "prop" && !target.userData.sedangHopTetap){
+      const nama = namaBenda(payload.kind);
+      const kata = Store.settings().lang === "en" ? nama : nama;
+      if (Store.settings().voice) Audio3.speak(kata, {rate:0.95});
+    }
+  }
+
   /* jawaban lewat objek 3D */
   function onPropPick(payload, target, point){
     if (!payload) return;
     const q = currentQ();
     if (!q || state.busy) return;
+
+    /* ---- semua jenis peraga: sentuh = melompat + namanya disebut ---- */
+    if (payload.type === "prop" || payload.type === "shape" || payload.type === "letter" ||
+        payload.type === "number" || payload.type === "dice"){
+      animasiSentuh(payload, target);
+    }
 
     if (payload.type === "prop"){
       if (payload.groupIndex != null && q.mode === "choice" && q.scene && q.scene.t === "compareGroups"){
@@ -767,8 +832,16 @@ const App = (function(){
       return;
     }
     if (payload.type === "letter"){
+      bunyiHuruf(payload.value);
       if (q.mode === "build"){ handleBuildTap(payload, target); return; }
       answerChoice(payload.value);
+      return;
+    }
+    if (payload.type === "pola"){
+      /* gambar pola bukan jawaban (jawaban lewat tombol) - cukup animasi + nama */
+      World.hopProp(target, 0.45, 560);
+      if (payload.shape) Audio3.speak(namaBentuk(payload.shape));
+      else if (payload.kind) Audio3.speak(namaBenda(payload.kind));
       return;
     }
     if (payload.type === "dice"){
@@ -800,6 +873,34 @@ const App = (function(){
     resolve(correct, state.order);
   }
 
+  /* bunyikan nama huruf (mp3) bila hurufnya ada di data A-Z */
+  let audioHuruf = null;
+  function bunyiHuruf(ch){
+    try{
+      const info = (typeof HC_ABJAD_PETA !== "undefined") ? HC_ABJAD_PETA[String(ch).toUpperCase()] : null;
+      if (!info) return;
+      if (!audioHuruf) audioHuruf = new Audio();
+      audioHuruf.pause();
+      audioHuruf.src = "audio/abc/huruf-" + ("0" + info.i).slice(-2) + ".mp3";
+      const pr = audioHuruf.play();
+      if (pr && pr.catch) pr.catch(()=>{});
+    }catch(e){}
+  }
+
+  /* bunyikan kata yang sedang disusun (MP3 rekaman, bukan TTS) */
+  function bunyiKataSusun(q){
+    try{
+      const kunci = String(q.answer || "").toLowerCase();
+      const info = (typeof HC_KATA_PETA !== "undefined") ? HC_KATA_PETA[kunci] : null;
+      if (!info) return;
+      if (!state.audioKata) state.audioKata = new Audio();
+      state.audioKata.pause();
+      state.audioKata.src = "audio/kata/" + kunci + ".mp3";
+      const pr = state.audioKata.play();
+      if (pr && pr.catch) pr.catch(()=>{});
+    }catch(e){}
+  }
+
   /* susun kata */
   function handleBuildTap(payload, target){
     const q = currentQ();
@@ -817,6 +918,7 @@ const App = (function(){
     }
     Audio3.sfx.pop();
     if (state.built.length === q.answer.length){
+      bunyiKataSusun(q);                       /* anak mendengar kata yang ia susun */
       setTimeout(checkBuild, 300);
     }
   }
@@ -990,7 +1092,45 @@ const App = (function(){
       Audio3.speak(stars === 3 ? "Sempurna! Kamu hebat!" : stars >= 1 ? "Bagus! Ayo main lagi." : "Tidak apa-apa, ayo coba lagi.");
     }
     $("star-count").textContent = Store.progress(Store.current().id).stars;
+
+    /* tombol "level berikutnya" selalu ada di semua modul */
+    const btnNext = $("btn-result-next");
+    if (btnNext){
+      const isl = Curriculum.island(state.islandId);
+      const ada = adaLevelBerikut();
+      btnNext.style.display = "";
+      btnNext.innerHTML = ada
+        ? '⏭ <span>' + Lang.t("nextLevel") + ' ' + (state.levelIndex + 2) + '</span>'
+        : '🏝 <span>' + Lang.t("nextIsland") + '</span>';
+      btnNext.dataset.target = ada ? "level" : "island";
+      if (isl) btnNext.setAttribute("aria-label", TX(isl.title));
+    }
     state.busy = false;
+  }
+
+  /* ============================================================
+     LEVEL BERIKUTNYA (satu tombol, semua modul)
+     ============================================================ */
+  function adaLevelBerikut(){
+    const isl = Curriculum.island(state.islandId);
+    return !!(isl && state.levelIndex + 1 < isl.levels.length);
+  }
+  function nextLevel(){
+    const isl = Curriculum.island(state.islandId);
+    if (!isl) return;
+    if (adaLevelBerikut()){
+      Audio3.sfx.whoosh();
+      startLevel(state.islandId, state.levelIndex + 1);
+      toast("▶ " + Lang.t("lvl") + " " + (state.levelIndex + 1) + " · " + TX(isl.levels[state.levelIndex].title), 1600);
+    } else {
+      /* level terakhir pulau ini: tawarkan pulau berikutnya */
+      const daftar = Curriculum.islands;
+      const pos = daftar.findIndex(i => i.id === state.islandId);
+      const lanjut = daftar[(pos + 1) % daftar.length];
+      Audio3.sfx.win();
+      toast("🎉 Semua level " + TX(isl.title) + " selesai! Lanjut ke " + TX(lanjut.title), 2400);
+      setTimeout(()=> openLevels(lanjut.id), 900);
+    }
   }
 
   /* ============================================================
@@ -1622,6 +1762,11 @@ const App = (function(){
   }
   function confirmReset(){
     confirm_(Lang.t("resetConfirm"), ()=>{ Store.resetAll(); openTeacher(); });
+  }
+
+  /* pegangan untuk pengujian otomatis & dasbor guru (tidak dipakai gameplay) */
+  if (typeof window !== "undefined"){
+    window.HC_GAME = { state, currentQ, answerChoice, startLevel, nextLevel };
   }
 
   return { boot, openMap, openProfiles, openLevels, startLevel };

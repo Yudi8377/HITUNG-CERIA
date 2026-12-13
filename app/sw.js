@@ -1,7 +1,7 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v39";
+const VERSI = "v49";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
@@ -18,6 +18,8 @@ const INTI = [
   "./index.html",
   "./mewarnai.html",
   "./hijaiyah.html",
+  "./kosakata.html",
+  "./huruf.html",
   "./situs.html",
   "./flashcard.html",
   "./tracing.html",
@@ -42,21 +44,14 @@ const INTI = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "././flashcard.html",
-  "././tracing.html",
-  "././story.html",
   "./js/cerita.js",
+  "./js/kosakata-arab.js",
+  "./js/huruf-abc.js",
+  "./js/huruf-bahasa.js",
+  "./js/perbarui.js",
   "./cerita/halaman/manifest.js",
-  "././print.html",
-  "././guru/index.html",
-  "././report.html",
-  "././dashboard.html",
-  "././js/ai-agents.js",
-  "././mewarnai.html",
-  "././hijaiyah.html",
-  "././situs.html",
-  "./fonts/naskh-regular.ttf",
-  "./fonts/naskh-bold.ttf",
+  "./fonts/noto-naskh-arabic-400.woff2",
+  "./fonts/amiri-700.woff2"
 ];
 
 self.addEventListener("install", e => {
@@ -73,6 +68,10 @@ self.addEventListener("activate", e => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => k !== CACHE_INTI && k !== CACHE_ASET).map(k => caches.delete(k)));
     await self.clients.claim();
+    /* beri tahu semua tab yang terbuka: versi cache sudah berganti,
+       jadi halaman boleh memuat ulang sekali untuk memakai kode terbaru */
+    const daftar = await self.clients.matchAll({type:"window", includeUncontrolled:true});
+    daftar.forEach(c => c.postMessage({jenis:"hc-versi-baru", versi:VERSI}));
   })());
 });
 
@@ -98,21 +97,37 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // aset besar: pakai cache dulu, perbarui di latar belakang
+  // aset besar: UTAMAKAN jaringan (supaya rekaman baru langsung terdengar),
+  // cache hanya cadangan saat offline. Dulu cache diutamakan, akibatnya audio
+  // versi lama terus diputar walau sudah diperbaiki.
   if (POLA_ASET.test(url.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE_ASET);
-      const hit = await c.match(req);
-      if (hit) {
-        fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()); }).catch(()=>{});
-        return hit;
-      }
       try {
         const r = await fetch(req);
         if (r && r.ok) c.put(req, r.clone());
         return r;
       } catch (err) {
+        const hit = await c.match(req);
         return hit || Response.error();
+      }
+    })());
+    return;
+  }
+
+  /* berkas program (bukan aset): SELALU ambil dari jaringan supaya
+     pembaruan langsung terpakai; cache hanya cadangan saat offline */
+  if (/\.(?:js|css)$/.test(url.pathname) || /\.html$/.test(url.pathname)){
+    e.respondWith((async () => {
+      try{
+        const r = await fetch(req);
+        if (r && r.ok){
+          const c = await caches.open(CACHE_INTI);
+          c.put(req, r.clone());
+        }
+        return r;
+      }catch(err){
+        return (await caches.match(req)) || Response.error();
       }
     })());
     return;
@@ -128,4 +143,26 @@ self.addEventListener("fetch", e => {
       return r;
     } catch (err) { return Response.error(); }
   })());
+});
+
+/* Perintah dari halaman (tombol "Perbarui sekarang"):
+   - {jenis:"hc-muat-ulang-paksa"}  -> hapus semua cache, ambil semuanya dari jaringan
+   - {jenis:"hc-versi"}             -> balas dengan versi cache yang aktif */
+self.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.jenis === "hc-versi"){
+    if (e.source && e.source.postMessage) e.source.postMessage({jenis:"hc-versi", versi:VERSI});
+    return;
+  }
+  if (d.jenis === "hc-muat-ulang-paksa"){
+    e.waitUntil((async () => {
+      try{
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }catch(err){}
+      await self.skipWaiting();
+      const daftar = await self.clients.matchAll({type:"window", includeUncontrolled:true});
+      daftar.forEach(c => c.postMessage({jenis:"hc-cache-bersih", versi:VERSI}));
+    })());
+  }
 });

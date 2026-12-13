@@ -794,12 +794,143 @@ const World = (function(){
     return items;
   }
 
+  /* ============================================================
+     GAMBAR SOAL (dipakai pulau huruf)
+     Bila aset 3D tersedia -> pakai sprite realistis.
+     Bila tidak -> emoji digambar di kanvas (tetap tajam & bisa diketuk).
+     ============================================================ */
+  function emojiTexture(emoji, px){
+    const size = px || 256;
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const x = c.getContext("2d");
+    x.clearRect(0, 0, size, size);
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.font = Math.round(size * 0.74) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    x.fillText(emoji, size / 2, size / 2 + size * 0.03);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  function showPicture(aset, emoji, opts){
+    opts = opts || {};
+    const g = new THREE.Group();
+    const tinggi = opts.size || 1.9;
+    let sprite = null;
+    const tex = aset ? texFor(aset) : null;
+    if (aset && tex){
+      const mat = new THREE.SpriteMaterial({map: tex, transparent: true, alphaTest: 0.04, depthWrite: false, toneMapped: false});
+      sprite = new THREE.Sprite(mat);
+      const aspect = (tex.image && tex.image.width) ? (tex.image.width / tex.image.height) : 1;
+      sprite.scale.set(tinggi * aspect, tinggi, 1);
+    } else {
+      sprite = new THREE.Sprite(new THREE.SpriteMaterial({map: emojiTexture(emoji || "❓"),
+        transparent: true, alphaTest: 0.04, depthWrite: false, toneMapped: false}));
+      sprite.scale.set(tinggi, tinggi, 1);
+    }
+    sprite.position.y = tinggi * 0.55;
+    g.add(sprite);
+
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(tinggi * 0.34, 22),
+      new THREE.MeshBasicMaterial({color: 0x2b5a2b, transparent: true, opacity: 0.14, depthWrite: false})
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.012;
+    shadow.scale.set(1, 0.55, 1);
+    g.add(shadow);
+
+    const hit = new THREE.Mesh(
+      new THREE.BoxGeometry(tinggi * 0.9, tinggi * 0.9, 0.25),
+      new THREE.MeshBasicMaterial({visible: false})
+    );
+    hit.position.y = tinggi * 0.55;
+    g.add(hit);
+
+    propRoot.add(g);
+    g.position.set(opts.x || 0, 0, opts.z == null ? 0.6 : opts.z);
+    g.userData.home = g.position.clone();
+    g.userData.baseScale = 1;
+    registerPick(g, {type: "picture"});
+    return g;
+  }
+
+  /* ============================================================
+     ANIMASI SENTUH (dipakai semua modul)
+     hopProp  : peraga melompat ke atas lalu turun = "aku dihitung!"
+     pressTile: balok angka/huruf/bentuk tertekan sebentar
+     putarProp: peraga berputar setengah lingkaran (umpan balik ringan)
+     ============================================================ */
+  function dasarRotasi(p){
+    if (p.userData.rotAwal == null) p.userData.rotAwal = p.rotation.y;
+    return p.userData.rotAwal;
+  }
+  function hopProp(p, tinggi, ms){
+    if (!p) return;
+    if (p.userData.sedangHop) return;            // jangan tumpuk animasi
+    const home = p.userData.home ? p.userData.home.clone() : p.position.clone();
+    const rot0 = dasarRotasi(p);
+    const dur = ms || 620;
+    const tinggiHop = tinggi == null ? 0.45 : tinggi;
+    p.userData.sedangHop = true;
+    let acc = 0;
+    tickers.push({temp:true, t:(dt, t)=>{
+      acc += Math.min(0.05, dt);
+      const k = Math.min(1, acc / (dur/1000));
+      const loncat = Math.sin(k * Math.PI);
+      p.position.y = home.y + loncat * tinggiHop;
+      p.rotation.y = rot0 + loncat * 0.7;
+      if (k >= 1){
+        p.position.y = home.y;
+        p.rotation.y = rot0;
+        p.userData.sedangHop = false;
+        return false;
+      }
+      return true;
+    }});
+  }
+  function pressTile(obj, ms){
+    if (!obj) return;
+    const dasar = obj.userData.baseScale || obj.scale.x || 1;
+    const dur = (ms || 260) / 1000;
+    obj.userData.sedangTekan = true;
+    let acc = 0;
+    tickers.push({temp:true, t:(dt, t)=>{
+      acc += Math.min(0.05, dt);
+      const k = Math.min(1, acc / dur);
+      const tekan = Math.cos(k * Math.PI);       // 1 -> -1
+      obj.scale.setScalar(dasar * (1 - 0.12 * (1 - Math.abs(tekan))));
+      if (k >= 1){
+        obj.scale.setScalar(dasar);
+        obj.userData.sedangTekan = false;
+        return false;
+      }
+      return true;
+    }});
+  }
+  /* getaran kecil pada seluruh peraga (mis. saat kelompok dipilih) */
+  function goyang(obj, kuat){
+    if (!obj) return;
+    const home = obj.userData.home ? obj.userData.home.clone() : obj.position.clone();
+    const amp = kuat || 0.16;
+    let acc = 0;
+    tickers.push({temp:true, t:(dt, t)=>{
+      acc += Math.min(0.05, dt);
+      const k = Math.min(1, acc / 0.5);
+      obj.position.x = home.x + Math.sin(k * Math.PI * 6) * amp * (1 - k);
+      if (k >= 1){ obj.position.x = home.x; return false; }
+      return true;
+    }});
+  }
+
   /* penanda hitung: centang + label angka */
   function markProp(obj, order){
     if (!obj) return;
     obj.userData.marked = true;
     const home = obj.userData.home || obj.position.clone();
     obj.position.y = home.y + 0.16;
+    hopProp(obj, 0.38, 560);                     /* benda terlihat melompat saat dihitung */
     obj.userData.label && obj.remove(obj.userData.label);
     if (order){
       const lbl = textPlane(String(order), 0.55, 0.55, {color:"#1d3557", fontSize:170, stroke:"rgba(255,255,255,.9)"});
@@ -1021,6 +1152,13 @@ const World = (function(){
       }
       propRoot.add(obj);
       items.push(obj);
+    });
+    /* setiap gambar pola bisa disentuh: bergetar + namanya disebut */
+    items.forEach((obj, i2)=>{
+      if (obj.userData.isSlot) return;
+      const isi = seq[i2];
+      registerPick(obj, {type: "pola", shape: isi && isi.shape ? isi.shape : null,
+                         kind: isi && isi.prop ? isi.prop : null, index: i2});
     });
     const aspect = window.innerWidth / window.innerHeight;
     const sp = Math.min(1.2, 5.0 / seq.length) * (aspect < 0.9 ? 0.96 : 1);
@@ -1268,6 +1406,7 @@ const World = (function(){
     buildProp, buildShape, letterTile, textPlane,
     sparkleBurst, floatText, onPick, mascotMood, mascotPose, placeMascot, resetCamera,
     showBadge, allProps, setPick, pickables:()=>pickables, addTicker, pickAt, raycaster, propRoot:()=>propRoot,
+    hopProp, pressTile, goyang, showPicture, emojiTexture,
     get scene(){ return scene; },
     get camera(){ return camera; },
     PROP_KINDS, SHAPE_COLORS, buildSpriteProp, texFor, preloadTextures

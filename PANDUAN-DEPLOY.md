@@ -54,7 +54,7 @@ Atau buat repo yang isinya **isi folder `deploy` saja** (paling sederhana untuk 
 1. Beli domain, mis. `hitungceria.id` (≈ Rp 150–250 rb/tahun) atau `hitungceria.sch.id`.
 2. Di penyedia hosting/DNS, arahkan **A record** ke IP server, atau hubungkan domain ke Netlify/Cloudflare Pages (biasanya cukup ubah *nameserver*).
 3. Aktifkan **HTTPS** (otomatis di Netlify/Cloudflare).
-4. Perbarui alamat email di `index.html`, `privacy.html`, `terms.html` (ganti `halo@hitungceria.id` dengan email resmi Anda) dan nomor WhatsApp (`wa.me/6281234567890`).
+4. Kontak sudah terisi: `dwahyudi8377@gmail.com` dan WhatsApp `wa.me/6285136522392` — ubah hanya bila berganti.
 
 ---
 

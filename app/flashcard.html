@@ -199,7 +199,15 @@
   /* ---------- kendali ---------- */
   $("card").onclick = ()=>{ $("card").classList.toggle("flip"); };
   $("prev").onclick = ()=>{ i = (i - 1 + items().length) % items().length; render(); };
-  $("next").onclick = ()=>{ i = (i + 1) % items().length; render(); };
+  $("next").onclick = ()=>{
+    /* kartu terakhir: beri jalan lanjut yang jelas, bukan diam saja */
+    if (i >= items().length - 1){
+      toast("Kartu terakhir! Lanjut dari awal ya 📚");
+      try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
+      i = 0; render(); return;
+    }
+    i++; render();
+  };
   $("say").onclick = say;
   /* pramuat rekaman kata berikutnya supaya tidak pernah jatuh ke suara perangkat */
   function pramuatKata(){
@@ -230,5 +238,6 @@
   window.__hcFlash = { setLang:(l)=>{ lang=l; renderLangs(); render(); }, lang:()=>lang, kata:()=>hcKata(kini(),lang)[0] };
 })();
 </script>
+<script src="js/perbarui.js" defer></script>
 </body>
 </html>

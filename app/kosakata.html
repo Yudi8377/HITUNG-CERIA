@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Kosakata Arab — Hitung Ceria</title>
+<meta name="description" content="115 kosakata benda bahasa Arab untuk anak TK/PAUD, dengan suara Arab asli dan arti bahasa Indonesia.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  @font-face{font-family:"NaskhBundel";src:url("fonts/noto-naskh-arabic-400.woff2") format("woff2");
+    font-weight:400;font-display:swap}
+  @font-face{font-family:"NaskhBundel";src:url("fonts/amiri-700.woff2") format("woff2");
+    font-weight:700;font-display:swap}
+  :root{--ink:#16324f;--coral:#ff7b6b;--mint:#2fbd8f;--grape:#8b6cf0;--blue:#2f9fd6;
+    --sun:#f7b538;--paper:#fffdf8;--line:#e6eef4}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink)}
+  .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:10px 12px;
+    background:#fffdf8ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar h1{font-size:17px;margin:0;flex:1;text-align:center}
+  .pill{border:0;background:#eef4f9;color:var(--ink);font-weight:800;font-size:13px;padding:9px 13px;
+    border-radius:14px;cursor:pointer}
+  .pill.on{background:var(--grape);color:#fff}
+  .wrap{max-width:980px;margin:0 auto;padding:12px 12px 96px}
+  .cari{display:flex;gap:8px;margin-bottom:10px}
+  .cari input{flex:1;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-size:15px;font-family:inherit}
+  .cari input:focus{outline:none;border-color:var(--grape)}
+  .chip{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+  .chip::-webkit-scrollbar{display:none}
+  .chip button{white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 14px;font-size:13px;font-weight:800;color:#4b6b80;cursor:pointer}
+  .chip button.on{background:var(--mint);border-color:var(--mint);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .kartu{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 8px 10px;text-align:center;
+    min-height:172px;justify-content:flex-start;
+    cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+  .kartu:active{transform:scale(.97)}
+  .kartu.bunyi{border-color:var(--mint);box-shadow:0 0 0 4px #2fbd8f22}
+  .kartu .emo, .kartu .em{font-size:34px;line-height:1.1}
+  .kartu img.ikon{width:64px;height:64px;object-fit:contain}
+  .kartu .ar{font-family:"NaskhBundel",serif;font-size:28px;font-weight:700;direction:rtl;line-height:1.7;
+    padding:0 2px;text-shadow:0 2px 0 rgba(139,108,240,.10)}
+  .kartu .tr{font-size:12px;color:#6d8899;font-weight:800;letter-spacing:.2px}
+  .kartu .id{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .kartu .spk{position:absolute;top:6px;right:8px;font-size:13px;opacity:.35}
+  .kosong{text-align:center;color:#8aa3b5;font-weight:700;padding:40px 0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#fff;border-radius:16px;
+    padding:11px 18px;font-size:15px;font-weight:800;color:var(--mint);box-shadow:0 12px 34px rgba(20,60,90,.22);
+    opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .info{font-size:12.5px;color:#7b95a8;font-weight:700;text-align:center;margin:2px 0 10px}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+    .kartu .ar{font-size:23px}.kartu .emo, .kartu .em{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="pill" id="back">‹ Peta</button>
+  <h1>🗂️ Kosakata Arab</h1>
+  <button class="pill on" id="tabBenda">Benda</button>
+  <button class="pill" id="tabKerja">Kata Kerja</button>
+</div>
+
+<div class="wrap">
+  <div class="info" id="info"></div>
+  <div class="cari">
+    <input id="cari" type="search" placeholder="Cari kata: apel, بيت, kucing …" autocomplete="off">
+  </div>
+  <div class="chip" id="chip"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/kosakata-arab.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  let mode = "benda";             /* benda | kerja */
+  let kategori = "semua";
+  let kueri = "";
+  let audioEl = null;
+
+  /* kelompok tema sederhana (berdasarkan urutan data) */
+  const KATEGORI = [
+    ["semua", "Semua"],
+    ["buah", "Buah & Makanan"],
+    ["hewan", "Hewan"],
+    ["tubuh", "Tubuh"],
+    ["rumah", "Rumah & Benda"],
+    ["alam", "Alam & Lain"]
+  ];
+
+  /* tema diambil langsung dari data (kolom ke-6), sumbernya tools/kosakata-arab.py.
+     Dulu tema ditebak dari daftar nama di halaman ini: kata alam tidak terdaftar
+     sehingga "Alam & Lain" selalu kosong dan semua masuk "Rumah & Benda". */
+  function temaDari(i, kunci){
+    const baris = HC_KOSAKATA[i];
+    return (baris && baris[6]) || "rumah";
+  }
+
+  function data(){
+    return mode === "kerja" ? HC_KERJA : HC_KOSAKATA;
+  }
+
+  function saring(){
+    let d = data();
+    if (mode === "benda" && kategori !== "semua"){
+      d = d.filter((x,i) => temaDari(i, x[0]) === kategori);
+    }
+    if (kueri.trim()){
+      const q = kueri.trim().toLowerCase();
+      d = d.filter(x => (x[0]+" "+(x[3]||x[2])+" "+x[1]+" "+(x[2]||"")).toLowerCase().includes(q));
+    }
+    return d;
+  }
+
+  function ikonUntuk(baris){
+    const kunci = baris[0];
+    /* kolom ikon (ke-5) adalah sumber utama; peta di bawah hanya cadangan lama */
+    if (baris[5]) return `<img class="ikon" src="assets3d/${baris[5]}-rgba.png" alt="" loading="lazy"
+                       onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'${baris[4]}'}))">`;
+    const peta = {
+      apel:"apple", pisang:"banana", jeruk:"orange", anggur:"grapes", semangka:"watermelon",
+      nanas:"pineapple", mangga:"mango", ceri:"cherry", delima:"pomegranate", eskrim:"icecream",
+      wortel:"carrot", kucing:"cat", bebek:"duck", ayam:"chicken", sapi:"cow", kelinci:"rabbit",
+      singa:"lion", gajah:"elephant", ikan:"fish", burung:"bird", "kupu-kupu":"butterfly",
+      "kura-kura":"turtle", katak:"katak", beruang:"beruang", tangan:"hand", jantung:"heart",
+      rumah:"house", bola:"ball", balon:"balloon", "layang-layang":"kite", mobil:"car",
+      payung:"umbrella", bintang:"star", bulan:"moon", matahari:"sun", awan:"cloud",
+      pohon:"tree", bunga:"bunga", amplop:"amplop", roti:"cookie", kue:"cookie"
+    };
+    const nama = peta[kunci];
+    return nama ? `<img class="ikon" src="assets3d/${nama}-rgba.png" alt="" loading="lazy"
+                       onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emo',textContent:'${baris[4]}'}))">`
+                : `<div class="emo">${baris[4] || "🔹"}</div>`;
+  }
+
+  function gambar(){
+    const d = saring();
+    const g = $("grid");
+    if (!d.length){
+      g.innerHTML = '<div class="kosong">Kata tidak ditemukan 🙈</div>';
+    } else {
+      g.innerHTML = d.map(baris => {
+        const [kunci, ar, tr, arti] = baris;
+        return `<div class="kartu" data-kunci="${kunci}" role="button" tabindex="0" aria-label="${arti}">
+          <span class="spk">🔊</span>
+          ${ikonUntuk(baris)}
+          <div class="ar" lang="ar" dir="rtl">${ar}</div>
+          <div class="tr">${tr}</div>
+          <div class="id">${arti}</div>
+        </div>`;
+      }).join("");
+    }
+    const jumlahBenda = HC_KOSAKATA.length, jumlahKerja = HC_KERJA.length;
+    $("info").textContent = mode === "kerja"
+      ? `${jumlahKerja} kata kerja dasar · ketuk kartu untuk mendengar`
+      : `${jumlahBenda} kosakata benda · ketuk kartu untuk mendengar`;
+    /* kategori hanya untuk benda */
+    $("chip").style.display = mode === "kerja" ? "none" : "flex";
+  }
+
+  function toast(msg){
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(()=>t.classList.remove("show"), 1600);
+  }
+
+  /* satu suara saja: rekaman mp3 (Arab lalu arti Indonesia). Tidak memakai
+     suara bawaan perangkat supaya pelafalan tidak bercampur. */
+  function putar(kunci, teks){
+    const src = `audio/kosakata/${kunci}.mp3`;
+    try{
+      if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
+      audioEl = new Audio(src);
+      audioEl.onerror = () => { audioEl = new Audio(src); audioEl.play().catch(()=>{}); };
+      audioEl.play().catch(()=> toast("Ketuk sekali lagi ya"));
+    }catch(e){}
+    document.querySelectorAll(".kartu.bunyi").forEach(el=>el.classList.remove("bunyi"));
+    const kartu = document.querySelector(`.kartu[data-kunci="${kunci}"]`);
+    if (kartu){
+      kartu.classList.add("bunyi");
+      setTimeout(()=>kartu.classList.remove("bunyi"), 2200);
+    }
+    toast(teks);
+  }
+
+  $("grid").addEventListener("click", e => {
+    const kartu = e.target.closest(".kartu");
+    if (!kartu) return;
+    const kunci = kartu.dataset.kunci;
+    const baris = [...HC_KOSAKATA, ...HC_KERJA].find(x => x[0] === kunci);
+    if (!baris) return;
+    putar(kunci, baris[1] + " · " + (baris[3] || baris[2]));
+  });
+  $("grid").addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const kartu = e.target.closest(".kartu");
+    if (kartu) kartu.click();
+  });
+
+  $("cari").addEventListener("input", e => { kueri = e.target.value; gambar(); });
+
+  $("chip").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    kategori = b.dataset.k;
+    [...$("chip").children].forEach(x=>x.classList.toggle("on", x === b));
+    gambar();
+  });
+
+  function tab(baru){
+    mode = baru;
+    $("tabBenda").classList.toggle("on", mode === "benda");
+    $("tabKerja").classList.toggle("on", mode === "kerja");
+    gambar();
+  }
+  $("tabBenda").onclick = ()=>tab("benda");
+  $("tabKerja").onclick = ()=>tab("kerja");
+  $("back").onclick = ()=>{ location.href = "index.html"; };
+
+  $("chip").innerHTML = KATEGORI.map(([k, n]) =>
+    `<button data-k="${k}"${k === "semua" ? ' class="on"' : ""}>${n}</button>`).join("");
+
+  gambar();
+  /* pramuat beberapa klip pertama supaya tidak ada jeda */
+  HC_KOSAKATA.slice(0, 6).forEach(x => { const a = new Audio(`audio/kosakata/${x[0]}.mp3`); a.preload = "auto"; });
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+    window.addEventListener("load", ()=>{
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then(r => r.update().catch(()=>{})).catch(()=>{});
+    });
+  }
+</script>
+<script src="js/perbarui.js" defer></script>
+</body>
+</html>

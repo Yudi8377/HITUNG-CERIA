@@ -5,6 +5,13 @@
    Menambah materi = tambah level generator di bawah.
    ============================================================ */
 
+/* data A-Z (dibangkitkan) — dipakai pulau huruf */
+const ABJAD = (typeof HC_ABJAD !== "undefined") ? HC_ABJAD
+  : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((c, i) => ({
+      i, besar: c, kecil: c.toLowerCase(), nama: c.toLowerCase(),
+      kata: c, arti: c, aset: "", emoji: "🔤"
+    }));
+
 const Items = [
   { kind:"apple",   id:"apel",   en:"apple",   pen:"apples",   emoji:"🍎" },
   { kind:"ball",    id:"bola",   en:"ball",    pen:"balls",    emoji:"⚽" },
@@ -86,6 +93,39 @@ function wordsFor(lang, maxLetters){
   const bank = WORD_BANK[lang === "en" ? "en" : "id"];
   return bank.filter(w => !maxLetters || w.word.length <= maxLetters);
 }
+
+/* kata berhuruf awal A-Z, lengkap dengan gambar (kosakata tambahan) */
+function kataHurufBaru(lang, maxLetters){
+  const cocok = KATA_HURUF.filter(k => !maxLetters || k[0].length === maxLetters);
+  const dasar = cocok.length ? cocok : KATA_HURUF.filter(k => !maxLetters || k[0].length <= maxLetters);
+  const k = pick(dasar.length ? dasar : KATA_HURUF);
+  return { word:k[0], kind:k[1] || null, emoji:k[2], arti:k[3] };
+}
+
+/* ============================================================
+   KOSAKATA TAMBAHAN (grafik huruf pada Pulau Huruf)
+   Dipakai untuk level "huruf awal", "besar-kecil", dan "susun kata".
+   Huruf yang dipakai tetap huruf yang sudah dipelajari (A-Z).
+   ============================================================ */
+const KATA_HURUF = [
+  /* [kata, gambar 3d, emoji, arti] */
+  ["APEL","apple","🍎","apel"], ["BOLA","ball","⚽","bola"], ["CERI","cherry","🍒","buah ceri"],
+  ["DELIMA","pomegranate","🍑","buah delima"], ["GAJAH","elephant","🐘","gajah"], ["HATI","heart","❤️","hati"],
+  ["IKAN","fish","🐟","ikan"], ["JERUK","orange","🍊","jeruk"], ["KUCING","cat","🐱","kucing"],
+  ["MOBIL","car","🚗","mobil"], ["NANAS","pineapple","🍍","nanas"], ["PISANG","banana","🍌","pisang"],
+  ["RUMAH","house","🏠","rumah"], ["SAPI","cow","🐄","sapi"], ["TANGAN","hand","✋","tangan"],
+  ["WORTEL","carrot","🥕","wortel"], ["BALON","balloon","🎈","balon"], ["BURUNG","bird","🐦","burung"],
+  ["BUNGA","flower","🌸","bunga"], ["AWAN","cloud","☁️","awan"], ["KUE","cookie","🍪","kue"],
+  ["BEBEK","duck","🦆","bebek"], ["MANGGA","mango","🥭","mangga"], ["BULAN","moon","🌙","bulan"],
+  ["KELINCI","rabbit","🐰","kelinci"], ["BINTANG","star","⭐","bintang"], ["POHON","tree","🌳","pohon"],
+  ["KURA","turtle","🐢","kura-kura"], ["PAYUNG","umbrella","☂️","payung"], ["SEMANGKA","watermelon","🍉","semangka"],
+  ["KATAK","katak","🐸","katak"], ["AMPLOP","amplop","✉️","amplop"], ["SINGA","lion","🦁","singa"],
+  ["BERUANG","beruang","🐻","beruang"], ["MATAHARI","sun","☀️","matahari"], ["LAYANGAN","kite","🪁","layangan"],
+  ["SUSU","","🥛","susu"], ["BUKU","","📚","buku"], ["ROTI","","🍞","roti"], ["SEPATU","","👟","sepatu"],
+  ["TOPI","","🧢","topi"], ["GELAS","","🥤","gelas"], ["PENSIL","","✏️","pensil"], ["KAMBING","","🐐","kambing"],
+  ["ULAR","","🐍","ular"], ["ZEBRA","","🦓","zebra"], ["OBOR","","🔥","obor"], ["LAMPU","","💡","lampu"]
+];
+const kataHurufByWord = w => KATA_HURUF.find(k => k[0] === w);
 
 /* ============================================================
    GENERATOR SOAL PER JENIS
@@ -315,13 +355,13 @@ const Q = {
     };
   },
 
-  /* huruf awal */
+  /* huruf awal (memakai kosakata tambahan + gambar) */
   firstLetter(lang, maxLetters){
-    const w = pick(wordsFor(lang, maxLetters));
+    const w = kataHurufBaru(lang, maxLetters);
     const first = w.word[0];
     return {
       mode:"choice",
-      scene:{ t:"wordPicture", word:w.word, kind:w.kind },
+      scene:{ t:"wordPicture", word:w.word, kind:w.kind, emoji:w.emoji, arti:w.arti },
       skill:"letter",
       instruction: bi(`Ketuk huruf awal dari kata "${w.word}"`, `Tap the first letter of "${w.word}"`),
       speak: bi(`${w.word}. Huruf apa di awal kata ${w.word}?`, `${w.word}. What is the first letter?`),
@@ -333,12 +373,14 @@ const Q = {
 
   /* bangun kata */
   buildWord(lang, maxLetters){
-    const w = pick(wordsFor(lang, maxLetters));
+    const w = kataHurufBaru(lang, maxLetters);
     const letters = w.word.split("");
-    const shuffled = shuffle(letters);
+    /* pengecoh 2 huruf supaya tidak terlalu mudah */
+    const ekstra = shuffle("AEIOUKMNPRSTBGL".split("")).slice(0, 2);
+    const shuffled = shuffle(letters.concat(ekstra));
     return {
       mode:"build",
-      scene:{ t:"wordbuild", word:w.word, letters:shuffled, kind:w.kind },
+      scene:{ t:"wordbuild", word:w.word, letters:shuffled, kind:w.kind, emoji:w.emoji, arti:w.arti },
       skill:"spelling",
       instruction: bi(`Susun kata "${w.word.toLowerCase()}"`, `Build the word "${w.word.toLowerCase()}"`),
       speak: bi(`${w.word}. Susun hurufnya menjadi ${w.word}.`, `${w.word}. Build the word ${w.word}.`),
@@ -347,9 +389,33 @@ const Q = {
     };
   },
 
-  /* huruf besar–kecil */
+  /* pasangan huruf besar <-> kecil (grafik kartu huruf 3D) */
+  pairCase(){
+    const h = ABJAD[Math.floor(Math.random() * ABJAD.length)];
+    const tanyaBesar = Math.random() < 0.5;          // separuh soal minta huruf kecil
+    const benar = tanyaBesar ? h.kecil : h.besar;
+    const lain = shuffle(ABJAD.filter(x => x.besar !== h.besar)).slice(0, 3)
+      .map(x => tanyaBesar ? x.kecil : x.besar);
+    const pilihan = shuffle([benar].concat(lain));
+    return {
+      mode:"choice",
+      scene:{ t:"letters", chars: pilihan, target: tanyaBesar ? h.besar : h.kecil,
+              jenis: tanyaBesar ? "kecil" : "besar", huruf: h.besar, nama: h.nama },
+      skill:"letter",
+      instruction: tanyaBesar
+        ? bi(`Mana huruf kecil dari "${h.besar}"?`, `Which lowercase letter matches "${h.besar}"?`)
+        : bi(`Mana huruf besar dari "${h.kecil}"?`, `Which capital letter matches "${h.kecil}"?`),
+      speak: tanyaBesar
+        ? bi(`Mana huruf kecil dari huruf besar ${h.nama}?`, `Which lowercase ${h.nama}?`)
+        : bi(`Mana huruf besar dari huruf kecil ${h.nama}?`, `Which capital ${h.nama}?`),
+      answer: benar,
+      answerType:"letter"
+    };
+  },
+
+  /* huruf besar–kecil (bentuk lama, dipakai bila perlu) */
   upperLower(lang){
-    const w = pick(wordsFor(lang, 3));
+    const w = kataHurufBaru(lang, 3);
     const first = w.word[0];
     return {
       mode:"choice",
@@ -494,12 +560,12 @@ const ISLANDS = [
     color:"linear-gradient(140deg,#5ad1a5,#2f9c78)",
     mood:"beach", skills:["letter","spelling"],
     levels:[
-      lvl("Huruf awal","First letter", (L,lang)=> Q.firstLetter(lang,3)),
-      lvl("Huruf awal 4 huruf","First letter (4)", (L,lang)=> Q.firstLetter(lang,4)),
-      lvl("Huruf besar–kecil","Upper & lowercase", (L,lang)=> Q.upperLower(lang)),
-      lvl("Susun 3 huruf","Build 3 letters", (L,lang)=> Q.buildWord(lang,3)),
-      lvl("Susun 4 huruf","Build 4 letters", (L,lang)=> Q.buildWord(lang,4)),
-      lvl("Campuran","Mixed", (L,lang)=> Math.random()<0.5 ? Q.upperLower(lang) : Q.buildWord(lang,4))
+      lvl("Huruf besar–kecil","Upper & lowercase", (L,lang)=> Q.pairCase()),
+      lvl("Huruf awal kata","First letter", (L,lang)=> Q.firstLetter(lang,3)),
+      lvl("Huruf awal 4–5 huruf","First letter (4–5)", (L,lang)=> Q.firstLetter(lang,4)),
+      lvl("Susun 3–4 huruf","Build 3–4 letters", (L,lang)=> Q.buildWord(lang,4)),
+      lvl("Susun 5 huruf","Build 5 letters", (L,lang)=> Q.buildWord(lang,5)),
+      lvl("Campuran","Mixed", (L,lang)=> Math.random()<0.5 ? Q.pairCase() : Q.buildWord(lang,5))
     ]
   },
   {

@@ -100,12 +100,15 @@
       <div class="kotak">
         <span class="label">Gambar</span>
         <img id="gambarObjek" alt="objek" src="assets3d/lion-rgba.png">
+        <div id="gambarEmoji" style="font-size:64px;line-height:1.1;display:none">🦁</div>
         <span class="arti" id="artiGambar">singa</span>
       </div>
     </div>
     <div class="kuis-tutup" id="kuisTutup">
       <div class="kuis-tanya">Huruf awal kata ini apa?</div>
-      <div class="kuis-kata"><img id="kuisGambar" alt="soal"><span class="ar" id="kuisKata" style="font-size:26px"></span></div>
+      <div class="kuis-kata"><img id="kuisGambar" alt="soal">
+        <div id="kuisEmoji" style="font-size:56px;line-height:1.1;display:none">🦁</div>
+        <span class="ar" id="kuisKata" style="font-size:26px"></span></div>
       <div class="pilih" id="pilihHuruf"></div>
       <div class="kuis-info" id="kuisInfo">Soal 1 dari 5</div>
     </div>
@@ -122,39 +125,43 @@
 <script>
 (function(){
   "use strict";
-  /* huruf, nama, bunyi, kata arab, transliterasi, arti Indonesia, jenis aset 3D */
-  /* [huruf, nama huruf, bunyi, kata Arab berharakat, transliterasi, arti Indonesia, aset gambar, arti Arab]
-     Catatan: gambar objek DIPILIH hanya dari aset yang benar-benar tersedia,
-     dan setiap kata Arab sudah diperiksa harakat & artinya. */
+  /* [huruf, nama Arab berharakat, ejaan Latin, kata Arab, transliterasi, arti, aset gambar]
+     Ejaan Latin hanya untuk DIBACA di layar (tidak diucapkan) supaya tidak ada
+     suara tambahan setelah nama huruf. Harakat ditulis penuh. */
+  /* [huruf, nama Arab berharakat, ejaan Latin (EYD), kata Arab, transliterasi, arti, ikon]
+     CATATAN: gambar hanya dipakai bila benar-benar cocok dengan kata Arabnya.
+     Dulu خ (khubz/roti) memakai gambar kue, ك (kitāb/buku) memakai gambar kue,
+     ذ (żurah/jagung) memakai gambar wortel, ن (namir/harimau) memakai gambar singa.
+     Untuk kata yang belum punya gambar khusus, dipakai emoji yang tepat. */
   const HURUF = [
-    ["ا","أَلِف","Alif","a","أَسَد","asad","singa","lion","أَسَد"],
-    ["ب","بَاء","Ba","b","بَطَّة","batthah","bebek","duck","بَطَّة"],
-    ["ت","تَاء","Ta","t","تُفَّاحَة","tuffahah","apel","apple","تُفَّاحَة"],
-    ["ث","ثَاء","Tsa","ts","ثَوْر","tsaur","sapi","cow","ثَوْر"],
-    ["ج","جِيم","Jim","j","جَزَر","jazar","wortel","carrot","جَزَر"],
-    ["ح","حَاء","Ha","h","حُوت","hut","ikan besar","fish","حُوت"],
-    ["خ","خَاء","Kho","kh","خُبْز","khubz","roti","cookie","خُبْز"],
-    ["د","دَال","Dal","d","دُبّ","dubb","beruang","beruang","دُبّ"],
-    ["ذ","ذَال","Dzal","dz","ذُرَة","dzurah","jagung","carrot","ذُرَة"],
-    ["ر","رَاء","Ra","r","رُمَّان","rumman","buah delima","pomegranate","رُمَّان"],
-    ["ز","زَاي","Zai","z","زَهْرَة","zahrah","bunga","bunga","زَهْرَة"],
-    ["س","سِين","Sin","s","سَمَكَة","samakah","ikan","fish","سَمَكَة"],
-    ["ش","شِين","Syin","sy","شَمْس","syams","matahari","sun","شَمْس"],
-    ["ص","صَاد","Shad","sh","صَقْر","shaqr","burung elang","bird","صَقْر"],
-    ["ض","ضَاد","Dhad","dh","ضِفْدَع","dhifda'","katak","katak","ضِفْدَع"],
-    ["ط","طَاء","Tha","th","طَائِر","tha'ir","burung","bird","طَائِر"],
-    ["ظ","ظَاء","Zha","zh","ظَرْف","zharf","amplop","amplop","ظَرْف"],
-    ["ع","عَيْن","'Ain","'a","عِنَب","'inab","anggur","grapes","عِنَب"],
-    ["غ","غَيْن","Ghain","gh","غَيْم","ghaim","awan","cloud","غَيْم"],
-    ["ف","فَاء","Fa","f","فِيل","fil","gajah","elephant","فِيل"],
-    ["ق","قَاف","Qaf","q","قَمَر","qamar","bulan","moon","قَمَر"],
-    ["ك","كَاف","Kaf","k","كِتَاب","kitab","buku","cookie","كِتَاب"],
-    ["ل","لَام","Lam","l","لَيْمُون","laimun","jeruk nipis","orange","لَيْمُون"],
-    ["م","مِيم","Mim","m","مَوْز","mauz","pisang","banana","مَوْز"],
-    ["ن","نُون","Nun","n","نَمِر","namir","harimau","lion","نَمِر"],
-    ["و","وَاو","Wau","w","وَرْدَة","wardah","bunga mawar","bunga","وَرْدَة"],
-    ["ه","هَاء","Ha","h","هِلَال","hilal","bulan sabit","moon","هِلَال"],
-    ["ي","يَاء","Ya","y","يَد","yad","tangan","hand","يَد"]
+    ["ا","أَلِف","A","أَسَد","asad","singa","lion"],
+    ["ب","بَاء","BE","بَطَّة","baṭṭah","bebek","duck"],
+    ["ت","تَاء","TE","تُفَّاحَة","tuffāḥah","apel","apple"],
+    ["ث","ثَاء","SE","ثَوْر","ṡaur","sapi","cow"],
+    ["ج","جِيم","JE","جَزَر","jazar","wortel","carrot"],
+    ["ح","حَاء","HA","حُوت","ḥūt","ikan besar","fish"],
+    ["خ","خَاء","KA","خُبْز","khubz","roti","🍞"],
+    ["د","دَال","DE","دُبّ","dubb","beruang","beruang"],
+    ["ذ","ذَال","ZE","ذُرَة","żurah","jagung","🌽"],
+    ["ر","رَاء","ER","رُمَّان","rummān","buah delima","pomegranate"],
+    ["ز","زَاي","ZET","زَهْرَة","zahrah","bunga","bunga"],
+    ["س","سِين","ES","سَمَكَة","samakah","ikan","fish"],
+    ["ش","شِين","ES","شَمْس","syams","matahari","sun"],
+    ["ص","صَاد","ES","صَقْر","ṣaqr","burung elang","bird"],
+    ["ض","ضَاد","DE","ضِفْدَع","ḍifdaʿ","katak","katak"],
+    ["ط","طَاء","TE","طَائِر","ṭāʾir","burung","bird"],
+    ["ظ","ظَاء","ZET","ظَرْف","ẓarf","amplop","amplop"],
+    ["ع","عَيْن","A","عِنَب","ʿinab","anggur","grapes"],
+    ["غ","غَيْن","GE","غَيْم","ġaim","awan","cloud"],
+    ["ف","فَاء","EF","فِيل","fīl","gajah","elephant"],
+    ["ق","قَاف","KI","قَمَر","qamar","bulan","moon"],
+    ["ك","كَاف","KA","كِتَاب","kitāb","buku","📖"],
+    ["ل","لَام","EL","لَيْمُون","laimūn","lemon","🍋"],
+    ["م","مِيم","EM","مَوْز","mauz","pisang","banana"],
+    ["ن","نُون","EN","نَمِر","namir","harimau","🐯"],
+    ["و","وَاو","WE","وَرْدَة","wardah","bunga mawar","🌹"],
+    ["ه","هَاء","HA","هِلَال","hilāl","bulan sabit","🌙"],
+    ["ي","يَاء","YE","يَد","yad","tangan","hand"]
   ];
   const KEY = "hc-hijaiyah-v1";
   const strip = document.getElementById("strip");
@@ -213,17 +220,33 @@
     const h = HURUF[i];
     document.getElementById("hurufBesar").textContent = h[0];
     document.getElementById("namaLatin").textContent = h[1] + " · " + h[2];
-    document.getElementById("bunyi").textContent = "bunyi: " + h[3];
+    document.getElementById("bunyi").textContent = "ejaan: " + h[2];
     const badge = document.getElementById("badgeKata");
     badge.src = "hijaiyah/kata-" + String(i).padStart(2,"0") + ".png";
-    badge.alt = h[4];
-    document.getElementById("artiKata").textContent = h[4] + " · " + h[5] + " · " + h[6];
+    badge.alt = h[3];
+    document.getElementById("artiKata").textContent = h[3] + " · " + h[4] + " · " + h[5];
     const g = document.getElementById("gambarObjek");
-    g.src = "assets3d/" + h[7] + "-rgba.png";
-    g.alt = h[6];
-    document.getElementById("artiGambar").textContent = h[6];
+    if (/^[a-z0-9-]+$/.test(h[6])){          /* nama berkas aset 3D */
+      g.style.display = "";
+      g.src = "assets3d/" + h[6] + "-rgba.png";
+      g.onerror = function(){ g.style.display = "none"; };
+    } else {                                  /* emoji (gambar yang cocok belum ada) */
+      g.style.display = "none";
+    }
+    g.alt = h[5];
+    const pengganti = document.getElementById("gambarEmoji");
+    if (pengganti){
+      pengganti.textContent = /^[a-z0-9-]+$/.test(h[6]) ? "" : h[6];
+      pengganti.style.display = /^[a-z0-9-]+$/.test(h[6]) ? "none" : "block";
+    }
+    document.getElementById("artiGambar").textContent = h[5];
     done.add(i); simpan(); buildStrip();
     tutupKuis();
+    if (done.size >= HURUF.length && !window.__hcHijaiyahSelesai){
+      window.__hcHijaiyahSelesai = true;
+      setTimeout(()=>toast("Masyaa Allah! Semua 28 huruf sudah dipelajari 🎉"), 700);
+      try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
+    }
     if (window.__hcSuaraSiap) dengarHuruf();
   }
 
@@ -240,12 +263,12 @@
     const tg = document.getElementById("btnDengar");
     tg.classList.add("on");
     setTimeout(()=>tg.classList.remove("on"), 1200);
-    toast(HURUF[idx][1] + " · " + HURUF[idx][2] + " — bunyi " + HURUF[idx][3]);
+    toast(HURUF[idx][1] + " · " + HURUF[idx][2]);
   }
   function dengarKata(){
     const n = String(idx).padStart(2,"0");
-    putar("audio/hijaiyah/kata-"+n+".mp3", HURUF[idx][4]);
-    toast(HURUF[idx][4] + " · " + HURUF[idx][5] + " — " + HURUF[idx][6]);
+    putar("audio/hijaiyah/kata-"+n+".mp3", HURUF[idx][3]);
+    toast(HURUF[idx][3] + " · " + HURUF[idx][4] + " — " + HURUF[idx][5]);
   }
   document.getElementById("btnDengar").addEventListener("click", ()=>{
     dengarHuruf();
@@ -271,8 +294,16 @@
   function tampilSoal(){
     const i = kuisSoal[kuisIdx];
     const h = HURUF[i];
-    document.getElementById("kuisGambar").src = "assets3d/" + h[7] + "-rgba.png";
-    document.getElementById("kuisKata").textContent = h[4] + " · " + h[5];
+    const kg = document.getElementById("kuisGambar");
+    const ke = document.getElementById("kuisEmoji");
+    if (/^[a-z0-9-]+$/.test(h[6])){
+      kg.style.display = ""; kg.src = "assets3d/" + h[6] + "-rgba.png";
+      if (ke) ke.style.display = "none";
+    } else {
+      kg.style.display = "none";
+      if (ke){ ke.textContent = h[6]; ke.style.display = "block"; }
+    }
+    document.getElementById("kuisKata").textContent = h[3] + " · " + h[4];
     document.getElementById("kuisInfo").textContent = "Soal " + (kuisIdx+1) + " dari 5 · benar " + kuisBenar;
     // pilihan: huruf benar + 3 pengecoh
     const salah = acak(HURUF.length).filter(x=>x!==i).slice(0,3);
@@ -321,5 +352,6 @@
   document.addEventListener("pointerdown", aktifkan);
 })();
 </script>
+<script src="js/perbarui.js" defer></script>
 </body>
 </html>

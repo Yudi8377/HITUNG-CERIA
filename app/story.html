@@ -120,10 +120,14 @@
   </div>
   <div class="scene"><div class="book" id="book"></div></div>
   <div class="titik" id="titik"></div>
-  <div class="nav">
+  <div class="nav" id="navBuku">
     <button class="p" id="btnPrev">‹ Sebelumnya</button>
     <button class="d" id="btnDengar">🔊</button>
     <button class="n" id="btnNext">Berikutnya ›</button>
+  </div>
+  <div class="nav" id="navSelesai" style="display:none">
+    <button class="p" id="btnCeritaLagi" style="flex:1">↺ Ulang cerita</button>
+    <button class="n" id="btnCeritaLanjut" style="flex:1.4">📖 Cerita berikutnya ›</button>
   </div>
 </div>
 
@@ -159,6 +163,8 @@
   /* ---------- pembaca ---------- */
   function buka(i){
     cur = C[i]; page = 0;
+    $("navSelesai").style.display = "none";
+    $("navBuku").style.display = "flex";
     $("rak").style.display = "none";
     $("baca").classList.add("on");
     $("judulBuku").textContent = cur.judul + " · " + cur.asal;
@@ -170,6 +176,8 @@
     hentikanSuara();
     $("baca").classList.remove("on");
     $("rak").style.display = "block";
+    $("navSelesai").style.display = "none";
+    $("navBuku").style.display = "flex";
   }
 
   /* gambar per halaman: cerita/halaman/<id>-NN.jpg — dibuat khusus mengikuti
@@ -240,6 +248,29 @@
       t.appendChild(d);
     }
   }
+  /* tamat satu cerita: munculkan tombol "cerita berikutnya" (jalan lanjut selalu ada) */
+  function selesaiCerita(){
+    toast("Cerita selesai! 📚");
+    try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
+    const pos = C.findIndex(c => c.id === cur.id);
+    const lanjut = C[(pos + 1) % C.length];
+    $("navBuku").style.display = "none";
+    $("navSelesai").style.display = "flex";
+    $("btnCeritaLanjut").textContent = "📖 " + (lanjut ? lanjut.judul : "Cerita lain") + " ›";
+    $("btnCeritaLanjut").onclick = function(){
+      $("navSelesai").style.display = "none";
+      $("navBuku").style.display = "flex";
+      const k = C.findIndex(c => c.id === lanjut.id);
+      if (k >= 0) buka(k);
+      else keRak();
+    };
+    $("btnCeritaLagi").onclick = function(){
+      $("navSelesai").style.display = "none";
+      $("navBuku").style.display = "flex";
+      buka(pos);
+    };
+  }
+
   function perbaruiNav(){
     $("btnPrev").disabled = page === 0;
     $("btnNext").textContent = page === cur.halaman.length ? "Selesai ✓" : "Berikutnya ›";
@@ -249,7 +280,7 @@
     if (animasi) return;
     const max = cur.halaman.length;
     if (arah > 0 && page === max){
-      toast("Cerita selesai! Pilih cerita lain ya 📚");
+      selesaiCerita();
       return;
     }
     const next = page + arah;
@@ -372,5 +403,6 @@
   window.__hcCerita = { buka, jumlah: C.length, halaman: ()=>page, judul: ()=>cur && cur.judul };
 })();
 </script>
+<script src="js/perbarui.js" defer></script>
 </body>
 </html>

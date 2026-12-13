@@ -20,6 +20,8 @@
   .lm-trace{background:#eefaf5;border-color:#c8ecdd}
   .lm-story{background:#f3efff;border-color:#ddd2ff}
   .lm-print{background:#eff8ff;border-color:#cfe7f8}
+  .lm-kosakata{background:#fffbe8;border-color:#f6e6a8}
+  .lm-huruf{background:#eafaf3;border-color:#bfe6d6}
   .lm-color{background:#fff9e8;border-color:#ffe6a8}
   .lm-arab{background:#f2edff;border-color:#ded6ff}
   .lm-ai{background:#f0f6ff;border-color:#d3e2fb;grid-column:1 / -1}
@@ -77,6 +79,12 @@
         </a>
         <a class="lm-card lm-arab" href="hijaiyah.html">
           <span class="lm-ico">🕌</span><b>Hijaiyah</b><small>28 huruf Arab + kuis</small>
+        </a>
+        <a class="lm-card lm-kosakata" href="kosakata.html">
+          <span class="lm-ico">🍎</span><b>Kosakata Arab</b><small>127 kata · Arab + arti + suara</small>
+        </a>
+        <a class="lm-card lm-huruf" href="huruf.html">
+          <span class="lm-ico">🔤</span><b>Belajar Huruf A–Z</b><small>Kapital &amp; kecil · 11 bahasa · kuis susun</small>
         </a>
       </div>
       <div class="row-links">
@@ -140,7 +148,8 @@
       <div class="result-breakdown" id="result-breakdown"></div>
       <div class="btn-row">
         <button class="btn btn-ghost" id="btn-result-map">🗺 <span data-i18n="backToMap">Peta petualangan</span></button>
-        <button class="btn btn-primary" id="btn-result-again">▶ <span data-i18n="playAgain">Main lagi</span></button>
+        <button class="btn btn-ghost" id="btn-result-again">▶ <span data-i18n="playAgain">Main lagi</span></button>
+        <button class="btn btn-primary" id="btn-result-next">⏭ <span data-i18n="nextLevel">Level berikutnya</span></button>
       </div>
     </div>
   </section>
@@ -191,13 +200,136 @@
 <script src="js/ai-agents.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/world.js"></script>
+<script src="js/huruf-abc.js"></script>
 <script src="js/curriculum.js"></script>
+<script src="js/kosakata-arab.js"></script>
 <script src="js/admin-data.js"></script>
 <script src="js/game.js"></script>
 <script>
+  /* Service worker + pembaruan otomatis.
+     Masalah lama: setelah versi baru diunggah, browser masih memakai berkas lama
+     karena service worker menahan cache. Sekarang:
+       - sw.js didaftarkan dengan updateViaCache:"none" (selalu ambil versi server)
+       - setiap kali ada versi baru terpasang, halaman dimuat ulang SEKALI otomatis
+     Sehingga pengguna tidak perlu Ctrl+Shift+R lagi. */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
+    /* pesan dari service worker: saat cache baru aktif, halaman dimuat ulang
+       sekali supaya kode terbaru langsung terpakai (tanpa Ctrl+Shift+R) */
+    navigator.serviceWorker.addEventListener("message", function(ev){
+      var d = ev.data || {};
+      if (d.jenis === "hc-versi-baru" || d.jenis === "hc-cache-bersih"){
+        if (window.__hcSudahMuatUlang) return;
+        window.__hcSudahMuatUlang = true;
+        try{
+          var t = +sessionStorage.getItem("hc-sw-reload") || 0;
+          if (Date.now() - t < 20000) return;
+          sessionStorage.setItem("hc-sw-reload", String(Date.now()));
+        }catch(e){}
+        location.replace(location.pathname + "?v=" + Date.now());
+      }
+    });
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+        function periksa(){ reg.update().catch(function(){}); }
+        periksa();                                   // langsung saat halaman dibuka
+        document.addEventListener("visibilitychange", function(){
+          if (document.visibilityState === "visible") periksa();
+        });
+        setInterval(periksa, 20 * 60 * 1000);        // berkala selama aplikasi terbuka
+        window.__hcPeriksaVersi = periksa;
+        function muatUlang(){
+          if (window.__hcSudahMuatUlang) return;
+          window.__hcSudahMuatUlang = true;
+          // pengaman: paling banyak satu muat-ulang otomatis per menit, supaya
+          // tidak pernah terjadi muat-ulang berulang-ulang di perangkat lambat
+          try{
+            const t = +sessionStorage.getItem("hc-sw-reload") || 0;
+            if (Date.now() - t < 60000) return;
+            sessionStorage.setItem("hc-sw-reload", String(Date.now()));
+          }catch(e){}
+          location.reload();
+        }
+        if (reg.waiting) muatUlang();
+        reg.addEventListener("updatefound", function(){
+          const baru = reg.installing;
+          if (!baru) return;
+          baru.addEventListener("statechange", function(){
+            if (baru.state === "installed" && navigator.serviceWorker.controller) muatUlang();
+          });
+        });
+      }).catch(function(){});
+      navigator.serviceWorker.addEventListener("controllerchange", function(){
+        if (window.__hcSudahMuatUlang) return;
+        window.__hcSudahMuatUlang = true;
+        location.reload();
+      });
+    });
   }
+</script>
+<div style="max-width:700px;margin:10px auto 30px;padding:0 16px;text-align:center;
+     font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+  <div id="hcVersi" style="font-size:12px;color:#8aa2b2;font-weight:700">versi aplikasi: memeriksa…</div>
+  <button id="hcPerbarui" type="button"
+    style="margin-top:8px;padding:11px 22px;border:0;border-radius:999px;background:#2f9fd6;color:#fff;
+           font-size:14.5px;font-weight:800;box-shadow:0 6px 16px rgba(47,159,214,.32)">
+    ⟳ Perbarui sekarang
+  </button>
+  <div id="hcPerbaruiInfo" style="font-size:12px;color:#6d8899;font-weight:700;margin-top:6px">
+    Tekan bila tampilan masih versi lama. Halaman akan memuat ulang dengan versi terbaru.
+  </div>
+</div>
+<script>
+/* Tombol "Perbarui sekarang": membersihkan simpanan lama (cache service worker)
+   lalu memuat ulang halaman, sehingga versi terbaru langsung tampil. */
+(function(){
+  var info = document.getElementById("hcPerbaruiInfo");
+  function tulis(t){ if (info) info.textContent = t; }
+
+  /* tampilkan versi cache yang sedang aktif */
+  function tampilkanVersi(v){
+    var el = document.getElementById("hcVersi");
+    if (el) el.textContent = "versi aplikasi: " + (v || "?"); 
+  }
+  if ("serviceWorker" in navigator && navigator.serviceWorker.controller){
+    navigator.serviceWorker.controller.postMessage({jenis:"hc-versi"});
+  }
+  navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", function(ev){
+    var d = ev.data || {};
+    if (d.jenis === "hc-versi") tampilkanVersi(d.versi);
+  });
+
+  var btn = document.getElementById("hcPerbarui");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    btn.disabled = true;
+    tulis("Membersihkan simpanan lama…");
+    var selesai = false;
+    function muatUlang(){
+      if (selesai) return;
+      selesai = true;
+      try{ sessionStorage.removeItem("hc-sw-reload"); }catch(e){}
+      location.replace(location.pathname + "?v=" + Date.now());
+    }
+    // batas waktu: apa pun yang terjadi, halaman tetap dimuat ulang
+    setTimeout(muatUlang, 4000);
+    try{
+      if ("caches" in window){
+        caches.keys().then(function(ks){
+          return Promise.all(ks.map(function(k){ return caches.delete(k); }));
+        }).catch(function(){}).then(function(){
+          if (navigator.serviceWorker.controller){
+            navigator.serviceWorker.controller.postMessage({jenis:"hc-muat-ulang-paksa"});
+          }
+          var reg = navigator.serviceWorker.getRegistration && navigator.serviceWorker.getRegistration();
+          Promise.resolve(reg).then(function(r){ return r && r.update && r.update(); })
+            .catch(function(){}).then(function(){ setTimeout(muatUlang, 600); });
+        });
+      } else {
+        muatUlang();
+      }
+    }catch(e){ muatUlang(); }
+  });
+})();
 </script>
 <script>
 /* Gerbang singkat: aplikasi admin terpisah di folder /admin (PIN diminta di sana juga) */
@@ -211,5 +343,6 @@
   });
 })();
 </script>
+<script src="js/perbarui.js" defer></script>
 </body>
 </html>

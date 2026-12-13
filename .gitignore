@@ -22,3 +22,10 @@ js/config-cloud.js.bak
 .DS_Store
 Thumbs.db
 *.log
+
+# sisa ekstraksi zip berulang (sumber masalah folder res/res ganda)
+android/app/src/main/res/res/
+android/app/src/main/assets/public/
+*.zip
+*.wav
+hasil-push.txt

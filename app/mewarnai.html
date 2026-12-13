@@ -339,7 +339,14 @@
     a.click();
     toast("Gambarmu tersimpan 💾");
   });
-  document.getElementById("next").addEventListener("click", () => buka((idx + 1) % GAMBAR.length));
+  document.getElementById("next").addEventListener("click", () => {
+    /* gambar terakhir: beri kabar + kembali ke awal, jadi anak tahu jalannya */
+    if (idx >= GAMBAR.length - 1){
+      toast("Gambar terakhir! Mulai dari awal lagi ya 🎨");
+      try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
+    }
+    buka((idx + 1) % GAMBAR.length);
+  });
   document.getElementById("back").addEventListener("click", () => { location.href = "index.html"; });
 
   function toast(msg){
@@ -353,15 +360,17 @@
     idx = i; lines = []; dirty = false;
     document.getElementById("judul").textContent = "🎨 Warnai " + GAMBAR[i].n;
     buildStrip(); redraw(); refreshButtons();
-    // ucapkan nama objek (memperkuat kosakata) — Web Speech bawaan, tanpa internet
-    try {
-      if (window.speechSynthesis){
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance("Warnai " + GAMBAR[i].n);
-        u.lang = "id-ID"; u.rate = 0.92; u.pitch = 1.15;
-        speechSynthesis.speak(u);
-      }
-    } catch(e){}
+    // nama objek: memakai rekaman MP3 yang sama dengan modul lain (satu suara),
+    // bukan suara bawaan perangkat yang berbeda-beda di tiap HP
+    try{
+      const kunci = String(GAMBAR[i].kata || GAMBAR[i].n).toLowerCase();
+      if (!window.__hcAudioNama) window.__hcAudioNama = new Audio();
+      const au = window.__hcAudioNama;
+      au.pause();
+      au.src = "audio/kata/arti-" + kunci + ".mp3";
+      const pr = au.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    }catch(e){}
   }
 
   /* ---------- mulai ---------- */
@@ -376,5 +385,6 @@
   if (pre.complete) mulai();
 })();
 </script>
+<script src="js/perbarui.js" defer></script>
 </body>
 </html>

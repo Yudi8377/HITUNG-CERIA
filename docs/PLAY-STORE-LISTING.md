@@ -1,6 +1,6 @@
 # Materi Google Play Store — Hitung Ceria (siap salin-tempel)
 
-> Isi kolom di Play Console dengan teks di bawah ini. Ganti `halo@hitungceria.id` dan URL dengan kontak/domain resmi Anda.
+> Isi kolom di Play Console dengan teks di bawah ini. Ganti URL dengan domain resmi Anda bila sudah ada.
 
 ---
 
@@ -12,9 +12,9 @@
 | **Kategori** | Education |
 | **Tag** | Education, Kids, Math |
 | **Bahasa utama** | Bahasa Indonesia (Indonesia) |
-| **Email kontak** | halo@hitungceria.id |
-| **Situs web** | https://hitungceria.id |
-| **Kebijakan privasi** | https://hitungceria.id/privacy.html |
+| **Email kontak** | dwahyudi8377@gmail.com |
+| **Situs web** | https://yudi8377.github.io/HITUNG-CERIA/ |
+| **Kebijakan privasi** | https://yudi8377.github.io/HITUNG-CERIA/privacy.html |
 | **Target audiens** | Anak usia 5 ke bawah, 6–8 (pilih **keduanya**: 3–5 dan 6–8) |
 | **Iklan** | Tidak ada iklan |
 | **Pembelian dalam aplikasi** | Tidak ada |
@@ -64,7 +64,7 @@ AMAN UNTUK ANAK
 • Bisa digunakan sepenuhnya tanpa internet
 • Izin hanya mikrofon, dan hanya saat fitur rekam suara dipakai
 
-Bisa dipakai untuk belajar di rumah maupun di sekolah. Untuk lisensi sekolah, dasbor guru kelas, dan pelatihan guru, hubungi halo@hitungceria.id.
+Bisa dipakai untuk belajar di rumah maupun di sekolah. Untuk lisensi sekolah, dasbor guru kelas, dan pelatihan guru, hubungi dwahyudi8377@gmail.com.
 ```
 
 ## 4. What's new (versi 1.0.0)

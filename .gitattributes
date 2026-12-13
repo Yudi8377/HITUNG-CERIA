@@ -22,3 +22,14 @@
 *.md   text eol=lf
 *.sql  text eol=lf
 *.yml  text eol=lf
+
+# --- tambahan v17.5: cegah kerusakan berkas biner & baris baru ---
+*.mp3  binary
+*.pdf  binary
+*.mp4  binary
+*.webm binary
+*.zip  binary
+*.onnx binary
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.cjs  text eol=lf
