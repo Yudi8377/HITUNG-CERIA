@@ -7,7 +7,7 @@
    Tidak perlu Ctrl+Shift+R lagi. */
 (function(){
   /* versi kode yang sedang dipasang (dipakai sebagai label bila sw belum menjawab) */
-  var VERSI_APLIKASI = "v54";
+  var VERSI_APLIKASI = "v55";
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
   var kunci = "hc-muat-ulang-otomatis";
@@ -65,7 +65,7 @@
   /* ---------- tombol mengambang ----------
      Hanya muncul di layar lebar (komputer/laptop). Di HP tombol ini tidak
      ditampilkan karena menutupi permainan; pembaruan di HP tetap otomatis. */
-  function layarLebar(){ return window.innerWidth >= 820; }
+  function layarLebar(){ return window.innerWidth >= 480; }   /* tetap tampil di HP, ukuran kecil */
 
   function pasangTombol(){
     if (!layarLebar()) return;
@@ -105,7 +105,7 @@
     });
     var ket = document.createElement("div");
     ket.id = "hcVersi";
-    ket.style.cssText = "margin-top:4px;font-size:10.5px;font-weight:700;color:rgba(22,50,79,.55)";
+    ket.style.cssText = "margin-top:3px;font-size:9.5px;font-weight:700;color:rgba(22,50,79,.5)";
     ket.textContent = "versi aplikasi: " + (window.__hcVersiAktif || VERSI_APLIKASI);
     kotak.appendChild(b);
     kotak.appendChild(ket);
