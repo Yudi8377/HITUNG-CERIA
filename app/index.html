@@ -94,7 +94,6 @@
       </div>
       <div class="row-links">
         <button class="link" id="btn-teacher-gate" data-i18n="teacherArea">Area Guru / Orang Tua</button>
-        <a class="link" href="#" id="btnAdminGate" style="text-decoration:none">🏢 Dashboard Admin (terpisah)</a>
         <a class="link" href="situs.html" style="text-decoration:none">🏫 Tentang &amp; penawaran sekolah</a>
         <button class="link" id="btnSesuaikan">⚙️ Sesuaikan Menu</button>
         <button class="link" id="btn-lang">🌐 <span id="lang-label">Indonesia</span></button>
@@ -273,18 +272,6 @@
   }
 </script>
 
-<script>
-/* Gerbang singkat: aplikasi admin terpisah di folder /admin (PIN diminta di sana juga) */
-(function(){
-  const btn = document.getElementById("btnAdminGate");
-  if (!btn) return;
-  btn.addEventListener("click", function(e){
-    e.preventDefault();
-    const pesan = "Dashboard Admin adalah aplikasi terpisah untuk pengelola sekolah.\n\nPIN diminta di halaman admin. Lanjutkan?";
-    if (window.confirm(pesan)) location.href = "admin/index.html";
-  });
-})();
-</script>
 <script src="js/sekolah.js" defer></script>
 <script src="js/perbarui.js" defer></script>
 

@@ -206,6 +206,11 @@
 
   <main>
     <div class="head">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <button id="btnPasangAdmin" class="btn" style="display:none">⬇️ Pasang aplikasi Admin</button>
+        <button id="btnJendelaAdmin" class="btn">🪟 Buka sebagai aplikasi</button>
+        <span id="infoPasangAdmin" style="font-size:12px;color:#8ba3b6;align-self:center"></span>
+      </div>
       <div>
         <h1 id="judul">Ringkasan</h1>
         <p id="ket">Kondisi bisnis & aplikasi hari ini</p>
@@ -1162,6 +1167,41 @@
   });
   $("statusWaktu").textContent = "Siklus terakhir: " + new Date().toLocaleTimeString("id-ID");
   window.__hcAdmin = { pindah, jalankanSemua, kirimChat, DB:()=>DB(), S, gambarLaporan };
+})();
+</script>
+
+<script>
+/* ---- Pasang Dashboard Admin sebagai aplikasi (Android/Windows) ----
+   1. Di Android (Chrome): tombol "Pasang aplikasi Admin" muncul lalu
+      dashboard terpasang di layar utama seperti aplikasi biasa.
+   2. Di Windows (Chrome/Edge): tombol yang sama memasang dashboard sebagai
+      aplikasi desktop (muncul di Start Menu) tanpa perlu file .exe.
+   3. Tombol "Buka sebagai aplikasi" membuka dashboard di jendela sendiri. */
+(function(){
+  var btn = document.getElementById("btnPasangAdmin");
+  var btnJ = document.getElementById("btnJendelaAdmin");
+  var info = document.getElementById("infoPasangAdmin");
+  var ditunda = null;
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    ditunda = e;
+    if (btn) btn.style.display = "";
+    if (info) info.textContent = "Siap dipasang";
+  });
+  if (btn) btn.addEventListener("click", function(){
+    if (!ditunda){ if (info) info.textContent = "Gunakan menu browser → Pasang aplikasi"; return; }
+    ditunda.prompt();
+    ditunda.userChoice.then(function(){ ditunda = null; if (btn) btn.style.display = "none"; });
+  });
+  if (btnJ) btnJ.addEventListener("click", function(){
+    var w = window.open(location.href, "hcAdmin", "width=1280,height=860");
+    if (!w) alert("Jendela baru diblokir browser. Izinkan pop-up untuk halaman ini.");
+    else location.href = "about:blank";
+  });
+  if ("serviceWorker" in navigator){
+    navigator.serviceWorker.register("../sw.js", {updateViaCache:"none"}).catch(function(){});
+  }
 })();
 </script>
 </body>

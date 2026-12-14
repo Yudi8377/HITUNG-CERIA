@@ -119,6 +119,8 @@ const HC_KOSAKATA_11 = [
   {k:"angka", tema:"alam", kata:{id:["angka", ""], en:["number", ""], ar:["رَقَم", "raqam"], zh:["数字", "shùzì"], hi:["अंक", "aṅk"], es:["número", ""], fr:["nombre", ""], ja:["すうじ", "sūji"], ko:["숫자", "sutja"], pt:["número", ""], ru:["число", "chislo"]}},
   {k:"huruf", tema:"alam", kata:{id:["huruf", ""], en:["letter", ""], ar:["حَرْف", "ḥarf"], zh:["字母", "zìmǔ"], hi:["अक्षर", "akṣar"], es:["letra", ""], fr:["lettre", ""], ja:["もじ", "moji"], ko:["글자", "geulja"], pt:["letra", ""], ru:["буква", "bukva"]}}
 ];
+/* nama halaman untuk menu (dipakai halaman lain agar sebutannya seragam) */
+const HC_KOSAKATA_NAMA = {id:"Kosakata 11 Bahasa", en:"Vocabulary in 11 Languages"};
 const HC_KOSAKATA_BHS = [
   {k:"id", nama:"Indonesia", bendera:"🇮🇩", arti:"arti"},
   {k:"en", nama:"English", bendera:"🇬🇧"},

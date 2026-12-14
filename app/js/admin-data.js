@@ -66,7 +66,7 @@
 
     const cms = {
       pengumuman: [
-        { id:"pg-1", teks:"Modul baru: Belajar Huruf A–Z (kapital & kecil) dan Kosakata Arab 127 kata!", aktif:true, mulai:hari(-3), akhir:hari(30) }
+        { id:"pg-1", teks:"Modul baru: Kosakata 11 Bahasa (115 kata) + Pusat Belajar 5 kuis!", aktif:true, mulai:hari(-3), akhir:hari(30) }
       ],
       cerita: [],       // diisi dari HC_CERITA saat pertama kali dimuat
       flashcard: { aktif:true, catatan:"34 benda × 11 bahasa · 583 entri" },
