@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Kosakata 11 Bahasa — Hitung Ceria</title>
-<meta name="description" content="115 kosakata anak TK/PAUD dalam 11 bahasa (Indonesia, Inggris, Arab, Mandarin, Hindi, Spanyol, Prancis, Jepang, Korea, Portugis, Rusia) dengan suara asli.">
+<meta name="description" content="115 nama benda dan 47 kata kerja anak TK/PAUD dalam 11 bahasa (Indonesia, Inggris, Arab, Mandarin, Hindi, Spanyol, Prancis, Jepang, Korea, Portugis, Rusia).">
 <meta name="theme-color" content="#5bc0eb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -73,7 +73,7 @@
   <div class="info" id="info"></div>
   <div class="bhs" id="bhs"></div>
   <div class="cari">
-    <input id="cari" type="search" placeholder="Cari kata: apel, بيت, kucing …" autocomplete="off">
+    <input id="cari" type="search" placeholder="Cari kata: apel, kucing, bola …" autocomplete="off">
   </div>
   <div class="chip" id="chip"></div>
   <div class="grid" id="grid"></div>
@@ -83,6 +83,8 @@
 
 <script src="js/kosakata-arab.js"></script>
 <script src="js/kosakata-11.js"></script>
+<script src="js/kosakata-kerja-11.js"></script>
+<script src="js/kosakata-audio.js"></script>
 <script>
   const $ = id => document.getElementById(id);
   let mode = "benda";             /* benda | kerja */
@@ -90,11 +92,15 @@
   let bhs = (function(){
     try{ return localStorage.getItem("hc-kosakata-bhs-v1") || "id"; }catch(e){ return "id"; }
   })();
+  const BAHASA_KOSAKATA = typeof HC_KOSAKATA_BHS !== "undefined"
+    ? HC_KOSAKATA_BHS.map(x => x.k) : ["id"];
+  if (!BAHASA_KOSAKATA.includes(bhs)) bhs = "id";
   const RTL = { ar:true };
   function kataBhs(kunci){
-    if (typeof HC_KOSAKATA_11 === "undefined") return null;
-    const x = HC_KOSAKATA_11.find(v => v.k === kunci);
-    return x ? x.kata[bhs] : null;
+    const sumber = mode === "kerja" ? HC_KERJA_11 : HC_KOSAKATA_11;
+    if (!Array.isArray(sumber)) return null;
+    const x = sumber.find(v => v.k === kunci);
+    return x ? (x.kata[bhs] || x.kata.id || null) : null;
   }
   let kategori = "semua";
   let kueri = "";
@@ -168,15 +174,16 @@
       g.innerHTML = d.map(baris => {
         const [kunci, ar, tr, arti] = baris;
         const kb = kataBhs(kunci);
-        /* baris utama = kata pada bahasa terpilih; di bawahnya ejaan Latin
-           (atau arti bahasa Indonesia) sebagai keterangan */
-        const utama = kb ? kb[0] : ar;
-        const kecil = kb ? (kb[1] || arti) : tr;
-        const rtl = RTL[bhs] ? ' dir="rtl" lang="ar"' : "";
-        return `<div class="kartu" data-kunci="${kunci}" role="button" tabindex="0" aria-label="${arti}">
+        /* nama utama dan pelafalan mengikuti bahasa yang dipilih.
+           Arti Indonesia hanya menjadi keterangan; bukan audio pengganti Arab. */
+        const utama = kb ? kb[0] : (bhs === "id" ? arti : (arti || kunci));
+        const kecil = kb ? kb[1] : "";
+        const rtl = RTL[bhs] ? ' dir="rtl"' : "";
+        const lang = HCKosakataAudio.locale(bhs) || "id-ID";
+        return `<div class="kartu" data-kunci="${kunci}" role="button" tabindex="0" aria-label="${utama}">
           <span class="spk">🔊</span>
           ${ikonUntuk(baris)}
-          <div class="ar"${rtl}>${utama}</div>
+          <div class="ar" lang="${lang}"${rtl}>${utama}</div>
           <div class="tr">${kecil}</div>
           <div class="id">${bhs === "id" ? "" : arti}</div>
         </div>`;
@@ -198,22 +205,34 @@
     toast._t = setTimeout(()=>t.classList.remove("show"), 1600);
   }
 
-  /* satu suara saja: rekaman mp3 (Arab lalu arti Indonesia). Tidak memakai
-     suara bawaan perangkat supaya pelafalan tidak bercampur. */
-  function putar(kunci, teks){
-    /* Indonesia + Arab memakai rekaman lama (sudah ada); bahasa lain memakai
-       rekaman baru audio/kosakata11/<bahasa>/<kunci>.mp3 */
-    /* semua bahasa (termasuk Indonesia) memakai rekaman baru; rekaman lama
-       audio/kosakata/*.mp3 tetap tersedia sebagai cadangan otomatis */
-    const kunciBerkas = kunci.replace(/ /g, "-");
-    const src = `audio/kosakata11/${bhs}/${kunciBerkas}.mp3`;
-    const cadangan = `audio/kosakata/${kunci}.mp3`;
+  /* Gunakan rekaman dari bahasa terpilih; jika berkas tidak tersedia, pakai
+     suara perangkat hanya bila tersedia voice dengan locale yang cocok.
+     Tidak pernah jatuh kembali ke rekaman lama berbahasa Arab. */
+  function putar(kunci, kata, teks){
+    const src = HCKosakataAudio.source(bhs, kunci);
+    const suaraTidakAda = () => toast(`Suara ${namaBhs(bhs)} belum tersedia di perangkat ini`);
+    const fallback = () => {
+      if (HCKosakataAudio.speak(bhs, kata, window, suaraTidakAda) === false) suaraTidakAda();
+    };
     try{
       if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
-      audioEl = new Audio(src);
-      audioEl.onerror = () => { audioEl = new Audio(cadangan); audioEl.play().catch(()=>{}); };
-      audioEl.play().catch(()=> toast("Ketuk sekali lagi ya"));
-    }catch(e){}
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (!src || !HCKosakataAudio.hasRecording(bhs, mode, kunci)){ fallback(); }
+      else {
+        const player = new Audio(src);
+        audioEl = player;
+        let sudahFallback = false;
+        const cobaFallback = () => {
+          if (sudahFallback || audioEl !== player) return;
+          sudahFallback = true;
+          audioEl = null;
+          fallback();
+        };
+        player.onerror = cobaFallback;
+        const pemutaran = player.play();
+        if (pemutaran && typeof pemutaran.catch === "function") pemutaran.catch(cobaFallback);
+      }
+    }catch(e){ fallback(); }
     document.querySelectorAll(".kartu.bunyi").forEach(el=>el.classList.remove("bunyi"));
     const kartu = document.querySelector(`.kartu[data-kunci="${kunci}"]`);
     if (kartu){
@@ -230,7 +249,8 @@
     const baris = [...HC_KOSAKATA, ...HC_KERJA].find(x => x[0] === kunci);
     if (!baris) return;
     const kb = kataBhs(kunci);
-    putar(kunci, (kb ? kb[0] : baris[1]) + " · " + (baris[3] || baris[2]));
+    const kata = kb ? kb[0] : (baris[3] || baris[0]);
+    putar(kunci, kata, `${kata} · ${baris[3] || baris[0]}`);
   });
   $("grid").addEventListener("keydown", e => {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -283,8 +303,11 @@
 
   pasangBhs();
   gambar();
-  /* pramuat beberapa klip pertama supaya tidak ada jeda */
-  HC_KOSAKATA.slice(0, 6).forEach(x => { const a = new Audio(`audio/kosakata/${x[0]}.mp3`); a.preload = "auto"; });
+  /* pramuat beberapa klip pertama dari bahasa yang dipilih, bukan audio Arab lama */
+  HC_KOSAKATA.slice(0, 6).forEach(x => {
+    const src = HCKosakataAudio.source(bhs, x[0]);
+    if (src){ const a = new Audio(src); a.preload = "auto"; }
+  });
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
     window.addEventListener("load", ()=>{

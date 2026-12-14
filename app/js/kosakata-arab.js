@@ -120,17 +120,5 @@ const HC_KOSAKATA = [
   ["angka", "رَقَم", "raqam", "angka", "🔢", "", "alam"],
   ["huruf", "حَرْف", "ḥarf", "huruf", "🔤", "", "alam"]
 ];
-const HC_KERJA = [
-  ["makan", "يَأْكُل", "yaʾkul", "makan"],
-  ["minum", "يَشْرَب", "yasyrab", "minum"],
-  ["tidur", "يَنَام", "yanām", "tidur"],
-  ["duduk", "يَجْلِس", "yajlis", "duduk"],
-  ["berdiri", "يَقِف", "yaqif", "berdiri"],
-  ["berjalan", "يَمْشِي", "yamsyī", "berjalan"],
-  ["berlari", "يَجْرِي", "yajrī", "berlari"],
-  ["membaca", "يَقْرَأ", "yaqraʾ", "membaca"],
-  ["menulis", "يَكْتُب", "yaktub", "menulis"],
-  ["bermain", "يَلْعَب", "yalʿab", "bermain"],
-  ["mendengar", "يَسْمَع", "yasmaʿ", "mendengar"],
-  ["melihat", "يَنْظُر", "yanẓur", "melihat"]
-];
+/* Data kata kerja 11 bahasa dimuat terpisah di kosakata.html agar halaman
+   lain tidak perlu mengunduh seluruh tabel terjemahan. */
