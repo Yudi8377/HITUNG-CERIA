@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#5bc0eb" />
+<meta name="description" content="Pusat belajar Hitung Ceria: kuis pilihan, tebak gambar, angka & huruf, kosakata 11 bahasa, hijaiyah, dan latihan menulis." />
+<title>Pusat Belajar — Hitung Ceria</title>
+<link rel="stylesheet" href="css/app.css" />
+<style>
+  body{background:linear-gradient(180deg,#eaf6fd,#f7fbf4);min-height:100vh;margin:0;
+       font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 40px}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .pill{border:0;background:#fff;color:#16324f;font-weight:800;font-size:13px;border-radius:999px;
+        padding:9px 15px;box-shadow:0 4px 12px rgba(20,60,90,.10);cursor:pointer;text-decoration:none;
+        display:inline-flex;align-items:center;gap:6px}
+  h1{font-size:23px;margin:6px 0 2px;color:#16324f;font-weight:900}
+  .sub{font-size:13px;color:#6d8899;font-weight:700;margin-bottom:16px}
+  .bhs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+  .bhs::-webkit-scrollbar{display:none}
+  .bhs button{white-space:nowrap;border:0;background:#fff;color:#3c6b86;border-radius:14px;padding:8px 12px;
+    font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 9px rgba(20,60,90,.08)}
+  .bhs button.on{background:#2f9fd6;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .kartu{position:relative;border:0;text-align:left;background:#fff;border-radius:20px;padding:14px;
+    box-shadow:0 8px 20px rgba(20,60,90,.09);cursor:pointer;display:flex;flex-direction:column;gap:3px;
+    transition:transform .12s}
+  .kartu:active{transform:scale(.97)}
+  .kartu .ico{font-size:27px;line-height:1.1}
+  .kartu b{font-size:14.5px;color:#16324f;font-weight:900}
+  .kartu small{font-size:11.5px;color:#6d8899;font-weight:700;line-height:1.3}
+  .kartu .baru{position:absolute;top:10px;right:10px;background:#ff6b6b;color:#fff;font-size:9.5px;
+    font-weight:900;padding:2px 7px;border-radius:9px;letter-spacing:.4px}
+  .kotak{background:#fff;border-radius:22px;padding:16px;margin-top:16px;box-shadow:0 10px 24px rgba(20,60,90,.10)}
+  .soal{font-size:20px;font-weight:900;color:#16324f;text-align:center;margin:6px 0 12px}
+  .pilihan{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .pilihan button{border:0;background:#f2f9fd;color:#16324f;font-size:16px;font-weight:900;border-radius:15px;
+    padding:15px 8px;cursor:pointer}
+  .pilihan button.benar{background:#c9f2dd;color:#1c7a4d}
+  .pilihan button.salah{background:#ffe0dc;color:#b0442f}
+  .hitung{text-align:center;font-size:15px;color:#6d8899;font-weight:800;margin-top:12px}
+  .gambar-besar{text-align:center;font-size:74px;line-height:1.1;margin:4px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="pill" href="index.html">‹ Peta</a>
+    <a class="pill" href="kosakata.html">🍎 Kosakata</a>
+    <a class="pill" href="huruf.html">🔤 Huruf</a>
+  </div>
+  <h1>🎯 Pusat Belajar</h1>
+  <div class="sub">Pilih permainan. Semua bisa dimainkan tanpa internet setelah sekali dibuka.</div>
+
+  <div class="bhs" id="bhs"></div>
+  <div class="grid" id="menu"></div>
+
+  <div class="kotak" id="arena" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b id="judulArena" style="font-size:15px;color:#16324f">Kuis</b>
+      <button class="pill" id="tutupArena">Tutup</button>
+    </div>
+    <div id="isiArena"></div>
+  </div>
+</div>
+
+<script src="js/kosakata-arab.js"></script>
+<script src="js/kosakata-11.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var bhs = "id";
+  try{ bhs = localStorage.getItem("hc-kosakata-bhs-v1") || "id"; }catch(e){}
+
+  var MENU = [
+    {k:"hitung",  ico:"🔢", nama:"Kuis Hitung",      ket:"tambah & kurang",        main:kuisHitung},
+    {k:"tebak",   ico:"🖼️", nama:"Tebak Gambar",     ket:"pilih kata yang benar",  main:kuisTebak},
+    {k:"huruf",   ico:"🔤", nama:"Huruf Awal",       ket:"huruf pertama sebuah kata", main:kuisHuruf},
+    {k:"angka",   ico:"#️⃣", nama:"Angka & Jumlah",   ket:"hitung benda",           main:kuisAngka},
+    {k:"warna",   ico:"🎨", nama:"Tebak Warna",      ket:"warna dalam 11 bahasa",  main:kuisWarna},
+    {k:"tulis",   ico:"✍️", nama:"Latihan Menulis",  ket:"A–Z & angka pakai jari", buka:"tracing.html"},
+    {k:"hijai",   ico:"🕌", nama:"Hijaiyah",         ket:"28 huruf Arab",          buka:"hijaiyah.html"},
+    {k:"kosakata",ico:"📚", nama:"Kosakata",         ket:"115 kata · 11 bahasa",   buka:"kosakata.html"},
+    {k:"flash",   ico:"🃏", nama:"Flashcard",        ket:"kartu 11 bahasa",        buka:"flashcard.html"}
+  ];
+
+  var daftarBhs = (typeof HC_KOSAKATA_BHS !== "undefined") ? HC_KOSAKATA_BHS : [{k:"id",nama:"Indonesia",bendera:"🇮🇩"}];
+  function namaBhs(k){
+    var x = daftarBhs.find(function(v){ return v.k === k; });
+    return x ? x.nama : k;
+  }
+
+  $("bhs").innerHTML = daftarBhs.map(function(x){
+    return '<button data-b="' + x.k + '"' + (x.k === bhs ? ' class="on"' : "") + '>' + x.bendera + " " + x.nama + "</button>";
+  }).join("");
+  $("bhs").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    bhs = b.dataset.b;
+    try{ localStorage.setItem("hc-kosakata-bhs-v1", bhs); }catch(err){}
+    [].forEach.call($("bhs").children, function(x){ x.classList.toggle("on", x === b); });
+    $("sub-bhs").textContent = namaBhs(bhs);
+  });
+
+  $("menu").innerHTML = MENU.map(function(m){
+    return '<button class="kartu" data-k="' + m.k + '">' +
+      '<span class="ico">' + m.ico + "</span><b>" + m.nama + "</b><small>" + m.ket + "</small></button>";
+  }).join("");
+
+  document.body.insertAdjacentHTML("beforeend",
+    '<div id="sub-bhs" style="display:none">' + namaBhs(bhs) + "</div>");
+
+  $("menu").addEventListener("click", function(e){
+    var b = e.target.closest(".kartu"); if (!b) return;
+    var m = MENU.find(function(x){ return x.k === b.dataset.k; });
+    if (!m) return;
+    if (m.buka){ location.href = m.buka; return; }
+    $("arena").style.display = "block";
+    $("judulArena").textContent = m.ico + " " + m.nama;
+    m.main();
+    $("arena").scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  $("tutupArena").addEventListener("click", function(){ $("arena").style.display = "none"; });
+
+  function acak(a){
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  var BENAR = 0, TOTAL = 0;
+  function catat(ok){
+    TOTAL++;
+    if (ok) BENAR++;
+    var el = document.getElementById("hitung");
+    if (el) el.textContent = "Benar " + BENAR + " dari " + TOTAL;
+  }
+
+  function pasangSoal(soal, pilihan, jawab){
+    var isi = '<div class="soal">' + soal + '</div><div class="pilihan">';
+    pilihan.forEach(function(p, i){
+      isi += '<button data-i="' + i + '">' + p + "</button>";
+    });
+    isi += '</div><div class="hitung" id="hitung">Benar ' + BENAR + " dari " + TOTAL + "</div>";
+    $("isiArena").innerHTML = isi;
+    $("isiArena").querySelector(".pilihan").addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
+      var ok = (b.textContent === jawab);
+      b.classList.add(ok ? "benar" : "salah");
+      catat(ok);
+      setTimeout(function(){ soalBaru(); }, ok ? 600 : 1100);
+    });
+  }
+  var soalBaru = function(){};
+
+  function mulaiKuis(buat){
+    soalBaru = function(){
+      var s = buat();
+      pasangSoal(s.soal, s.pilihan, s.jawab);
+    };
+    soalBaru();
+  }
+
+  /* ---------- 1. kuis hitung ---------- */
+  function kuisHitung(){
+    mulaiKuis(function(){
+      var a = 1 + Math.floor(Math.random() * 9), b = 1 + Math.floor(Math.random() * 9);
+      var tambah = Math.random() < 0.6;
+      var jawab = tambah ? a + b : Math.max(a, b) - Math.min(a, b);
+      var soal = tambah ? (a + " + " + b + " = ?") : (Math.max(a,b) + " − " + Math.min(a,b) + " = ?");
+      var set = [jawab];
+      while (set.length < 4){
+        var c = jawab + (Math.floor(Math.random() * 7) - 3);
+        if (c >= 0 && set.indexOf(c) < 0) set.push(c);
+      }
+      return {soal:soal, pilihan:acak(set).map(String), jawab:String(jawab)};
+    });
+  }
+
+  /* ---------- 2. tebak gambar (kosakata bahasa terpilih) ---------- */
+  /* emoji tiap kata: HC_KOSAKATA (data lama) urutannya sama dengan HC_KOSAKATA_11 */
+  var emojiKata = {};
+  (function(){
+    if (typeof HC_KOSAKATA === "undefined") return;
+    /* dipasangkan lewat KUNCI kata (bukan urutan), supaya emoji selalu cocok */
+    HC_KOSAKATA.forEach(function(b){ emojiKata[b[0]] = b[4]; });
+  })();
+
+  function kuisTebak(){
+    if (typeof HC_KOSAKATA_11 === "undefined"){ $("isiArena").textContent = "Data kosakata belum ada."; return; }
+    var emoji = emojiKata;
+    mulaiKuis(function(){
+      var semua = HC_KOSAKATA_11;
+      var k = semua[Math.floor(Math.random() * semua.length)];
+      var benar = k.kata[bhs][0];
+      var salah = [];
+      while (salah.length < 3){
+        var x = semua[Math.floor(Math.random() * semua.length)].kata[bhs][0];
+        if (x !== benar && salah.indexOf(x) < 0) salah.push(x);
+      }
+      return {soal:'<div class="gambar-besar">' + (emoji[k.k] || "📦") + "</div>Kata mana yang benar?",
+              pilihan:acak([benar].concat(salah)), jawab:benar};
+    });
+  }
+
+  /* ---------- 3. huruf awal ---------- */
+  function kuisHuruf(){
+    mulaiKuis(function(){
+      var romawi = HC_KOSAKATA_11.filter(function(x){ return /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s-]*$/.test(x.kata[bhs][0]); });
+      var k = romawi[Math.floor(Math.random() * romawi.length)];
+      var kata = k.kata[bhs][0];
+      var benar = kata[0].toUpperCase();
+      var huruf = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      var salah = [];
+      while (salah.length < 3){
+        var x = huruf[Math.floor(Math.random() * huruf.length)];
+        if (x !== benar && salah.indexOf(x) < 0) salah.push(x);
+      }
+      return {soal:"Huruf awal dari “" + kata + "” ?", pilihan:acak([benar].concat(salah)), jawab:benar};
+    });
+  }
+
+  /* ---------- 4. angka & jumlah ---------- */
+  function kuisAngka(){
+    mulaiKuis(function(){
+      var n = 1 + Math.floor(Math.random() * 9);
+      var ikon = ["🍎","⭐","🐟","🌸","⚽","🐝","🍌","🧁","🚗"][Math.floor(Math.random()*9)];
+      var deret = new Array(n).fill(ikon).join(" ");
+      var set = [n];
+      while (set.length < 4){
+        var c = 1 + Math.floor(Math.random() * 9);
+        if (set.indexOf(c) < 0) set.push(c);
+      }
+      return {soal:'<div class="gambar-besar" style="font-size:30px;letter-spacing:2px">' + deret + "</div>Ada berapa?",
+              pilihan:acak(set).map(String), jawab:String(n)};
+    });
+  }
+
+  /* ---------- 5. tebak warna ---------- */
+  /* nama warna dalam 11 bahasa (dipakai kuis warna) */
+  var WARNA = [
+    {hex:"#e63946", nama:{id:"merah",en:"red",ar:"أَحْمَر",zh:"红色",hi:"लाल",es:"rojo",fr:"rouge",ja:"あか",ko:"빨강",pt:"vermelho",ru:"красный"}},
+    {hex:"#2f9fd6", nama:{id:"biru",en:"blue",ar:"أَزْرَق",zh:"蓝色",hi:"नीला",es:"azul",fr:"bleu",ja:"あお",ko:"파랑",pt:"azul",ru:"синий"}},
+    {hex:"#f4c430", nama:{id:"kuning",en:"yellow",ar:"أَصْفَر",zh:"黄色",hi:"पीला",es:"amarillo",fr:"jaune",ja:"きいろ",ko:"노랑",pt:"amarelo",ru:"жёлтый"}},
+    {hex:"#3fae5a", nama:{id:"hijau",en:"green",ar:"أَخْضَر",zh:"绿色",hi:"हरा",es:"verde",fr:"vert",ja:"みどり",ko:"초록",pt:"verde",ru:"зелёный"}},
+    {hex:"#8e5bd9", nama:{id:"ungu",en:"purple",ar:"بَنَفْسَجِيّ",zh:"紫色",hi:"बैंगनी",es:"morado",fr:"violet",ja:"むらさき",ko:"보라",pt:"roxo",ru:"фиолетовый"}},
+    {hex:"#f4822f", nama:{id:"oranye",en:"orange",ar:"بُرْتُقَالِيّ",zh:"橙色",hi:"नारंगी",es:"naranja",fr:"orange",ja:"オレンジ",ko:"주황",pt:"laranja",ru:"оранжевый"}}
+  ];
+  function kuisWarna(){
+    mulaiKuis(function(){
+      var w = WARNA[Math.floor(Math.random() * WARNA.length)];
+      var lainnya = acak(WARNA.filter(function(x){ return x.hex !== w.hex; })).slice(0, 3);
+      var benar = w.nama[bhs] || w.nama.id;
+      var kotakWarna = '<div style="width:90px;height:90px;border-radius:22px;margin:6px auto 10px;background:' +
+        w.hex + ';box-shadow:0 8px 18px rgba(0,0,0,.18)"></div>Warna apa ini?';
+      return {soal:kotakWarna,
+              pilihan:acak([w].concat(lainnya)).map(function(x){ return x.nama[bhs] || x.nama.id; }), jawab:benar};
+    });
+  }
+})();
+</script>
+<script src="js/perbarui.js" defer></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v50";
+const VERSI = "v52";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
@@ -49,6 +49,10 @@ const INTI = [
   "./js/huruf-abc.js",
   "./js/huruf-bahasa.js",
   "./js/perbarui.js",
+  "./js/sekolah.js",
+  "./js/kosakata-11.js",
+  "./kosakata.html",
+  "./belajar.html",
   "./cerita/halaman/manifest.js",
   "./fonts/noto-naskh-arabic-400.woff2",
   "./fonts/amiri-700.woff2"

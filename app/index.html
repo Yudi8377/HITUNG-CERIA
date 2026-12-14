@@ -56,6 +56,8 @@
   <section class="screen hidden" id="scr-profiles">
     <div class="panel">
       <h1 class="brand"><span class="brand-1">Hitung</span> <span class="brand-2">Ceria</span></h1>
+      <div id="sch-name" style="display:none;font-size:12.5px;font-weight:800;color:#2f9fd6;
+           background:#eaf6fd;border-radius:999px;padding:5px 12px;margin:0 auto 8px;width:fit-content"></div>
       <p class="tagline" data-i18n="tagline">Belajar berhitung &amp; membaca di dunia 3D</p>
       <h2 class="sec-title" data-i18n="whoPlays">Siapa yang mau bermain?</h2>
       <div class="profile-grid" id="profile-grid"></div>
@@ -81,7 +83,10 @@
           <span class="lm-ico">🕌</span><b>Hijaiyah</b><small>28 huruf Arab + kuis</small>
         </a>
         <a class="lm-card lm-kosakata" href="kosakata.html">
-          <span class="lm-ico">🍎</span><b>Kosakata Arab</b><small>127 kata · Arab + arti + suara</small>
+          <span class="lm-ico">🍎</span><b>Kosakata 11 Bahasa</b><small>115 kata · 11 bahasa · suara asli</small>
+        </a>
+        <a class="lm-card lm-belajar" href="belajar.html" style="grid-column:1 / -1;background:#eefaf0;border-color:#bfe6cd">
+          <span class="lm-ico">🎯</span><b>Pusat Belajar</b><small>5 kuis + hitung, huruf awal, warna, angka · 11 bahasa</small>
         </a>
         <a class="lm-card lm-huruf" href="huruf.html">
           <span class="lm-ico">🔤</span><b>Belajar Huruf A–Z</b><small>Kapital &amp; kecil · 11 bahasa · kuis susun</small>
@@ -91,6 +96,7 @@
         <button class="link" id="btn-teacher-gate" data-i18n="teacherArea">Area Guru / Orang Tua</button>
         <a class="link" href="#" id="btnAdminGate" style="text-decoration:none">🏢 Dashboard Admin (terpisah)</a>
         <a class="link" href="situs.html" style="text-decoration:none">🏫 Tentang &amp; penawaran sekolah</a>
+        <button class="link" id="btnSesuaikan">⚙️ Sesuaikan Menu</button>
         <button class="link" id="btn-lang">🌐 <span id="lang-label">Indonesia</span></button>
       </div>
     </div>
@@ -279,6 +285,161 @@
   });
 })();
 </script>
+<script src="js/sekolah.js" defer></script>
 <script src="js/perbarui.js" defer></script>
+
+<div id="panelSesuaikan" style="display:none;position:fixed;inset:0;background:rgba(12,32,48,.45);
+     z-index:10000;padding:18px;overflow:auto;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+  <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:22px;padding:18px 18px 22px;
+       box-shadow:0 18px 44px rgba(12,32,48,.28)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <b style="font-size:17px;color:#16324f">⚙️ Sesuaikan Menu Sekolah</b>
+      <button id="tutupSesuaikan" style="border:0;background:#eef6fb;color:#3c6b86;font-weight:900;
+        border-radius:12px;padding:7px 12px;font-size:14px;cursor:pointer">Tutup</button>
+    </div>
+    <p style="font-size:12.5px;color:#6d8899;margin:8px 0 14px;line-height:1.5">
+      Pilih menu yang dipakai sekolah, atur urutannya, dan tandai menu baru.
+      Pengaturan ini hanya berlaku di perangkat ini; untuk semua perangkat,
+      buat kode pengaturan lalu bagikan.
+    </p>
+
+    <label style="font-size:12.5px;font-weight:800;color:#16324f">Nama sekolah / kelas</label>
+    <input id="skNama" type="text" placeholder="mis. TK Tunas Ceria"
+      style="width:100%;margin:5px 0 14px;padding:11px 12px;border:2px solid #dbe9f2;border-radius:13px;
+             font-size:14px;font-weight:700;color:#16324f">
+
+    <label style="font-size:12.5px;font-weight:800;color:#16324f">Menu yang tampil (klik untuk ubah urutan)</label>
+    <div id="skDaftar" style="margin:6px 0 12px;display:grid;gap:7px"></div>
+
+    <label style="font-size:12.5px;font-weight:800;color:#16324f">Warna aksen</label>
+    <input id="skWarna" type="color" value="#2f9fd6"
+      style="width:64px;height:38px;border:2px solid #dbe9f2;border-radius:11px;margin:5px 0 14px;background:#fff">
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button id="skSimpan" style="border:0;background:#2f9fd6;color:#fff;font-weight:800;border-radius:13px;
+        padding:11px 16px;font-size:13.5px;cursor:pointer">Simpan</button>
+      <button id="skReset" style="border:2px solid #dbe9f2;background:#fff;color:#3c6b86;font-weight:800;
+        border-radius:13px;padding:11px 16px;font-size:13.5px;cursor:pointer">Kembalikan semua menu</button>
+      <button id="skKode" style="border:0;background:#28a06e;color:#fff;font-weight:800;border-radius:13px;
+        padding:11px 16px;font-size:13.5px;cursor:pointer">Buat kode pengaturan</button>
+    </div>
+
+    <div id="skKotakKode" style="display:none;margin-bottom:12px">
+      <textarea id="skKodeTeks" readonly rows="4"
+        style="width:100%;font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:10px;
+               border:2px solid #dbe9f2;border-radius:12px;color:#16324f;resize:vertical"></textarea>
+      <div style="font-size:11.5px;color:#6d8899;margin-top:4px">
+        Salin kode ini dan kirim ke guru/wali murid. Mereka cukup menempelkannya di kotak di bawah.
+      </div>
+    </div>
+
+    <label style="font-size:12.5px;font-weight:800;color:#16324f">Tempel kode pengaturan dari sekolah</label>
+    <div style="display:flex;gap:8px;margin-top:5px">
+      <input id="skTempel" type="text" placeholder="HCS1-…"
+        style="flex:1;padding:11px 12px;border:2px solid #dbe9f2;border-radius:13px;font-size:12.5px;color:#16324f">
+      <button id="skTerapkan" style="border:0;background:#2f9fd6;color:#fff;font-weight:800;border-radius:13px;
+        padding:11px 15px;font-size:13px;cursor:pointer">Pakai</button>
+    </div>
+    <div id="skPesan" style="font-size:12px;font-weight:800;color:#28a06e;margin-top:8px;min-height:16px"></div>
+  </div>
+</div>
+<script>
+(function(){
+ document.addEventListener("DOMContentLoaded", function(){
+  var P = document.getElementById("panelSesuaikan");
+  var btn = document.getElementById("btnSesuaikan");
+  if (!btn || !P || !window.HCSekolah) return;
+  var S = window.HCSekolah;
+
+  function pesan(t, merah){
+    var el = document.getElementById("skPesan");
+    el.textContent = t;
+    el.style.color = merah ? "#e35d5d" : "#28a06e";
+  }
+
+  function gambarDaftar(){
+    var d = S.baca();
+    var kotak = document.getElementById("skDaftar");
+    kotak.innerHTML = "";
+    /* menu aktif mengikuti urutan tersimpan, lalu sisanya */
+    var urut = d.m.concat(S.SEMUA.filter(function(k){ return d.m.indexOf(k) < 0; }));
+    urut.forEach(function(k, i){
+      var info = S.MENU.find(function(m){ return m.k === k; });
+      var aktif = d.m.indexOf(k) >= 0;
+      var baris = document.createElement("div");
+      baris.style.cssText = "display:flex;align-items:center;gap:8px;background:#f7fbfe;border:2px solid " +
+        (aktif ? "#cfe7f8" : "#eef1f4") + ";border-radius:13px;padding:8px 10px";
+      baris.innerHTML =
+        '<input type="checkbox" data-k="' + k + '"' + (aktif ? " checked" : "") +
+          ' style="width:18px;height:18px;accent-color:#2f9fd6">' +
+        '<span style="font-size:16px">' + info.ikon + '</span>' +
+        '<b style="flex:1;font-size:13px;color:' + (aktif ? "#16324f" : "#9aaab6") + '">' + info.nama + '</b>' +
+        '<button data-naik="' + k + '" title="Naikkan" style="border:0;background:#eef6fb;color:#3c6b86;' +
+          'font-weight:900;border-radius:9px;padding:4px 9px;cursor:pointer">▲</button>' +
+        '<button data-turun="' + k + '" title="Turunkan" style="border:0;background:#eef6fb;color:#3c6b86;' +
+          'font-weight:900;border-radius:9px;padding:4px 9px;cursor:pointer">▼</button>' +
+        '<label style="font-size:10.5px;font-weight:900;color:#ff6b6b;display:flex;align-items:center;gap:3px">' +
+          '<input type="checkbox" data-baru="' + k + '"' + (d.b.indexOf(k) >= 0 ? " checked" : "") +
+          ' style="width:14px;height:14px;accent-color:#ff6b6b">BARU</label>';
+      kotak.appendChild(baris);
+    });
+    document.getElementById("skNama").value = d.n || "";
+    document.getElementById("skWarna").value = d.w || "#2f9fd6";
+  }
+
+  function ambil(){
+    var d = S.baca();
+    var aktif = [], baru = [];
+    document.querySelectorAll("#skDaftar input[data-k]").forEach(function(c){
+      if (c.checked) aktif.push(c.dataset.k);
+    });
+    document.querySelectorAll("#skDaftar input[data-baru]").forEach(function(c){
+      if (c.checked) baru.push(c.dataset.baru);
+    });
+    d.n = document.getElementById("skNama").value.trim().slice(0, 40);
+    d.w = document.getElementById("skWarna").value;
+    d.m = aktif.length ? aktif : S.SEMUA.slice();
+    d.b = baru;
+    return d;
+  }
+
+  btn.addEventListener("click", function(){ gambarDaftar(); P.style.display = "block"; });
+  document.getElementById("tutupSesuaikan").addEventListener("click", function(){ P.style.display = "none"; });
+
+  document.getElementById("skDaftar").addEventListener("click", function(e){
+    var naik = e.target.closest("[data-naik]"), turun = e.target.closest("[data-turun]");
+    if (!naik && !turun) return;
+    var d = ambil();
+    var k = (naik || turun).dataset.naik || (naik || turun).dataset.turun;
+    var i = d.m.indexOf(k);
+    if (i < 0) return;
+    var j = naik ? i - 1 : i + 1;
+    if (j < 0 || j >= d.m.length) return;
+    d.m.splice(j, 0, d.m.splice(i, 1)[0]);
+    S.simpan(d); gambarDaftar(); pesan("Urutan disimpan");
+  });
+
+  document.getElementById("skSimpan").addEventListener("click", function(){
+    S.simpan(ambil()); pesan("Pengaturan disimpan di perangkat ini");
+  });
+  document.getElementById("skReset").addEventListener("click", function(){
+    S.reset(); gambarDaftar(); pesan("Semua menu dikembalikan");
+  });
+  document.getElementById("skKode").addEventListener("click", function(){
+    var kode = S.keKode(ambil());
+    document.getElementById("skKotakKode").style.display = "block";
+    var t = document.getElementById("skKodeTeks");
+    t.value = kode; t.focus(); t.select();
+    try{ document.execCommand("copy"); pesan("Kode dibuat & disalin"); }catch(e){ pesan("Kode dibuat"); }
+  });
+  document.getElementById("skTerapkan").addEventListener("click", function(){
+    var kode = document.getElementById("skTempel").value;
+    var d = S.dariKode(kode);
+    if (!d){ pesan("Kode tidak dikenali. Pastikan diawali HCS1-", true); return; }
+    S.simpan(d); gambarDaftar(); pesan("Pengaturan sekolah dipakai");
+  });
+ });
+})();
+</script>
 </body>
 </html>
