@@ -175,6 +175,7 @@
 
 <script src="js/huruf-abc.js"></script>
 <script src="js/huruf-bahasa.js"></script>
+<script src="js/huruf-audio.js"></script>
 <script>
 (function(){
   "use strict";
@@ -201,6 +202,19 @@
     var h = HC_ABJAD[i];
     return { kata:h.kata, arti:h.arti, artiId:h.arti, aset:h.aset, emoji:h.emoji, rtl:false,
              namaHuruf:h.nama };
+  }
+  function namaHurufAktif(i){
+    var h = HC_ABJAD[i];
+    if (!h) return "";
+    if (bhs === "id") return String(h.eja || h.nama).toLowerCase();
+    var data = HC_ABJAD_BHS && HC_ABJAD_BHS[i];
+    return data && data.huruf && data.huruf[bhs] ? String(data.huruf[bhs]) : String(h.nama);
+  }
+  function sumberHuruf(i, bahasa){
+    return HCHurufAudio.huruf(bahasa || bhs, i) || HCHurufAudio.huruf("id", i);
+  }
+  function sumberKata(i, bahasa){
+    return HCHurufAudio.kata(bahasa || bhs, i) || HCHurufAudio.kata("id", i);
   }
   var strip = document.getElementById("strip");
   var stage = document.getElementById("stage");
@@ -271,7 +285,7 @@
   function gantiBhs(k){
     bhs = k;
     try{ localStorage.setItem(KEY_BHS, k); }catch(e){}
-    buildBhs(); buka(idx);          /* muat ulang kartu dengan bahasa baru */
+    buildBhs(); buka(idx, true);    /* muat ulang kartu tanpa memotong audio kata berikutnya */
     var info = infoBhs(k);
     toast("Bahasa " + info.nama + (k === "id" ? " · ejaan Indonesia" : " · kata & suara " + info.nama));
     if (k !== "id") dengarKata();
@@ -297,19 +311,19 @@
     return h.emoji;
   }
 
-  function buka(i){
+  function buka(i, tanpaSuara){
     idx = i;
     var h = HC_ABJAD[i];
     var info = infoBhs(bhs);
     var kt = kataUntuk(i);
-    var eja = (h.eja || h.nama.toUpperCase());
+    var eja = namaHurufAktif(i);
     document.getElementById("glyphBesar").textContent = h.besar;
     document.getElementById("glyphKecil").textContent = h.kecil;
     document.getElementById("namaBesar").textContent = h.besar;
     document.getElementById("namaKecil").textContent = h.kecil;
     if (document.getElementById("ejaBesar")){
-      document.getElementById("ejaBesar").textContent = "ejaan: " + eja.toLowerCase();
-      document.getElementById("ejaKecil").textContent = "ejaan: " + eja.toLowerCase();
+      document.getElementById("ejaBesar").textContent = "ejaan: " + eja;
+      document.getElementById("ejaKecil").textContent = "ejaan: " + eja;
     }
     var tampil = document.getElementById("gambarKata");
     tampil.innerHTML = gambarHTML({aset:kt.aset, emoji:kt.emoji, arti:kt.arti});
@@ -327,28 +341,33 @@
     done[i] = 1; simpan(); buildStrip();
     tutupKuis();
     strip.children[i].scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
-    if (window.__hcSuaraSiap) dengarHuruf();
+    if (!tanpaSuara && window.__hcSuaraSiap) dengarHuruf();
   }
 
   function dengarHuruf(){
-    var n = ("0" + idx).slice(-2);
-    putarUrut(["audio/abc/huruf-" + n + ".mp3"]);
-    toast(HC_ABJAD[idx].nama + " — " + HC_ABJAD[idx].besar + " " + HC_ABJAD[idx].kecil);
+    var h = HC_ABJAD[idx];
+    if (!h) return;
+    putarUrut([sumberHuruf(idx)]);
+    toast(infoBhs(bhs).nama + " · " + namaHurufAktif(idx) + " — " + h.besar + " " + h.kecil);
   }
   function dengarKata(){
     var h = HC_ABJAD[idx];
     if (!h) return;
-    var n = ("0" + idx).slice(-2);
     var kt = kataUntuk(idx);
-    var src = bhs === "id" ? "audio/abc/kata-" + n + ".mp3"
-                           : "audio/abc/" + bhs + "/kata-" + n + ".mp3";
-    putarUrut([src]);
+    putarUrut([sumberKata(idx)]);
     toast(kt.kata + " — " + kt.arti);
+  }
+  function dengarHurufDanKata(){
+    var h = HC_ABJAD[idx];
+    if (!h) return;
+    var kt = kataUntuk(idx);
+    putarUrut([sumberHuruf(idx), sumberKata(idx)]);
+    toast(infoBhs(bhs).nama + ": " + namaHurufAktif(idx) + " · " + kt.kata);
   }
 
   document.getElementById("btnHuruf").addEventListener("click", dengarHuruf);
   document.getElementById("btnKata").addEventListener("click", dengarKata);
-  document.getElementById("btnDengarKata").addEventListener("click", function(){ dengarHuruf(); setTimeout(dengarKata, 1000); });
+  document.getElementById("btnDengarKata").addEventListener("click", dengarHurufDanKata);
   document.getElementById("kartuBesar").addEventListener("click", dengarHuruf);
   document.getElementById("kartuKecil").addEventListener("click", dengarHuruf);
   document.getElementById("kartuKata").addEventListener("click", dengarKata);
@@ -521,13 +540,12 @@
   }
 
   function bacaSoal(h, jenis){
-    if (jenis === "besar") putarUrut(["audio/abc/huruf-" + ("0" + h.i).slice(-2) + ".mp3"]);
-    else putarUrut(["audio/abc/huruf-" + ("0" + h.i).slice(-2) + ".mp3"]);
+    if (h) putarUrut([sumberHuruf(h.i)]);
   }
   function bacaKata(kata){
     urutan = [];
     if (kata && kata.hurufIdx != null && kata.bhsKuis && kata.bhsKuis !== "id"){
-      putar("audio/abc/" + kata.bhsKuis + "/kata-" + ("0" + kata.hurufIdx).slice(-2) + ".mp3");
+      putar(sumberKata(kata.hurufIdx, kata.bhsKuis));
       return;
     }
     putar("audio/kata/" + kata.kunci + ".mp3");
@@ -554,7 +572,7 @@
       tombol.style.background = "#e9fbf3";
       kuis.benar++;
       toast("Hebat! ⭐");
-      putar("audio/abc/huruf-" + ("0" + h.i).slice(-2) + ".mp3");
+      putar(sumberHuruf(h.i));
     } else {
       tombol.style.borderColor = "var(--coral)";
       tombol.style.background = "#fff0ee";
