@@ -881,7 +881,9 @@ const App = (function(){
       if (!info) return;
       if (!audioHuruf) audioHuruf = new Audio();
       audioHuruf.pause();
-      audioHuruf.src = "audio/abc/huruf-" + ("0" + info.i).slice(-2) + ".mp3";
+      const lang = Store.settings().lang === "en" ? "en" : "id";
+      audioHuruf.src = (typeof HCHurufAudio !== "undefined" && HCHurufAudio.huruf(lang, info.i))
+        || "audio/abc/huruf-" + ("0" + info.i).slice(-2) + ".mp3";
       const pr = audioHuruf.play();
       if (pr && pr.catch) pr.catch(()=>{});
     }catch(e){}

@@ -36,8 +36,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Uji kurikulum (45.000+ pemeriksaan)
-        run: node test/curriculum-test.js
+      - name: Uji aplikasi (kurikulum + pelafalan huruf 11 bahasa)
+        run: npm test
 
       - name: Susun folder _site (situs + aplikasi + config Supabase)
         env:
