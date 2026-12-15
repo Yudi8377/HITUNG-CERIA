@@ -8,17 +8,31 @@ const HCKosakataAudio = (() => {
     "makan", "minum", "tidur", "duduk", "berdiri", "berjalan", "berlari",
     "membaca", "menulis", "bermain", "mendengar", "melihat"
   ]);
+  const AR_VERB_RECORDINGS = new Set([
+    "makan", "minum", "tidur", "duduk", "berdiri", "berjalan", "berlari",
+    "membaca", "menulis", "bermain", "mendengar", "melihat", "bangun", "mandi",
+    "mencuci", "menyikat gigi", "berpakaian", "membuka", "menutup", "mengambil",
+    "memberi", "membawa", "melempar", "menangkap", "menendang", "melompat", "menari",
+    "bernyanyi", "berbicara", "tersenyum", "tertawa", "menangis", "menggambar",
+    "mewarnai", "menghitung", "belajar", "mengajar", "membantu", "memasak", "menyapu",
+    "menyiram", "mendorong", "menarik", "berenang", "memanjat", "terbang", "bersepeda"
+  ]);
 
   function hasRecording(language, mode, key) {
     if (!LOCALE[language]) return false;
     if (mode === "benda") return true;
-    return mode === "kerja" && language === "id" && ID_VERB_RECORDINGS.has(key);
+    if (mode !== "kerja") return false;
+    if (language === "id") return ID_VERB_RECORDINGS.has(key);
+    return language === "ar" && AR_VERB_RECORDINGS.has(key);
   }
 
-  function source(language, key) {
+  function source(language, key, mode) {
     if (!LOCALE[language] || typeof key !== "string") return null;
-    const stem = key.trim().replace(/\s+/g, "-");
+    const normalizedKey = key.trim();
+    const stem = normalizedKey.replace(/\s+/g, "-");
     if (!/^[a-z0-9-]+$/i.test(stem)) return null;
+    if (language === "ar" && mode === "kerja" && AR_VERB_RECORDINGS.has(normalizedKey))
+      return `audio/kosakata11/ar/kerja/${stem}.wav`;
     return language === "id"
       ? `audio/kosakata11/${stem}.mp3`
       : `audio/kosakata11/${language}/${stem}.mp3`;
@@ -45,7 +59,6 @@ const HCKosakataAudio = (() => {
     const synth = host && host.speechSynthesis;
     const Utterance = host && host.SpeechSynthesisUtterance;
     if (!locale || !String(text || "").trim() || !synth || typeof Utterance !== "function") return false;
-
     const voicesNow = () => {
       try { return typeof synth.getVoices === "function" ? synth.getVoices() : []; }
       catch (error) { return []; }
