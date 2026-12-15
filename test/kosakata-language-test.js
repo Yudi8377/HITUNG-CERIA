@@ -62,6 +62,18 @@ for (const key of originalVerbs) {
   assert.ok(fs.statSync(recording).size > 380, `${key}: original Indonesian verb recording is not empty`);
 }
 
+assert.equal(HCKosakataAudio.source("ar", "menyikat gigi", "kerja"), "audio/kosakata11/ar/kerja/menyikat-gigi.wav", "Arabic verb path normalizes multiword keys to bundled WAV");
+for (const item of data.verbs) {
+  const relative = HCKosakataAudio.source("ar", item.k, "kerja");
+  const recording = path.join(appRoot, relative);
+  assert.ok(HCKosakataAudio.hasRecording("ar", "kerja", item.k), `${item.k}: Arabic verb is marked as bundled audio`);
+  assert.ok(fs.existsSync(recording), `${item.k}: Arabic verb recording exists`);
+  assert.ok(fs.statSync(recording).size > 1000, `${item.k}: Arabic verb WAV is not empty`);
+  const header = fs.readFileSync(recording);
+  assert.equal(header.toString("ascii", 0, 4), "RIFF", `${item.k}: Arabic verb has RIFF header`);
+  assert.equal(header.toString("ascii", 8, 12), "WAVE", `${item.k}: Arabic verb has WAV container header`);
+}
+
 for (const item of data.nouns) {
   assert.deepEqual(Object.keys(item.kata).sort(), [...languages].sort(), `${item.k}: all noun language fields exist`);
   for (const language of languages) {
@@ -88,8 +100,8 @@ for (const language of languages) {
     es: "es-ES", fr: "fr-FR", ja: "ja-JP", ko: "ko-KR", pt: "pt-BR", ru: "ru-RU"
   }[language], `${language}: speech locale is explicit`);
   assert.equal(HCKosakataAudio.hasRecording(language, "benda", "apel"), true, `${language}: noun has a bundled recording`);
-  assert.equal(HCKosakataAudio.hasRecording(language, "kerja", "makan"), language === "id", `${language}: only actual bundled verb recordings are marked`);
-  assert.equal(HCKosakataAudio.hasRecording(language, "kerja", "bangun"), false, `${language}: new verbs use the selected-language TTS fallback`);
+  assert.equal(HCKosakataAudio.hasRecording(language, "kerja", "makan"), language === "id" || language === "ar", `${language}: only actual bundled verb recordings are marked`);
+  assert.equal(HCKosakataAudio.hasRecording(language, "kerja", "bangun"), language === "ar", `${language}: Arabic verbs use bundled clips while other new verbs use matched TTS`);
 
   const selectedVoice = { name: `voice-${language}`, lang: HCKosakataAudio.locale(language) };
   const spoken = [];
@@ -156,7 +168,7 @@ function parseMainLabels(html) {
   return [...html.matchAll(/<div class="ar"[^>]*>(.*?)<\/div>/gs)].map(match => match[1]);
 }
 
-function makePage(language = "id") {
+function makePage(language = "id", failAudio = true) {
   const elements = new Map();
   const players = [];
   const spoken = [];
@@ -191,7 +203,10 @@ function makePage(language = "id") {
   class MissingOrFailedAudio {
     constructor(src) { this.src = src; this.currentTime = 0; this.played = false; players.push(this); }
     pause() {}
-    play() { this.played = true; return Promise.reject(new Error("simulate missing localized verb recording")); }
+    play() {
+      this.played = true;
+      return failAudio ? Promise.reject(new Error("simulate missing localized recording")) : Promise.resolve();
+    }
   }
   const context = vm.createContext({
     console,
@@ -241,12 +256,24 @@ for (const language of languages) {
   const played = page.players.filter(player => player.played);
   const hasBundledVerb = HCKosakataAudio.hasRecording(language, "kerja", "makan");
   assert.equal(played.length, hasBundledVerb ? 1 : 0, `${language}: playback uses only recordings known to exist`);
-  if (hasBundledVerb) assert.equal(played[0].src, HCKosakataAudio.source(language, "makan"), `${language}: bundled verb uses its Indonesian recording`);
+  if (hasBundledVerb) assert.equal(played[0].src, HCKosakataAudio.source(language, "makan", "kerja"), `${language}: bundled verb uses its language-specific recording`);
   assert.equal(page.spoken.length, 1, `${language}: missing recording falls back to device speech`);
   assert.equal(page.spoken[0].text, data.verbs[0].kata[language][0], `${language}: fallback speaks the localized verb, not Arabic for every choice`);
   assert.equal(page.spoken[0].lang, HCKosakataAudio.locale(language), `${language}: fallback pronunciation locale follows the selector`);
   if (language !== "ar") assert.ok(!hasArabic.test(page.spoken[0].text), `${language}: Arabic did not leak into fallback speech`);
 }
+
+const arVerbPage = makePage("ar", false);
+vm.runInContext('bhs = "ar"; mode = "kerja"; gambar();', arVerbPage.context);
+const arMakanCard = { dataset: { kunci: "makan" }, classList: { add() {} } };
+arVerbPage.elements.get("grid").handlers.get("click")({ target: { closest: () => arMakanCard } });
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(arVerbPage.players.find(player => player.played).src, "audio/kosakata11/ar/kerja/makan.wav", "Arabic verb playback uses its packaged WAV, not device-dependent TTS");
+assert.equal(arVerbPage.spoken.length, 0, "successful Arabic verb recording does not also trigger TTS");
+const arMultiwordCard = { dataset: { kunci: "menyikat gigi" }, classList: { add() {} } };
+arVerbPage.elements.get("grid").handlers.get("click")({ target: { closest: () => arMultiwordCard } });
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(arVerbPage.players.filter(player => player.played).at(-1).src, "audio/kosakata11/ar/kerja/menyikat-gigi.wav", "Arabic multiword verb resolves to its normalized WAV path");
 
 const idPage = makePage("id");
 vm.runInContext('bhs = "id"; mode = "benda"; gambar();', idPage.context);
@@ -274,11 +301,11 @@ assert.match(pageSource, /js\/kosakata-kerja-11\.js/, "page loads the generated 
 assert.match(pageSource, /js\/kosakata-audio\.js/, "page loads language-aware audio handling");
 assert.doesNotMatch(pageSource, /audio\/kosakata\/\$\{kunci\}/, "the old Arabic audio is not used as a fallback");
 const worker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
-assert.match(worker, /const VERSI = "v61"/, "service worker cache is invalidated for the new page data");
+assert.match(worker, /const VERSI = "v63"/, "service worker cache is invalidated for the new page data");
 assert.match(worker, /\.\/js\/kosakata-kerja-11\.js/);
 assert.match(worker, /\.\/js\/kosakata-audio\.js/);
 
-console.log("kosakata-language-test: 115 nouns and 47 verbs render in all 11 languages; audio routing and locale-matched fallback pass");
+console.log("kosakata-language-test: 115 nouns and 47 verbs render in all 11 languages; Arabic verb WAV routing and locale-matched fallback pass");
 }
 
 main().catch(error => {

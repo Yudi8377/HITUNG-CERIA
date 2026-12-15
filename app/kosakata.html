@@ -209,7 +209,7 @@
      suara perangkat hanya bila tersedia voice dengan locale yang cocok.
      Tidak pernah jatuh kembali ke rekaman lama berbahasa Arab. */
   function putar(kunci, kata, teks){
-    const src = HCKosakataAudio.source(bhs, kunci);
+    const src = HCKosakataAudio.source(bhs, kunci, mode);
     const suaraTidakAda = () => toast(`Suara ${namaBhs(bhs)} belum tersedia di perangkat ini`);
     const fallback = () => {
       if (HCKosakataAudio.speak(bhs, kata, window, suaraTidakAda) === false) suaraTidakAda();

@@ -143,6 +143,7 @@ KONTRAK = {
     "app/audio/abc/ru/*.mp3": 78,
     "app/audio/kosakata11/en/*.mp3": 230,
     "app/audio/kosakata11/ar/*.mp3": 230,
+    "app/audio/kosakata11/ar/kerja/*.wav": 47,
     "app/audio/kosakata11/zh/*.mp3": 230,
     "app/audio/kosakata11/hi/*.mp3": 230,
     "app/audio/kosakata11/es/*.mp3": 230,

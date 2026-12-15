@@ -28,4 +28,7 @@ android/app/src/main/res/res/
 android/app/src/main/assets/public/
 *.zip
 *.wav
+# Klip Arab untuk 47 kata kerja adalah aset aplikasi, bukan berkas sementara.
+!app/audio/kosakata11/ar/kerja/
+!app/audio/kosakata11/ar/kerja/*.wav
 hasil-push.txt
