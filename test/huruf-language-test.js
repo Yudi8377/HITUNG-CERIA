@@ -27,8 +27,35 @@ for (const language of expectedLanguages){
 }
 
 const dataContext = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(appRoot, "js/huruf-abc.js"), "utf8"), dataContext);
 vm.runInContext(fs.readFileSync(path.join(appRoot, "js/huruf-bahasa.js"), "utf8"), dataContext);
+const indonesianLetters = vm.runInContext("HC_ABJAD", dataContext);
 const lettersByLanguage = vm.runInContext("HC_ABJAD_BHS", dataContext);
+
+// Exact Indonesian one-token prompts used for the five replacement recordings.
+const correctedIndonesianPronunciations = [
+  { index:0, letter:"A", name:"a", spelling:"A", spoken:"A" },
+  { index:7, letter:"H", name:"ha", spelling:"HA", spoken:"Ha" },
+  { index:14, letter:"O", name:"o", spelling:"O", spoken:"O" },
+  { index:10, letter:"K", name:"ka", spelling:"KA", spoken:"Ka" },
+  { index:25, letter:"Z", name:"zet", spelling:"ZET", spoken:"Zet" }
+];
+for (const expected of correctedIndonesianPronunciations){
+  const data = indonesianLetters[expected.index];
+  assert.equal(data.besar, expected.letter, `Indonesian ${expected.letter}: correct letter index`);
+  assert.equal(data.nama, expected.name, `Indonesian ${expected.letter}: correct spoken name`);
+  assert.equal(data.eja, expected.spelling, `Indonesian ${expected.letter}: correct spelling label`);
+  assert.equal(expected.spoken.toLowerCase(), expected.name, `Indonesian ${expected.letter}: synthesis prompt matches the alphabet name`);
+  const clip = fs.readFileSync(path.join(appRoot, HCHurufAudio.huruf("id", expected.index)));
+  assert.ok(clip.length > 1000, `Indonesian ${expected.letter}: replacement audio is not empty`);
+  assert.equal(clip.subarray(0, 3).toString("ascii"), "ID3", `Indonesian ${expected.letter}: replacement has an MP3 ID3 header`);
+  const id3Size = ((clip[6] & 0x7f) << 21) | ((clip[7] & 0x7f) << 14) |
+    ((clip[8] & 0x7f) << 7) | (clip[9] & 0x7f);
+  const firstFrame = 10 + id3Size;
+  assert.ok(firstFrame + 1 < clip.length, `Indonesian ${expected.letter}: audio frame follows its ID3 tag`);
+  assert.equal(clip[firstFrame], 0xff, `Indonesian ${expected.letter}: MP3 frame sync byte is valid`);
+  assert.equal(clip[firstFrame + 1] & 0xe0, 0xe0, `Indonesian ${expected.letter}: MP3 frame sync bits are valid`);
+}
 const languageList = vm.runInContext("HC_BHS", dataContext);
 for (const language of expectedLanguages.filter(code => code !== "id")){
   assert.ok(languageList.some(item => item.k === language), `${language}: visible in selector`);
