@@ -229,7 +229,7 @@ const Cloud = (function(){
     const t = token();
     if (!t) throw new Error("belum masuk");
     const opts = { token: t };
-    const classes = await query("v_class_overview?select=*&order=name", opts);
+    const classes = await query("v_class_overview?select=*&order=class_name.asc", opts);
     const students = await query("v_student_progress?select=*&order=stars.desc", opts);
     const skills = await query("v_skill_mastery?select=*", opts);
     const results = await query("level_results?select=*,students(nickname)&order=played_at.desc&limit=60", opts);
