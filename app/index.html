@@ -289,7 +289,7 @@
        - sw.js didaftarkan dengan updateViaCache:"none" (selalu ambil versi server)
        - setiap kali ada versi baru terpasang, halaman dimuat ulang SEKALI otomatis
      Sehingga pengguna tidak perlu Ctrl+Shift+R lagi. */
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
     /* pesan dari service worker: saat cache baru aktif, halaman dimuat ulang
        sekali supaya kode terbaru langsung terpakai (tanpa Ctrl+Shift+R) */
     navigator.serviceWorker.addEventListener("message", function(ev){

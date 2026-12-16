@@ -309,7 +309,7 @@
     if (src){ const a = new Audio(src); a.preload = "auto"; }
   });
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && "serviceWorker" in navigator && location.protocol.startsWith("http")){
     window.addEventListener("load", ()=>{
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
         .then(r => r.update().catch(()=>{})).catch(()=>{});

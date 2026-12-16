@@ -68,3 +68,5 @@ html[data-page=print] .row{flex-wrap:wrap}html[data-page=print] .row .t{min-widt
 *,*::before,*::after{box-sizing:border-box}
 .learning-shell,.lesson-main,.lesson-content,.practice-card,.object-showcase,.practice-top{min-width:0;max-width:100%}
 html:is([data-page=dashboard],[data-page=report]) table{display:block;max-width:100%;overflow-x:auto}
+/* School announcements stay available without obscuring language selection. */
+html[data-home-view="language-step"] #hc-announcement{display:none!important}
