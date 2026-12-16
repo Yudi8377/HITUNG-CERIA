@@ -24,7 +24,7 @@ def main():
         model=sherpa_onnx.OfflineTtsModelConfig(
             vits=sherpa_onnx.OfflineTtsVitsModelConfig(
                 model=str(onnx[0]), tokens=str(model / 'tokens.txt'),
-                data_dir=str(model / 'espeak-ng-data')),
+                data_dir=str(model / 'espeak-ng-data'), noise_scale=0.5, noise_scale_w=0.333),
             num_threads=2, provider='cpu', debug=False),
         max_num_sentences=1)
     assert config.validate(), 'Invalid neural TTS config'
@@ -41,6 +41,7 @@ console.log(JSON.stringify(c.window.HC_CERITA.map(story=>{const ar=c.window.HCSt
     manifest = {'ar': {}, 'provenance': {
         'engine': 'sherpa-onnx 1.12.40 / VITS Piper',
         'voice': 'ar_JO-kareem-medium', 'kind': 'neural',
+        'noiseScale': 0.5, 'noiseScaleW': 0.333, 'speed': 1.0,
         'modelArchiveSha256': MODEL_SHA256,
         'source': 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ar_JO-kareem-medium.tar.bz2',
         'humanPronunciationReview': False}}

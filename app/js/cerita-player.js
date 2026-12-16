@@ -231,7 +231,7 @@
     };
     const recorded=window.HCStoryAudio && window.HCStoryAudio[lang] && window.HCStoryAudio[lang][cur.id];
     const src=lang==="id" ? `audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`
-      : lang==="ar" ? `audio/cerita/ar/${cur.id}-${String(page).padStart(2,"0")}.mp3`
+      : lang==="ar" ? (recorded && recorded[page] && recorded[page].file || `audio/cerita/ar-neural-v1/${cur.id}-${String(page).padStart(2,"0")}.mp3`)
       : recorded && recorded[page] && recorded[page].file;
     if(!src){speakFallback();return;}
     const status=$("audio-status");
