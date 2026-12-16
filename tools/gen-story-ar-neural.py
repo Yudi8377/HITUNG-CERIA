@@ -8,6 +8,7 @@ import argparse, hashlib, json, pathlib, subprocess, tempfile
 import numpy as np
 import sherpa_onnx
 import soundfile as sf
+import imageio_ffmpeg
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODEL_SHA256 = '9ebbcea30e0fbd588f7b2cb45ee897d6aeb1bf5791cbc037a7b5a3f641e3dbce'
@@ -55,7 +56,7 @@ console.log(JSON.stringify(c.window.HC_CERITA.map(story=>{const ar=c.window.HCSt
             with tempfile.TemporaryDirectory() as tmp:
                 wav = pathlib.Path(tmp) / 'voice.wav'
                 sf.write(wav, data, audio.sample_rate, subtype='PCM_16')
-                subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(wav),
+                subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y','-i',str(wav),
                     '-af','loudnorm=I=-18:TP=-2:LRA=9','-codec:a','libmp3lame',
                     '-b:a','96k','-ar','22050','-ac','1',str(output/filename)],check=True)
             entries.append({'file': f'audio/cerita/ar-neural-v1/{filename}',

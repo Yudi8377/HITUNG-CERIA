@@ -79,7 +79,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install neural synthesis build dependencies
-        run: pip install sherpa-onnx==1.12.40 soundfile==0.13.1 numpy==2.2.6
+        run: pip install sherpa-onnx==1.12.40 soundfile==0.13.1 numpy==2.2.6 imageio-ffmpeg==0.6.0
       - name: Obtain verified neural voice model
         run: |
           mkdir -p /tmp/hc-neural
