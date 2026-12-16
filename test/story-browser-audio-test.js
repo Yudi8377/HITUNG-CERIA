@@ -39,13 +39,13 @@ const server=http.createServer((req,res)=>{
   await page.waitForTimeout(1800);
   assert.equal(await page.evaluate(()=>__hcCerita.judul()),'بحيرة توبا');
   assert.equal(await page.locator('#baca').getAttribute('class'),'baca on');
-  const stories=await page.evaluate(()=>HC_CERITA.map(s=>({id:s.id,pages:s.halaman.length})));
+  const stories=await page.evaluate(()=>HC_CERITA.map(s=>({id:s.id,pages:s.halaman.length,files:HCStoryAudio.ar[s.id].map(x=>x.file)})));
   let count=0;
   for(const [index,story] of stories.entries()){
    if(index){await page.locator('#keRak').click();await page.locator('.kartu').nth(index).click();}
    for(let at=0;at<=story.pages;at++){
     if(at){await page.locator('#btnNext').click();}
-    const suffix=`/audio/cerita/ar/${story.id}-${String(at).padStart(2,'0')}.mp3`;
+    const suffix='/'+story.files[at];
     await page.waitForFunction(suffix=>window.__media.some(a=>a.src.endsWith(suffix)&&!a.paused&&a.currentTime>0&&a.readyState>=2),suffix,{timeout:12000});
     const state=await page.evaluate(suffix=>{
      const a=window.__media.findLast(a=>a.src.endsWith(suffix)&&!a.paused);

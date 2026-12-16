@@ -70,7 +70,7 @@ for(const lang of languages){
    const beforeAudio=s.audio.length,beforeSpeech=s.spoken.length;
    click('btnDengar');
    if(lang==='id'||lang==='ar'){
-    const expected='audio/cerita/'+(lang==='ar'?'ar/':'')+base.id+'-'+String(page).padStart(2,'0')+'.mp3';
+    const expected=lang==='ar'?window.HCStoryAudio.ar[base.id][page].file:'audio/cerita/'+base.id+'-'+String(page).padStart(2,'0')+'.mp3';
     assert.equal(s.audio.at(-1).src,expected);
     assert.equal(s.audio.at(-1).played,true);
     assert.ok(fs.existsSync('app/'+expected));

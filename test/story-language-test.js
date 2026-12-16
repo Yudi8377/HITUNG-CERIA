@@ -50,7 +50,7 @@ for(const {code,locale} of LP.LANGUAGES){
  const beforeSpeech=utterances.length;
  elements.get('btnDengar').onclick();
  if(code==='id' || code==='ar'){
-   assert.equal(players.at(-1).src,code==='ar'?'audio/cerita/ar/toba-12.mp3':'audio/cerita/toba-12.mp3');
+   assert.equal(players.at(-1).src,code==='ar'?'audio/cerita/ar-neural-v1/toba-12.mp3':'audio/cerita/toba-12.mp3');
  }else{
    assert.equal(players.length,beforePlayers,'translated stories never play Indonesian MP3s');
    assert.equal(utterances.length,beforeSpeech+1);
@@ -148,3 +148,9 @@ assert.equal(elements.get('toast').textContent,SL.text('en','unavailable'));
 api.setLanguage('ar');elements.get('toast').textContent='unchanged';
 utterance.onerror({error:'synthesis-failed'});
 assert.equal(elements.get('toast').textContent,'unchanged','stale synthesis error is ignored after language change');
+
+assert.equal(window.HCStoryAudio.provenance.kind,'neural','Arabic must use a neural acoustic model');
+assert.equal(window.HCStoryAudio.provenance.voice,'ar_JO-kareem-medium');
+for(const clips of Object.values(window.HCStoryAudio.ar)){
+ for(const clip of clips)assert.ok(clip.file.startsWith('audio/cerita/ar-neural-v1/'),'no legacy robotic audio path allowed');
+}
