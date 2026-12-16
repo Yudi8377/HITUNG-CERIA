@@ -2,6 +2,9 @@
   "engine": "sherpa-onnx 1.12.40 / VITS Piper",
   "voice": "ar_JO-kareem-medium",
   "kind": "neural",
+  "noiseScale": 0.5,
+  "noiseScaleW": 0.333,
+  "speed": 1.0,
   "modelArchiveSha256": "9ebbcea30e0fbd588f7b2cb45ee897d6aeb1bf5791cbc037a7b5a3f641e3dbce",
   "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ar_JO-kareem-medium.tar.bz2",
   "humanPronunciationReview": false
