@@ -7,12 +7,15 @@
    Tidak perlu Ctrl+Shift+R lagi. */
 (function(){
   /* versi kode yang sedang dipasang (dipakai sebagai label bila sw belum menjawab) */
-  var VERSI_APLIKASI = "v64";
+  var VERSI_APLIKASI = "v99";
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
   var kunci = "hc-muat-ulang-otomatis";
 
   function muatUlangSekali(){
+    // Do not destroy an active story/audio gesture when the service worker
+    // finishes installing. The reader resumes the update upon returning home.
+    if(typeof window.__hcDeferReload === "function" && window.__hcDeferReload(muatUlangSekali)) return;
     try{
       if (sessionStorage.getItem(kunci) === "1") return;
       sessionStorage.setItem(kunci, "1");

@@ -13,7 +13,8 @@ const Store = (function(){
     music: false,
     reduceMotion: false,
     bigButtons: false,
-    analytics: true,      // statistik anonim (bisa dimatikan sekolah)
+    analytics: false,     // telemetri non-esensial hanya setelah persetujuan eksplisit
+    analyticsConsentAt: 0,
     telemetryUrl: "",     // opsional: endpoint statistik sendiri (lihat deploy/api)
     timeLimit: 0,        // 0 = tanpa batas (detik)
     voiceRate: 0.92
@@ -31,6 +32,9 @@ const Store = (function(){
       data = raw ? JSON.parse(raw) : blank();
       if (!data.v) data = blank();
       data.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings || {});
+      // Nilai true pada instalasi lama adalah default lama, bukan persetujuan
+      // yang dapat dibuktikan. Minta opt-in ulang setelah pembaruan ini.
+      if (!data.settings.analyticsConsentAt) data.settings.analytics = false;
       data.players = data.players || [];
       data.progress = data.progress || {};
     }catch(e){
@@ -47,7 +51,12 @@ const Store = (function(){
 
   /* ---------- settings ---------- */
   function settings(){ return get().settings; }
-  function setSetting(k, v){ get().settings[k] = v; save(); }
+  function setSetting(k, v){
+    const current = get().settings;
+    current[k] = v;
+    if (k === "analytics") current.analyticsConsentAt = Date.now();
+    save();
+  }
 
   /* ---------- players ---------- */
   function players(){ return get().players; }
@@ -92,6 +101,30 @@ const Store = (function(){
 
   /* ---------- pencatatan ---------- */
   // skill: "count", "compare", "add", "sub", "pattern", "shape", "letter", "spelling"
+  function safeCounter(value){
+    const n = Number(value);
+    return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+  }
+  function snapshotSkills(id){
+    const skills = progress(id).skills;
+    const snapshot = {};
+    Object.keys(skills).forEach(skill=>{
+      const value = skills[skill] || {};
+      snapshot[skill] = { attempts:safeCounter(value.att), correct:safeCounter(value.corr) };
+    });
+    return snapshot;
+  }
+  function skillDeltasSince(snapshot, id){
+    const before = snapshot && typeof snapshot === "object" ? snapshot : {};
+    const skills = progress(id).skills;
+    return Object.keys(skills).map(skill=>{
+      const current = skills[skill] || {};
+      const previous = before[skill] || {};
+      const attempts = Math.max(0, safeCounter(current.att) - safeCounter(previous.attempts));
+      const correct = Math.min(attempts, Math.max(0, safeCounter(current.corr) - safeCounter(previous.correct)));
+      return { skill, attempts, correct };
+    }).filter(item=>item.attempts > 0);
+  }
   function recordAnswer(skill, correct){
     const p = current(); if (!p) return;
     const pr = progress(p.id);
@@ -178,7 +211,7 @@ const Store = (function(){
   return {
     load, save, get, settings, setSetting,
     players, player, current, setCurrent, addPlayer, removePlayer,
-    progress, recordAnswer, recordTap, startSession, finishLevel,
+    progress, snapshotSkills, skillDeltasSince, recordAnswer, recordTap, startSession, finishLevel,
     starsFor, accuracy, skillAccuracy, exportCsv, resetAll,
     DEFAULT_SETTINGS
   };

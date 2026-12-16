@@ -15,9 +15,11 @@ create table if not exists public.admins (
 );
 
 create or replace function public.is_admin()
-returns boolean language sql stable security definer set search_path = public as $$
+returns boolean language sql stable security definer set search_path = pg_catalog as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
+revoke all on function public.is_admin() from public, anon, authenticated, service_role;
+grant execute on function public.is_admin() to authenticated, service_role;
 
 -- ---------- 2. tabel bisnis ----------
 create table if not exists public.admin_sekolah (
@@ -106,6 +108,18 @@ begin
   execute 'alter table public.admins enable row level security';
 end $$;
 
+-- Hak API diberikan eksplisit; RLS di atas tetap membatasi tabel bisnis kepada admin.
+-- Tanpa grant SELECT pada tabel dasar, view security_invoker tidak dapat dibaca.
+grant usage on schema public to authenticated, anon;
+revoke all on table public.admins from public, anon, authenticated;
+revoke all on table public.admin_sekolah, public.admin_paket, public.admin_langganan,
+  public.admin_tiket, public.admin_audit from public, anon, authenticated;
+grant select, insert, update, delete on table public.admin_sekolah, public.admin_paket,
+  public.admin_langganan, public.admin_tiket, public.admin_audit to authenticated;
+revoke all on table public.admin_pengumuman from public, anon, authenticated;
+grant select on table public.admin_pengumuman to anon, authenticated;
+grant insert, update, delete on table public.admin_pengumuman to authenticated;
+
 -- ---------- 5. view ringkas untuk laporan bulanan ----------
 create or replace view public.v_laporan_bulanan as
 select
@@ -119,6 +133,10 @@ select
   (select count(*) from public.admin_tiket where status='terjawab-ai') as tiket_ai,
   (select count(*) from public.admin_tiket where status='selesai')    as tiket_selesai;
 
+-- View harus memakai hak pemanggil agar RLS tabel admin berlaku; jangan
+-- biarkan grant default Supabase membuat agregat bisnis terbaca publik.
+alter view public.v_laporan_bulanan set (security_invoker = true);
+revoke all on public.v_laporan_bulanan from public, anon, authenticated;
 grant select on public.v_laporan_bulanan to authenticated;
 
 -- ============================================================

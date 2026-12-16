@@ -19,16 +19,20 @@
   .deck::-webkit-scrollbar{display:none}
   .deck button{flex:0 0 auto;border:2px solid #dbe9f2;background:#fff;border-radius:13px;padding:7px 12px;
     font-size:13px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .deck button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .deck button img{display:block;width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;border-radius:7px;flex:none}
+  .art .flash-count{display:inline-block;width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain;vertical-align:middle;margin:1px}
   .deck button.on{background:var(--grape);border-color:var(--grape);color:#fff}
 
-  .langs{display:flex;gap:6px;padding:7px 12px 2px;overflow-x:auto;scrollbar-width:none}
+  .language-switch-label{padding:3px 12px 0;color:#718a9c;font-size:10.5px;font-weight:900}
+  .langs{display:flex;gap:6px;padding:5px 12px 2px;overflow-x:auto;scrollbar-width:none}
   .langs::-webkit-scrollbar{display:none}
   .langs button{flex:0 0 auto;border:2px solid #e2ecf4;background:#fff;border-radius:999px;
     padding:6px 11px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink);white-space:nowrap}
   .langs button.on{background:var(--coral);border-color:var(--coral);color:#fff}
   .langs button small{font-weight:700;opacity:.75;margin-left:4px}
 
-  .stage{height:calc(100% - 186px);display:flex;align-items:center;justify-content:center;perspective:1500px;padding:6px 12px 10px}
+  .stage{height:calc(100% - 198px);display:flex;align-items:center;justify-content:center;perspective:1500px;padding:6px 12px 10px}
   .card{width:min(92vw,420px);height:min(58vh,520px);position:relative;transform-style:preserve-3d;
     transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}
   .card.flip{transform:rotateY(180deg)}
@@ -64,7 +68,8 @@
 </div>
 <div class="badge11" id="badge11">11 bahasa</div>
 <div class="deck" id="deck"></div>
-<div class="langs" id="langs"></div>
+<div class="language-switch-label" id="language-switch-label">🌐 Ganti bahasa</div>
+<div class="langs" id="langs" aria-label="Ganti bahasa"></div>
 <div class="stage">
   <div class="card" id="card">
     <div class="face" id="front"></div>
@@ -78,22 +83,32 @@
   <button class="n" id="next">Berikutnya ›</button>
 </div>
 
+<script src="js/learning-language.js"></script>
 <script src="js/kamus11.js"></script>
 <script>
 (function(){
   "use strict";
   const $ = id => document.getElementById(id);
+  const LP = window.HCLearningLanguage;
 
   /* ---------- papan kartu ---------- */
   const DECKS = {
-    benda: { label:"🧸 Benda & Buah", items: Object.keys(HC_BENDA).map(k=>({key:k, ...HC_BENDA[k]})) },
-    hewan: { label:"🐾 Hewan", items: Object.keys(HC_BENDA).filter(k=>["ikan","burung","kucing","kelinci","bebek","kupu","ayam","gajah","singa","kurakura","sapi"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
-    buah:  { label:"🍎 Buah", items: Object.keys(HC_BENDA).filter(k=>["apel","pisang","jeruk","anggur","ceri","semangka","nanas","mangga"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
-    angka: { label:"🔢 Angka", items: HC_ANGKA.map(a=>({key:"n"+a.n, n:a.n, v:a.v})) },
-    warna: { label:"🌈 Warna", items: Object.keys(HC_WARNA).map(k=>({key:k, hex:HC_WARNA[k].hex, ...HC_WARNA[k]})) }
+    benda: { label:"Benda & Buah", image:"module-flashcards.png", items: Object.keys(HC_BENDA).map(k=>({key:k, ...HC_BENDA[k]})) },
+    hewan: { label:"Hewan", image:"learn-dog.png", items: Object.keys(HC_BENDA).filter(k=>["ikan","burung","kucing","kelinci","bebek","kupu","ayam","gajah","singa","kurakura","sapi"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
+    buah:  { label:"Buah", image:"learn-apple.png", items: Object.keys(HC_BENDA).filter(k=>["apel","pisang","jeruk","anggur","ceri","semangka","nanas","mangga"].includes(k)).map(k=>({key:k, ...HC_BENDA[k]})) },
+    angka: { label:"Angka", image:"module-study.png", items: HC_ANGKA.map(a=>({key:"n"+a.n, n:a.n, v:a.v})) },
+    warna: { label:"Warna", image:"module-coloring.png", items: Object.keys(HC_WARNA).map(k=>({key:k, hex:HC_WARNA[k].hex, ...HC_WARNA[k]})) }
   };
 
-  let deckKey = "benda", i = 0, lang = "id", mode = "belajar";
+  let deckKey = "benda", i = 0, lang = LP ? LP.current() : "id", mode = "belajar";
+  function pilihBahasa(code){
+    if (!HC_URUT.includes(code)) return;
+    lang = code;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("language-switch-label").textContent = "🌐 " + (LP ? LP.text(lang, "change") : "Ganti bahasa");
+    $("langs").setAttribute("aria-label", LP ? LP.text(lang, "change") : "Ganti bahasa");
+  }
 
   function items(){ return DECKS[deckKey].items; }
   function kini(){ return items()[i]; }
@@ -103,7 +118,17 @@
     const d = $("deck"); d.innerHTML = "";
     Object.keys(DECKS).forEach(k=>{
       const b = document.createElement("button");
-      b.textContent = DECKS[k].label;
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(k === deckKey));
+      const image = document.createElement("img");
+      image.src = "assets3d/" + DECKS[k].image;
+      image.alt = "";
+      image.width = 28;
+      image.height = 28;
+      b.appendChild(image);
+      const title = document.createElement("span");
+      title.textContent = DECKS[k].label;
+      b.appendChild(title);
       if (k === deckKey) b.classList.add("on");
       b.onclick = ()=>{ deckKey = k; i = 0; renderDeck(); render(); };
       d.appendChild(b);
@@ -113,14 +138,16 @@
     const d = $("langs"); d.innerHTML = "";
     HC_URUT.forEach(k=>{
       const b = document.createElement("button");
+      b.type = "button";
       b.className = (k === lang ? "on" : "");
       b.innerHTML = `${HC_LANG[k].bendera} ${HC_LANG[k].nama}`;
       b.title = "Bahasa " + HC_LANG[k].nama;
-      b.onclick = ()=>{ lang = k; renderLangs(); render(); };
+      b.lang = k;
+      b.dir = HC_LANG[k].rtl ? "rtl" : "auto";
+      b.onclick = ()=>{ pilihBahasa(k); renderLangs(); render(); };
       d.appendChild(b);
     });
   }
-
   /* ---------- tampilan kartu ---------- */
   function artHTML(it, big){
     if (it.hex) {
@@ -129,10 +156,10 @@
     }
     if (it.n !== undefined) {
       return `<div class="big">${it.n}</div><div class="art" style="font-size:clamp(18px,5vw,26px);letter-spacing:2px;color:#8b6cf0">
-        ${"●".repeat(it.n) || "○"}</div>`;
+        ${Array.from({length:it.n}, () => '<img class="flash-count" src="assets3d/learn-apple.png" alt="">').join("") || "○"}</div>`;
     }
     if (it.img) {
-      return `<div class="art"><img src="assets3d/${it.img}-rgba.png" alt="gambar"></div>`;
+      return `<div class="art"><img src="${LP.artwork(it.key, "benda", it.img)}" alt="gambar"></div>`;
     }
     return "";
   }
@@ -202,9 +229,10 @@
   $("next").onclick = ()=>{
     /* kartu terakhir: beri jalan lanjut yang jelas, bukan diam saja */
     if (i >= items().length - 1){
-      toast("Kartu terakhir! Lanjut dari awal ya 📚");
       try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
-      i = 0; render(); return;
+      i = 0; render();
+      $("hint").textContent = "Kartu terakhir! Lanjut dari awal ya 📚";
+      return;
     }
     i++; render();
   };
@@ -222,7 +250,7 @@
   $("home").onclick = ()=>{ location.href = "index.html"; };
   $("modeBelajar").onclick = ()=>{ mode="belajar"; $("modeBelajar").classList.add("on"); $("modeKuis").classList.remove("on"); render(); };
   $("modeKuis").onclick = ()=>{ mode="kuis"; $("modeKuis").classList.add("on"); $("modeBelajar").classList.remove("on");
-    lang = HC_URUT[Math.floor(Math.random()*HC_URUT.length)]; renderLangs(); render(); };
+    pilihBahasa(HC_URUT[Math.floor(Math.random()*HC_URUT.length)]); renderLangs(); render(); };
   // geser kartu dengan jari
   let sx=null;
   $("card").addEventListener("pointerdown", e=>{ sx = e.clientX; });
@@ -232,10 +260,10 @@
     if (Math.abs(d) > 60){ if (d < 0) $("next").click(); else $("prev").click(); }
   });
 
-  renderDeck(); renderLangs(); render();
+  renderDeck(); pilihBahasa(lang); renderLangs(); render();
   $("modeBelajar").classList.add("on");
   window.FLASHCARD_READY = true;
-  window.__hcFlash = { setLang:(l)=>{ lang=l; renderLangs(); render(); }, lang:()=>lang, kata:()=>hcKata(kini(),lang)[0] };
+  window.__hcFlash = { setLang:(l)=>{ pilihBahasa(l); renderLangs(); render(); }, lang:()=>lang, kata:()=>hcKata(kini(),lang)[0] };
 })();
 </script>
 <script src="js/perbarui.js" defer></script>

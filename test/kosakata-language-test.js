@@ -36,7 +36,7 @@ function loadData(context) {
 
 const dataContext = vm.createContext({});
 const data = loadData(dataContext);
-assert.deepEqual(data.availableLanguages, languages, "the 11 language selector entries stay complete and ordered");
+assert.deepEqual(data.availableLanguages, languages, "the vocabulary module retains data for all 11 homepage language choices");
 assert.equal(data.nouns.length, 115, "all existing noun entries remain present");
 assert.equal(data.verbs.length, 47, "the verb set reaches the minimum 47 entries");
 assert.equal(new Set(data.verbs.map(item => item.k)).size, data.verbs.length, "verb keys are unique");
@@ -193,8 +193,10 @@ function makePage(language = "id", failAudio = true) {
         style: {},
         children: [],
         handlers,
+        attributes: {},
         classList: { add() {}, remove() {}, toggle() {} },
         addEventListener(type, listener) { handlers.set(type, listener); },
+        setAttribute(name, value) { this.attributes[name] = value; },
         onclick: null
       });
     }
@@ -208,15 +210,27 @@ function makePage(language = "id", failAudio = true) {
       return failAudio ? Promise.reject(new Error("simulate missing localized recording")) : Promise.resolve();
     }
   }
+  const preferenceStorage = new Map([["hc-learning-language-v1", language]]);
+  const localStorage = {
+    getItem: key => preferenceStorage.has(key) ? preferenceStorage.get(key) : null,
+    setItem: (key, value) => preferenceStorage.set(key, String(value))
+  };
+  const document = {
+    getElementById: element,
+    querySelectorAll: () => [],
+    querySelector: () => null,
+    documentElement: element("html"),
+    body: element("body")
+  };
+  const location = { href: "https://example.test/kosakata.html?lang=ru", pathname: "/kosakata.html", search: "?lang=ru", hash: "", protocol: "https:" };
+  platform.localStorage = localStorage;
+  platform.location = location;
+  platform.document = document;
   const context = vm.createContext({
     console,
-    document: {
-      getElementById: element,
-      querySelectorAll: () => [],
-      querySelector: () => null
-    },
-    localStorage: { getItem: () => language, setItem() {} },
-    location: { href: "", protocol: "file:" },
+    document,
+    localStorage,
+    location,
     navigator: {},
     setTimeout: () => 1,
     clearTimeout() {},
@@ -224,6 +238,7 @@ function makePage(language = "id", failAudio = true) {
     window: platform
   });
   loadData(context);
+  vm.runInContext(fs.readFileSync(path.join(appRoot, "js/learning-language.js"), "utf8"), context, { filename: "js/learning-language.js" });
   vm.runInContext(fs.readFileSync(path.join(appRoot, "js/kosakata-audio.js"), "utf8"), context, { filename: "js/kosakata-audio.js" });
   const page = fs.readFileSync(path.join(appRoot, "kosakata.html"), "utf8");
   const inlineScript = page.match(/<script>\s*([\s\S]*?)<\/script>/);
@@ -239,12 +254,24 @@ for (const language of languages) {
   assert.equal(preloads.length, 6, `${language}: six initial clips are preloaded`);
   assert.deepEqual(preloads.map(player => player.src), Array.from(data.nounRows).slice(0, 6).map(row => HCKosakataAudio.source(language, row[0])), `${language}: preloads follow the selected language`);
   vm.runInContext(`bhs = ${JSON.stringify(language)}; mode = "benda"; gambar();`, context);
+  assert.equal((elements.get("grid").innerHTML.match(/<img class="ikon"/g) || []).length, 115, `${language}: all nouns render images, not emoji`);
   const nounLabels = parseMainLabels(elements.get("grid").innerHTML);
   const nounsByKey = new Map(Array.from(data.nouns, item => [item.k, item]));
   assert.deepEqual(nounLabels, Array.from(data.nounRows, row => nounsByKey.get(row[0]).kata[language][0]), `${language}: every noun renders in the selected language`);
+  assert.match(elements.get("grid").innerHTML, /data-kunci="rumah sakit"[\s\S]*?src="assets3d\/learn-hospital.png"/, `${language}: hospital uses the dedicated 3D illustration`);
+  const artworkOverrides = vm.runInContext("window.HCLearningLanguage.ARTWORK.benda", context);
+  for (const [key, file] of Object.entries(artworkOverrides)) {
+    const cards = [...elements.get("grid").innerHTML.matchAll(/<div class="kartu" data-kunci="([^"]+)"[\s\S]*?<div class="ar"/g)];
+    const card = cards.find(match => match[1] === key);
+    assert.ok(card, `${language}: ${key} card is present`);
+    assert.ok(card[0].includes(`src="assets3d/${file}"`), `${language}: ${key} uses its own 3D artwork`);
+  }
   assert.equal(nounLabels.length, 115, `${language}: no noun card was dropped`);
 
   vm.runInContext(`mode = "kerja"; gambar();`, context);
+  for (const file of Object.values(vm.runInContext("window.HCLearningLanguage.ARTWORK.kerja", context)))
+    assert.ok(elements.get("grid").innerHTML.includes(`src="assets3d/${file}"`), `${language}: action artwork ${file} is displayed`);
+  assert.equal((elements.get("grid").innerHTML.match(/<img class="ikon"/g) || []).length, 47, `${language}: all verbs render images, not emoji`);
   const verbLabels = parseMainLabels(elements.get("grid").innerHTML);
   assert.deepEqual(verbLabels, Array.from(data.verbs, item => item.kata[language][0]), `${language}: every verb renders in the selected language`);
   assert.equal(verbLabels.length, 47, `${language}: all 47 verb cards render`);
@@ -301,7 +328,7 @@ assert.match(pageSource, /js\/kosakata-kerja-11\.js/, "page loads the generated 
 assert.match(pageSource, /js\/kosakata-audio\.js/, "page loads language-aware audio handling");
 assert.doesNotMatch(pageSource, /audio\/kosakata\/\$\{kunci\}/, "the old Arabic audio is not used as a fallback");
 const worker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
-assert.match(worker, /const VERSI = "v64"/, "service worker cache is invalidated for the dashboard update");
+assert.match(worker, /const VERSI = "v99"/, "service worker cache is invalidated for local-only activity language choices");
 assert.match(worker, /\.\/js\/kosakata-kerja-11\.js/);
 assert.match(worker, /\.\/js\/kosakata-audio\.js/);
 

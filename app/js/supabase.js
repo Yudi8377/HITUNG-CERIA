@@ -1,48 +1,91 @@
 /* ============================================================
    supabase.js — sinkronisasi opsional ke Supabase (edisi sekolah)
    Aplikasi TETAP berjalan offline penuh bila cloud tidak diatur.
-   Hanya data yang sudah diisi guru yang dikirim:
-     - kode kelas (6 huruf), nama panggilan anak, avatar
-     - hasil level (pulau, level, bintang, benar/salah, durasi)
-   Tidak ada email/nomor telepon/lokasi anak.
+   Saat cloud kelas aktif, data yang dikirim:
+     - kode kelas, nama panggilan, avatar, ID perangkat acak
+     - hasil level, durasi, bahasa, dan delta keterampilan
+   Tidak ada akun/email/nomor telepon/lokasi anak.
    ============================================================ */
 const Cloud = (function(){
   const QUEUE_KEY = "hc_queue_v1";
   const CFG_KEY = "hc_cloud_cfg";
+  const CFG_DISABLED_KEY = "hc_cloud_disabled";
   let cfg = { url: "", key: "" };
   let online = false;
   let syncing = false;
 
   /* ---------------- konfigurasi ---------------- */
+  function normalizeUrl(value){
+    try{
+      const parsed = new URL(String(value || "").trim());
+      const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname.toLowerCase());
+      if ((parsed.protocol !== "https:" && !(parsed.protocol === "http:" && localHost))
+          || parsed.username || parsed.password || parsed.search || parsed.hash) return "";
+      return parsed.href.replace(/\/+$/, "");
+    }catch(e){ return ""; }
+  }
+  function isSecretKey(value){
+    const key = String(value || "").trim();
+    if (/^sb_secret_/i.test(key)) return true;
+    const parts = key.split(".");
+    if (parts.length !== 3) return false;
+    try{
+      const payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(atob(payload)).role === "service_role";
+    }catch(e){ return false; }
+  }
   function loadCfg(){
-    // 1) dari file config-cloud.js (diisi pemilik aplikasi sebelum deploy)
-    if (window.HC_CLOUD_CONFIG && window.HC_CLOUD_CONFIG.url && window.HC_CLOUD_CONFIG.key){
-      cfg = {
-        url: String(window.HC_CLOUD_CONFIG.url).replace(/\/+$/, ""),
-        key: window.HC_CLOUD_CONFIG.key,
-        anonTelemetry: window.HC_CLOUD_CONFIG.anonTelemetry !== false
-      };
-      return true;
+    // Pengguna dapat mematikan konfigurasi yang tertanam di build pada perangkat ini.
+    try{
+      if (localStorage.getItem(CFG_DISABLED_KEY) === "1"){
+        cfg = { url:"", key:"" };
+        return false;
+      }
+    }catch(e){}
+    // 1) dari file config-cloud.js yang disuntikkan ke output deploy
+    const source = window.HC_CLOUD_CONFIG;
+    if (source && source.url && source.key){
+      const url = normalizeUrl(source.url);
+      const key = String(source.key).trim();
+      if (url && key && !isSecretKey(key)){
+        cfg = { url, key, anonTelemetry: source.anonTelemetry !== false };
+        return true;
+      }
     }
     // 2) dari pengaturan di perangkat (guru memasukkan sendiri)
     try{
       const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
       if (saved && saved.url && saved.key){
-        cfg = { url: saved.url.replace(/\/+$/, ""), key: saved.key, anonTelemetry: saved.anonTelemetry !== false };
-        return true;
+        const url = normalizeUrl(saved.url);
+        const key = String(saved.key).trim();
+        if (url && key && !isSecretKey(key)){
+          cfg = { url, key, anonTelemetry: saved.anonTelemetry !== false };
+          return true;
+        }
       }
     }catch(e){}
+    cfg = { url:"", key:"" };
     return false;
   }
   function saveCfg(url, key){
-    cfg = { url: String(url || "").replace(/\/+$/, ""), key: String(key || ""), anonTelemetry: true };
-    try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
-    online = !!cfg.url && !!cfg.key;
-    return online;
+    const normalizedUrl = normalizeUrl(url);
+    const publicKey = String(key || "").trim();
+    if (!normalizedUrl || !publicKey || isSecretKey(publicKey)) return false;
+    cfg = { url:normalizedUrl, key:publicKey, anonTelemetry:true };
+    try{
+      localStorage.removeItem(CFG_DISABLED_KEY);
+      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    }catch(e){}
+    online = true;
+    return true;
   }
   function clearCfg(){
     cfg = { url:"", key:"" };
-    try{ localStorage.removeItem(CFG_KEY); }catch(e){}
+    try{
+      localStorage.removeItem(CFG_KEY);
+      localStorage.setItem(CFG_DISABLED_KEY, "1");
+      localStorage.removeItem("hc_session");
+    }catch(e){}
     online = false;
   }
   function isOn(){ return !!(cfg.url && cfg.key); }
@@ -119,6 +162,14 @@ const Cloud = (function(){
   function enqueue(item){ const q = queue(); q.push(item); saveQueue(q); }
 
   function pendingCount(){ return queue().length; }
+  function clearQueue(){
+    // Jangan menyatakan antrean terhapus bila flush sedang mengirim salinan lokal.
+    if (syncing) return null;
+    const removed = pendingCount();
+    try{ localStorage.removeItem(QUEUE_KEY); }
+    catch(e){ saveQueue([]); }
+    return removed;
+  }
 
   /**
    * Kirim hasil level. Bila offline / gagal -> masuk antrean dan dicoba lagi nanti.
@@ -214,11 +265,30 @@ const Cloud = (function(){
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error_description || data.msg || "Email atau kata sandi salah");
-    try{ localStorage.setItem("hc_session", JSON.stringify(data)); }catch(e){}
+    const stored = Object.assign({}, data);
+    delete stored.refresh_token; // aplikasi tidak melakukan refresh token; jangan simpan rahasia yang tidak dipakai
+    if (!stored.expires_at && Number.isFinite(Number(stored.expires_in)))
+      stored.expires_at = Math.floor(Date.now() / 1000) + Number(stored.expires_in);
+    try{ localStorage.setItem("hc_session", JSON.stringify(stored)); }catch(e){}
     return data;
   }
   function session(){
-    try{ return JSON.parse(localStorage.getItem("hc_session") || "null"); }catch(e){ return null; }
+    try{
+      const stored = JSON.parse(localStorage.getItem("hc_session") || "null");
+      if (!stored || typeof stored !== "object" || Array.isArray(stored)) return null;
+      let changed = false;
+      if (Object.prototype.hasOwnProperty.call(stored, "refresh_token")){
+        delete stored.refresh_token;
+        changed = true;
+      }
+      const expiresAt = Number(stored.expires_at);
+      if (stored.access_token && (!Number.isFinite(expiresAt) || expiresAt * 1000 <= Date.now())){
+        signOut();
+        return null;
+      }
+      if (changed) localStorage.setItem("hc_session", JSON.stringify(stored));
+      return stored;
+    }catch(e){ return null; }
   }
   function signOut(){
     try{ localStorage.removeItem("hc_session"); }catch(e){}
@@ -259,10 +329,12 @@ const Cloud = (function(){
     return data[0];
   }
   function randomCode(){
-    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let s = "";
-    for (let i=0;i<6;i++) s += A[Math.floor(Math.random()*A.length)];
-    return s;
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 simbol; enam karakter = 30 bit
+    const secureCrypto = window.crypto;
+    if (!secureCrypto || typeof secureCrypto.getRandomValues !== "function")
+      throw new Error("Browser ini tidak mendukung pembuatan kode kelas acak yang aman.");
+    const bytes = secureCrypto.getRandomValues(new Uint8Array(6));
+    return Array.from(bytes, value => alphabet[value & 31]).join("");
   }
 
   /* ---------------- inisialisasi ---------------- */
@@ -276,7 +348,7 @@ const Cloud = (function(){
   return {
     init, isOn, loadCfg, saveCfg, clearCfg, testConnection,
     classCtx, setClassCtx, checkClass,
-    sendResult, sendEvent, flush, pendingCount, queue,
+    sendResult, sendEvent, flush, pendingCount, clearQueue, queue,
     signIn, signOut, session, token, teacherData, createClass, deviceId,
     get url(){ return cfg.url; }
   };

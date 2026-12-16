@@ -85,6 +85,8 @@
   .hasil-kuis{text-align:center;font-size:15px;font-weight:900;line-height:1.6;padding:18px 6px}
   .hasil-kuis .bintang{font-size:38px;letter-spacing:4px;color:var(--sun)}
   /* --- pemilih bahasa kosakata (11 bahasa dari flashcard) --- */
+  .language-picker{display:flex;flex-direction:column;gap:3px}
+  .language-picker-label{padding:0 12px;color:#607e90;font-size:11px;font-weight:900}
   .bhs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none}
   .bhs::-webkit-scrollbar{display:none}
   .bhs button{flex:0 0 auto;border:2px solid #e2ecf4;background:#fff;border-radius:999px;padding:6px 11px;
@@ -119,19 +121,22 @@
 
 <div class="wrap">
   <div class="strip" id="strip"></div>
-  <div class="bhs" id="pilihBhs" aria-label="pilih bahasa kosakata"></div>
+  <div class="language-picker">
+    <span class="language-picker-label"><span aria-hidden="true">🌐</span> <span id="bahasaLabel">Ganti bahasa</span></span>
+    <div class="bhs" id="pilihBhs" aria-label="Ganti bahasa"></div>
+  </div>
 
   <div class="stage" id="stage">
     <!-- ===== belajar ===== -->
     <div class="pasang">
       <div class="huruf-kotak besar-h" id="kartuBesar" role="button" tabindex="0" aria-label="huruf besar">
-        <span class="lbl">Huruf besar</span>
+        <span class="lbl" id="lblBesar">Huruf besar</span>
         <span class="glyph" id="glyphBesar">A</span>
         <span class="nama" id="namaBesar">A</span>
         <span class="eja" id="ejaBesar">ejaan: a</span>
       </div>
       <div class="huruf-kotak kecil-h" id="kartuKecil" role="button" tabindex="0" aria-label="huruf kecil">
-        <span class="lbl">Huruf kecil</span>
+        <span class="lbl" id="lblKecil">Huruf kecil</span>
         <span class="glyph" id="glyphKecil">a</span>
         <span class="nama" id="namaKecil">a</span>
         <span class="eja" id="ejaKecil">ejaan: a</span>
@@ -176,16 +181,72 @@
 <script src="js/huruf-abc.js"></script>
 <script src="js/huruf-bahasa.js"></script>
 <script src="js/huruf-audio.js"></script>
+<script src="js/kosakata-audio.js"></script>
+<script src="js/learning-language.js"></script>
 <script>
 (function(){
   "use strict";
   var KEY = "hc-hurufabc-v1";
-  var KEY_BHS = "hc-huruf-bahasa-v1";
-  /* bahasa kosakata aktif: id = Indonesia (data HC_ABJAD), lainnya dari HC_ABJAD_BHS */
-  var bhs = "id";
-  try{ bhs = localStorage.getItem(KEY_BHS) || "id"; }catch(e){}
-  if (!/^(id|en|ar|zh|hi|es|fr|ja|ko|pt|ru)$/.test(bhs)) bhs = "id";
+  var LP = window.HCLearningLanguage;
+  var bhs = LP ? LP.current() : "id";
   function infoBhs(k){ return (HC_BHS || []).find(function(x){ return x.k === k; }) || HC_BHS[0]; }
+  function updateLanguageChrome(){
+    var text = function(key, fallback){ return LP ? LP.text(bhs, key) : fallback; };
+    document.documentElement.lang = bhs;
+    document.documentElement.dir = bhs === "ar" ? "rtl" : "ltr";
+    document.body.dir = bhs === "ar" ? "rtl" : "ltr";
+    var languageLabel = document.getElementById("bahasaLabel");
+    var chooser = document.getElementById("pilihBhs");
+    if (languageLabel) languageLabel.textContent = text("change", "Ganti bahasa");
+    if (chooser) chooser.setAttribute("aria-label", text("change", "Ganti bahasa"));
+    var title = LP && LP.STEPS[bhs] ? LP.STEPS[bhs].words[0] : "Belajar Huruf A–Z";
+    var heading = document.querySelector(".bar h1");
+    if (heading) heading.textContent = "🔤 " + title;
+    document.title = title + " — Hitung Ceria";
+    var back = document.getElementById("back");
+    if (back) back.textContent = text("back", "‹ Peta");
+    var tabLearn = document.getElementById("tabBelajar");
+    var tabQuiz = document.getElementById("tabKuis");
+    var upper = document.getElementById("lblBesar");
+    var lower = document.getElementById("lblKecil");
+    var soundLetter = document.getElementById("btnHuruf");
+    var soundWord = document.getElementById("btnKata");
+    if (tabLearn) tabLearn.textContent = text("modeLearn", "Belajar");
+    if (tabQuiz) tabQuiz.textContent = text("modeQuiz", "Kuis");
+    if (upper) upper.textContent = text("upperLetter", "Huruf besar");
+    if (lower) lower.textContent = text("lowerLetter", "Huruf kecil");
+    if (soundLetter) soundLetter.textContent = "🔊 " + text("letterSound", "Nama huruf");
+    if (soundWord) soundWord.textContent = "🔊 " + text("wordSound", "Kata");
+  }
+
+  /* Pilihan di modul ini hanya berlaku selama halaman Huruf dan Bunyi terbuka. */
+  function buildBhs(){
+    var wadah = document.getElementById("pilihBhs");
+    if (!wadah) return;
+    wadah.innerHTML = "";
+    (HC_BHS || []).forEach(function(b){
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = b.k === bhs ? "on" : "";
+      t.innerHTML = b.bendera + " " + b.nama;
+      t.lang = b.k;
+      t.dir = b.k === "ar" ? "rtl" : "auto";
+      t.setAttribute("aria-label", (LP ? LP.text(b.k, "choose") : "bahasa") + " " + b.nama);
+      t.addEventListener("click", function(){ gantiBhs(b.k); });
+      wadah.appendChild(t);
+    });
+  }
+  function gantiBhs(k){
+    if (!/^(id|en|ar|zh|hi|es|fr|ja|ko|pt|ru)$/.test(k)) return;
+    hentikanSuara();
+    bhs = k;
+    updateLanguageChrome();
+    buildBhs();
+    buka(idx, true);
+    var info = infoBhs(k);
+    toast("Bahasa " + info.nama + (k === "id" ? " · ejaan Indonesia" : " · kata & suara " + info.nama));
+    if (k !== "id") dengarKata();
+  }
 
   /* kata + arti untuk huruf ke-i pada bahasa aktif.
      Gambar (aset 3D / emoji) mengikuti KATA bahasa itu, bukan kata Indonesia. */
@@ -222,41 +283,86 @@
   var idx = 0;
   var done = {};
 
-  /* ---------------- suara: SATU sumber (MP3 rekaman), tanpa TTS perangkat ---------------- */
+  /* ---------------- suara nama huruf, kata, dan arti ----------------
+     Nama huruf/kata memakai rekaman bahasa pilihan. Arti adalah glos Indonesia,
+     jadi diproses dengan voice id-ID, bukan klip arti-xx.mp3 yang memakai
+     voice bahasa asing. */
   var audioEl = null, gagalBerturut = 0;
-  function putar(src){
-    try{
-      if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
-      audioEl = new Audio(src);
-      audioEl.preload = "auto";
-      audioEl.onerror = function(){
-        gagalBerturut++;
-        if (gagalBerturut <= 2) toast("Suara belum bisa dimuat, ketuk sekali lagi ya");
-      };
-      audioEl.onplaying = function(){ gagalBerturut = 0; };
-      var pr = audioEl.play();
-      if (pr && pr.catch) pr.catch(function(){});
-    }catch(e){}
-  }
-  var urutan = [];           // antrean pemutaran berurutan (huruf -> kata)
-  function putarUrut(daftar){
-    urutan = daftar.slice();
-    jalan();
-  }
-  function jalan(){
-    if (!urutan.length) return;
-    var src = urutan.shift();
-    putar(src);
-    if (urutan.length){
-      if (audioEl) audioEl.onended = function(){ jalan(); };
-      else setTimeout(jalan, 900);
+  var urutan = [], urutanSelesai = null, tokenPemutaran = 0;
+  function putar(src, setelah, token){
+    var lanjutkan = typeof setelah === "function" ? setelah : null;
+    if (token == null){
+      token = ++tokenPemutaran;
+      if (!lanjutkan){ urutan = []; urutanSelesai = null; }
     }
+    var selesai = false;
+    function maju(){
+      if (selesai || token !== tokenPemutaran) return;
+      selesai = true;
+      if (lanjutkan) lanjutkan(token);
+    }
+    function gagal(){
+      if (selesai || token !== tokenPemutaran) return;
+      gagalBerturut++;
+      if (gagalBerturut <= 2) toast("Suara belum bisa dimuat, ketuk sekali lagi ya");
+      maju();
+    }
+    try{
+      batalkanTTS();
+      if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
+      var pemain = new Audio(src);
+      audioEl = pemain;
+      pemain.preload = "auto";
+      pemain.onerror = gagal;
+      pemain.onplaying = function(){ gagalBerturut = 0; };
+      pemain.onended = maju;
+      var pr = pemain.play();
+      if (pr && pr.catch) pr.catch(gagal);
+    }catch(e){ gagal(); }
+  }
+  function putarUrut(daftar, selesai){
+    var token = ++tokenPemutaran;
+    urutan = daftar.slice();
+    urutanSelesai = typeof selesai === "function" ? selesai : null;
+    jalan(token);
+  }
+  function jalan(token){
+    if (token !== tokenPemutaran) return;
+    if (!urutan.length){
+      var selesai = urutanSelesai;
+      urutanSelesai = null;
+      if (selesai) selesai(token);
+      return;
+    }
+    putar(urutan.shift(), function(){ jalan(token); }, token);
+  }
+  function batalkanTTS(){
+    try{ if (window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function hentikanSuara(){
+    ++tokenPemutaran;
+    urutan = [];
+    urutanSelesai = null;
+    if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
+    batalkanTTS();
   }
   function toast(msg){
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toast._t);
     toast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 1500);
+  }
+  function dengarArtiIndonesia(kt, bahasa){
+    if (!kt || bahasa === "id") return;
+    var arti = String(kt.arti || "").trim();
+    if (!arti) return;
+    var token = tokenPemutaran;
+    var masihAktif = function(){ return token === tokenPemutaran && bahasa === bhs; };
+    var suaraTidakAda = function(){
+      if (masihAktif()) toast("Voice Bahasa Indonesia tidak tersedia di perangkat ini");
+    };
+    var mulai = HCKosakataAudio.speak("id", arti, window, suaraTidakAda, masihAktif);
+    if (mulai === false) suaraTidakAda();
   }
 
   /* ---------------- simpanan kemajuan ---------------- */
@@ -266,29 +372,6 @@
       var s = JSON.parse(localStorage.getItem(KEY) || "[]");
       s.forEach(function(i){ done[i] = 1; });
     }catch(e){}
-  }
-
-  /* ---------------- pemilih bahasa ---------------- */
-  function buildBhs(){
-    var wadah = document.getElementById("pilihBhs");
-    if (!wadah) return;
-    wadah.innerHTML = "";
-    (HC_BHS || []).forEach(function(b){
-      var t = document.createElement("button");
-      t.className = b.k === bhs ? "on" : "";
-      t.innerHTML = b.bendera + " " + b.nama;
-      t.setAttribute("aria-label", "bahasa " + b.nama);
-      t.addEventListener("click", function(){ gantiBhs(b.k); });
-      wadah.appendChild(t);
-    });
-  }
-  function gantiBhs(k){
-    bhs = k;
-    try{ localStorage.setItem(KEY_BHS, k); }catch(e){}
-    buildBhs(); buka(idx, true);    /* muat ulang kartu tanpa memotong audio kata berikutnya */
-    var info = infoBhs(k);
-    toast("Bahasa " + info.nama + (k === "id" ? " · ejaan Indonesia" : " · kata & suara " + info.nama));
-    if (k !== "id") dengarKata();
   }
 
   /* ---------------- strip A–Z ---------------- */
@@ -322,22 +405,25 @@
     document.getElementById("namaBesar").textContent = h.besar;
     document.getElementById("namaKecil").textContent = h.kecil;
     if (document.getElementById("ejaBesar")){
-      document.getElementById("ejaBesar").textContent = "ejaan: " + eja;
-      document.getElementById("ejaKecil").textContent = "ejaan: " + eja;
+      var prefix = (LP ? LP.text(bhs, "pronunciation") : "Ejaan") + ": ";
+      document.getElementById("ejaBesar").textContent = prefix + eja;
+      document.getElementById("ejaKecil").textContent = prefix + eja;
     }
     var tampil = document.getElementById("gambarKata");
     tampil.innerHTML = gambarHTML({aset:kt.aset, emoji:kt.emoji, arti:kt.arti});
     var tulis = document.getElementById("tulisKata");
     tulis.className = "kata" + (kt.rtl ? " rtl" : "");
+    tulis.setAttribute("lang", bhs);
     tulis.innerHTML = kt.rtl ? kt.kata
       : '<span class="awal">' + kt.kata.charAt(0) + '</span>' + kt.kata.slice(1);
-    /* arti = makna kata itu dalam bahasa Indonesia (satu keterangan, tidak dobel) */
-    var arti = kt.arti;
-    document.getElementById("artiKata").textContent = arti;
+    /* Arti selalu bahasa Indonesia, walau kata contohnya sedang berbahasa asing. */
+    var arti = document.getElementById("artiKata");
+    arti.textContent = kt.arti;
+    arti.setAttribute("lang", "id");
     var lbl = document.getElementById("bhsKata");
     if (lbl) lbl.textContent = info.bendera + " " + info.nama +
       (bhs !== "id" ? " · huruf dibaca “" + kt.namaHuruf + "”" : "");
-    document.getElementById("kartuKata").setAttribute("aria-label", "kata " + kt.kata);
+    document.getElementById("kartuKata").setAttribute("aria-label", "kata " + kt.kata + ", artinya " + kt.arti);
     done[i] = 1; simpan(); buildStrip();
     tutupKuis();
     strip.children[i].scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
@@ -351,18 +437,22 @@
     toast(infoBhs(bhs).nama + " · " + namaHurufAktif(idx) + " — " + h.besar + " " + h.kecil);
   }
   function dengarKata(){
-    var h = HC_ABJAD[idx];
+    var i = idx;
+    var h = HC_ABJAD[i];
     if (!h) return;
-    var kt = kataUntuk(idx);
-    putarUrut([sumberKata(idx)]);
+    var bahasa = bhs;
+    var kt = kataUntuk(i);
+    putarUrut([sumberKata(i, bahasa)], function(){ dengarArtiIndonesia(kt, bahasa); });
     toast(kt.kata + " — " + kt.arti);
   }
   function dengarHurufDanKata(){
-    var h = HC_ABJAD[idx];
+    var i = idx;
+    var h = HC_ABJAD[i];
     if (!h) return;
-    var kt = kataUntuk(idx);
-    putarUrut([sumberHuruf(idx), sumberKata(idx)]);
-    toast(infoBhs(bhs).nama + ": " + namaHurufAktif(idx) + " · " + kt.kata);
+    var bahasa = bhs;
+    var kt = kataUntuk(i);
+    putarUrut([sumberHuruf(i, bahasa), sumberKata(i, bahasa)], function(){ dengarArtiIndonesia(kt, bahasa); });
+    toast(infoBhs(bahasa).nama + ": " + namaHurufAktif(i) + " · " + kt.kata + " — " + kt.arti);
   }
 
   document.getElementById("btnHuruf").addEventListener("click", dengarHuruf);
@@ -628,7 +718,7 @@
   document.getElementById("kuisTutupBtn").addEventListener("click", tutupKuis);
 
   /* ---------------- mulai ---------------- */
-  muat(); buildBhs(); buildStrip(); buka(0);
+  muat(); updateLanguageChrome(); buildBhs(); buildStrip(); buka(0);
   var aktifkan = function(){ window.__hcSuaraSiap = true; document.removeEventListener("pointerdown", aktifkan); };
   document.addEventListener("pointerdown", aktifkan);
 })();

@@ -96,6 +96,19 @@
   .kotak-video{margin-top:10px;font-family:system-ui,sans-serif;font-size:12.5px;color:#7a6a52;
     background:#f7f0e2;border-radius:12px;padding:9px 11px;line-height:1.45}
   .kotak-video a{color:#2f9fd6;font-weight:800}
+  .story-language{display:flex;align-items:center;gap:4px;font:700 12px system-ui,sans-serif;flex:none}
+  .story-language select{font:inherit;max-width:145px;min-height:38px;padding:6px;border:1px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink)}
+  .translation-notice{flex:none;margin:0 12px;padding:7px 10px;border-radius:10px;background:#fff2cc;color:#6d4a12;font:700 12px/1.4 system-ui,sans-serif}
+  .translation-notice[hidden]{display:none}
+  .kartu{text-align:start}
+  .translation-label{display:block;color:#9a5b1a;font-size:10px;margin-top:5px}
+  .lembar .teks{display:block;min-height:0;overflow:auto}
+  .lembar:lang(ar){font-family:system-ui,sans-serif;line-height:1.9}
+  @media(max-width:540px){.bar,.top{gap:4px;padding-inline:7px}.bar h1{font-size:13px}.story-language select{max-width:105px}.pill{padding:8px}.top b{font-size:12px}}
+  .arabic-audio-panel{flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 3px;font:700 12px system-ui,sans-serif}
+  .arabic-audio-panel[hidden]{display:none}
+  #arabic-audio-controls{flex:1;min-width:0}
+  #arabic-audio-controls audio{display:block;width:100%;height:32px}
 </style>
 </head>
 <body>
@@ -104,7 +117,8 @@
 <div class="rak" id="rak">
   <div class="bar">
     <button class="pill" id="keMenu">‹ Menu</button>
-    <h1>📖 Cerita Rakyat Nusantara</h1>
+    <h1 id="story-heading">📖 Cerita Rakyat Nusantara</h1>
+    <label class="story-language">🌐 <select id="story-language" aria-label="Pilih bahasa"></select></label>
     <button class="pill on" id="jml">17 cerita</button>
   </div>
   <div class="grid" id="grid"></div>
@@ -115,9 +129,13 @@
   <div class="top">
     <button class="pill" id="keRak">‹ Daftar</button>
     <b id="judulBuku">—</b>
+    <label class="story-language">🌐 <select id="reader-language" aria-label="Pilih bahasa"></select></label>
     <button class="pill" id="btnVideo">🎬</button>
     <button class="pill" id="btnSuara">🔊</button>
   </div>
+  <p class="translation-notice" id="translation-notice" role="status" hidden></p>
+  <p class="translation-notice" id="audio-status" role="status" aria-live="polite" hidden></p>
+  <div id="arabic-audio-panel" class="arabic-audio-panel" hidden><span>الصوت العربي — اضغط ▶ للاستماع</span><div id="arabic-audio-controls"></div></div>
   <div class="scene"><div class="book" id="book"></div></div>
   <div class="titik" id="titik"></div>
   <div class="nav" id="navBuku">
@@ -134,275 +152,31 @@
 <div class="toast" id="toast"></div>
 
 <script src="cerita/halaman/manifest.js"></script>
+<script src="js/learning-language.js"></script>
+<script src="js/kosakata-audio.js"></script>
 <script src="js/cerita.js"></script>
-<script>
-(function(){
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const C = window.HC_CERITA || [];
-  let cur = null, page = 0, animasi = false, audioEl = null;
-  /* narasi otomatis: default AKTIF (anak tidak perlu menekan tombol speaker) */
-  let autoBaca = localStorage.getItem("hc-narasi-auto") !== "0";
-  let sudahDengar = false;
+<script src="js/cerita-terjemahan/toba.js"></script>
+<script src="js/cerita-terjemahan/malin.js"></script>
+<script src="js/cerita-terjemahan/timun.js"></script>
+<script src="js/cerita-terjemahan/keong.js"></script>
+<script src="js/cerita-terjemahan/kancil.js"></script>
+<script src="js/cerita-terjemahan/kancil2.js"></script>
+<script src="js/cerita-terjemahan/surabaya.js"></script>
+<script src="js/cerita-terjemahan/batu.js"></script>
+<script src="js/cerita-terjemahan/bromo.js"></script>
+<script src="js/cerita-terjemahan/banyuwangi.js"></script>
+<script src="js/cerita-terjemahan/cindelaras.js"></script>
+<script src="js/cerita-terjemahan/putrihijau.js"></script>
+<script src="js/cerita-terjemahan/bawang.js"></script>
+<script src="js/cerita-terjemahan/ande.js"></script>
+<script src="js/cerita-terjemahan/sangkuriang.js"></script>
+<script src="js/cerita-terjemahan/lutung.js"></script>
+<script src="js/cerita-terjemahan/jaka.js"></script>
+<script src="js/cerita-terjemahan/arab-remaining.js"></script>
+<script src="audio/cerita/ar/manifest.js"></script>
+<script src="js/cerita-language.js"></script>
+<script src="js/cerita-player.js"></script>
 
-  /* ---------- rak ---------- */
-  function renderRak(){
-    $("jml").textContent = C.length + " cerita";
-    const g = $("grid"); g.innerHTML = "";
-    C.forEach((c, i)=>{
-      const b = document.createElement("button");
-      b.className = "kartu";
-      b.innerHTML = `<div class="foto" style="background-image:url('cerita/gambar/${c.img.replace('cerita-','')}.jpg'),linear-gradient(150deg,${c.warna},#123) ">
-          <span>${c.asal}</span></div>
-        <div class="isi"><b>${c.judul}</b><small>${c.halaman.length} halaman · ±${Math.max(3, Math.round(c.halaman.join(" ").split(/\s+/).length/95))} menit · 🔊</small></div>`;
-      b.onclick = ()=>buka(i);
-      g.appendChild(b);
-    });
-  }
-
-  /* ---------- pembaca ---------- */
-  function buka(i){
-    cur = C[i]; page = 0;
-    $("navSelesai").style.display = "none";
-    $("navBuku").style.display = "flex";
-    $("rak").style.display = "none";
-    $("baca").classList.add("on");
-    $("judulBuku").textContent = cur.judul + " · " + cur.asal;
-    gambarHalaman(false);
-    // langsung bacakan judul + halaman 1 tanpa perlu menekan apa pun
-    if (autoBaca) setTimeout(()=>{ if (autoBaca) dengar(); }, 380);
-  }
-  function keRak(){
-    hentikanSuara();
-    $("baca").classList.remove("on");
-    $("rak").style.display = "block";
-    $("navSelesai").style.display = "none";
-    $("navBuku").style.display = "flex";
-  }
-
-  /* gambar per halaman: cerita/halaman/<id>-NN.jpg — dibuat khusus mengikuti
-     narasi halaman itu. Bila belum tersedia, kembali ke gambar utama cerita. */
-  /* Halaman yang sudah bergambar didaftar di cerita/halaman/manifest.js
-     (dibuat tools/gen-manifest-cerita.py). Halaman yang belum selesai
-     memakai gambar cerita sebagai cadangan — tanpa permintaan 404. */
-  function adaGambar(c, p){
-    const daftar = (window.HC_HALAMAN && window.HC_HALAMAN[c.id]) || [];
-    return p >= 1 && daftar.indexOf(p) !== -1;
-  }
-  function gambarUntuk(c, p){
-    if (adaGambar(c, p)) return `cerita/halaman/${c.id}-${String(p).padStart(2,"0")}.jpg`;
-    return `cerita/gambar/${c.img.replace("cerita-","")}.jpg`;
-  }
-  function latarGambar(c, p){
-    const utama = `cerita/gambar/${c.img.replace("cerita-","")}.jpg`;
-    const khusus = adaGambar(c, p) ? `cerita/halaman/${c.id}-${String(p).padStart(2,"0")}.jpg` : utama;
-    return `url('${khusus}'), url('${utama}'), linear-gradient(150deg,${c.warna},#123)`;
-  }
-
-  function htmlHalaman(c, p){
-    if (p === 0){
-      return `<div class="lembar cover">
-        <div class="foto" style="background-image:${latarGambar(c,0)}"></div>
-        <div class="moral">💡 <b>Pesan cerita:</b> ${c.moral}</div>
-        <div class="judul"><h2>${c.judul}</h2><p>${c.asal} · ketuk “Berikutnya”</p></div>
-      </div>`;
-    }
-    return `<div class="lembar">
-      <div class="foto" style="background-image:${latarGambar(c,p)}"></div>
-      <div class="teks">${c.halaman[p-1]}</div>
-      <div class="kaki"><span>${c.judul}</span><span class="sp"></span>
-        <span>Halaman ${p} / ${c.halaman.length}</span></div>
-    </div>`;
-  }
-
-  function gambarHalaman(anim, arah){
-    const book = $("book");
-    const lama = book.querySelector(".lembar");
-    if (!anim || !lama){
-      book.innerHTML = htmlHalaman(cur, page);
-    } else {
-      // lembar baru di bawah, lembar lama berputar
-      const baru = document.createElement("div");
-      baru.innerHTML = htmlHalaman(cur, page);
-      const el = baru.firstElementChild;
-      book.appendChild(el);
-      lama.classList.add(arah === -1 ? "mundur" : "maju");
-      animasi = true;
-      setTimeout(()=>{ lama.remove(); animasi = false; }, 640);
-    }
-    renderTitik();
-    perbaruiNav();
-    if (autoBaca){
-      if (page > 0) setTimeout(()=>{ if (autoBaca) dengar(); }, 420);
-      else if (sudahDengar) setTimeout(()=>{ if (autoBaca) dengar(); }, 300);
-    }
-    sudahDengar = true;
-    setTimeout(pramuat, 700);
-  }
-
-  function renderTitik(){
-    const t = $("titik"); t.innerHTML = "";
-    for (let i = 0; i <= cur.halaman.length; i++){
-      const d = document.createElement("i");
-      if (i === page) d.className = "on";
-      t.appendChild(d);
-    }
-  }
-  /* tamat satu cerita: munculkan tombol "cerita berikutnya" (jalan lanjut selalu ada) */
-  function selesaiCerita(){
-    toast("Cerita selesai! 📚");
-    try{ if (window.Audio3 && Audio3.sfx && Audio3.sfx.win) Audio3.sfx.win(); }catch(e){}
-    const pos = C.findIndex(c => c.id === cur.id);
-    const lanjut = C[(pos + 1) % C.length];
-    $("navBuku").style.display = "none";
-    $("navSelesai").style.display = "flex";
-    $("btnCeritaLanjut").textContent = "📖 " + (lanjut ? lanjut.judul : "Cerita lain") + " ›";
-    $("btnCeritaLanjut").onclick = function(){
-      $("navSelesai").style.display = "none";
-      $("navBuku").style.display = "flex";
-      const k = C.findIndex(c => c.id === lanjut.id);
-      if (k >= 0) buka(k);
-      else keRak();
-    };
-    $("btnCeritaLagi").onclick = function(){
-      $("navSelesai").style.display = "none";
-      $("navBuku").style.display = "flex";
-      buka(pos);
-    };
-  }
-
-  function perbaruiNav(){
-    $("btnPrev").disabled = page === 0;
-    $("btnNext").textContent = page === cur.halaman.length ? "Selesai ✓" : "Berikutnya ›";
-  }
-
-  function ganti(arah){
-    if (animasi) return;
-    const max = cur.halaman.length;
-    if (arah > 0 && page === max){
-      selesaiCerita();
-      return;
-    }
-    const next = page + arah;
-    if (next < 0 || next > max) return;
-    page = next;
-    gambarHalaman(true, arah);
-  }
-
-  /* ---------- suara narasi (MP3 lokal) ---------- */
-  function hentikanSuara(){
-    if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; audioEl = null; }
-    try{ if (window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
-  }
-  /* SATU NARATOR SAJA.
-     Dulu: bila MP3 gagal dimuat, aplikasi memanggil suara bawaan perangkat
-     (speechSynthesis) → muncul SUARA KEDUA yang berbeda. Sekarang kegagalan
-     hanya dicoba ulang dengan MP3 pembuka cerita (00) yang naratornya sama.
-     Tidak ada lagi suara perangkat. */
-  let cobaUlang = 0;
-  function dengar(){
-    hentikanSuara();
-    const src = `audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`;
-    audioEl = new Audio(src);
-    audioEl.preload = "auto";
-    audioEl.onerror = () => {
-      if (cobaUlang++ < 2){
-        audioEl = new Audio(`audio/cerita/${cur.id}-00.mp3`);
-        audioEl.play().catch(()=> toast("Narasi belum bisa dimuat, coba lagi ya"));
-      } else {
-        toast("Narasi belum bisa dimuat, coba lagi ya");
-      }
-    };
-    audioEl.play().catch(()=>{ /* diblokir autoplay: anak menekan tombol dengar */ });
-    cobaUlang = 0;
-  }
-  /* pramuat halaman berikutnya supaya tidak pernah jatuh ke cadangan */
-  function pramuat(){
-    if (!cur) return;
-    [page + 1, page + 2].forEach(p => {
-      if (p >= 0 && p <= cur.halaman.length){
-        const a = new Audio(`audio/cerita/${cur.id}-${String(p).padStart(2,"0")}.mp3`);
-        a.preload = "auto"; a.load();
-      }
-    });
-  }
-  let bacaTeks = null;   /* tidak dipakai lagi: narator hanya MP3 */
-
-  /* ---------- video cerita (hanya lisensi terbuka) ---------- */
-  const VIDEO = {
-    timun: { judul:"Timun Mas — From Folklore to Future", sumber:"Wikimedia Commons",
-      lisensi:"CC BY 4.0", url:"https://upload.wikimedia.org/wikipedia/commons/e/ed/From_Folklore_to_Future_Reviving_Timun_Mas_for_a_New_Generation_of_Readers_and_Dreamers_%282018%29_01.webm",
-      halaman:"https://commons.wikimedia.org/wiki/File:From_Folklore_to_Future_Reviving_Timun_Mas_for_a_New_Generation_of_Readers_and_Dreamers_(2018)_01.webm" },
-    toba: { judul:"Suasana Danau Toba (rekaman alam)", sumber:"Wikimedia Commons",
-      lisensi:"CC BY 4.0", url:"https://upload.wikimedia.org/wikipedia/commons/f/f1/Sunset_in_Lake_Toba.webm",
-      halaman:"https://commons.wikimedia.org/wiki/File:Sunset_in_Lake_Toba.webm" }
-  };
-  function bukaVideo(){
-    const v = VIDEO[cur.id];
-    if (!v){ toast("Belum ada video berlisensi terbuka untuk cerita ini"); return; }
-    hentikanSuara();
-    const box = document.createElement("div");
-    box.style.cssText = "position:fixed;inset:0;background:rgba(20,14,6,.9);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px;font-family:system-ui,sans-serif";
-    box.innerHTML = `<div style="width:min(96vw,760px);background:#000;border-radius:14px;overflow:hidden">
-        <video src="${v.url}" controls playsinline style="width:100%;display:block;max-height:62vh;background:#000"></video>
-      </div>
-      <div style="color:#fff;font-size:12.5px;text-align:center;max-width:520px;line-height:1.5">
-        <b>${v.judul}</b><br>${v.sumber} · lisensi ${v.lisensi}
-        <a href="${v.halaman}" target="_blank" rel="noopener" style="color:#8fd3f4">buka sumber</a>
-      </div>
-      <button style="border:0;border-radius:12px;padding:11px 22px;font-weight:900;font-size:14px;background:#fff;color:#16324f;cursor:pointer">Tutup</button>`;
-    box.querySelector("button").onclick = ()=>{ box.querySelector("video").pause(); box.remove(); };
-    document.body.appendChild(box);
-  }
-
-  function toast(msg){
-    const t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast._x); toast._x = setTimeout(()=>t.classList.remove("show"), 1700);
-  }
-
-  /* ---------- kendali ---------- */
-  $("btnPrev").onclick = ()=>{ hentikanSuara(); ganti(-1); };
-  $("btnNext").onclick = ()=>{ hentikanSuara(); ganti(1); };
-  $("btnDengar").onclick = ()=>{ if (audioEl || (window.speechSynthesis && speechSynthesis.speaking)) { hentikanSuara(); toast("Suara dihentikan"); } else dengar(); };
-  function perbaruiTombolSuara(){
-    const b = $("btnSuara");
-    b.classList.toggle("on", autoBaca);
-    b.textContent = autoBaca ? "🔊" : "🔇";
-    b.setAttribute("aria-label", autoBaca ? "Narasi otomatis aktif" : "Narasi otomatis mati");
-  }
-  $("btnSuara").onclick = ()=>{
-    autoBaca = !autoBaca;
-    localStorage.setItem("hc-narasi-auto", autoBaca ? "1" : "0");
-    perbaruiTombolSuara();
-    toast(autoBaca ? "Narasi otomatis: aktif" : "Narasi otomatis: mati");
-    if (autoBaca) dengar(); else hentikanSuara();
-  };
-  perbaruiTombolSuara();
-  $("btnVideo").onclick = bukaVideo;
-  $("keRak").onclick = keRak;
-  $("keMenu").onclick = ()=>{ location.href = "index.html"; };
-
-  // geser kiri/kanan di area buku
-  let sx = null;
-  $("book").addEventListener("pointerdown", e=>{ sx = e.clientX; });
-  $("book").addEventListener("pointerup", e=>{
-    if (sx === null) return;
-    const d = e.clientX - sx; sx = null;
-    if (Math.abs(d) > 55){ hentikanSuara(); ganti(d < 0 ? 1 : -1); }
-  });
-  // tutup dengan Escape
-  document.addEventListener("keydown", e=>{
-    if ($("baca").classList.contains("on")){
-      if (e.key === "ArrowRight") { hentikanSuara(); ganti(1); }
-      if (e.key === "ArrowLeft") { hentikanSuara(); ganti(-1); }
-      if (e.key === "Escape") keRak();
-    }
-  });
-
-  renderRak();
-  window.__hcCerita = { buka, jumlah: C.length, halaman: ()=>page, judul: ()=>cur && cur.judul };
-})();
-</script>
 <script src="js/perbarui.js" defer></script>
 </body>
 </html>

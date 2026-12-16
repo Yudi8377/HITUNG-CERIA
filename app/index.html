@@ -4,35 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="theme-color" content="#5bc0eb" />
-<meta name="description" content="Hitung Ceria — simulasi 3D belajar berhitung, bentuk, pola dan membaca untuk anak TK/PAUD. Aman tanpa iklan, dengan dasbor guru." />
-<title>Hitung Ceria 3D — Belajar Berhitung & Membaca TK/PAUD</title>
+<meta name="description" content="Hitung Ceria — permainan belajar ramah anak usia 2 tahun ke atas: angka, huruf, kartu gambar, mewarnai, cerita, dan aktivitas bersama orang tua." />
+<title>Hitung Ceria 3D — Belajar &amp; Bermain Anak Usia 2+</title>
 <link rel="stylesheet" href="css/app.css" />
-<style>
-  .learn-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
-  .lm-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:18px;
-    text-decoration:none;color:#16324f;background:#f4fafd;box-shadow:0 6px 16px rgba(20,60,90,.08);
-    border:2px solid transparent;transition:transform .14s,box-shadow .14s}
-  .lm-card:active{transform:scale(.97)}
-  .lm-ico{font-size:24px;line-height:1.1}
-  .lm-card b{font-size:14.5px;font-weight:800}
-  .lm-card small{font-size:11.5px;color:#6d8899;line-height:1.3}
-  .lm-flash{background:#fff2ef;border-color:#ffd8d1}
-  .lm-trace{background:#eefaf5;border-color:#c8ecdd}
-  .lm-story{background:#f3efff;border-color:#ddd2ff}
-  .lm-print{background:#eff8ff;border-color:#cfe7f8}
-  .lm-kosakata{background:#fffbe8;border-color:#f6e6a8}
-  .lm-huruf{background:#eafaf3;border-color:#bfe6d6}
-  .lm-color{background:#fff9e8;border-color:#ffe6a8}
-  .lm-arab{background:#f2edff;border-color:#ded6ff}
-  .lm-ai{background:#f0f6ff;border-color:#d3e2fb;grid-column:1 / -1}
-</style>
-
+<link rel="stylesheet" href="css/learning.css" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="screen-orientation" content="any" />
+<meta name="screen-orientation" content="landscape" />
 </head>
 <body>
 <div id="app">
@@ -52,52 +33,137 @@
     </div>
   </header>
 
-  <!-- ============ LAYAR: PILIH PROFIL ============ -->
-  <section class="screen hidden" id="scr-profiles">
-    <div class="panel">
-      <h1 class="brand"><span class="brand-1">Hitung</span> <span class="brand-2">Ceria</span></h1>
-      <div id="sch-name" style="display:none;font-size:12.5px;font-weight:800;color:#2f9fd6;
-           background:#eaf6fd;border-radius:999px;padding:5px 12px;margin:0 auto 8px;width:fit-content"></div>
-      <p class="tagline" data-i18n="tagline">Belajar berhitung &amp; membaca di dunia 3D</p>
-      <h2 class="sec-title" data-i18n="whoPlays">Siapa yang mau bermain?</h2>
-      <div class="profile-grid" id="profile-grid"></div>
-      <button class="btn btn-ghost btn-block" id="btn-new-profile">＋ <span data-i18n="newPlayer">Pemain baru</span></button>
+  <!-- ============ LAYAR AWAL: PILIH BAHASA → JALUR BELAJAR ============ -->
+  <section class="screen home-screen hidden" id="scr-profiles">
+    <div class="panel home-panel" id="home-shell">
+      <section class="home-step language-step" id="language-step" aria-labelledby="lp-language-title">
+        <div class="welcome-side">
+          <div class="home-brand"><span class="brand-mark">🌈</span><span><b>Hitung</b> <strong>Ceria</strong></span></div>
+          <div id="sch-name" style="display:none;font-size:12.5px;font-weight:800;color:#2f9fd6;
+               background:#eaf6fd;border-radius:999px;padding:5px 12px;margin:0 0 8px;width:fit-content"></div>
+          <span class="lp-kicker" data-lp="welcomeKicker">PETUALANGAN BELAJAR</span>
+          <h1 class="welcome-title" data-lp="welcomeTitle">Belajar jadi petualangan!</h1>
+          <p class="welcome-copy" data-lp="welcomeText">Pilih satu dari 11 bahasa, lalu ikuti jalur kecil yang dimulai dari angka.</p>
+          <div class="mascot-scene" aria-hidden="true">
+            <span class="mascot-spark spark-one">✦</span><span class="mascot-spark spark-two">★</span>
+            <span class="mascot-cloud cloud-one"></span><span class="mascot-cloud cloud-two"></span>
+            <img src="assets3d/kabi-idle-rgba.png" alt="" class="welcome-mascot">
+            <span class="mascot-caption">🐰 Kabi siap belajar!</span>
+          </div>
+          <div class="language-count"><span>✨</span> 11 bahasa · belajar sambil bermain</div>
+        </div>
+        <div class="language-side">
+          <div class="language-heading">
+            <span class="language-sun">☀️</span>
+            <div><span class="lp-kicker" data-lp="choose">PILIH BAHASA</span>
+              <h2 id="lp-language-title" data-lp="languageTitle">Bahasa apa yang ingin dipelajari?</h2>
+              <p data-lp="languageText">Ketuk satu bahasa untuk membuka jalur belajarmu.</p>
+            </div>
+          </div>
+          <div class="language-grid" id="lp-language-grid" aria-label="Pilih satu dari 11 bahasa"></div>
+          <div class="language-foot"><span>🌍</span> <span>Indonesia · English · العربية · 中文 · हिन्दी · Español · Français · 日本語 · 한국어 · Português · Русский</span></div>
+        </div>
+      </section>
 
-      <div class="learn-menu" id="learn-menu">
-        <a class="lm-card lm-flash" href="flashcard.html">
-          <span class="lm-ico">🃏</span><b>Flashcard</b><small>11 bahasa · huruf · angka · hewan</small>
-        </a>
-        <a class="lm-card lm-trace" href="tracing.html">
-          <span class="lm-ico">✍️</span><b>Latihan Menulis</b><small>A–Z &amp; angka, pakai jari</small>
-        </a>
-        <a class="lm-card lm-story" href="story.html">
-          <span class="lm-ico">📖</span><b>Cerita Rakyat</b><small>17 cerita · buku interaktif · narasi</small>
-        </a>
-        <a class="lm-card lm-print" href="print.html">
-          <span class="lm-ico">🖨️</span><b>Aset Cetak</b><small>Kartu 300 DPI siap print</small>
-        </a>
-        <a class="lm-card lm-color" href="mewarnai.html">
-          <span class="lm-ico">🎨</span><b>Mewarnai</b><small>12 gambar · 4 ukuran pensil · 32 warna</small>
-        </a>
-        <a class="lm-card lm-arab" href="hijaiyah.html">
-          <span class="lm-ico">🕌</span><b>Hijaiyah</b><small>28 huruf Arab + kuis</small>
-        </a>
-        <a class="lm-card lm-kosakata" href="kosakata.html">
-          <span class="lm-ico">🍎</span><b>Kosakata 11 Bahasa</b><small>115 kata · 11 bahasa · suara asli</small>
-        </a>
-        <a class="lm-card lm-belajar" href="belajar.html" style="grid-column:1 / -1;background:#eefaf0;border-color:#bfe6cd">
-          <span class="lm-ico">🎯</span><b>Pusat Belajar</b><small>5 kuis + hitung, huruf awal, warna, angka · 11 bahasa</small>
-        </a>
-        <a class="lm-card lm-huruf" href="huruf.html">
-          <span class="lm-ico">🔤</span><b>Belajar Huruf A–Z</b><small>Kapital &amp; kecil · 11 bahasa · kuis susun</small>
-        </a>
-      </div>
-      <div class="row-links">
-        <button class="link" id="btn-teacher-gate" data-i18n="teacherArea">Area Guru / Orang Tua</button>
-        <a class="link" href="situs.html" style="text-decoration:none">🏫 Tentang &amp; penawaran sekolah</a>
-        <button class="link" id="btnSesuaikan">⚙️ Sesuaikan Menu</button>
-        <button class="link" id="btn-lang">🌐 <span id="lang-label">Indonesia</span></button>
-      </div>
+      <section class="home-step learning-step hidden" id="learning-step" aria-labelledby="lp-trail-title">
+        <header class="trail-header">
+          <button type="button" class="lp-back" id="lp-change-language">🌐 <span data-lp="change">Ganti bahasa</span></button>
+          <div class="trail-title-wrap">
+            <span class="trail-kicker" data-lp="trailKicker">PETUALANGANMU</span>
+            <h1 id="lp-trail-title" data-lp="trailTitle">Jalur Belajar</h1>
+          </div>
+          <div class="trail-tools">
+            <div class="selected-language"><span id="lp-current-flag">🇮🇩</span><span id="lp-current-name" lang="id">Bahasa Indonesia</span></div>
+            <button type="button" class="lp-tool" id="lp-open-profile">👤 <span data-lp="profiles">Pilih pemain</span></button>
+            <button type="button" class="lp-tool lp-tool-world" id="lp-open-world">🗺️ <span data-lp="world">Dunia 3D</span></button>
+          </div>
+        </header>
+
+        <main class="trail-scroll">
+          <div class="trail-welcome">
+            <div><h2 data-lp="trailText">Mulai dari angka, lalu jelajahi huruf dan kata.</h2>
+              <p data-lp="phaseMathText">Kenal angka, tambah, kurang, lalu bandingkan.</p></div>
+            <div class="trail-bunny" aria-hidden="true"><span>✨</span><img src="assets3d/kabi-cheer-rgba.png" alt=""></div>
+          </div>
+          <section class="trail-phase" aria-labelledby="lp-math-title">
+            <header class="phase-heading"><span class="phase-badge math-badge">01</span>
+              <div><h2 id="lp-math-title" data-lp="phaseMath">1 · Angka &amp; berhitung</h2>
+                <p data-lp="phaseMathText">Kenal angka, tambah, kurang, lalu bandingkan.</p></div>
+              <span class="phase-decoration" aria-hidden="true">🔢</span>
+            </header>
+            <div class="trail-track" id="lp-math-steps"></div>
+          </section>
+          <section class="trail-phase" aria-labelledby="lp-words-title">
+            <header class="phase-heading"><span class="phase-badge words-badge">02</span>
+              <div><h2 id="lp-words-title" data-lp="phaseWords">2 · Huruf &amp; bahasa</h2>
+                <p data-lp="phaseWordsText">Huruf → benda → kosakata → kata kerja → kalimat.</p></div>
+              <span class="phase-decoration" aria-hidden="true">🔤</span>
+            </header>
+            <div class="trail-track" id="lp-word-steps"></div>
+          </section>
+
+          <section class="activity-hub" aria-labelledby="lp-activities-title">
+            <header class="activity-hub-heading">
+              <span class="activity-hub-icon" aria-hidden="true">🎈</span>
+              <div><h2 id="lp-activities-title" data-lp="activitiesTitle">Ayo pilih permainan!</h2>
+                <p data-lp="activitiesHint">Ketuk gambar yang kamu suka.</p></div>
+              <span class="activity-hub-spark" aria-hidden="true">✨</span>
+            </header>
+            <nav class="learn-menu activity-grid" id="learn-menu" aria-labelledby="lp-activities-title">
+              <a class="lm-card lm-belajar lm-core" href="belajar.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-study.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubStudy">Pusat Belajar</b>
+                <small data-lp="hubStudyHint">Ayo mulai di sini!</small>
+              </a>
+              <a class="lm-card lm-flash lm-core" href="flashcard.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-flashcards.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubFlashcards">Flash Card</b>
+                <small data-lp="hubFlashcardsHint">Lihat gambar, dengar kata</small>
+              </a>
+              <a class="lm-card lm-color lm-core" href="mewarnai.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-coloring.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubColoring">Mewarnai</b>
+                <small data-lp="hubColoringHint">Pilih warna, warnai gambar</small>
+              </a>
+              <a class="lm-card lm-story lm-core" href="story.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-story.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubStories">Cerita Rakyat</b>
+                <small data-lp="hubStoriesHint">Pilih cerita untuk didengar</small>
+              </a>
+              <a class="lm-card lm-trace lm-core" href="tracing.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-writing.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubTracing">Latihan Menulis</b>
+                <small data-lp="hubTracingHint">Ikuti garis dengan jari</small>
+              </a>
+              <a class="lm-card lm-print lm-core" href="print.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-print.png" alt="" width="62" height="62" decoding="async"></span><b data-lp="hubPrint">Cetak</b>
+                <small data-lp="hubPrintHint">Lembar bermain · untuk orang tua</small>
+              </a>
+              <a class="lm-card lm-arab lm-secondary" href="hijaiyah.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/module-hijaiyah.png" alt="" width="62" height="62" decoding="async"></span><b>Hijaiyah</b><small>Kenal huruf Arab</small>
+              </a>
+              <a class="lm-card lm-kosakata lm-secondary" href="kosakata.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/learn-apple.png" alt="" width="62" height="62" decoding="async"></span><b>Kosakata</b><small>11 bahasa · dengar kata</small>
+              </a>
+              <a class="lm-card lm-huruf lm-secondary" href="huruf.html">
+                <span class="lm-ico" aria-hidden="true"><img src="assets3d/learn-letters.png" alt="" width="62" height="62" decoding="async"></span><b>Belajar Huruf A–Z</b><small>Huruf besar dan kecil</small>
+              </a>
+            </nav>
+          </section>
+          <div class="row-links home-links">
+            <button class="link" id="btn-teacher-gate" data-lp="teacher">Area Guru / Orang Tua</button>
+            <a class="link" href="situs.html" data-lp="website" style="text-decoration:none">🏫 Tentang &amp; penawaran sekolah</a>
+            <button class="link" id="btnSesuaikan" data-lp="customize">⚙️ Sesuaikan Menu</button>
+            <button class="link" id="btn-lang">🌐 <span id="lang-label">Indonesia</span></button>
+          </div>
+        </main>
+      </section>
+
+      <section class="home-step profile-step hidden" id="profile-step">
+        <button type="button" class="lp-back profile-back" id="lp-profile-back">‹ <span data-lp="trailTitle">Jalur Belajar</span></button>
+        <div class="profile-intro">
+          <span class="profile-mascot">🐰</span>
+          <div><h2 class="sec-title" data-i18n="whoPlays">Siapa yang mau bermain?</h2>
+            <p class="tagline" data-i18n="tagline">Belajar berhitung &amp; membaca di dunia 3D</p></div>
+        </div>
+        <div class="profile-grid" id="profile-grid"></div>
+        <button class="btn btn-ghost btn-block" id="btn-new-profile">＋ <span data-i18n="newPlayer">Pemain baru</span></button>
+      </section>
     </div>
   </section>
 
@@ -211,6 +277,8 @@
 <script src="js/kosakata-arab.js"></script>
 <script src="js/admin-data.js"></script>
 <script src="js/game.js"></script>
+<script src="js/learning-language.js"></script>
+<script src="js/learning-path.js"></script>
 <script>
   /* Service worker + pembaruan otomatis.
      Masalah lama: setelah versi baru diunggah, browser masih memakai berkas lama

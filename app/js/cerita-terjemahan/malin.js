@@ -1,0 +1,147 @@
+/* Malin Kundang: translations aligned with the existing twelve-page edition. */
+(function(root){
+  "use strict";
+  root.HCStoryTranslations=root.HCStoryTranslations||{};
+  root.HCStoryTranslations.malin={
+    en:{judul:"Malin Kundang",moral:"Loving and honouring your mother is a truly noble path.",halaman:[
+      "On the coast of West Sumatra, near a beach with white waves, lived a widow named Mande Rubayah and her son, Malin Kundang. They earned their living by selling firewood and the fish they caught.",
+      "Malin had been a capable boy since childhood. He helped his mother carry water, sweep the yard and massage her tired feet. Mande Rubayah always said, ‘You are my only treasure.’",
+      "When Malin grew older, he saw a large ship anchored in the harbour. He wanted to travel far away, change his fortunes and make his mother happy. With his heart pounding, he asked her permission.",
+      "Mande Rubayah was silent for a long time. Tears fell, but she let him go. She gave Malin a piece of cloth blessed with prayers and a little money. ‘Just don’t forget to come home,’ she told him as she hugged him.",
+      "Malin sailed far away. He worked hard on a merchant ship, learned to trade and saved every coin. Years passed. He became a wealthy and respected ship’s captain.",
+      "One day Malin returned to his home village. His ship was large, its sails were white, and his graceful wife was beside him. The villagers ran to the harbour, and the news soon reached Mande Rubayah.",
+      "The mother ran to the shore as fast as she could. Her body trembled, and her hair had turned white. She wanted to hug the son she had missed for so many years. She called Malin’s name in a voice full of emotion.",
+      "But Malin did not come down. He felt ashamed in front of his wife and his guests. He looked at the muddy old woman in simple clothes and said, ‘I don’t know that woman. She is only a beggar.’",
+      "Mande Rubayah froze. She could not believe what she had heard. She reached out her hand again, and for a second time Malin rejected her. Softly she said, ‘If you really are my son, do not turn your back on your mother.’",
+      "Then she prayed through unstoppable tears. ‘O Allah, if he truly is my son, show Your justice.’ She did not ask for punishment. She only asked for the truth to be upheld.",
+      "Suddenly the sky turned dark. A strong wind struck the ship. Lightning hit its white sails, and within seconds the ship broke apart against the rocks. Waves lifted the pieces of wood and tossed them onto the beach.",
+      "The next morning, people found a stone on the shore shaped like a person bowing down. They called it the Malin Kundang Stone. Its message was simple and often repeated: love your mother, and never be ashamed of her."
+    ]},
+    ar:{judul:"مالين كوندانغ",moral:"برّ الأم ومحبتها طريق نبيل وعظيم.",halaman:[
+      "على ساحل سومطرة الغربية، قرب شاطئ تتكسر عليه أمواج بيضاء، عاشت أرملة اسمها ماندي روبايه مع ابنها مالين كوندانغ. كانا يكسبان رزقهما من بيع الحطب والأسماك التي يصطادانها.",
+      "كان مالين منذ صغره فتى نشيطًا وماهرًا. كان يساعد أمه في حمل الماء وكنس الفناء وتدليك قدميها المتعبتين. وكانت ماندي روبايه تقول له دائمًا: «أنت كنزي الوحيد».",
+      "عندما كبر مالين، رأى سفينة كبيرة راسية في الميناء. أراد أن يسافر بعيدًا ويغيّر حاله ويسعد أمه. طلب إذنها وقلبه يخفق بسرعة.",
+      "صمتت ماندي روبايه طويلًا. سالت دموعها، لكنها سمحت له بالرحيل. أعطته قطعة قماش دعت له عليها، وقليلًا من المال. وقالت وهي تعانقه: «فقط لا تنسَ أن تعود إلى البيت».",
+      "أبحر مالين بعيدًا. عمل بجد على سفينة تجارية، وتعلم التجارة، وادخر كل قطعة نقود. مرت السنوات، وأصبح قبطانًا غنيًا يحترمه الناس.",
+      "ذات يوم عاد مالين إلى قريته. كانت سفينته كبيرة وأشرعتها بيضاء، وكانت زوجته الأنيقة برفقته. ركض أهل القرية إلى الميناء، وسرعان ما وصل الخبر إلى ماندي روبايه.",
+      "ركضت الأم نحو الشاطئ بكل قوتها. كان جسدها يرتجف وشعرها قد ابيضّ. أرادت أن تعانق ابنها الذي اشتاقت إليه سنوات طويلة. نادت اسم مالين بصوت مليء بالتأثر.",
+      "لكن مالين لم ينزل من السفينة. شعر بالخجل أمام زوجته وضيوفه. نظر إلى المرأة العجوز الملطخة بالطين وملابسها البسيطة، ثم قال: «لا أعرف هذه المرأة. إنها مجرد متسولة».",
+      "تجمدت ماندي روبايه في مكانها. لم تصدق ما سمعت. مدت يدها مرة أخرى، وللمرة الثانية رفضها مالين. قالت بصوت خافت: «إن كنت ابني حقًا، فلا تعقّ أمك».",
+      "ثم دعت ودموعها لا تتوقف: «يا الله، إن كان ابني حقًا، فأظهر عدلك». لم تطلب عقابًا، بل طلبت فقط أن يظهر الحق.",
+      "أظلمت السماء فجأة. ضربت ريح قوية السفينة. أصاب البرق أشرعتها البيضاء، وخلال ثوانٍ تحطمت السفينة على الصخور. رفعت الأمواج قطع خشبها وألقتها على الشاطئ.",
+      "في صباح اليوم التالي وجد الناس حجرًا عند الشاطئ يشبه إنسانًا منحنيًا. سموه حجر مالين كوندانغ. وكانت رسالته بسيطة تتكرر دائمًا: أحبب أمك، ولا تخجل منها أبدًا."
+    ]},
+    zh:{judul:"马林·昆当",moral:"孝敬母亲，是一条高尚的道路。",halaman:[
+      "在西苏门答腊海岸，靠近白色海浪拍打的沙滩，住着一位名叫曼德·鲁巴雅的寡妇和她的儿子马林·昆当。他们靠卖柴和捕来的鱼维持生活。",
+      "马林从小就是个能干的孩子。他帮妈妈提水、扫院子，还给疲惫的妈妈按摩双脚。曼德·鲁巴雅总说：“你是妈妈唯一的宝贝。”",
+      "马林渐渐长大，看见一艘大船停靠在港口。他想去远方闯荡，改变命运，让妈妈过上幸福的生活。他心怦怦直跳，向妈妈请求出行的许可。",
+      "曼德·鲁巴雅沉默了很久。她流下眼泪，却还是答应让他走。她给了马林一块寄托着祈愿的布和一点钱。她抱着儿子叮嘱：“只要别忘了回家。”",
+      "马林乘船去了远方。他在商船上辛勤工作，学习做生意，把每一枚钱币都存起来。许多年过去了，他成了一位富有而受人尊敬的船长。",
+      "一天，马林回到了故乡。他的船很大，船帆雪白，身边陪着一位举止优雅的妻子。村民们跑向港口，消息很快传到了曼德·鲁巴雅耳中。",
+      "妈妈用尽全力跑到海边。她的身体颤抖着，头发已经花白。她想抱一抱思念了许多年的儿子，满怀激动地呼唤马林的名字。",
+      "可是马林没有下船。他在妻子和宾客面前觉得丢脸。他看着那位沾着泥、穿着朴素的老妇人，说：“我不认识这个女人。她只是个乞丐。”",
+      "曼德·鲁巴雅愣住了。她不敢相信自己听到的话。她再次伸出手，马林却又一次拒绝了她。妈妈轻声说：“如果你真是我的孩子，就不要不孝。”",
+      "随后，她泪流不止地祈祷：“真主啊，如果他真是我的孩子，请彰显您的公正。”她没有请求惩罚，只请求让真相得到伸张。",
+      "天空突然暗了下来。狂风撞向大船，闪电击中了雪白的船帆。短短几秒，船撞上礁石，碎裂开来。海浪卷起木片，把它们抛到沙滩上。",
+      "第二天早晨，人们在海边发现一块石头，形状像一个俯下身的人。他们叫它马林·昆当石。故事传达的道理简单而常被重述：爱你的妈妈，永远不要因为她而感到羞耻。"
+    ]},
+    hi:{judul:"मालिन कुंदांग",moral:"माँ से प्रेम करना और उनका आदर करना सबसे नेक रास्ता है।",halaman:[
+      "पश्चिमी सुमात्रा के तट पर, सफ़ेद लहरों वाले समुद्र किनारे के पास, मांदे रुबायाह नाम की एक विधवा अपने बेटे मालिन कुंदांग के साथ रहती थी। वे जलावन की लकड़ी और पकड़ी हुई मछलियाँ बेचकर गुज़ारा करते थे।",
+      "मालिन बचपन से ही फुर्तीला और काम में निपुण था। वह माँ को पानी उठाने और आँगन बुहारने में मदद करता, और उनके थके पैरों की मालिश करता था। मांदे रुबायाह हमेशा कहती थीं, ‘तुम ही मेरा एकमात्र धन हो।’",
+      "मालिन बड़ा हुआ तो उसने बंदरगाह पर एक बड़ा जहाज़ खड़ा देखा। वह दूर जाना, अपनी किस्मत बदलना और माँ को सुख देना चाहता था। धड़कते दिल से उसने माँ से जाने की अनुमति माँगी।",
+      "मांदे रुबायाह बहुत देर तक चुप रहीं। उनकी आँखों से आँसू गिरे, लेकिन उन्होंने बेटे को जाने दिया। उन्होंने प्रार्थनाओं से जुड़ा एक कपड़ा और थोड़े पैसे दिए। बेटे को गले लगाकर कहा, ‘बस घर लौटना मत भूलना।’",
+      "मालिन दूर समुद्र यात्रा पर चला गया। उसने व्यापारिक जहाज़ पर कड़ी मेहनत की, व्यापार सीखा और हर सिक्का बचाया। साल बीतते गए। वह एक अमीर और सम्मानित जहाज़ का कप्तान बन गया।",
+      "एक दिन मालिन अपने गाँव लौटा। उसका जहाज़ बड़ा था, पाल सफ़ेद थे और उसके साथ उसकी शालीन पत्नी थी। गाँववाले बंदरगाह की ओर दौड़े और खबर जल्द ही मांदे रुबायाह तक पहुँच गई।",
+      "माँ पूरी ताकत से समुद्र किनारे दौड़ीं। उनका शरीर काँप रहा था और बाल सफ़ेद हो चुके थे। वह उस बेटे को गले लगाना चाहती थीं जिसकी याद उन्हें बरसों से थी। भावनाओं से भरी आवाज़ में उन्होंने मालिन को पुकारा।",
+      "लेकिन मालिन नीचे नहीं उतरा। उसे पत्नी और मेहमानों के सामने शर्म आ रही थी। उसने कीचड़ लगी, सादे कपड़ों वाली बूढ़ी स्त्री को देखा और कहा, ‘मैं इस औरत को नहीं जानता। यह तो बस एक भिखारिन है।’",
+      "मांदे रुबायाह स्तब्ध रह गईं। उन्हें अपनी सुनी बात पर विश्वास नहीं हुआ। उन्होंने फिर हाथ बढ़ाया, लेकिन मालिन ने दूसरी बार भी उन्हें ठुकरा दिया। माँ ने धीमे से कहा, ‘अगर तुम सच में मेरे बेटे हो, तो माँ का अनादर मत करो।’",
+      "फिर उन्होंने रोते हुए प्रार्थना की। ‘हे अल्लाह, अगर यह सच में मेरा बेटा है, तो अपना न्याय दिखाइए।’ उन्होंने सज़ा नहीं माँगी। उन्होंने केवल सच की जीत माँगी।",
+      "अचानक आसमान अँधेरा हो गया। तेज़ हवा जहाज़ से टकराई। सफ़ेद पालों पर बिजली गिरी और कुछ ही पल में जहाज़ चट्टानों से टकराकर टूट गया। लहरों ने लकड़ी के टुकड़े उठाकर किनारे फेंक दिए।",
+      "अगली सुबह लोगों को किनारे एक चट्टान मिली, जिसका आकार सिर झुकाए मनुष्य जैसा था। उन्होंने उसे मालिन कुंदांग की चट्टान कहा। उसकी सीख सरल थी और बार-बार दोहराई जाती थी: अपनी माँ से प्यार करो और उन पर कभी शर्म मत करो।"
+    ]},
+    es:{judul:"Malin Kundang",moral:"Amar y honrar a tu madre es un camino verdaderamente noble.",halaman:[
+      "En la costa de Sumatra Occidental, cerca de una playa de olas blancas, vivían una viuda llamada Mande Rubayah y su hijo, Malin Kundang. Se ganaban la vida vendiendo leña y el pescado que capturaban.",
+      "Desde pequeño, Malin era un niño hábil y trabajador. Ayudaba a su madre a llevar agua, barrer el patio y masajearle los pies cansados. Mande Rubayah siempre decía: «Eres mi único tesoro».",
+      "Cuando Malin creció, vio un gran barco anclado en el puerto. Quería viajar lejos, cambiar su suerte y hacer feliz a su madre. Con el corazón acelerado, le pidió permiso para marcharse.",
+      "Mande Rubayah guardó silencio mucho tiempo. Lloró, pero lo dejó partir. Le dio un trozo de tela acompañado de sus oraciones y un poco de dinero. «Solo no te olvides de volver a casa», le pidió mientras lo abrazaba.",
+      "Malin navegó muy lejos. Trabajó duro en un barco mercante, aprendió a comerciar y ahorró cada moneda. Pasaron los años. Se convirtió en un capitán rico y respetado.",
+      "Un día Malin regresó a su aldea. Su barco era grande, sus velas blancas y a su lado estaba su elegante esposa. Los vecinos corrieron al puerto y la noticia llegó enseguida a Mande Rubayah.",
+      "La madre corrió hacia la orilla con todas sus fuerzas. Le temblaba el cuerpo y su cabello se había vuelto blanco. Quería abrazar al hijo que había echado de menos durante tantos años. Llamó a Malin con una voz llena de emoción.",
+      "Pero Malin no bajó. Sentía vergüenza delante de su esposa y sus invitados. Miró a la anciana manchada de barro y vestida con sencillez, y dijo: «No conozco a esa mujer. Solo es una mendiga».",
+      "Mande Rubayah se quedó inmóvil. No podía creer lo que había oído. Volvió a tender la mano y Malin la rechazó por segunda vez. En voz baja, la madre dijo: «Si de verdad eres mi hijo, no deshonres a tu madre».",
+      "Entonces rezó sin poder detener las lágrimas. «Oh, Alá, si de verdad es mi hijo, muestra Tu justicia». No pidió un castigo, solo que se hiciera valer la verdad.",
+      "El cielo se oscureció de repente. Un fuerte viento golpeó el barco. Un rayo alcanzó sus velas blancas y, en segundos, el barco se hizo pedazos contra las rocas. Las olas levantaron las maderas y las arrojaron a la playa.",
+      "A la mañana siguiente, la gente encontró junto al mar una piedra con forma de persona inclinada. La llamaron la piedra de Malin Kundang. Su mensaje era sencillo y se repetía siempre: ama a tu madre y nunca te avergüences de ella."
+    ]},
+    fr:{judul:"Malin Kundang",moral:"Aimer et honorer sa mère est un chemin véritablement noble.",halaman:[
+      "Sur la côte de Sumatra occidental, près d’une plage aux vagues blanches, vivaient une veuve appelée Mande Rubayah et son fils, Malin Kundang. Ils gagnaient leur vie en vendant du bois et les poissons qu’ils pêchaient.",
+      "Depuis son enfance, Malin était un garçon habile et débrouillard. Il aidait sa mère à porter l’eau, à balayer la cour et lui massait les pieds lorsqu’elle était fatiguée. Mande Rubayah disait toujours : « Tu es mon seul trésor. »",
+      "En grandissant, Malin aperçut un grand bateau ancré dans le port. Il voulait partir loin, changer son destin et rendre sa mère heureuse. Le cœur battant, il lui demanda la permission de voyager.",
+      "Mande Rubayah resta longtemps silencieuse. Ses larmes coulèrent, mais elle le laissa partir. Elle lui donna un morceau de tissu accompagné de ses prières et un peu d’argent. « N’oublie surtout pas de rentrer », lui dit-elle en le serrant dans ses bras.",
+      "Malin navigua très loin. Il travailla dur sur un navire marchand, apprit le commerce et économisa chaque pièce. Les années passèrent. Il devint un capitaine riche et respecté.",
+      "Un jour, Malin revint dans son village. Son navire était grand, ses voiles étaient blanches et son élégante épouse l’accompagnait. Les habitants coururent au port et la nouvelle parvint rapidement à Mande Rubayah.",
+      "La mère courut de toutes ses forces jusqu’au rivage. Son corps tremblait et ses cheveux étaient devenus blancs. Elle voulait embrasser le fils qui lui avait tant manqué pendant des années. Elle appela Malin d’une voix pleine d’émotion.",
+      "Mais Malin ne descendit pas. Il avait honte devant sa femme et ses invités. Il regarda la vieille femme couverte de boue, habillée simplement, puis dit : « Je ne connais pas cette femme. Ce n’est qu’une mendiante. »",
+      "Mande Rubayah resta figée. Elle ne pouvait pas croire ce qu’elle avait entendu. Elle tendit encore la main et, pour la deuxième fois, Malin la repoussa. Doucement, elle dit : « Si tu es vraiment mon fils, ne manque pas de respect à ta mère. »",
+      "Puis elle pria sans pouvoir retenir ses larmes. « Ô Allah, si c’est bien mon fils, montre Ta justice. » Elle ne demandait pas de châtiment, mais seulement que la vérité soit reconnue.",
+      "Soudain, le ciel s’assombrit. Un vent violent frappa le bateau. La foudre toucha ses voiles blanches et, en quelques secondes, le navire se brisa contre les rochers. Les vagues soulevèrent les morceaux de bois et les jetèrent sur la plage.",
+      "Le lendemain matin, les gens trouvèrent au bord de la mer une pierre ayant la forme d’une personne inclinée. Ils l’appelèrent la pierre de Malin Kundang. Son message, simple et souvent répété, était : aime ta mère et n’aie jamais honte d’elle."
+    ]},
+    ja:{judul:"マリン・クンダン",moral:"お母さんを愛し、大切にすることは、とても尊い道です。",halaman:[
+      "西スマトラの海岸、白い波が寄せる浜辺の近くに、マンデ・ルバヤという夫を亡くした母親と、息子のマリン・クンダンが暮らしていました。二人は、たきぎや釣った魚を売って生活していました。",
+      "マリンは小さなころから、よく気のつく働き者でした。水を運び、庭を掃き、疲れた母親の足をもんで手伝いました。マンデ・ルバヤはいつも「あなたはお母さんのたった一つの宝物よ」と言いました。",
+      "マリンが大きくなると、港に大きな船が停まっているのを見ました。遠くへ旅立ち、自分の暮らしを変えて、母親を幸せにしたいと思いました。胸をどきどきさせながら、出かける許しを求めました。",
+      "マンデ・ルバヤは長い間黙っていました。涙を流しましたが、息子の旅立ちを認めました。祈りをこめた一枚の布と、少しのお金を渡しました。「帰ってくることだけは忘れないでね」と、息子を抱きしめて言いました。",
+      "マリンは遠い海へ船出しました。商船で一生懸命働き、商売を学び、お金を一枚ずつためました。何年もたち、やがて裕福で人々から尊敬される船長になりました。",
+      "ある日、マリンは故郷の村へ帰ってきました。船は大きく、帆は白く、隣には上品な妻がいました。村の人々は港へ走り、その知らせはすぐマンデ・ルバヤにも届きました。",
+      "母親は力いっぱい海辺へ走りました。体は震え、髪はすっかり白くなっていました。何年も会いたかった息子を抱きしめたかったのです。胸いっぱいの思いをこめて、マリンの名を呼びました。",
+      "けれどもマリンは船を降りませんでした。妻や客たちの前で恥ずかしいと思ったのです。泥のついた質素な服のおばあさんを見て、「あんな女の人は知らない。ただの物ごいだ」と言いました。",
+      "マンデ・ルバヤは立ちすくみました。聞こえた言葉が信じられません。もう一度手を差し出しましたが、マリンはまた拒みました。母親は静かに「本当に私の息子なら、お母さんにそんなことをしないで」と言いました。",
+      "そして、止まらない涙を流しながら祈りました。「アッラーよ、本当に私の息子なら、あなたの公正さをお示しください」。罰を願ったのではありません。ただ、真実が明らかになることを願ったのです。",
+      "突然、空が暗くなりました。強い風が船を打ちました。白い帆に雷が落ち、ほんの数秒で船は岩にぶつかって砕けました。波が船の木片を持ち上げ、浜辺へ投げ出しました。",
+      "翌朝、人々は浜辺で、身をかがめた人のような形の石を見つけました。マリン・クンダンの石と呼びました。その教えは簡単で、繰り返し伝えられています。お母さんを愛し、決して恥ずかしいと思わないことです。"
+    ]},
+    ko:{judul:"말린 쿤당",moral:"어머니를 사랑하고 공경하는 것은 참으로 고귀한 길이에요.",halaman:[
+      "서수마트라 해안, 하얀 파도가 밀려오는 바닷가 근처에 남편을 잃은 만데 루바야와 아들 말린 쿤당이 살았어요. 두 사람은 땔감과 잡은 생선을 팔아 생활했어요.",
+      "말린은 어릴 때부터 일솜씨가 좋은 아이였어요. 엄마를 도와 물을 나르고, 마당을 쓸고, 엄마의 지친 발을 주물러 드렸어요. 만데 루바야는 늘 말했어요. “너는 엄마의 하나뿐인 보물이야.”",
+      "말린이 자라자 항구에 큰 배가 정박해 있는 것을 보았어요. 먼 곳으로 가서 운명을 바꾸고 엄마를 행복하게 해 드리고 싶었어요. 두근거리는 마음으로 엄마에게 떠나도 되는지 물었어요.",
+      "만데 루바야는 한참 말이 없었어요. 눈물을 흘렸지만 아들을 보내 주었어요. 기도를 담은 천 한 조각과 적은 돈을 챙겨 주었어요. 아들을 안으며 당부했어요. “집으로 돌아오는 것만은 잊지 마.”",
+      "말린은 배를 타고 멀리 떠났어요. 상선에서 열심히 일하고, 장사를 배우고, 동전 한 닢까지 모았어요. 여러 해가 흘렀어요. 그는 부유하고 존경받는 선장이 되었어요.",
+      "어느 날 말린이 고향 마을로 돌아왔어요. 배는 크고 돛은 하얬으며, 우아한 아내가 곁에 있었어요. 마을 사람들이 항구로 달려갔고, 소식은 곧 만데 루바야에게 전해졌어요.",
+      "엄마는 온 힘을 다해 바닷가로 달렸어요. 몸은 떨리고 머리카락은 하얗게 세어 있었어요. 오랫동안 그리워한 아들을 안고 싶었어요. 벅찬 목소리로 말린의 이름을 불렀어요.",
+      "하지만 말린은 배에서 내리지 않았어요. 아내와 손님들 앞에서 창피하다고 느꼈어요. 진흙이 묻은 수수한 옷차림의 할머니를 보고 말했어요. “나는 저 여자를 몰라요. 그저 거지일 뿐이에요.”",
+      "만데 루바야는 얼어붙었어요. 들은 말을 믿을 수 없었어요. 다시 손을 내밀었지만 말린은 두 번째로 엄마를 거절했어요. 엄마가 조용히 말했어요. “네가 정말 내 아들이라면, 엄마에게 불효하지 말아라.”",
+      "그런 다음 멈추지 않는 눈물을 흘리며 기도했어요. “알라시여, 정말 제 아들이라면 당신의 정의를 보여 주세요.” 벌을 내려 달라고 하지 않았어요. 오직 진실이 밝혀지기를 바랐어요.",
+      "갑자기 하늘이 어두워졌어요. 거센 바람이 배를 덮쳤어요. 번개가 하얀 돛을 치더니, 몇 초 만에 배가 바위에 부딪혀 부서졌어요. 파도는 나무 조각들을 들어 올려 해변으로 내던졌어요.",
+      "다음 날 아침, 사람들은 해변에서 몸을 숙인 사람 모양의 바위를 발견했어요. 그 바위를 말린 쿤당 바위라고 불렀어요. 그 교훈은 간단해서 늘 되풀이해 전해져요. 엄마를 사랑하고, 절대로 부끄러워하지 말라는 것이에요."
+    ]},
+    pt:{judul:"Malin Kundang",moral:"Amar e honrar sua mãe é um caminho verdadeiramente nobre.",halaman:[
+      "No litoral de Sumatra Ocidental, perto de uma praia de ondas brancas, vivia uma viúva chamada Mande Rubayah com seu filho, Malin Kundang. Eles ganhavam a vida vendendo lenha e os peixes que pescavam.",
+      "Desde pequeno, Malin era um menino habilidoso e disposto. Ajudava a mãe a carregar água, varrer o quintal e massageava seus pés cansados. Mande Rubayah sempre dizia: “Você é o meu único tesouro.”",
+      "Quando cresceu, Malin viu um grande navio ancorado no porto. Queria viajar para longe, mudar de vida e fazer a mãe feliz. Com o coração batendo forte, pediu permissão para partir.",
+      "Mande Rubayah ficou em silêncio por muito tempo. Suas lágrimas caíram, mas ela o deixou ir. Deu-lhe um pedaço de tecido acompanhado de suas orações e um pouco de dinheiro. “Só não se esqueça de voltar para casa”, pediu, abraçando o filho.",
+      "Malin navegou para longe. Trabalhou muito num navio mercante, aprendeu a negociar e guardou cada moeda. Os anos passaram. Ele se tornou um capitão rico e respeitado.",
+      "Um dia Malin voltou à sua aldeia. O navio era grande, as velas eram brancas e sua elegante esposa o acompanhava. Os moradores correram ao porto, e a notícia logo chegou a Mande Rubayah.",
+      "A mãe correu para a praia com toda a força. Seu corpo tremia e seus cabelos já estavam brancos. Queria abraçar o filho de quem sentia saudade havia tantos anos. Chamou Malin com a voz cheia de emoção.",
+      "Mas Malin não desceu. Sentia vergonha diante da esposa e dos convidados. Olhou para a senhora suja de lama, vestida com simplicidade, e disse: “Não conheço essa mulher. Ela é apenas uma mendiga.”",
+      "Mande Rubayah ficou paralisada. Não acreditava no que tinha ouvido. Estendeu a mão outra vez e, pela segunda vez, Malin a rejeitou. Em voz baixa, ela disse: “Se você é mesmo meu filho, não desrespeite sua mãe.”",
+      "Então ela rezou, sem conseguir conter as lágrimas. “Ó Alá, se ele realmente é meu filho, mostre Sua justiça.” Não pediu um castigo. Pediu somente que a verdade prevalecesse.",
+      "De repente o céu escureceu. Um vento forte atingiu o navio. Um raio caiu sobre as velas brancas e, em segundos, o navio se despedaçou contra as pedras. As ondas ergueram os pedaços de madeira e os lançaram na praia.",
+      "Na manhã seguinte, as pessoas encontraram à beira-mar uma pedra com a forma de alguém curvado. Chamaram-na de Pedra de Malin Kundang. Sua mensagem era simples e sempre repetida: ame sua mãe e nunca tenha vergonha dela."
+    ]},
+    ru:{judul:"Малин Кунданг",moral:"Любить и почитать свою мать — поистине благородный путь.",halaman:[
+      "На побережье Западной Суматры, возле пляжа с белыми волнами, жила вдова по имени Манде Рубая со своим сыном Малином Кундангом. Они зарабатывали на жизнь продажей дров и пойманной рыбы.",
+      "С детства Малин был ловким и умелым мальчиком. Он помогал матери носить воду, подметать двор и разминал её уставшие ноги. Манде Рубая всегда говорила: «Ты моё единственное сокровище».",
+      "Когда Малин подрос, он увидел большой корабль, стоявший в гавани. Ему хотелось отправиться в дальние края, изменить свою судьбу и сделать мать счастливой. С сильно бьющимся сердцем он попросил у неё разрешения уехать.",
+      "Манде Рубая долго молчала. По её щекам текли слёзы, но она отпустила сына. Она дала ему кусок ткани, над которым молилась, и немного денег. «Только не забудь вернуться домой», — сказала она, обнимая его.",
+      "Малин уплыл далеко. Он усердно работал на торговом судне, учился торговать и откладывал каждую монету. Шли годы. Он стал богатым и уважаемым капитаном.",
+      "Однажды Малин вернулся в родную деревню. Его корабль был большим, паруса — белыми, а рядом стояла изящная жена. Жители побежали в гавань, и новость быстро дошла до Манде Рубаи.",
+      "Мать изо всех сил побежала к берегу. Её тело дрожало, а волосы уже побелели. Она хотела обнять сына, по которому тосковала столько лет. Полным волнения голосом она позвала Малина.",
+      "Но Малин не сошёл с корабля. Ему было стыдно перед женой и гостями. Он посмотрел на испачканную грязью пожилую женщину в простой одежде и сказал: «Я не знаю эту женщину. Она всего лишь нищая».",
+      "Манде Рубая застыла. Она не могла поверить услышанному. Снова протянула руку, и во второй раз Малин отверг её. Тихим голосом мать сказала: «Если ты и правда мой сын, не отвергай свою мать».",
+      "Потом она стала молиться, не в силах сдержать слёз. «О Аллах, если это действительно мой сын, яви Свою справедливость». Она не просила о наказании, а лишь о том, чтобы правда восторжествовала.",
+      "Вдруг небо потемнело. Сильный ветер ударил по кораблю. Молния попала в белые паруса, и за несколько секунд судно разбилось о скалы. Волны подхватили деревянные обломки и выбросили их на берег.",
+      "Наутро люди нашли у моря камень, похожий на склонившегося человека. Его назвали камнем Малина Кунданга. Его простой урок повторяют снова и снова: люби свою мать и никогда её не стыдись."
+    ]}
+  };
+})(window);

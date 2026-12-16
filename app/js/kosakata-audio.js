@@ -53,22 +53,33 @@ const HCKosakataAudio = (() => {
   /* Jangan menyerahkan bahasa yang tidak tersedia ke suara default perangkat:
      jika tak ada suara dengan locale yang sesuai, laporkan gagal agar UI tidak
      tanpa sengaja melafalkan kata dengan bahasa lain. */
-  function speak(language, text, platform, onUnavailable) {
+  function speak(language, text, platform, onUnavailable, isCurrent) {
     const locale = LOCALE[language];
     const host = platform || (typeof window !== "undefined" ? window : null);
     const synth = host && host.speechSynthesis;
     const Utterance = host && host.SpeechSynthesisUtterance;
     if (!locale || !String(text || "").trim() || !synth || typeof Utterance !== "function") return false;
+    const active = () => {
+      try { return typeof isCurrent !== "function" || isCurrent() !== false; }
+      catch (error) { return false; }
+    };
+
     const voicesNow = () => {
       try { return typeof synth.getVoices === "function" ? synth.getVoices() : []; }
       catch (error) { return []; }
     };
     const say = voice => {
+      if (!active()) return false;
       try {
         const utterance = new Utterance(text);
         utterance.lang = locale;
         utterance.voice = voice;
         utterance.rate = 0.84;
+        // A matching voice may still fail (missing downloaded voice data or a
+        // device synthesis error). Do not leave the caller silently waiting.
+        utterance.onerror = event => {
+          if (active() && (!event || !["canceled", "interrupted"].includes(event.error)) && typeof onUnavailable === "function") onUnavailable();
+        };
         synth.cancel();
         synth.speak(utterance);
         return true;
@@ -98,10 +109,15 @@ const HCKosakataAudio = (() => {
       if (selesai) return;
       selesai = true;
       hapusListener();
-      if (typeof onUnavailable === "function") onUnavailable();
+      if (active() && typeof onUnavailable === "function") onUnavailable();
     };
     const cobaLagi = () => {
       if (selesai) return;
+      if (!active()) {
+        selesai = true;
+        hapusListener();
+        return;
+      }
       const tersedia = matchingVoice(voicesNow(), locale);
       if (!tersedia) return;
       selesai = true;

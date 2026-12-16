@@ -676,10 +676,10 @@
     $("sekolahNama").textContent = d.sekolah.nama;
     $("paketInfo").textContent = `Paket ${d.sekolah.paket} · sisa ${k.sisaHari} hari · ${k.siswaAktif}/${k.maksSiswa} siswa`;
     isi("sistemBox", `
-      <div><b>Dashboard Guru</b> — aplikasi terpisah dari dashboard admin &amp; aplikasi anak.</div>
+      <div><b>Portal sekolah</b> — prototipe lokal; data hanya tersimpan di perangkat, bukan portal tenant produksi.</div>
       <div>Data: ${d.siswa.length} siswa · ${d.kelas.length} kelas · ${d.kemajuan.length} catatan kemajuan · ${(d.pengajuan||[]).length} pengajuan.</div>
       <div>Penyimpanan: localStorage perangkat ini. Bisa diekspor kapan saja.</div>
-      <div>Aplikasi anak: <a href="../index.html">../index.html</a> · Dashboard admin: <a href="../admin/index.html">../admin/index.html</a></div>`);
+      <div>Aplikasi anak: <a href="../index.html">../index.html</a> · Panel enterprise hanya di-host pada origin internal yang terpisah.</div>`);
   }
   $("sSimpan").onclick = ()=>{
     const d = G.muat();

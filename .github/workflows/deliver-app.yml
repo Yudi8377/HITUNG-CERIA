@@ -1,0 +1,105 @@
+name: Deliver tested website and Android installer
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Install Chromium for real media tests
+        run: npx playwright install --with-deps chromium
+      - name: Test all Arabic story audio in Chromium
+        run: npm run test:story:browser
+      - name: Build website and app
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          npm run deploy:build
+          mkdir -p _site
+          PUBLIC_SITE_OUTPUT=_site/index.html npm run build:public
+          cp deploy/privacy.html _site/privacy.html
+          cp deploy/terms.html _site/terms.html
+          cp -r deploy/assets _site/assets
+          cp -r deploy/app _site/app
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: publish
+        uses: actions/deploy-pages@v4
+
+  android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm test
+      - name: Prepare and synchronize Android package
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          npm run deploy:build
+          npx cap sync android
+      - name: Build installable debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Verify every Arabic MP3 is inside APK
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, hashlib
+          apk=pathlib.Path('android/app/build/outputs/apk/debug/app-debug.apk')
+          with zipfile.ZipFile(apk) as z:
+              clips=list(pathlib.Path('app/audio/cerita/ar').glob('*.mp3'))
+              assert len(clips)==222
+              for clip in clips:
+                  name='assets/public/'+str(clip.relative_to('app'))
+                  assert hashlib.sha256(z.read(name)).digest()==hashlib.sha256(clip.read_bytes()).digest(),name
+              assert z.read('assets/public/js/cerita-player.js')==pathlib.Path('app/js/cerita-player.js').read_bytes()
+          print('APK verified: 222 Arabic recordings and current player included')
+          PY
+          cp android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-v99-Android.apk
+          sha256sum Hitung-Ceria-v99-Android.apk > Hitung-Ceria-v99-Android.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hitung-ceria-v99-installer
+          path: |
+            Hitung-Ceria-v99-Android.apk
+            Hitung-Ceria-v99-Android.apk.sha256
+          if-no-files-found: error
+      - name: Publish downloadable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "sandbox-v99-${GITHUB_RUN_NUMBER}" Hitung-Ceria-v99-Android.apk Hitung-Ceria-v99-Android.apk.sha256 --target "$GITHUB_SHA" --title "Hitung Ceria v99 — Android installer" --notes "Installable debug-signed test APK from the current Arena work branch. Contains 17 folktales in 11 languages and 222 packaged Arabic narration clips. Not a Play Store release; physical-device QA and native-speaker listening review remain pending."

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CMS Internal — Hitung Ceria</title>
+  <link rel="stylesheet" href="./cms.css">
+  <script src="./config.js" defer></script>
+  <script src="./cms.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">HITUNG CERIA · OPERASI INTERNAL</p>
+        <h1>CMS situs publik</h1>
+        <p class="lead">Kelola draf, terbitkan versi yang disetujui, lalu unduh ekspor statis. Situs publik tidak terhubung ke panel ini.</p>
+      </div>
+      <span class="origin-tag">Internal · akses berbasis peran</span>
+    </header>
+
+    <div id="configNotice" class="notice warning" role="status" hidden></div>
+
+    <section id="loginPanel" class="card login-card" aria-labelledby="loginTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">AUTENTIKASI SUPABASE</p><h2 id="loginTitle">Masuk ke CMS</h2></div>
+      </div>
+      <form id="loginForm" autocomplete="on">
+        <label for="email">Email staf</label>
+        <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" spellcheck="false">
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary" id="loginButton" type="submit">Masuk dengan akun internal</button>
+      </form>
+      <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+      <p class="fine-print">Akun harus diundang dan diberi peran platform. Sesi hanya disimpan dalam memori tab; muat ulang halaman akan meminta login kembali.</p>
+    </section>
+
+    <section id="workspace" class="workspace" hidden aria-labelledby="workspaceTitle">
+      <div class="card workspace-head">
+        <div>
+          <p class="eyebrow">DOKUMEN PUBLIK · HOME</p>
+          <h2 id="workspaceTitle">Konten beranda</h2>
+          <p id="identity" class="fine-print"></p>
+        </div>
+        <button class="button quiet" id="logoutButton" type="button">Keluar</button>
+      </div>
+
+      <div class="notice info">
+        <strong>Jalur publikasi:</strong> simpan draf → publisher menerbitkan snapshot → unduh JSON → ajukan perubahan artefak situs melalui PR. Jangan menaruh token atau data sekolah di konten publik.
+      </div>
+
+      <div class="editor-grid">
+        <section class="card editor-card" aria-labelledby="editorTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">KONTRAK ALLOWLIST</p><h2 id="editorTitle">Editor JSON</h2></div>
+            <span id="roleBadge" class="role-tag"></span>
+          </div>
+          <p class="fine-print">Teks dirender sebagai teks biasa, bukan HTML. Field yang boleh dipublikasikan: schemaVersion, brand, headline, intro, primaryAction, features, dan footerLinks.</p>
+          <label class="sr-only" for="contentJson">Konten JSON beranda</label>
+          <textarea id="contentJson" rows="22" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editorHint"></textarea>
+          <p id="editorHint" class="fine-print">Simpan draf tidak membuat perubahan terlihat di situs publik.</p>
+          <div class="actions">
+            <button class="button quiet" id="reloadButton" type="button">Muat ulang draf</button>
+            <button class="button secondary" id="saveButton" type="button">Simpan draf</button>
+            <button class="button primary" id="publishButton" type="button">Terbitkan versi</button>
+            <button class="button mint" id="exportButton" type="button">Unduh ekspor publik</button>
+          </div>
+          <p id="workspaceMessage" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="card preview-card" aria-labelledby="previewTitle">
+          <p class="eyebrow">PREVIEW TEKS</p>
+          <h2 id="previewTitle">Pratinjau aman</h2>
+          <p class="preview-label">Judul</p><h3 id="previewHeadline">—</h3>
+          <p class="preview-label">Deskripsi</p><p id="previewIntro">—</p>
+          <p class="preview-label">Tombol utama</p><p id="previewAction">—</p>
+          <p class="preview-label">Bagian halaman</p><div id="previewFeatures" class="preview-features"></div>
+          <p class="preview-label">Status publikasi</p><p id="releaseStatus" class="release-status">Belum dimuat</p>
+          <p class="fine-print">Preview ini hanya untuk tinjauan konten. Build statis final tetap divalidasi ulang oleh pipeline.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">Hitung Ceria · CMS internal tidak boleh ditempatkan pada origin situs pemasaran publik.</footer>
+  </main>
+</body>
+</html>

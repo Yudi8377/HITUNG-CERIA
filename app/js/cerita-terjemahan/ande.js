@@ -1,0 +1,147 @@
+/* Translates the existing edition, including its character names and roles. */
+(function(root){
+'use strict';
+root.HCStoryTranslations=root.HCStoryTranslations||{};
+root.HCStoryTranslations.ande={
+en:{judul:'Ande-Ande Lumut',moral:'Kindness and loyalty always find their way.',halaman:[
+'In a village in East Java lived two daughters dearly loved by their father: Panji Laras and Sekartaji. They were always together, like two flowers in one garden. Their father promised never to separate them.',
+'This reached the ears of Klenting Kuning, their deceitful stepmother. She wanted the family’s wealth and regarded the two daughters as obstacles. Secretly she devised a cunning plan.',
+'One morning, the stepmother pretended to invite the daughters to the river to wash clothes. In the strong current she pushed their boat away. Panji Laras and Sekartaji were separated by the water.',
+'Sekartaji escaped safely and reached the forest. She wandered until she found the home of a kind old widow. She stayed there and helped with daily chores, though she worried about her older sister.',
+'In another village lived a handsome young man named Ande-Ande Lumut. He was known for his courage and fairness, and the people loved him. Many women wanted to marry him, but he wanted only a girl with a sincere heart.',
+'The news reached the stepmother. She went to his house with her three adopted daughters: Klenting Abang, Klenting Ijo and Klenting Putih. She desperately wanted one of them to be chosen.',
+'Ande-Ande Lumut did not choose by appearance. He set a condition: he would marry whoever retrieved an object from an old well at the village edge. The well was deep, dark and smelled of moss.',
+'Klenting Abang climbed down, then shouted to be pulled up because she was afraid. Klenting Ijo did the same. Klenting Putih cried and withdrew before touching the water. None dared continue.',
+'Amid the confusion came a muddy girl called Klenting Kuning: she was Sekartaji, searching for her older sister. She calmly climbed down, picked up the object at the bottom and climbed out without complaining.',
+'Ande-Ande Lumut saw the mud on her face, but also the patience and sincerity in her eyes. He believed a face could be washed clean, but a good heart could not be faked.',
+'He asked her to wash. When the mud was removed from her face, everyone was amazed: she was beautiful and truly radiant. Sekartaji finally found her older sister, Panji Laras, who had also survived.',
+'Ande-Ande Lumut married Sekartaji. He also helped Panji Laras reunite with her family. The stepmother finally confessed and felt remorse. Since then, people have said: choose leaders for their hearts, not their looks.'
+]},
+ar:{judul:'أندي أندي لوموت',moral:'الطيبة والوفاء يجدان طريقهما دائمًا.',halaman:[
+'في قرية في جاوة الشرقية عاشت ابنتان يحبهما أبوهما كثيرًا: بانجي لاراس وسيكارتاجي. كانتا معًا دائمًا كزهرتين في حديقة واحدة. ووعد أبوهما ألا يفرقهما.',
+'وصل ذلك إلى كلينتينغ كونينغ، زوجة أبيهما المخادعة. أرادت الاستيلاء على ثروة الأسرة وعدّت البنتين عقبة. فوضعت سرًا خطة ماكرة.',
+'ذات صباح تظاهرت بدعوتهما إلى النهر لغسل الثياب. وعند التيار القوي دفعت قاربهما بعيدًا. ففرّق الماء بين بانجي لاراس وسيكارتاجي.',
+'نجت سيكارتاجي ووصلت إلى الغابة. مشت دون وجهة حتى وجدت بيت أرملة عجوز طيبة. أقامت عندها وساعدتها يوميًا، لكن قلبها ظل قلقًا على أختها الكبرى.',
+'في قرية أخرى عاش شاب وسيم اسمه أندي أندي لوموت. عُرف بالشجاعة والعدل وأحبه الناس. أرادت نساء كثيرات الزواج منه، لكنه لم يرد إلا فتاة صادقة القلب.',
+'بلغ الخبر زوجة الأب. ذهبت إلى بيته مع بناتها الثلاث بالتبني: كلينتينغ أبانغ، وكلينتينغ إجو، وكلينتينغ بوتيه. وتمنت بشدة أن يختار إحداهن.',
+'لم يختر أندي أندي لوموت بحسب المظهر. وضع شرطًا: يتزوج من تستخرج شيئًا من بئر قديمة عند طرف القرية. كانت البئر عميقة ومظلمة وتفوح منها رائحة الطحلب.',
+'نزلت كلينتينغ أبانغ، ثم صرخت طالبة سحبها خوفًا. وفعلت كلينتينغ إجو مثلها. أما كلينتينغ بوتيه فبكت وتراجعت قبل لمس الماء. لم تجرؤ أي منهن.',
+'وسط الحيرة جاءت فتاة يغطيها الوحل اسمها كلينتينغ كونينغ، وهي سيكارتاجي تبحث عن أختها. نزلت بهدوء وأخذت الشيء من قاع البئر ثم صعدت دون شكوى.',
+'رأى أندي أندي لوموت الوحل على وجهها، لكنه رأى أيضًا الصبر والصدق في عينيها. آمن بأن الوجه يمكن تنظيفه، أما القلب الطيب فلا يمكن تزييفه.',
+'طلب منها أن تغتسل. وحين زال الوحل عن وجهها اندهش الجميع: كانت جميلة ومشرقة حقًا. ووجدت سيكارتاجي أخيرًا أختها الكبرى بانجي لاراس، التي نجت أيضًا.',
+'تزوج أندي أندي لوموت سيكارتاجي. وساعد بانجي لاراس على الاجتماع بأسرتها. واعترفت زوجة الأب أخيرًا وندمت. ومنذ ذلك الحين يقول الناس: اختاروا القادة بقلوبهم لا بمظاهرهم.'
+]},
+zh:{judul:'安德安德·卢穆特',moral:'善良和忠诚总会找到出路。',halaman:[
+'在东爪哇的一个村子里，住着深受父亲疼爱的两个女儿：班吉·拉拉斯和塞卡尔塔吉。她们总在一起，像同一座花园里的两朵花。父亲答应永远不让她们分开。',
+'这事传到狡猾的继母克伦丁·库宁耳中。她想独占家产，把两个女儿当成障碍，便暗暗设计了一条诡计。',
+'一天早晨，继母假装带她们去河边洗衣。来到湍急的水流中，她把她们的小船推走。班吉·拉拉斯和塞卡尔塔吉被河水冲散了。',
+'塞卡尔塔吉成功脱险，来到森林。她漫无目的地走，直到找到一位善良老寡妇的家。她住下来，每天帮忙干活，心里却始终担忧着姐姐。',
+'另一个村子里，住着英俊的青年安德安德·卢穆特。他勇敢、公正，深受百姓爱戴。许多姑娘想嫁给他，他却只想娶一位真心善良的姑娘。',
+'继母听到了消息，带着三个养女来到他家：克伦丁·阿邦、克伦丁·伊乔和克伦丁·普蒂。她十分希望其中一个能被选中。',
+'安德安德·卢穆特不凭外貌选择。他提出条件：谁能取出村边旧井里的东西，就娶谁。那井又深又黑，散发着青苔的气味。',
+'克伦丁·阿邦下井后害怕了，大喊要人拉上来。克伦丁·伊乔也是一样。克伦丁·普蒂还没碰到水就哭着退出了。谁也不敢继续。',
+'众人困惑时，一个浑身是泥、名叫克伦丁·库宁的姑娘来了。她正是寻找姐姐的塞卡尔塔吉。她平静地下井，拿起井底的东西，毫无怨言地爬上来。',
+'安德安德·卢穆特看见她脸上的泥，也看见她眼中的耐心和真诚。他相信，容貌可以洗干净，善良的心却无法假装。',
+'他请姑娘洗一洗。脸上的泥去掉后，大家十分惊讶：她非常美丽，神采动人。塞卡尔塔吉终于找到了同样幸存的姐姐班吉·拉拉斯。',
+'安德安德·卢穆特与塞卡尔塔吉成婚，还帮助班吉·拉拉斯与家人团聚。继母终于认错、后悔了。从此，人们传说：选领袖要看内心，不是外表。'
+]},
+hi:{judul:'अंदे-अंदे लुमुत',moral:'दयालुता और निष्ठा हमेशा अपना रास्ता खोज लेती हैं।',halaman:[
+'पूर्वी जावा के एक गाँव में पिता की दो प्यारी बेटियाँ थीं: पांजी लारस और सेकारताजी। वे एक बगीचे के दो फूलों की तरह सदा साथ रहतीं। पिता ने उन्हें कभी अलग न करने का वादा किया था।',
+'यह बात उनकी धूर्त सौतेली माँ क्लेंतिंग कुनिंग ने सुनी। वह परिवार की संपत्ति हथियाना चाहती थी और दोनों बेटियों को बाधा मानती थी। उसने चुपके से चालाक योजना बनाई।',
+'एक सुबह उसने कपड़े धोने नदी ले जाने का बहाना किया। तेज़ धारा में उनकी नाव धकेल दी। पानी ने पांजी लारस और सेकारताजी को अलग कर दिया।',
+'सेकारताजी बचकर जंगल पहुँची। भटकते हुए उसे दयालु बूढ़ी विधवा का घर मिला। वह वहाँ रहकर रोज़ मदद करने लगी, लेकिन बड़ी बहन की चिंता रहती थी।',
+'दूसरे गाँव में अंदे-अंदे लुमुत नाम का सुंदर युवक था। वह बहादुर, न्यायप्रिय और प्रजा का प्रिय था। कई स्त्रियाँ उससे विवाह चाहती थीं, लेकिन वह केवल सच्चे दिल वाली लड़की चाहता था।',
+'सौतेली माँ ने सुना तो तीन गोद ली बेटियों को लेकर उसके घर गई: क्लेंतिंग अबांग, क्लेंतिंग इजो और क्लेंतिंग पुतिह। वह चाहती थी कि उसकी कोई बेटी चुनी जाए।',
+'अंदे-अंदे लुमुत रूप देखकर नहीं चुनता था। उसने शर्त रखी: गाँव के किनारे पुराने कुएँ से वस्तु निकालने वाली से विवाह करेगा। कुआँ गहरा, अँधेरा और काई की गंध वाला था।',
+'क्लेंतिंग अबांग नीचे गई, फिर डरकर ऊपर खींचने को चिल्लाई। इजो ने भी यही किया। पुतिह पानी छूने से पहले रोकर पीछे हट गई। किसी में साहस नहीं था।',
+'उलझन के बीच कीचड़ से भरी क्लेंतिंग कुनिंग नाम की लड़की आई। वह बहन को खोजती सेकारताजी थी। वह शांति से उतरी, तली से वस्तु उठाई और बिना शिकायत ऊपर आई।',
+'अंदे-अंदे लुमुत ने चेहरे का कीचड़ देखा, लेकिन आँखों का धैर्य और सच्चाई भी देखी। उसका मानना था कि चेहरा साफ़ हो सकता है, पर अच्छे दिल का ढोंग नहीं हो सकता।',
+'उसने लड़की से साफ़ होने को कहा। चेहरा धुलते ही सब चकित हुए: वह सुंदर और दमकती थी। सेकारताजी को आखिर बड़ी बहन पांजी लारस मिली, जो बच गई थी।',
+'अंदे-अंदे लुमुत ने सेकारताजी से विवाह किया। उसने पांजी लारस को भी परिवार से मिलाया। सौतेली माँ ने अंत में अपराध माना और पछताई। तब से लोग कहते हैं: नेता का चुनाव दिल से करो, रूप से नहीं।'
+]},
+es:{judul:'Ande-Ande Lumut',moral:'La bondad y la lealtad siempre encuentran su camino.',halaman:[
+'En una aldea de Java Oriental vivían dos hijas muy queridas por su padre: Panji Laras y Sekartaji. Siempre estaban juntas, como dos flores del mismo jardín. Su padre prometió no separarlas.',
+'Lo supo Klenting Kuning, su madrastra tramposa. Quería apoderarse de la fortuna familiar y consideraba a las hijas un obstáculo. En secreto preparó un plan astuto.',
+'Una mañana fingió invitarlas al río a lavar. En medio de la fuerte corriente empujó su barca. El agua separó a Panji Laras y Sekartaji.',
+'Sekartaji logró salvarse y llegó al bosque. Vagó hasta encontrar la casa de una viuda anciana y bondadosa. Se quedó ayudando en las tareas diarias, aunque le preocupaba su hermana mayor.',
+'En otra aldea vivía un joven apuesto llamado Ande-Ande Lumut. Era valiente, justo y querido por el pueblo. Muchas mujeres querían casarse con él, pero él solo deseaba una muchacha de corazón sincero.',
+'La madrastra oyó la noticia. Fue a su casa con sus tres hijas adoptivas: Klenting Abang, Klenting Ijo y Klenting Putih. Deseaba mucho que eligiera a una de ellas.',
+'Ande-Ande Lumut no elegía por el aspecto. Puso una condición: se casaría con quien sacara un objeto de un viejo pozo a las afueras. Era profundo, oscuro y olía a musgo.',
+'Klenting Abang bajó, pero gritó que la subieran porque tenía miedo. Klenting Ijo hizo lo mismo. Klenting Putih lloró y se retiró antes de tocar el agua. Ninguna se atrevió.',
+'Entre la confusión llegó una joven cubierta de barro llamada Klenting Kuning: era Sekartaji, buscando a su hermana. Bajó tranquila, recogió el objeto del fondo y subió sin quejarse.',
+'Ande-Ande Lumut vio el barro en su cara, pero también la paciencia y sinceridad de sus ojos. Creía que el aspecto podía limpiarse, pero un buen corazón no podía fingirse.',
+'Le pidió que se lavara. Al quitarse el barro del rostro, todos se sorprendieron: era hermosa y radiante. Sekartaji encontró por fin a su hermana mayor Panji Laras, que también había sobrevivido.',
+'Ande-Ande Lumut se casó con Sekartaji. También ayudó a Panji Laras a reunirse con la familia. La madrastra acabó confesando y arrepintiéndose. Desde entonces se dice: elige a los líderes por su corazón, no por su aspecto.'
+]},
+fr:{judul:'Ande-Ande Lumut',moral:'La bonté et la fidélité trouvent toujours leur chemin.',halaman:[
+'Dans un village de Java oriental vivaient deux filles très aimées de leur père : Panji Laras et Sekartaji. Toujours ensemble, elles ressemblaient à deux fleurs d’un même jardin. Leur père avait promis de ne pas les séparer.',
+'Klenting Kuning, leur belle-mère fourbe, l’apprit. Elle voulait s’emparer de la fortune familiale et voyait les deux filles comme des obstacles. Elle prépara secrètement un plan rusé.',
+'Un matin, elle fit semblant de les inviter à laver le linge à la rivière. Dans le courant puissant, elle poussa leur barque. L’eau sépara Panji Laras et Sekartaji.',
+'Sekartaji se sauva et atteignit la forêt. Elle erra jusqu’à la maison d’une vieille veuve bienveillante. Elle y resta et aidait chaque jour, mais s’inquiétait pour sa sœur aînée.',
+'Dans un autre village vivait un beau jeune homme nommé Ande-Ande Lumut. Courageux et juste, il était aimé du peuple. Beaucoup de femmes voulaient l’épouser, mais il cherchait seulement un cœur sincère.',
+'La nouvelle parvint à la belle-mère. Elle alla chez lui avec ses trois filles adoptives : Klenting Abang, Klenting Ijo et Klenting Putih. Elle souhaitait vivement que l’une soit choisie.',
+'Ande-Ande Lumut ne choisissait pas sur l’apparence. Il posa une condition : il épouserait celle qui rapporterait un objet d’un vieux puits au bord du village. Le puits était profond, sombre et sentait la mousse.',
+'Klenting Abang descendit, puis cria qu’on la remonte tant elle avait peur. Klenting Ijo fit de même. Klenting Putih pleura et renonça avant de toucher l’eau. Aucune n’osa continuer.',
+'Au milieu de la confusion arriva une fille couverte de boue appelée Klenting Kuning : c’était Sekartaji, à la recherche de sa sœur. Elle descendit calmement, prit l’objet au fond et remonta sans se plaindre.',
+'Ande-Ande Lumut vit la boue sur son visage, mais aussi la patience et la sincérité dans ses yeux. Il croyait qu’un visage pouvait être lavé, mais qu’un bon cœur ne pouvait être imité.',
+'Il lui demanda de se laver. Quand la boue disparut, tous furent étonnés : elle était belle et rayonnante. Sekartaji retrouva enfin sa sœur aînée, Panji Laras, qui avait aussi survécu.',
+'Ande-Ande Lumut épousa Sekartaji. Il aida aussi Panji Laras à retrouver sa famille. La belle-mère finit par avouer et regretter. Depuis, on raconte : choisissez les dirigeants pour leur cœur, non pour leur apparence.'
+]},
+ja:{judul:'アンデ・アンデ・ルムット',moral:'優しさと誠実さは、いつも道を見つけます。',halaman:[
+'東ジャワの村に、父に愛される二人の娘、パンジ・ララスとスカルタジがいました。同じ庭の二輪の花のように、いつも一緒でした。父は二人を離さないと約束しました。',
+'それをずるい継母のクレンティン・クニンが知りました。家の財産が欲しく、二人の娘が邪魔だと思っていました。ひそかに悪賢い計画を立てました。',
+'ある朝、継母は洗濯に誘うふりをして川へ連れていきました。激しい流れの中で舟を押し流しました。パンジ・ララスとスカルタジは離れ離れになりました。',
+'スカルタジは助かり、森に着きました。さまよっているうちに、優しい老いた未亡人の家を見つけました。そこで暮らして毎日手伝いましたが、姉が心配でした。',
+'別の村には、アンデ・アンデ・ルムットという美しい青年がいました。勇敢で公正で、人々に愛されていました。多くの女性が結婚を望みましたが、彼は真心のある娘を求めていました。',
+'知らせを聞いた継母は、三人の養女、クレンティン・アバン、クレンティン・イジョ、クレンティン・プティを連れて訪ねました。一人が選ばれるよう強く願っていました。',
+'アンデ・アンデ・ルムットは見た目で選びませんでした。村はずれの古井戸から物を取ってきた人と結婚する、と条件を出しました。井戸は深く暗く、こけのにおいがしました。',
+'クレンティン・アバンは降りましたが、怖くなり引き上げてと叫びました。イジョも同じでした。プティは水に触れる前に泣いて引き返しました。誰も勇気がありませんでした。',
+'皆が困っていると、泥だらけのクレンティン・クニンという娘が来ました。姉を捜すスカルタジでした。落ち着いて降り、底の物を拾い、不平を言わず上がりました。',
+'彼は顔の泥だけでなく、目に宿る忍耐と真心を見ました。見た目は洗えばきれいになりますが、優しい心は偽れないと信じていました。',
+'体を洗うよう頼みました。顔の泥が落ちると、皆は驚きました。娘はとても美しく、輝いていました。スカルタジは、同じく無事だった姉のパンジ・ララスにようやく会えました。',
+'アンデ・アンデ・ルムットはスカルタジと結婚しました。パンジ・ララスも家族と再会できるよう助けました。継母はついに白状して悔やみました。それから人々は、指導者は見た目でなく心で選ぶよう語りました。'
+]},
+ko:{judul:'안데안데 루뭇',moral:'친절과 충실함은 언제나 길을 찾아요.',halaman:[
+'동부 자바의 마을에 아버지의 사랑을 받는 두 딸 판지 라라스와 세카르타지가 살았어요. 한 정원의 두 꽃처럼 늘 함께했어요. 아버지는 둘을 떼어 놓지 않겠다고 약속했어요.',
+'교활한 새엄마 클렌팅 쿠닝이 그 이야기를 들었어요. 가족의 재산을 차지하고 싶었고 두 딸이 방해된다고 생각했어요. 몰래 꾀를 꾸몄어요.',
+'어느 아침, 새엄마는 빨래하러 가자며 강으로 데려갔어요. 거센 물살 한가운데서 배를 밀어 버렸어요. 판지 라라스와 세카르타지는 물살에 헤어졌어요.',
+'세카르타지는 살아남아 숲에 도착했어요. 헤매다 마음씨 좋은 홀로 사는 할머니의 집을 찾았어요. 머물며 날마다 도왔지만 언니가 걱정됐어요.',
+'다른 마을에는 안데안데 루뭇이라는 잘생긴 청년이 살았어요. 용감하고 공정해서 백성들이 사랑했어요. 많은 여성이 결혼하고 싶어 했지만 그는 진실한 마음의 아가씨만 원했어요.',
+'소식을 들은 새엄마는 세 양녀 클렌팅 아방, 클렌팅 이조, 클렌팅 푸티를 데리고 찾아갔어요. 그중 한 명이 뽑히기를 간절히 바랐어요.',
+'안데안데 루뭇은 외모로 고르지 않았어요. 마을 끝 오래된 우물에서 물건을 가져오는 사람과 결혼하겠다고 했어요. 우물은 깊고 어두우며 이끼 냄새가 났어요.',
+'클렌팅 아방은 내려갔다가 무서워서 올려 달라고 소리쳤어요. 이조도 마찬가지였어요. 푸티는 물에 닿기 전에 울며 물러났어요. 아무도 용기를 내지 못했어요.',
+'혼란 속에 진흙투성이 클렌팅 쿠닝이라는 아가씨가 왔어요. 언니를 찾는 세카르타지였어요. 침착하게 내려가 바닥의 물건을 들고 불평 없이 올라왔어요.',
+'안데안데 루뭇은 얼굴의 진흙뿐 아니라 눈 속의 인내와 진심을 보았어요. 겉모습은 씻으면 되지만 착한 마음은 꾸며 낼 수 없다고 믿었어요.',
+'씻으라고 부탁했어요. 얼굴의 진흙이 사라지자 모두 놀랐어요. 아름답고 빛나는 아가씨였어요. 세카르타지는 역시 살아남은 언니 판지 라라스를 마침내 찾았어요.',
+'안데안데 루뭇은 세카르타지와 결혼했어요. 판지 라라스도 가족과 다시 만나도록 도왔어요. 새엄마는 마침내 고백하고 후회했어요. 그 뒤로 사람들은 지도자를 외모가 아닌 마음으로 고르라고 전했어요.'
+]},
+pt:{judul:'Ande-Ande Lumut',moral:'A bondade e a lealdade sempre encontram seu caminho.',halaman:[
+'Numa aldeia de Java Oriental viviam duas filhas muito amadas pelo pai: Panji Laras e Sekartaji. Estavam sempre juntas, como duas flores no mesmo jardim. O pai prometeu nunca separá-las.',
+'A notícia chegou a Klenting Kuning, a madrasta traiçoeira. Ela queria a riqueza da família e via as duas filhas como obstáculos. Em segredo, preparou um plano astuto.',
+'Uma manhã, fingiu convidá-las ao rio para lavar roupa. Na correnteza forte, empurrou o barco delas. Panji Laras e Sekartaji foram separadas pela água.',
+'Sekartaji conseguiu se salvar e chegou à floresta. Andou sem rumo até encontrar a casa de uma velha viúva bondosa. Ficou lá e ajudava no dia a dia, embora se preocupasse com a irmã mais velha.',
+'Em outra aldeia vivia um belo jovem chamado Ande-Ande Lumut. Era corajoso, justo e querido pelo povo. Muitas mulheres queriam ser sua esposa, mas ele só queria uma moça de coração sincero.',
+'A madrasta soube e foi à casa dele com três filhas adotivas: Klenting Abang, Klenting Ijo e Klenting Putih. Queria muito que uma delas fosse escolhida.',
+'Ande-Ande Lumut não escolhia pela aparência. Impôs uma condição: casaria com quem trouxesse um objeto de um velho poço na beira da aldeia. Era fundo, escuro e cheirava a musgo.',
+'Klenting Abang desceu, mas gritou para ser puxada porque estava com medo. Klenting Ijo fez igual. Klenting Putih chorou e desistiu antes de tocar a água. Nenhuma teve coragem.',
+'No meio da confusão chegou uma moça coberta de lama chamada Klenting Kuning: era Sekartaji procurando a irmã. Desceu com calma, pegou o objeto no fundo e subiu sem reclamar.',
+'Ande-Ande Lumut viu a lama no rosto dela, mas também a paciência e a sinceridade em seus olhos. Acreditava que a aparência podia ser limpa, mas um bom coração não podia ser fingido.',
+'Pediu que ela se lavasse. Quando a lama saiu do rosto, todos se espantaram: era bela e radiante. Sekartaji finalmente encontrou a irmã mais velha, Panji Laras, que também havia sobrevivido.',
+'Ande-Ande Lumut se casou com Sekartaji. Também ajudou Panji Laras a se reunir com a família. A madrasta acabou confessando e se arrependendo. Desde então se conta: escolham líderes pelo coração, não pela aparência.'
+]},
+ru:{judul:'Анде-Анде Лумут',moral:'Доброта и верность всегда находят дорогу.',halaman:[
+'В деревне на Восточной Яве жили две дочери, горячо любимые отцом: Панджи Ларас и Секартаджи. Они всегда были вместе, как два цветка в одном саду. Отец обещал никогда их не разлучать.',
+'Об этом узнала их коварная мачеха Клентинг Кунинг. Она хотела завладеть семейным богатством и считала дочерей помехой. Втайне она придумала хитрый план.',
+'Однажды утром мачеха притворно позвала их стирать на реку. На сильном течении она оттолкнула их лодку. Вода разлучила Панджи Ларас и Секартаджи.',
+'Секартаджи спаслась и добралась до леса. Она блуждала, пока не нашла дом доброй старой вдовы. Осталась там и помогала каждый день, хотя тревожилась о старшей сестре.',
+'В другой деревне жил красивый юноша Анде-Анде Лумут. Его знали как храброго и справедливого человека и очень любили. Многие хотели стать его женой, но он искал девушку с искренним сердцем.',
+'Мачеха услышала об этом и пришла к нему с тремя приёмными дочерьми: Клентинг Абанг, Клентинг Иджо и Клентинг Путих. Ей очень хотелось, чтобы выбрали одну из них.',
+'Анде-Анде Лумут не судил по внешности. Он поставил условие: женится на той, кто достанет вещь из старого колодца на краю деревни. Колодец был глубоким, тёмным и пах мхом.',
+'Клентинг Абанг спустилась, но от страха закричала, чтобы её вытащили. Иджо сделала то же. Путих заплакала и отступила, не коснувшись воды. Никто не осмелился продолжить.',
+'Среди замешательства пришла вся в грязи девушка по имени Клентинг Кунинг: это была Секартаджи, искавшая сестру. Она спокойно спустилась, взяла вещь со дна и поднялась без жалоб.',
+'Анде-Анде Лумут видел грязь на её лице, но также терпение и искренность в глазах. Он верил, что лицо можно отмыть, а доброе сердце нельзя подделать.',
+'Он попросил её умыться. Когда грязь смылась, все удивились: девушка была прекрасной и сияющей. Секартаджи наконец нашла старшую сестру Панджи Ларас, которая тоже спаслась.',
+'Анде-Анде Лумут женился на Секартаджи. Он также помог Панджи Ларас воссоединиться с семьёй. Мачеха наконец призналась и раскаялась. С тех пор люди говорят: выбирайте правителей по сердцу, а не по внешности.'
+]}
+};
+})(window);

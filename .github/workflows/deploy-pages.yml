@@ -1,14 +1,16 @@
 # ============================================================
-# Deploy situs + aplikasi ke GitHub Pages setiap push ke main
+# Deploy situs publik statis + aplikasi belajar ke GitHub Pages setiap push ke main
 #   Situs   : https://yudi8377.github.io/HITUNG-CERIA/
 #   Aplikasi: https://yudi8377.github.io/HITUNG-CERIA/app/index.html
 #   Dasbor  : https://yudi8377.github.io/HITUNG-CERIA/app/dashboard.html
+# Batas penting: Pages memakai satu origin untuk situs dan app; beda path bukan isolasi origin.
+# CMS internal (internal/cms) tidak pernah disalin ke artefak Pages.
 #
 # Sekali saja di GitHub:
 #   Settings -> Pages -> Source: GitHub Actions
 #   Settings -> Secrets and variables -> Actions:
-#       SUPABASE_URL      = https://zwnmvxxeslgebocqkwwv.supabase.co
-#       SUPABASE_ANON_KEY = <anon public key>
+#       SUPABASE_URL      = URL project Supabase
+#       SUPABASE_ANON_KEY = anon/publishable key (bukan service_role/secret key)
 # ============================================================
 name: Deploy ke GitHub Pages
 
@@ -34,39 +36,30 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Uji aplikasi (kurikulum + pelafalan huruf 11 bahasa)
+      - name: Pasang dependensi Node
+        run: npm ci
+
+      - name: Uji aplikasi
         run: npm test
 
-      - name: Susun folder _site (situs + aplikasi + config Supabase)
+      - name: Siapkan aplikasi + config cloud hanya pada output
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: npm run deploy:build
+
+      - name: Susun folder _site (situs + aplikasi)
         run: |
           set -e
           mkdir -p _site
-          # bila folder www/ ada (hasil salinan app/ yang diunggah pemasang),
-          # pakai isi www/ — ini membuat situs tetap terbit walau langkah uji
-          # lain bermasalah.
-          if [ -d www ] && [ -f www/index.html ]; then
-            echo "memakai www/ (salinan siap-pakai)"
-            cp -r www _site/app
-          else
-            cp -r app _site/app
-          fi
-          cp README-PAGES.html _site/index.html
+          PUBLIC_SITE_OUTPUT=_site/index.html npm run build:public
           cp deploy/privacy.html _site/privacy.html
           cp deploy/terms.html _site/terms.html
-          cp deploy/assets -r _site/assets
+          cp -r deploy/assets _site/assets
           cp app/manifest.webmanifest _site/site.webmanifest || true
-          # isi kredensial Supabase (anon key aman dipublikasikan)
-          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
-            sed -i "s|url: \"\"|url: \"$SUPABASE_URL\"|; s|key: \"\"|key: \"$SUPABASE_ANON_KEY\"|" _site/app/js/config-cloud.js
-            echo "Supabase terpasang pada build"
-          else
-            echo "::warning::Secret SUPABASE_URL / SUPABASE_ANON_KEY belum diisi — aplikasi berjalan mode offline"
-          fi
+          cp -r deploy/app _site/app
           echo "Isi _site:" && ls _site
 
       - uses: actions/configure-pages@v5

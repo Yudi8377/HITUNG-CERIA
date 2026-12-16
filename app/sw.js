@@ -1,21 +1,22 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v64";
+const VERSI = "v99";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
 const INTI = [
-  "./admin/manifest-admin.json",
-  "./admin/index.html",
-  "./admin/js/admin-data.js",
-  "./admin/js/admin-sync.js",
-  "./admin/js/admin-ai.js",
-  "./admin/js/jembatan-guru.js",
   "./guru/index.html",
   "./guru/manifest-guru.json",
   "./guru/js/guru-data.js",
   "./index.html",
+  "./matematika.html",
+  "./literasi.html",
+  "./css/learning.css",
+  "./js/learning-language.js",
+  "./js/learning-path.js",
+  "./js/matematika.js",
+  "./js/literasi.js",
   "./mewarnai.html",
   "./hijaiyah.html",
   "./kosakata.html",
@@ -45,6 +46,27 @@ const INTI = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./js/cerita.js",
+  "./js/cerita-language.js",
+  "./js/cerita-terjemahan/sangkuriang.js",
+  "./js/cerita-terjemahan/lutung.js",
+  "./js/cerita-terjemahan/jaka.js",
+  "./js/cerita-terjemahan/arab-remaining.js",
+  "./audio/cerita/ar/manifest.js",
+  "./js/cerita-player.js",
+  "./js/cerita-terjemahan/toba.js",
+  "./js/cerita-terjemahan/malin.js",
+  "./js/cerita-terjemahan/timun.js",
+  "./js/cerita-terjemahan/keong.js",
+  "./js/cerita-terjemahan/kancil.js",
+  "./js/cerita-terjemahan/kancil2.js",
+  "./js/cerita-terjemahan/surabaya.js",
+  "./js/cerita-terjemahan/batu.js",
+  "./js/cerita-terjemahan/bromo.js",
+  "./js/cerita-terjemahan/banyuwangi.js",
+  "./js/cerita-terjemahan/cindelaras.js",
+  "./js/cerita-terjemahan/putrihijau.js",
+  "./js/cerita-terjemahan/bawang.js",
+  "./js/cerita-terjemahan/ande.js",
   "./js/kosakata-arab.js",
   "./js/huruf-abc.js",
   "./js/huruf-bahasa.js",

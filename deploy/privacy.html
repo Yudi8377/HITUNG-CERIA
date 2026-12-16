@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kebijakan Privasi — Hitung Ceria</title>
-<meta name="description" content="Kebijakan privasi Hitung Ceria: tanpa iklan, tanpa akun anak, data tersimpan di perangkat.">
+<meta name="description" content="Kebijakan privasi Hitung Ceria: penggunaan offline, sinkronisasi cloud opsional, dan telemetri opt-in.">
 <style>
  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#16324f;background:#f6fbff;line-height:1.72}
  .bar{background:#fff;border-bottom:1px solid #e2eef7;position:sticky;top:0}
@@ -32,7 +32,7 @@
 <main>
 <h1>Kebijakan Privasi — Hitung Ceria</h1>
 
-<p><b>Berlaku sejak:</b> 9 Desember 2026 · <b>Versi:</b> 1.0</p>
+<p><b>Berlaku sejak:</b> 14 Desember 2026 · <b>Versi:</b> 1.2</p>
 
 <p>Hitung Ceria adalah aplikasi belajar untuk anak usia TK/PAUD yang digunakan di sekolah dan rumah. Kami merancang aplikasi ini dengan prinsip <b>privasi anak terlebih dahulu</b>.</p>
 
@@ -40,35 +40,46 @@
 <ul>
 <li>Kami <b>tidak membuat akun anak</b>, <b>tidak meminta email/nomor telepon anak</b>, dan <b>tidak menampilkan iklan</b>.</li>
 <li>Kami <b>tidak mengumpulkan</b> lokasi, kontak, foto, atau data biometrik.</li>
-<li>Semua data kemajuan belajar <b>tersimpan di perangkat</b> (penyimpanan lokal aplikasi).</li>
-<li>Aplikasi <b>dapat digunakan sepenuhnya tanpa internet</b>.</li>
+<li>Tanpa sinkronisasi cloud, data belajar disimpan lokal; aplikasi tetap dapat dipakai offline.</li>
+<li>Cloud kelas dan telemetri non-esensial memerlukan tindakan opt-in terpisah. Cloud kelas baru mengirim data setelah pengelola mengatur URL/key publik Supabase dan keluarga memasukkan kode kelas; telemetri non-esensial tetap mati sampai diaktifkan secara eksplisit di pengaturan. Data antrean kelas yang sudah dibuat dapat terkirim saat perangkat kembali online.</li>
+<li>Telemetri penggunaan non-esensial <b>mati secara default</b>; bila diaktifkan, event dan ID acak dikirim tanpa nama profil anak.</li>
 <li>Mikrofon hanya dipakai bila guru/orang tua menekan tombol <b>Rekam suara guru</b>, dan rekaman disimpan <b>di perangkat saja</b>.</li>
 </ul>
 
 <h2>2. Data yang disimpan di perangkat</h2>
-<table><tr><th>Data</th><th>Tujuan</th><th>Lokasi</th></tr><tr><td>Nama panggilan anak (diisi guru/orang tua)</td><td>Membedakan profil dalam satu perangkat</td><td>Perangkat</td></tr><tr><td>Avatar pilihan</td><td>Personalisasi</td><td>Perangkat</td></tr><tr><td>Kemajuan belajar (level, bintang, benar/salah, durasi)</td><td>Dasbor guru &amp; rapor</td><td>Perangkat</td></tr><tr><td>Rekaman suara guru (opsional)</td><td>Narasi instruksi</td><td>Perangkat (IndexedDB)</td></tr><tr><td>Pengaturan (bahasa, suara, gerakan)</td><td>Kenyamanan pemakaian</td><td>Perangkat</td></tr></table>
-<p>Data tersebut <b>tidak dikirim ke server kami</b> pada versi ini.</p>
+<table>
+<tr><th>Data</th><th>Tujuan</th><th>Penyimpanan/pengiriman</th></tr>
+<tr><td>Nama panggilan dan avatar anak</td><td>Profil lokal dan identifikasi pada kelas</td><td>Disimpan di perangkat; dikirim ke project Supabase sekolah bila sinkronisasi kelas diaktifkan.</td></tr>
+<tr><td>Hasil belajar: pulau, level, bintang, benar/salah, durasi, bahasa, dan delta keterampilan</td><td>Dasbor guru dan laporan</td><td>Disimpan di perangkat; dikirim ke Supabase saat online. Hasil offline dapat masuk antrean lokal sampai terkirim.</td></tr>
+<tr><td>ID perangkat acak</td><td>Menghubungkan hasil ke perangkat tanpa memakai ID akun anak</td><td>Disimpan lokal dan ikut dikirim bersama hasil kelas/telemetri yang diaktifkan.</td></tr>
+<tr><td>Rekaman suara guru (opsional)</td><td>Narasi instruksi</td><td>Disimpan lokal di IndexedDB.</td></tr>
+<tr><td>Email guru/admin dan access token sesi</td><td>Autentikasi dashboard cloud</td><td>Email dikirim ke Supabase Auth; access token disimpan di localStorage sampai keluar, data lokal dibersihkan, atau kedaluwarsa terdeteksi. Aplikasi tidak menyimpan refresh token.</td></tr>
+<tr><td>Event penggunaan opsional (misalnya buka aplikasi, mulai/selesai level, jawaban benar/salah)</td><td>Statistik penggunaan</td><td>Disimpan lokal; dikirim ke Supabase atau endpoint yang dikonfigurasi hanya jika pengaturan telemetri diaktifkan. Event memakai ID acak, bukan nama profil anak.</td></tr>
+<tr><td>Pengaturan bahasa, suara, gerakan, dan privasi</td><td>Kenyamanan pemakaian</td><td>Perangkat.</td></tr>
+</table>
+<p>Mode offline tidak mengirim data. Sinkronisasi kelas hanya aktif setelah project Supabase diatur dan kode kelas dimasukkan. Data hasil yang antre di perangkat dapat dikirim saat perangkat kembali online selama cloud kelas masih aktif. Telemetri non-esensial tidak dikirim sebelum diaktifkan secara eksplisit dan dapat dimatikan kembali pada pengaturan telemetri.</p>
 
 <h2>3. Izin aplikasi</h2>
-<table><tr><th>Izin</th><th>Kapan diminta</th><th>Alasan</th></tr><tr><td>Mikrofon (<code>RECORD_AUDIO</code>)</td><td>Hanya saat tombol rekam ditekan</td><td>Fitur opsional merekam suara guru</td></tr></table>
-<p>Aplikasi <b>tidak meminta</b> izin internet, lokasi, kamera, kontak, SMS, atau penyimpanan eksternal.</p>
+<table><tr><th>Izin</th><th>Kapan digunakan</th><th>Alasan</th></tr><tr><td>Internet (<code>INTERNET</code>)</td><td>Saat memakai cloud Supabase atau layanan daring yang dikonfigurasi</td><td>Sinkronisasi kelas, autentikasi guru, dan pembaruan</td></tr><tr><td>Mikrofon (<code>RECORD_AUDIO</code>)</td><td>Hanya saat tombol rekam ditekan</td><td>Fitur opsional merekam suara guru</td></tr></table>
+<p>Aplikasi tidak menggunakan lokasi, kamera, kontak, atau SMS.</p>
 
-<h2>4. Anak-anak (COPPA / Play Families / UU PDP)</h2>
+<h2>4. Penggunaan oleh anak dan sekolah</h2>
 <ul>
-<li>Tidak ada iklan, tidak ada pelacakan perilaku, tidak ada pembuatan profil iklan.</li>
-<li>Tidak ada pengumpulan data pribadi anak yang dapat diidentifikasi secara online.</li>
-<li>Panel pengaturan &amp; data dilindungi <b>gerbang matematika</b> agar anak tidak dapat mengubah data.</li>
-<li>Versi sekolah yang akan datang dapat mengirim data kemajuan ke server sekolah <b>hanya dengan persetujuan sekolah</b> dan tanpa identitas pribadi anak (cukup kode/nama panggilan kelas).</li>
+<li>Tidak ada akun atau email anak dan tidak ada iklan. Nama panggilan tetap dapat mengidentifikasi anak jika sekolah memilih nama yang mudah dikenali.</li>
+<li>Dalam mode cloud, hasil dan nama panggilan dikirim ke project Supabase sekolah. Sekolah/orang tua harus menentukan dasar dan persetujuan yang sesuai sebelum mengaktifkannya.</li>
+<li>Telemetri penggunaan non-esensial mati secara default. Jika diaktifkan, event penggunaan dan ID acak dapat dikirim; event tidak menyertakan nama profil anak.</li>
+<li>Gerbang matematika dan PIN dashboard lokal hanya mencegah akses kasual pada perangkat; bukan enkripsi atau autentikasi server.</li>
 </ul>
 
 <h2>5. Berbagi data dengan pihak ketiga</h2>
-<p>Kami <b>tidak menjual</b> dan <b>tidak membagikan</b> data ke pihak ketiga. Aplikasi tidak memuat SDK iklan atau analitik pihak ketiga.</p>
+<p>Kami tidak menjual data dan aplikasi tidak memuat SDK iklan. Jika cloud kelas diaktifkan, data yang disebutkan di atas diproses oleh project Supabase yang dipilih sekolah. Situs/aplikasi web juga disajikan melalui penyedia hosting; penyedia dapat memproses log teknis permintaan. Telemetri dapat dikirim ke endpoint tambahan hanya jika pengelola mengaturnya dan pengguna mengaktifkannya.</p>
 
 <h2>6. Penyimpanan &amp; penghapusan</h2>
 <ul>
-<li>Data tetap ada selama aplikasi terpasang.</li>
-<li>Guru/orang tua dapat menghapus seluruh data melalui <b>Pengaturan → Area Guru → Reset data</b>, atau dengan menghapus aplikasi.</li>
-<li>Pada edisi sekolah, data di server sekolah dihapus paling lambat 30 hari setelah lisensi berakhir, atas permintaan sekolah.</li>
+<li>Profil anak dapat dihapus satu per satu dari layar profil. Tombol <b>Reset data</b> di dasbor guru hanya menghapus kemajuan belajar lokal, bukan profil, pengaturan, antrean cloud, rekaman suara, atau sesi dashboard.</li>
+<li>Menghapus profil tidak menarik kembali hasil yang sudah tersinkron dan tidak menghapus hasil antrean. Buka Pengaturan Cloud → <b>Hapus antrean</b> untuk membuang hasil yang masih menunggu; bila pengiriman sudah berjalan, sebagian hasil mungkin sudah diterima server. Menghapus antrean lokal tidak menghapus data yang sudah ada di server.</li>
+<li>Data lokal lain tetap ada sampai data aplikasi/browser dibersihkan. Menghapus aplikasi atau data situs biasanya menghapus salinan lokal, tetapi tidak menghapus data yang telah terkirim ke server.</li>
+<li>Untuk data cloud, hubungi administrator sekolah/project Supabase untuk meminta akses atau penghapusan. Retensi mengikuti pengaturan project dan perjanjian sekolah; halaman ini tidak menjanjikan penghapusan otomatis dalam jangka waktu tertentu.</li>
 </ul>
 
 <h2>7. Keamanan</h2>
@@ -82,8 +93,7 @@
 <p>Perubahan akan diumumkan di halaman ini beserta tanggal berlaku baru. Perubahan yang memengaruhi data anak akan meminta persetujuan ulang sekolah.</p>
 
 <h2>9. Kontak</h2>
-<p>Pertanyaan privasi: <b>privasi@hitungceria.id</b> (ganti dengan email resmi Anda sebelum publikasi).</p>
+<p>Pertanyaan privasi: <b>dwahyudi8377@gmail.com</b> · <a href="https://wa.me/6285136522392" target="_blank" rel="noopener">WhatsApp 0851-3652-2392</a></p>
 
-<footer>Dokumen ini contoh siap-pakai. Ganti alamat email/kontak &amp; mintakan peninjauan hukum sebelum publikasi resmi.<br>© 2026 Hitung Ceria</footer>
-</main><script src="js/perbarui.js" defer></script>
-</body></html>
+<footer>Versi ini menjelaskan perilaku aplikasi saat ini; silakan minta tinjauan hukum sebelum pemakaian komersial atau institusional.<br>© 2026 Hitung Ceria</footer>
+</main></body></html>

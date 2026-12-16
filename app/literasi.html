@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b9ecd0">
+<meta name="description" content="Kenal benda, susun huruf menjadi kata, dan buat kalimat sederhana dalam 11 bahasa.">
+<title>Petualangan Bahasa — Hitung Ceria</title>
+<link rel="stylesheet" href="css/learning.css">
+</head>
+<body class="learning-page">
+<div class="learning-shell" id="literacy-shell">
+  <header class="learning-topbar">
+    <a class="learning-home-link" href="index.html"><span aria-hidden="true">‹</span><span data-lp="back">Jalur belajar</span></a>
+    <div class="learning-brand"><span class="brand-rainbow" aria-hidden="true">🌈</span><span>Hitung Ceria<small id="literacy-kicker">Jalur bahasa</small></span></div>
+    <label class="learning-language-label" for="literacy-language"><span aria-hidden="true">🌐</span><span data-lp="change">Ganti bahasa</span></label>
+    <select class="learning-language-select" id="literacy-language" aria-label="Pilih bahasa"></select>
+  </header>
+
+  <main class="lesson-main">
+    <header class="lesson-intro">
+      <div><span class="lp-kicker" id="literacy-kicker-small">JALUR BAHASA</span>
+        <h1 id="literacy-title">Kenal benda</h1>
+        <p id="literacy-subtitle">Lihat gambarnya, lalu dengarkan nama bendanya.</p></div>
+      <img class="lesson-mascot" src="assets3d/kabi-idle-rgba.png" alt="">
+    </header>
+    <nav class="lesson-tabs" id="literacy-tabs" aria-label="Aktivitas bahasa"></nav>
+
+    <section class="lesson-content">
+      <div class="practice-card literacy-card" id="literacy-card">
+        <div class="practice-top"><span id="literacy-progress"></span><span class="practice-score" id="literacy-language-badge">🇮🇩 Indonesia</span></div>
+        <p class="practice-prompt" id="literacy-prompt" lang="id"></p>
+
+        <div id="object-activity" class="object-showcase hidden">
+          <div class="object-art"><span class="object-emoji" id="object-emoji">🍎</span></div>
+          <div class="object-copy" id="object-copy" dir="auto">
+            <h2 class="object-word" id="object-word"></h2>
+            <p class="object-pronunciation" id="object-pronunciation"></p>
+            <span class="object-meaning"><span>💡</span><span id="object-meaning"></span></span>
+          </div>
+          <div class="object-controls">
+            <span class="object-counter" id="object-counter"></span>
+            <button class="listen-button" type="button" id="object-listen" aria-label="Listen">🔊</button>
+            <button class="practice-button" type="button" id="object-next">Berikutnya</button>
+          </div>
+        </div>
+
+        <div id="word-activity" class="word-workspace hidden">
+          <div class="word-hint-card"><span class="hint-emoji" id="word-emoji">🍎</span><span id="word-meaning"></span></div>
+          <div class="word-slots" id="word-slots" aria-label="Susunan huruf"></div>
+          <div class="word-tiles" id="word-tiles" aria-label="Pilihan huruf"></div>
+          <div class="word-actions">
+            <button class="lesson-tab" type="button" id="word-clear">Ulangi susunan</button>
+            <button class="practice-button" type="button" id="word-check">Periksa</button>
+            <button class="practice-button hidden" type="button" id="word-next" data-lp="next">Berikutnya</button>
+            <button class="listen-button" type="button" id="word-listen" aria-label="Listen">🔊</button>
+          </div>
+        </div>
+
+        <div id="sentence-activity" class="sentence-workspace hidden">
+          <div class="sentence-slots" id="sentence-slots" aria-label="Susunan kalimat"></div>
+          <div class="sentence-tiles" id="sentence-tiles" aria-label="Pilihan kata"></div>
+          <div class="word-actions">
+            <button class="lesson-tab" type="button" id="sentence-clear">Ulangi susunan</button>
+            <button class="practice-button" type="button" id="sentence-check">Periksa</button>
+            <button class="practice-button hidden" type="button" id="sentence-next" data-lp="next">Berikutnya</button>
+          </div>
+          <div class="word-hint-card"><span>💬</span><span id="sentence-example-label">Kalimat contoh</span><span id="sentence-answer" class="hidden" lang="id" dir="auto"></span></div>
+        </div>
+        <div id="literacy-feedback" class="practice-feedback" aria-live="assertive"></div>
+      </div>
+    </section>
+    <footer class="practice-footer"><span>🔤</span><span id="literacy-footer-tip"></span></footer>
+  </main>
+</div>
+<script src="js/learning-language.js"></script>
+<script src="js/kosakata-arab.js"></script>
+<script src="js/kosakata-11.js"></script>
+<script src="js/kosakata-audio.js"></script>
+<script src="js/literasi.js"></script>
+</body>
+</html>

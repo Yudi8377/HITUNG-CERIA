@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """periksa-siap-jual.py — pemeriksaan "siap komersial" Hitung Ceria.
 
-Memeriksa hal-hal yang membuat aplikasi GAGAL dipakai/dijual, bukan sekadar
-soal tampilan:
+Memeriksa sebagian prasyarat struktural, bukan sertifikasi kesiapan komersial.
+Pemeriksaan ini tidak memverifikasi tanda tangan Android, pembayaran/lisensi,
+legalitas/kepatuhan privasi, izin orang tua, konfigurasi Supabase langsung,
+atau uji manusia/perangkat nyata.
 
   1. Semua berkas yang disebut di service worker (sw.js) benar-benar ada.
   2. Semua ikon/font/manifest yang dirujuk halaman benar-benar ada.
@@ -12,7 +14,7 @@ soal tampilan:
   6. Halaman Supabase (SQL) memiliki semua fungsi RPC yang dipanggil aplikasi.
 
 Pakai:  python3 tools/periksa-siap-jual.py
-Hasil:  0 = semua aman, 1 = ada masalah (daftar dicetak)
+Hasil:  0 = pemeriksaan struktural lulus, 1 = ada masalah (daftar dicetak)
 """
 import json
 import os
@@ -204,7 +206,7 @@ def main():
         print("  (tidak ada)")
     for m in masalah:
         print("  ✗", m)
-    print("\nHASIL:", "SIAP" if not masalah else f"{len(masalah)} masalah")
+    print("\nHASIL:", "LULUS PEMERIKSAAN STRUKTURAL" if not masalah else f"{len(masalah)} masalah")
     return 0 if not masalah else 1
 
 

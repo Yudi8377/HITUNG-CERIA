@@ -15,6 +15,7 @@ const App = (function(){
     qIndex:0,
     correct:0,
     wrong:0,
+    skillSnapshot:{},
     triesThisQ:0,
     startedAt:0,
     markers:[],
@@ -219,8 +220,12 @@ const App = (function(){
     window.addEventListener("pointerdown", unlock, {once:true});
     document.addEventListener("keydown", unlock, {once:true});
 
-    renderProfiles();
-    openProfiles();
+    if (window.HCLearningPath && typeof window.HCLearningPath.start === "function"){
+      window.HCLearningPath.start();
+    } else {
+      renderProfiles();
+      openProfiles();
+    }
     track("app_open");
 
     /* indikator sinkronisasi */
@@ -325,6 +330,8 @@ const App = (function(){
     show("scr-profiles");
     $("hud").classList.add("hidden");
     renderProfiles();
+    if (window.HCLearningPath && typeof window.HCLearningPath.showProfiles === "function")
+      window.HCLearningPath.showProfiles();
     const p = Store.current();
     Audio3.speak(Lang.t("whoPlays"));
   }
@@ -417,6 +424,8 @@ const App = (function(){
     for (let i=0;i<lv.questions;i++) state.questions.push(Curriculum.makeQuestion(islandId, levelIndex, lang));
     state.qIndex = 0;
     state.correct = 0; state.wrong = 0;
+    const player = Store.current();
+    state.skillSnapshot = player ? Store.snapshotSkills(player.id) : {};
     state.startedAt = Date.now();
     Store.startSession();
     track("level_start", {island: islandId, level: levelIndex + 1});
@@ -1069,10 +1078,7 @@ const App = (function(){
     /* sinkronisasi ke sekolah (bila guru sudah mengatur kode kelas) */
     try{
       const pl = Store.current();
-      const pr = pl ? Store.progress(pl.id) : null;
-      const skillNow = pr && pr.skills ? Object.keys(pr.skills).map(k=>({
-        skill:k, attempts: pr.skills[k].att, correct: pr.skills[k].corr
-      })) : [];
+      const skillNow = pl ? Store.skillDeltasSince(state.skillSnapshot, pl.id) : [];
       if (Cloud.isOn() && Cloud.classCtx()){
         Cloud.sendResult({
           nickname: pl ? pl.name : "Anak",
@@ -1372,12 +1378,28 @@ const App = (function(){
         Tempel <b>Project URL</b> dan <b>anon public key</b> dari Supabase → Settings → API.
         Anon key aman dipakai di aplikasi (bukan service_role). Bila dikosongkan, aplikasi tetap berjalan offline.
       </p>
-      <input type="text" id="inp-sb-url" placeholder="https://xxxxx.supabase.co" value="${cfgOn ? escapeHtml(Cloud.url) : ""}" style="font-size:14px" />
-      <input type="text" id="inp-sb-key" placeholder="anon public key" value="" style="font-size:12px;margin-top:8px" />
+      <input type="url" id="inp-sb-url" autocomplete="url" placeholder="https://xxxxx.supabase.co" value="${cfgOn ? escapeHtml(Cloud.url) : ""}" style="font-size:14px" />
+      <input type="password" id="inp-sb-key" autocomplete="off" spellcheck="false" placeholder="anon public key" value="" style="font-size:12px;margin-top:8px" />
       <div id="sb-status" style="font-size:12.5px;min-height:20px;margin-top:8px;color:#3d5a80"></div>`,
       [
         { label: Lang.t("cancel"), cls:"btn-ghost", fn: closeModal },
-        { label: "Hapus", cls:"btn-ghost", fn: ()=>{ Cloud.clearCfg(); closeModal(); toast("Cloud dimatikan"); } },
+        { label: `Hapus antrean (${Cloud.pendingCount()})`, cls:"btn-ghost", fn: ()=>{
+            const queued = Cloud.pendingCount();
+            if (!queued){ toast("Tidak ada hasil yang menunggu"); return; }
+            if (!confirm(`Hapus ${queued} hasil belajar yang menunggu dari perangkat ini? Hasil tersebut tidak akan dikirim ke cloud.`)) return;
+            const removed = Cloud.clearQueue();
+            if (removed === null){ toast("Sinkronisasi sedang berjalan. Matikan cloud, tunggu selesai, lalu coba lagi."); return; }
+            closeModal();
+            toast(`${removed} hasil antrean dihapus dari perangkat`);
+          } },
+        { label: "Matikan cloud", cls:"btn-ghost", fn: ()=>{
+            const queued = Cloud.pendingCount();
+            const message = queued
+              ? `Matikan cloud di perangkat ini? Permintaan yang sedang berlangsung mungkin sudah diterima. ${queued} hasil yang menunggu tetap tersimpan lokal dan dapat dikirim bila cloud diatur lagi.`
+              : "Matikan cloud di perangkat ini? Permintaan yang sedang berlangsung mungkin sudah diterima. Data lokal tidak dihapus.";
+            if (!confirm(message)) return;
+            Cloud.clearCfg(); closeModal(); toast("Cloud dimatikan di perangkat ini");
+          } },
         { label: "Uji & Simpan", cls:"btn-primary", fn: async ()=>{
             const url = ($("inp-sb-url").value || "").trim();
             let key = ($("inp-sb-key").value || "").trim();
@@ -1387,7 +1409,10 @@ const App = (function(){
               const saved = JSON.parse(localStorage.getItem("hc_cloud_cfg") || "{}");
               key = saved.key || "";
             }
-            Cloud.saveCfg(url, key);
+            if (!Cloud.saveCfg(url, key)){
+              $("sb-status").textContent = "URL harus HTTPS (localhost untuk uji lokal) dan gunakan anon/public key—jangan service_role/secret key.";
+              return;
+            }
             $("sb-status").textContent = "Menguji koneksi…";
             const t = await Cloud.testConnection();
             $("sb-status").innerHTML = t.ok
@@ -1417,14 +1442,14 @@ const App = (function(){
       <p style="font-size:12.5px;color:#3d5a80;text-align:left;margin:0 0 10px">
         Gunakan akun guru yang dibuat di Supabase → Authentication → Users.
       </p>
-      <input type="text" id="inp-email" placeholder="email guru" style="font-size:15px" />
-      <input type="text" id="inp-pass" placeholder="kata sandi" style="font-size:15px;margin-top:8px" />
+      <input type="email" id="inp-email" autocomplete="username" autocapitalize="none" placeholder="email guru" style="font-size:15px" />
+      <input type="password" id="inp-pass" autocomplete="current-password" placeholder="kata sandi" style="font-size:15px;margin-top:8px" />
       <div id="login-status" style="font-size:12.5px;min-height:20px;margin-top:8px;color:#3d5a80"></div>`,
       [
         { label: Lang.t("cancel"), cls:"btn-ghost", fn: closeModal },
         { label: Lang.t("login"), cls:"btn-primary", fn: async ()=>{
             const email = ($("inp-email").value || "").trim();
-            const pass = ($("inp-pass").value || "").trim();
+            const pass = String($("inp-pass").value || "");
             if (!email || !pass) return;
             $("login-status").textContent = "Masuk…";
             try{

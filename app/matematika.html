@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8fd3f4">
+<meta name="description" content="Kenal angka, penjumlahan, pengurangan dan perbandingan dalam 11 bahasa.">
+<title>Petualangan Matematika — Hitung Ceria</title>
+<link rel="stylesheet" href="css/learning.css">
+</head>
+<body class="learning-page">
+<div class="learning-shell" id="math-shell">
+  <header class="learning-topbar">
+    <a class="learning-home-link" id="math-back" href="index.html"><span aria-hidden="true">‹</span><span data-lp="back">Jalur belajar</span></a>
+    <div class="learning-brand"><span class="brand-rainbow" aria-hidden="true">🌈</span><span>Hitung Ceria<small data-lp="mathKicker">PULAU MATEMATIKA</small></span></div>
+    <label class="learning-language-label" for="math-language"><span aria-hidden="true">🌐</span><span data-lp="change">Ganti bahasa</span></label>
+    <select class="learning-language-select" id="math-language" aria-label="Pilih bahasa"></select>
+  </header>
+
+  <main class="lesson-main">
+    <header class="lesson-intro">
+      <div><span class="lp-kicker" data-lp="mathKicker">PULAU MATEMATIKA</span>
+        <h1 data-lp="mathTitle">Ayo bermain angka!</h1>
+        <p data-lp="mathSubtitle">Pilih satu jawaban. Kamu bisa mencoba lagi kapan saja.</p></div>
+      <img class="lesson-mascot" src="assets3d/kabi-cheer-rgba.png" alt="">
+    </header>
+
+    <nav class="lesson-tabs" id="math-tabs" aria-label="Materi matematika"></nav>
+
+    <section class="lesson-content" aria-live="polite">
+      <div class="practice-card" id="math-card">
+        <div class="practice-top"><span id="math-round">Soal 1 dari 10</span><span class="practice-score" id="math-score">⭐ 0</span></div>
+        <div id="math-question" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>
+        <div id="math-answers" class="math-answers"></div>
+        <div id="math-feedback" class="practice-feedback" aria-live="assertive"></div>
+      </div>
+      <div class="practice-card hidden" id="math-finish">
+        <div class="practice-finish">
+          <div class="finish-stars" id="math-finish-stars">⭐⭐⭐</div>
+          <h2 data-lp="complete">Selesai! Kamu hebat!</h2>
+          <p id="math-final-score"></p>
+          <button class="practice-button" id="math-again" data-lp="again">Main lagi</button>
+        </div>
+      </div>
+    </section>
+    <footer class="practice-footer"><span>🔢</span> <span id="math-footer-tip">Pilih jawaban yang paling tepat</span></footer>
+  </main>
+</div>
+<script src="js/learning-language.js"></script>
+<script src="js/kamus11.js"></script>
+<script src="js/matematika.js"></script>
+</body>
+</html>

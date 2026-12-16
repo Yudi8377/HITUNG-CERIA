@@ -2,6 +2,7 @@
 node_modules/
 www/
 deploy/
+internal-cms-dist/
 android/app/build/
 android/build/
 android/.gradle/
@@ -32,3 +33,7 @@ android/app/src/main/assets/public/
 !app/audio/kosakata11/ar/kerja/
 !app/audio/kosakata11/ar/kerja/*.wav
 hasil-push.txt
+
+# Local browser tools and installer downloads
+.cache/
+deliverables/
