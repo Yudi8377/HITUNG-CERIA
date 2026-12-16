@@ -26,6 +26,8 @@ add('peta-rasa',null,'Peta Rasa & Ruang Tenang','Sosial emosional','planned','Ke
 add('studio-cerita',null,'Studio Cerita Tanpa Jawaban Tunggal','Kreativitas','planned','Susun tokoh, latar dan alur bebas; guru mendokumentasikan proses tanpa peringkat anak.','Berpikir divergen dan ekspresi','Kreasi visual');
 // Working content samples exist only in the internal lab, not the child app.
 for(const item of items){if(item.id==='cetak-bermain'||item.id==='angka-lanjutan'||item.id.startsWith('angka-')&&item.id!=='angka-lanjutan'){item.status='prototype';item.prototypeUrl='numerasi.html'+(/^angka-\d/.test(item.id)?'?range='+item.id.split('-')[1]:'');}}
+const labs={'laboratorium-benda':'lab','kota-aksesibel':'kota','kebun-kelas':'kebun','orkestra-benda':'orkestra','studio-cerita':'studio','pasar-mini':'pasar','peta-rasa':'rasa'};
+for(const item of items){if(labs[item.id]){item.status='prototype';item.prototypeUrl='explorers.html?module='+labs[item.id];}}
 function ancestors(id){const out=[];let row=items.find(x=>x.id===id);while(row&&row.parent){out.unshift(row.parent);row=items.find(x=>x.id===row.parent);}return out;}
 root.HCCatalog={items,ancestors};if(typeof module!=='undefined')module.exports=root.HCCatalog;
 })(typeof window!=='undefined'?window:globalThis);

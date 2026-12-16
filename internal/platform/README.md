@@ -20,3 +20,11 @@ Gunakan sidebar developer: ERP, CRM, Accounting, HRD & Payroll, Modul & Submodul
 Lab numerasi dan lembar bermain: `numerasi.html`. Semua sembilan tahap 10–100 dapat dicoba dan dicetak. Belum masuk aplikasi anak. Rancangan lain tetap ditandai belum siap rilis.
 
 Rincian: `docs/ERP-DAN-BANK-MODUL.md`. Tes back office: `npm run test:backoffice` (server demo harus berjalan).
+
+## Kelanjutan: tujuh eksplorasi dan portal Auth
+
+- `explorers.html`: tujuh prototipe interaktif, dengan pilihan modul pada satu halaman. Terdapat pula tautan masing-masing dari katalog. Data hanya lokal, selain pilihan emosi yang tidak disimpan sama sekali.
+- `connected.html`: portal Auth/RPC yang terpisah dari demo. Sumber sengaja terkunci tanpa `platform-config.js` yang valid. Build internal terpisah: `npm run build:platform` dengan environment yang dijelaskan pada dokumen kelanjutan.
+- `supabase/modular-platform.sql`: migrasi belum diterapkan pada Supabase aktif; diuji dengan PostgreSQL terisolasi. Tidak membuat user/tarif/membership secara otomatis.
+
+Lihat `docs/PLATFORM-DAN-TUJUH-EKSPLORASI.md` untuk status nyata, panduan keselamatan, batas produksi dan hasil tes.
