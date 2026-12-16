@@ -37,3 +37,5 @@ hasil-push.txt
 # Local browser tools and installer downloads
 .cache/
 deliverables/
+
+internal-platform-dist/

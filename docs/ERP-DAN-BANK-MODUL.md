@@ -86,3 +86,7 @@ Sebelum rilis, uji bahwa dependensi lengkap, batas level tepat, jumlah objek ben
 - `npm run test:backoffice`: CRM, ERP, sales, jurnal seimbang/duplikat, payroll/duplikat periode, pencarian/hierarki katalog, semua 9 tahap numerasi, mode cetak, reset, serta 24 kombinasi halaman/ukuran layar.
 
 Belum ada koneksi database/pembayaran atau rilis dashboard produksi. Halaman anak, materi lama dan dashboard guru tidak diubah.
+
+## Kelanjutan implementasi
+
+Tujuh rancangan pembeda kini memiliki prototipe fungsional pada `internal/platform/explorers.html`. Backend paket multi-sekolah dan portal Auth juga telah dibuat dan diuji terisolasi (belum diterapkan pada Supabase aktif). Status aktual dan batasannya diperinci dalam `docs/PLATFORM-DAN-TUJUH-EKSPLORASI.md`; status prototipe tidak berarti siap dijual atau sudah masuk APK.

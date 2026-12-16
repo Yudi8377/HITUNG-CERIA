@@ -60,6 +60,8 @@ jobs:
           cp -r deploy/assets _site/assets
           cp app/manifest.webmanifest _site/site.webmanifest || true
           cp -r deploy/app _site/app
+          python3 scripts/build-offline-preview.py
+          node scripts/build-review-site.js
           echo "Isi _site:" && ls _site
 
       - uses: actions/configure-pages@v5
