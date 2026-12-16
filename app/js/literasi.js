@@ -196,7 +196,7 @@
   function stopAudio() {
     audioRequest++;
     if (activeAudio) { activeAudio.pause(); activeAudio = null; }
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
   }
   function playWordAudio(entry, word) {
     stopAudio();

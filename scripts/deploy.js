@@ -83,6 +83,10 @@ function buildApp(target, config){
   fs.rmSync(target, { recursive:true, force:true });
   copyDir(appDir, target);
   injectConfig(target, config);
+  require("./child-surface").apply(target);
+  const speechPack=path.join(root,".cache/offline-speech/pack");
+  if(fs.existsSync(path.join(speechPack,"AUDIT.json"))){fs.cpSync(path.join(speechPack,"audio"),path.join(target,"audio"),{recursive:true});fs.copyFileSync(path.join(speechPack,"js/offline-audio-manifest.js"),path.join(target,"js/offline-audio-manifest.js"));fs.copyFileSync(path.join(speechPack,"AUDIT.json"),path.join(target,"audio/OFFLINE-AUDIT.json"));}
+  else if(process.env.HC_REQUIRE_OFFLINE_AUDIO==="1")throw Error("Audited offline speech pack is required for this release.");
   if (!fs.existsSync(path.join(target, "index.html"))) throw new Error(`index.html tidak ditemukan pada ${path.relative(root, target)}.`);
 }
 

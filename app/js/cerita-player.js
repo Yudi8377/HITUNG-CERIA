@@ -215,7 +215,7 @@
     const status=$("audio-status");if(status)status.hidden=true;
     const panel=$("arabic-audio-panel");if(panel)panel.hidden=true;
     if(audioEl){audioEl.pause();audioEl.currentTime=0;audioEl=null;}
-    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
   }
   function dengar(){
     hentikanSuara();

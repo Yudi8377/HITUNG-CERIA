@@ -52,6 +52,8 @@ const Audio3 = (function(){
         return;
       }
     }catch(e){ /* lanjut ke TTS */ }
+    const spokenLanguage=opts.language || (st.lang==='en'?'en':'id');
+    if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(spokenLanguage,text,()=>{console.warn('Narasi tidak dapat diputar. Ketuk ulang tombol suara.');}))return;
     if (!ttsOk) return;
     try{
       window.speechSynthesis.cancel();
@@ -66,6 +68,7 @@ const Audio3 = (function(){
     }catch(e){ /* diabaikan */ }
   }
   function stopSpeak(){
+    if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
     if (curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
     if (ttsOk) try{ window.speechSynthesis.cancel(); }catch(e){}
   }
