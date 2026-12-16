@@ -71,3 +71,28 @@ Bahasa tujuh prototipe ini **Indonesia**, belum seluruh 11 bahasa. Materi lama 1
 - Regresi dashboard paket dan back office lama tetap lulus.
 
 Tes backend dan tes UI dijalankan pada jalur paralel yang independen. Kelulusan otomatis tidak menyatakan efektivitas pedagogis atau keamanan semua project produksi telah tervalidasi.
+
+## Lanjutan: panduan, cadangan lokal, dan tata kelola rilis
+
+Tujuh ruang sekarang memiliki panel **Panduan pendamping**: tujuan, durasi usulan, persiapan, tiga pertanyaan terbuka, observasi tanpa peringkat, adaptasi, dan kegiatan tanpa layar. Panel otomatis dibuka untuk cetak lalu dikembalikan ke kondisi sebelumnya. Panduan tetap prototipe, bukan validasi ahli.
+
+Pada bagian bawah Ruang Eksplorasi, buka **Cadangkan / pulihkan hasil kegiatan lokal** untuk mengunduh JSON atau memilih berkas maksimal 200 KB. Pemilihan berkas hanya memvalidasi; penggantian data membutuhkan tombol dan konfirmasi terpisah. Format/kolom/nilai/jumlah catatan diperiksa, tanggal masa depan/duplikat ditolak, dan kolom emosi tidak diterima. Cadangan tetap bisa memuat tulisan pribadi yang diketik pendamping: periksa sebelum berbagi. Tidak ada unggahan atau sinkronisasi sekolah.
+
+Migrasi tambahan `supabase/modular-platform-governance.sql` disiapkan **setelah** migrasi dasar, belum diterapkan ke database aktif. Kontrol pada `connected.html` membutuhkan konfigurasi dan akun berperan dari server:
+
+- Operator membuat versi tarif baru dan mengubah harga modul dengan alasan; audit mencatat perubahan. Snapshot penawaran lama tidak dihitung ulang.
+- Penulis menyimpan manifest lalu mengirim draf untuk review.
+- Publisher yang **berbeda dari penulis** mengesahkan lima pemeriksaan: pedagogi, keselamatan, teknis, lisensi, dan bahasa, dengan catatan bukti.
+- Hanya operator memublikasikan rilis yang disetujui; dependensi harus siap, versi tidak boleh turun, dan manifest harus secara eksplisit menyatakan `prototype: false`. Generator prototipe menghasilkan `prototype: true`, sehingga tidak dapat langsung dipublikasikan sebagai siap jual.
+- Semua penulisan melalui RPC berotorisasi; tidak ada pemberian peran mandiri atau penulisan tabel langsung dari klien.
+
+Contoh manifest berkas aktual (bukan persetujuan konten):
+
+```sh
+node tools/module-manifest.js kebun-kelas 0.1.0 > .cache/kebun-manifest.json
+node tools/module-manifest.js --verify .cache/kebun-manifest.json
+```
+
+Verifier membandingkan SHA-256 terhadap berkas lokal dan menolak path keluar direktori artefak. Database memvalidasi struktur manifest, **bukan** membaca deployment untuk membuktikan checksum. Checklist merupakan pertanggungjawaban manusia, bukan bukti pedagogi/hak aset otomatis. Penyiapan katalog, penunjukan reviewer tepercaya, staging Supabase, dan integrasi lisensi aplikasi anak tetap diperlukan. Tidak ada harga komersial, akun, atau status siap jual yang ditanam di database aktif.
+
+Validasi lanjutan: seluruh `npm test` lulus; 28 pemeriksaan DB paket dan 27 pemeriksaan DB tata kelola menggunakan PostgreSQL terisolasi; tes cadangan/manifest lulus; browser tujuh alur dan 21 ukuran/modul lulus, termasuk unduh JSON nyata, penolakan JSON rusak tanpa mutasi, pulihkan hasil, dan buka/tutup panduan saat cetak. Tes portal Auth/HTTP berbasis mock lulus, **bukan** E2E Supabase langsung dan belum mencakup seluruh form operator di browser.
