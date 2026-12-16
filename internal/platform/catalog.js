@@ -28,6 +28,15 @@ add('studio-cerita',null,'Studio Cerita Tanpa Jawaban Tunggal','Kreativitas','pl
 for(const item of items){if(item.id==='cetak-bermain'||item.id==='angka-lanjutan'||item.id.startsWith('angka-')&&item.id!=='angka-lanjutan'){item.status='prototype';item.prototypeUrl='numerasi.html'+(/^angka-\d/.test(item.id)?'?range='+item.id.split('-')[1]:'');}}
 const labs={'laboratorium-benda':'lab','kota-aksesibel':'kota','kebun-kelas':'kebun','orkestra-benda':'orkestra','studio-cerita':'studio','pasar-mini':'pasar','peta-rasa':'rasa'};
 for(const item of items){if(labs[item.id]){item.status='prototype';item.prototypeUrl='explorers.html?module='+labs[item.id];}}
+// Additional functional activities; still unreleased review prototypes.
+add('ukur-sekitar',null,'Bengkel Ukur Sekitar','Numerasi','prototype','Bandingkan dua panjang dengan satuan tidak baku yang sama.','Perbandingan dan satuan','Interaktif + praktik nyata');
+add('jembatan-mainan',null,'Bengkel Jembatan Mainan','Rekayasa awal','prototype','Rancang sambungan jalur mainan; model tidak menghitung kekuatan bahan.','Rancang, uji, perbaiki','Model sambungan + praktik aman');
+add('jalur-gerak',null,'Jalur Gerak Aman','Gerak','prototype','Susun kartu gerak opsional, panduan langkah demi langkah tanpa batas waktu.','Urutan dan pilihan gerak','Kartu + kegiatan pendamping');
+add('kebiasaan-bersih',null,'Urutan Kebiasaan Bersih','Kemandirian','prototype','Susun urutan contoh dan diskusikan praktik bersama pendamping.','Urutan kegiatan','Interaktif + praktik aman');
+add('lingkungan-kita',null,'Cerita Lingkungan Kita','Budaya','prototype','Buat cerita rekaan tentang kegiatan bersama; bukan klaim representasi budaya.','Bahasa dan menghargai perbedaan','Cerita + cetak');
+const enrichment={'ukur-sekitar':'ukur','detektif-pola':'pola','jembatan-mainan':'jembatan','jalur-gerak':'gerak','kebiasaan-bersih':'bersih','lingkungan-kita':'budaya','cerita-bercabang':'bercabang','cerita-lokal':'lokal','cetak-misi':'misi','cetak-panggung':'panggung','cetak-bermain':'lembar'};
+const appPages={pusat:'belajar',flash:'flashcard',menulis:'tracing',warna:'mewarnai',cerita:'story','cerita-nusantara':'story',cetak:'print'};
+for(const item of items){if(enrichment[item.id]){item.status='prototype';item.prototypeUrl='enrichment.html?module='+enrichment[item.id];}if(appPages[item.id])item.appUrl='https://yudi8377.github.io/HITUNG-CERIA/app/'+appPages[item.id]+'.html';}
 function ancestors(id){const out=[];let row=items.find(x=>x.id===id);while(row&&row.parent){out.unshift(row.parent);row=items.find(x=>x.id===row.parent);}return out;}
 root.HCCatalog={items,ancestors};if(typeof module!=='undefined')module.exports=root.HCCatalog;
 })(typeof window!=='undefined'?window:globalThis);

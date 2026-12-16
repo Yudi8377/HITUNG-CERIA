@@ -17,3 +17,7 @@ Paket dibangun ulang dengan `python3 scripts/build-offline-preview.py`.
 ## Form detail back-office
 
 ZIP terbaru memuat delapan area form detail pada dashboard pengembang. Alternatif unduh `Form-Enterprise.html` sebagai satu berkas mandiri. Gunakan data fiktif. Alur persetujuan, revisi, arsip dan ekspor masih lokal, bukan otorisasi atau transaksi produksi.
+
+## Bank lengkap terbaru
+
+Buka `bank.html` di ZIP untuk 35 entri atau unduh `Bank-Lengkap.html`. Sebelas kegiatan tambahan ada di `Kegiatan-Tambahan.html`; rentang angka di `Tangga-Angka.html`. Tujuh entri aplikasi lama menuju aplikasi online (butuh internet), sedangkan prototipe baru di ZIP dapat dibuka lokal. Status prototipe bukan review ahli/sertifikasi atau layanan produksi.
