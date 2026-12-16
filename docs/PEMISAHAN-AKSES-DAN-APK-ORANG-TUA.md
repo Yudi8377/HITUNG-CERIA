@@ -42,3 +42,11 @@ Migrasi ini **belum dieksekusi di Supabase aktif**. Tidak ada data anak, orang t
 - `npm test` mencakup batas bundle audiens dan 20 pemeriksaan PostgreSQL terisolasi untuk akses wali, draf tersembunyi, lintas sekolah, penelaah independen, larangan self-link/tulis langsung, pencabutan dan publikasi idempoten.
 - `test/parent-browser-test.js`: layar terkunci, contoh fiktif, mock Auth/RPC, escaping, penyimpanan kosong, logout/pembersihan saat disembunyikan dan empat ukuran/orientasi. Bukan E2E Supabase langsung.
 - Pipeline terpisah membangun APK, memeriksa payload dan menerbitkan prerelease orang tua tanpa mengganti penanda Latest APK anak.
+
+## Installer terbit
+
+Build Android CI `49859225288` berhasil, termasuk verifikasi byte payload dan application ID/versi native/izin melalui aapt. APK berukuran 4.060.805 byte tersedia pada prerelease `parent-preview-49859225288`:
+
+https://github.com/Yudi8377/HITUNG-CERIA/releases/download/parent-preview-49859225288/Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk
+
+Checksum SHA-256 disediakan sebagai aset `.apk.sha256` pada rilis yang sama. Build dari sumber `7449b289e05ba742951dbcb545d348872b038728`. Pengujian ini tidak menggantikan uji perangkat fisik atau aktivasi backend.
