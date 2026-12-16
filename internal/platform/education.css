@@ -1,0 +1,1 @@
+#tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}#workspace>article{overflow-wrap:anywhere}.status{font-size:12px;color:#52675b}@media print{#role,#tabs,#clear,.warning,header,form{display:none!important}#workspace{border:0}article{break-inside:auto}}
