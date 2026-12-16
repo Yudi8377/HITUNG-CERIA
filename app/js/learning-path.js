@@ -38,6 +38,7 @@
   }
 
   function showScreen(which) {
+    root.document.documentElement.dataset.homeView = which;
     ["language-step", "learning-step", "profile-step"].forEach(id => {
       const view = $(id);
       if (view) view.classList.toggle("hidden", id !== which);

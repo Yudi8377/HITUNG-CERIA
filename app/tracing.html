@@ -30,6 +30,11 @@
   .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);background:#fff;border-radius:24px;padding:22px 30px;font-size:22px;font-weight:900;color:var(--mint);box-shadow:0 18px 50px rgba(20,60,90,.25);opacity:0;pointer-events:none;transition:.28s}
   .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 </style>
+<link rel="stylesheet" href="css/language-fonts.css">
+<link rel="stylesheet" href="css/adaptive-layout.css">
+<script src="js/adaptive-layout.js" defer></script>
+<script src="js/learning-language.js" defer></script>
+<script src="js/module-labels.js" defer></script>
 </head>
 <body>
 <div class="bar">
@@ -61,12 +66,18 @@
   const $ = id => document.getElementById(id);
   const cv = $("cv"), ctx = cv.getContext("2d");
   let mode = "L", idx = 0, done = new Set(), strokes = [], drawing = false, dpr = 1;
+  let previousSize = null;
 
   function items(){ return mode === "L" ? LETTERS : DIGITS; }
   function glyph(){ return items()[idx]; }
 
   function fit(){
     const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (previousSize && (previousSize.width !== r.width || previousSize.height !== r.height)) {
+      strokes.forEach(s => s.forEach(p => { p.x *= r.width / previousSize.width; p.y *= r.height / previousSize.height; }));
+    }
+    previousSize = {width:r.width,height:r.height};
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * dpr);
     cv.height = Math.round(r.height * dpr);
@@ -74,6 +85,7 @@
     draw();
   }
   window.addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement);
 
   function guide(){
     const r = cv.getBoundingClientRect(), W = r.width, H = r.height;

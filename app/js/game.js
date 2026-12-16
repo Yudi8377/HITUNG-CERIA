@@ -1171,6 +1171,7 @@ const App = (function(){
       const baru = list.filter(p => !sudah.includes(p.id));
       if (!baru.length) return;
       const el = document.createElement("div");
+      el.id = "hc-announcement";
       el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:#fff;border-radius:16px;"+
         "box-shadow:0 14px 40px rgba(20,60,90,.22);padding:13px 15px;display:flex;gap:11px;align-items:flex-start;"+
         "font-family:system-ui,sans-serif;border-left:5px solid #8b6cf0";

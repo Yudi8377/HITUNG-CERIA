@@ -14,6 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="screen-orientation" content="landscape" />
+<link rel="stylesheet" href="css/language-fonts.css">
+<link rel="stylesheet" href="css/adaptive-layout.css">
+<script src="js/adaptive-layout.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -286,7 +289,7 @@
        - sw.js didaftarkan dengan updateViaCache:"none" (selalu ambil versi server)
        - setiap kali ada versi baru terpasang, halaman dimuat ulang SEKALI otomatis
      Sehingga pengguna tidak perlu Ctrl+Shift+R lagi. */
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
     /* pesan dari service worker: saat cache baru aktif, halaman dimuat ulang
        sekali supaya kode terbaru langsung terpakai (tanpa Ctrl+Shift+R) */
     navigator.serviceWorker.addEventListener("message", function(ev){

@@ -7,7 +7,13 @@
    Tidak perlu Ctrl+Shift+R lagi. */
 (function(){
   /* versi kode yang sedang dipasang (dipakai sebagai label bila sw belum menjawab) */
-  var VERSI_APLIKASI = "v100";
+  var VERSI_APLIKASI = "v101";
+  var nativeApp = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+  if (nativeApp) {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(list){ list.forEach(function(reg){ reg.unregister(); }); }).catch(function(){});
+    if (window.caches) caches.keys().then(function(keys){ return Promise.all(keys.filter(function(key){return key.indexOf("hitung-ceria-")===0;}).map(function(key){return caches.delete(key);})); }).catch(function(){});
+    return;
+  }
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
   var kunci = "hc-muat-ulang-otomatis";

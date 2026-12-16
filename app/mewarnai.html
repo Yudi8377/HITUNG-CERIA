@@ -53,6 +53,11 @@
   .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
   @media(max-width:420px){ .sw{width:34px;height:34px} .foot button{font-size:13.5px;padding:11px 6px} }
 </style>
+<link rel="stylesheet" href="css/language-fonts.css">
+<link rel="stylesheet" href="css/adaptive-layout.css">
+<script src="js/adaptive-layout.js" defer></script>
+<script src="js/learning-language.js" defer></script>
+<script src="js/module-labels.js" defer></script>
 </head>
 <body>
 <div class="bar">
@@ -129,8 +134,17 @@
   function fit(){
     const r = cv.parentElement.getBoundingClientRect();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.max(320, Math.round(r.width * dpr));
-    cv.height = Math.max(320, Math.round(r.height * dpr));
+    if (!r.width || !r.height) return;
+    const width = Math.max(320, Math.round(r.width * dpr));
+    const height = Math.max(320, Math.round(r.height * dpr));
+    const sx = width / cv.width, sy = height / cv.height;
+    if (sx !== 1 || sy !== 1) lines.forEach(l => {
+      if (l.bitmap) return; // raster fill is scaled by drawImage on redraw
+      l.pts.forEach(p => { p.x *= sx; p.y *= sy; });
+      l.w *= Math.min(sx,sy);
+    });
+    cv.width = width;
+    cv.height = height;
     brush = Math.max(6, Math.round(cv.width * UKURAN[ukuranIdx]));
     redraw();
   }
@@ -164,6 +178,7 @@
   }
 
   function drawLine(l){
+    if (l.bitmap) { ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(l.bitmap,0,0,cv.width,cv.height); return; }
     if (!l.pts.length) return;
     ctx.save();
     ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -246,6 +261,11 @@
       stack.push([x+1,y]); stack.push([x-1,y]); stack.push([x,y+1]); stack.push([x,y-1]);
     }
     ctx.putImageData(img, 0, 0);
+    // Persist raster fills as an undoable operation so resize/redraw cannot erase them.
+    const bitmap = document.createElement("canvas");
+    bitmap.width = cv.width; bitmap.height = cv.height;
+    bitmap.getContext("2d").drawImage(cv,0,0);
+    lines.push({bitmap});
     // gambar ulang garis supaya tetap tajam di atas warna
     strokeSketch(1);
     dirty = true;
@@ -378,6 +398,7 @@
   window.__hcMewarnai = { brush: ()=>brush, ukuran: ()=>ukuranIdx, warna: ()=>warna, mode: ()=>mode };
 
   window.addEventListener("resize", () => { fit(); });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement);
   window.addEventListener("orientationchange", () => setTimeout(fit, 250));
   const pre = new Image(); pre.src = "coloring/" + GAMBAR[0].f;
   function mulai(){ fit(); buildPalette(); buildSizes(); setWarna(warna); syncMode(); buka(0); }
