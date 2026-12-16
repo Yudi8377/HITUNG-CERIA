@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      neural_arabic:
+        description: Generate neural Arabic story narration on this branch
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,7 +19,7 @@ permissions:
 
 jobs:
   deliver:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   apk:
@@ -56,3 +61,45 @@ jobs:
           name: hitung-ceria-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
+
+  neural-arabic:
+    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install neural synthesis build dependencies
+        run: pip install sherpa-onnx==1.12.40 soundfile==0.13.1 numpy==2.2.6
+      - name: Obtain verified neural voice model
+        run: |
+          mkdir -p /tmp/hc-neural
+          curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ar_JO-kareem-medium.tar.bz2 -o /tmp/hc-neural/model.tar.bz2
+          echo "9ebbcea30e0fbd588f7b2cb45ee897d6aeb1bf5791cbc037a7b5a3f641e3dbce  /tmp/hc-neural/model.tar.bz2" | sha256sum -c -
+          tar xf /tmp/hc-neural/model.tar.bz2 -C /tmp/hc-neural
+          ls /tmp/hc-neural/vits-piper-ar_JO-kareem-medium
+      - name: Generate all 222 neural recordings
+        run: python tools/gen-story-ar-neural.py --model-dir /tmp/hc-neural/vits-piper-ar_JO-kareem-medium
+      - name: Preserve voice model card
+        run: |
+          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/MODEL_CARD -o app/audio/cerita/ar-neural-v1/MODEL_CARD.txt
+          cat app/audio/cerita/ar-neural-v1/MODEL_CARD.txt
+      - name: Commit generated audio only to the requested branch
+        env:
+          WORK_BRANCH: ${{ github.ref_name }}
+        run: |
+          test "$WORK_BRANCH" = "arena/c6355713-hitung-ceria"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/audio/cerita/ar-neural-v1 app/audio/cerita/ar/manifest.js
+          git commit -m "Replace robotic Arabic narration with neural Kareem voice"
+          git push origin "HEAD:$WORK_BRANCH"
