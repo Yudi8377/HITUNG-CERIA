@@ -89,17 +89,27 @@ jobs:
               assert z.read('assets/public/js/cerita-player.js')==pathlib.Path('app/js/cerita-player.js').read_bytes()
           print('APK verified: 222 Arabic recordings and current player included')
           PY
-          cp android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-v100-Android.apk
-          sha256sum Hitung-Ceria-v100-Android.apk > Hitung-Ceria-v100-Android.apk.sha256
+      - name: Verify complete installer and extract actual APK web payload
+        run: python3 tools/verify-apk-assets.py
+      - name: Install Chromium for APK layout and language audit
+        run: npx playwright install --with-deps chromium
+      - name: Audit all module languages and phone/tablet layouts from APK
+        env:
+          STORY_APP_DIR: .cache/apk-web
+        run: node test/android-responsive-browser-test.js
+      - name: Prepare downloadable installer
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-v101-Android.apk
+          sha256sum Hitung-Ceria-v101-Android.apk > Hitung-Ceria-v101-Android.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: hitung-ceria-v100-installer
+          name: hitung-ceria-v101-installer
           path: |
-            Hitung-Ceria-v100-Android.apk
-            Hitung-Ceria-v100-Android.apk.sha256
+            Hitung-Ceria-v101-Android.apk
+            Hitung-Ceria-v101-Android.apk.sha256
           if-no-files-found: error
       - name: Publish downloadable installer
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "sandbox-v100-${GITHUB_RUN_NUMBER}" Hitung-Ceria-v100-Android.apk Hitung-Ceria-v100-Android.apk.sha256 --target "$GITHUB_SHA" --title "Hitung Ceria v100 — Android installer" --notes "Installable debug-signed test APK from the current Arena work branch. Contains 17 folktales in 11 languages and 222 packaged Arabic narration clips. Not a Play Store release; physical-device QA and native-speaker listening review remain pending."
+          gh release create "sandbox-v101-${GITHUB_RUN_NUMBER}" Hitung-Ceria-v101-Android.apk Hitung-Ceria-v101-Android.apk.sha256 --target "$GITHUB_SHA" --title "Hitung Ceria v101 — Android installer" --notes "Installable debug-signed test APK from the current Arena work branch. Adaptive phone/tablet layouts, bundled CJK/Hindi fonts, all 11 language choices and 222 neural Arabic clips. Complete APK web payload hash-verified and browser-audited across 616 module/language/viewport combinations. Not a Play Store release; physical-device QA and native-speaker listening review remain pending."

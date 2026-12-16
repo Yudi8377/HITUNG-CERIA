@@ -1,0 +1,70 @@
+/* Shared Android/phone/tablet layout. Loaded after page styles. */
+:root{--app-height:100vh;--app-height:100dvh;--app-width:100vw;--bar-height:56px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);--multilingual:system-ui,"Segoe UI","Noto Sans Devanagari","Noto Sans SC","Noto Sans JP","Noto Sans KR",sans-serif;--font:"Baloo 2",Nunito,var(--multilingual)}
+html{width:100%;min-width:0;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{max-width:100%;font-family:var(--multilingual)}
+button,input,select,textarea{font-family:inherit}
+:lang(zh){font-family:"Noto Sans SC",var(--multilingual)!important}
+:lang(ja){font-family:"Noto Sans JP",var(--multilingual)!important}
+:lang(ko){font-family:"Noto Sans KR",var(--multilingual)!important}
+:lang(hi){font-family:"Noto Sans Devanagari",var(--multilingual)!important}
+.bar,.top,.learning-topbar{min-width:0;padding-top:calc(9px + var(--safe-top));padding-left:calc(12px + var(--safe-left));padding-right:calc(12px + var(--safe-right));flex-wrap:wrap}
+.bar>h1,.top>b{min-width:0}
+button,a,select{touch-action:manipulation}select{max-width:100%}
+/* Language controls must never silently hide the last languages off screen. */
+.bhs,.langs{flex-wrap:wrap;overflow:visible;height:auto;flex-shrink:0;row-gap:7px}
+.bhs button,.langs button{flex-shrink:0;min-height:40px;font-family:var(--multilingual)}
+.language-grid{min-width:0}.language-card{font-family:var(--multilingual)}
+.home-screen{height:var(--app-height);padding-left:calc(8px + var(--safe-left));padding-right:calc(8px + var(--safe-right));padding-top:calc(7px + var(--safe-top));padding-bottom:calc(9px + var(--safe-bottom))}
+.home-panel{min-height:0}.language-side{overflow-y:auto;justify-content:safe center}.language-grid{flex-shrink:0}.language-heading,.language-foot{flex-shrink:0}
+/* Legacy full-screen pages previously subtracted a hard-coded 54/198px. */
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai],[data-page=flashcard]) body{height:var(--app-height);display:flex;flex-direction:column;overflow:hidden}
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai]) body>.wrap{height:auto;flex:1;min-height:0;overflow-y:auto;padding-bottom:var(--safe-bottom)}
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai]) .stage{flex:1 0 180px;min-height:180px}
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai]) .strip{flex-shrink:0;min-height:66px;scrollbar-width:thin}
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai]) .foot{flex-shrink:0;flex-wrap:wrap}
+html:is([data-page=huruf],[data-page=hijaiyah],[data-page=tracing],[data-page=mewarnai]) .foot button{min-width:80px;min-height:44px}
+html[data-page=flashcard] body{overflow-y:auto}
+html[data-page=flashcard] .bar,html[data-page=flashcard] .deck,html[data-page=flashcard] .langs{flex-shrink:0}
+html[data-page=flashcard] .stage{height:auto;min-height:290px;flex:1 0 290px}
+html[data-page=flashcard] .card{height:clamp(270px,49vh,500px);max-width:100%}
+html[data-page=flashcard] .hint,html[data-page=flashcard] .badge11{position:static;text-align:center;margin:4px 12px}
+html[data-page=flashcard] .nav{position:static;padding-bottom:calc(14px + var(--safe-bottom));flex-shrink:0;flex-wrap:wrap}
+html[data-page=flashcard] .face{overflow-y:auto;justify-content:safe center}
+html[data-page=flashcard] .kata{overflow-wrap:anywhere}
+html[data-page=kosakata] .cari input{min-width:0}
+html[data-page=kosakata] .wrap{padding-bottom:calc(96px + var(--safe-bottom))}
+html[data-page=story] .baca{height:var(--app-height);padding-bottom:var(--safe-bottom)}
+html[data-page=story] .scene{min-height:150px;flex:1 1 150px}
+html[data-page=story] .top{flex-shrink:0}
+html[data-page=story] .book{max-width:100%}
+html[data-page=story] .nav{flex-shrink:0;flex-wrap:wrap}
+html[data-page=story] .lembar .foto{min-height:0;flex-basis:40%}
+html[data-page=story] .lembar .teks{font-family:var(--multilingual);overflow-wrap:anywhere}
+html[data-page=story] .lembar.cover .judul{max-height:65%;overflow:auto}
+.learning-page .learning-shell{height:var(--app-height);min-height:0;overflow-y:auto}
+.learning-topbar,.lesson-tabs{flex-shrink:0}.lesson-main{min-height:0;flex-shrink:0}
+html[data-page=print] .row{flex-wrap:wrap}html[data-page=print] .row .t{min-width:120px}
+@media(max-height:480px) and (orientation:landscape){
+ .home-panel .language-step{grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr)}
+ .welcome-side{padding:10px;overflow-y:auto}.welcome-title{font-size:25px}.welcome-copy{font-size:12px}.mascot-scene{min-height:65px}.welcome-mascot{height:85px}
+ .language-side{padding:12px}.language-heading{margin-bottom:9px}.language-card{min-height:44px}.language-grid{gap:7px}
+ .home-panel .learning-step{overflow-y:auto}.trail-scroll{overflow-y:visible;flex-shrink:0}
+ .practice-card{min-height:280px}.lesson-intro{flex-shrink:0}
+ html[data-page=story] .baca{overflow-y:auto}.book{min-height:150px}
+ html[data-page=story] .lembar:not(.cover){display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ html[data-page=story] .lembar:not(.cover) .foto{grid-row:1/3}.lembar .teks{font-size:16px}
+}
+@media(max-width:600px){
+ .bar h1{font-size:14px}.bar .pill,.top .pill{padding:8px 10px;min-height:40px}
+ .learning-topbar{flex-wrap:wrap}.learning-language-control{max-width:100%}.learning-language-select{max-width:160px}
+ .kata-kartu{flex-wrap:wrap}.kata-kartu .isi{min-width:140px}.pasang{min-width:0}.huruf-kotak{min-width:0}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(min(135px,100%),1fr))}
+ .bhs,.langs{column-gap:5px;padding-inline:8px}.bhs button,.langs button{font-size:12px;padding:7px 9px}
+ .home-panel .language-step{grid-template-columns:minmax(0,1fr)}
+}
+@media(orientation:portrait){.home-screen{overflow-y:auto}.home-panel{height:auto;max-height:none;min-height:100%;overflow:visible}.language-side{overflow:visible}.learning-page .learning-shell{height:auto;min-height:var(--app-height)}}
+@media print{html,body{height:auto!important;overflow:visible!important}.bar{padding-top:9px}.home-screen{height:auto}}
+/* learning.css is standalone on math/literacy and did not inherit app.css's box sizing. */
+*,*::before,*::after{box-sizing:border-box}
+.learning-shell,.lesson-main,.lesson-content,.practice-card,.object-showcase,.practice-top{min-width:0;max-width:100%}
+html:is([data-page=dashboard],[data-page=report]) table{display:block;max-width:100%;overflow-x:auto}

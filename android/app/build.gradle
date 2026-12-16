@@ -7,9 +7,9 @@ android {
         applicationId "id.hitungceria.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
-        resConfigs "id", "en"      // kecilkan ukuran APK: hanya 2 bahasa
+        versionCode 101
+        versionName "1.0.101"
+        resConfigs "id", "en", "ar", "zh", "hi", "es", "fr", "ja", "ko", "pt", "ru" // preserve all supported locales
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

@@ -1,0 +1,30 @@
+[
+  {
+    "package": "@fontsource/noto-sans-sc",
+    "version": "5.3.2",
+    "archiveSha256": "99d1099540af2781b111ae3f03e09f189cb450c85e95d884c0f779d15e93d1df",
+    "files": 101,
+    "license": "SIL Open Font License 1.1 (see bundled notice)"
+  },
+  {
+    "package": "@fontsource/noto-sans-jp",
+    "version": "5.3.2",
+    "archiveSha256": "1ff00ebe48bd43dedaa4d9b9a8318720a8b11cbfa8a2c5cd320ad220bcd3b3cf",
+    "files": 124,
+    "license": "SIL Open Font License 1.1 (see bundled notice)"
+  },
+  {
+    "package": "@fontsource/noto-sans-kr",
+    "version": "5.3.2",
+    "archiveSha256": "8658ffcd47b52ea2349e1e0052494f511ac2e03f3b764e2cbdd6fb1665804e04",
+    "files": 124,
+    "license": "SIL Open Font License 1.1 (see bundled notice)"
+  },
+  {
+    "package": "@fontsource/noto-sans-devanagari",
+    "version": "5.3.2",
+    "archiveSha256": "d342afbe6e65cbcdcc74ca18f50ce88457fc99ebe8e517a58a9a4325dce94ed5",
+    "files": 3,
+    "license": "SIL Open Font License 1.1 (see bundled notice)"
+  }
+]
