@@ -13,3 +13,7 @@ Berkas ini sengaja disimpan untuk menyediakan unduhan peninjauan ketika preview/
 Dalam ZIP terbaru, buka `education.html`. Alternatif satu berkas: unduh `Kurikulum-dan-Laporan.html` lalu buka di browser. Pilih peran demo pengembang untuk membuat versi kurikulum, penelaah untuk meninjau, pengembang untuk aktivasi, lalu guru untuk mencatat bukti dan menyetujui laporan. Wajib memakai data fiktif: pergantian peran lokal bukan autentikasi. Seluruh alur ini belum terhubung ke Supabase atau AI eksternal.
 
 Paket dibangun ulang dengan `python3 scripts/build-offline-preview.py`.
+
+## Form detail back-office
+
+ZIP terbaru memuat delapan area form detail pada dashboard pengembang. Alternatif unduh `Form-Enterprise.html` sebagai satu berkas mandiri. Gunakan data fiktif. Alur persetujuan, revisi, arsip dan ekspor masih lokal, bukan otorisasi atau transaksi produksi.
