@@ -2,7 +2,12 @@
 Output is a review audio pack, not a native-speaker pronunciation certificate.
 """
 from pathlib import Path
-import json, hashlib, time, concurrent.futures, subprocess, os
+import json, hashlib, time, concurrent.futures, subprocess, os, sys
+def speech_exception(kind, error, traceback):
+    message=(kind.__name__+": "+str(error)).replace("\n"," ").replace("%","%25")
+    print("::error title=Offline audio generation::"+message,flush=True)
+    sys.__excepthook__(kind,error,traceback)
+sys.excepthook=speech_exception
 from gtts import gTTS
 ROOT=Path(__file__).resolve().parent.parent
 CACHE=ROOT/'.cache/offline-speech'
