@@ -22,7 +22,17 @@
     }
   ],
   "footerLinks": [
-    { "label": "Privasi", "href": "privacy.html" },
-    { "label": "Ketentuan", "href": "terms.html" }
+    {
+      "label": "Privasi",
+      "href": "privacy.html"
+    },
+    {
+      "label": "Ketentuan",
+      "href": "terms.html"
+    },
+    {
+      "label": "Pilih ruang akses",
+      "href": "akses/index.html"
+    }
   ]
 }
