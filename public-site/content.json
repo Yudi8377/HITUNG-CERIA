@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "brand": "Hitung Ceria",
+  "headline": "Belajar seru, bertumbuh ceria",
+  "intro": "Aplikasi belajar untuk anak TK/PAUD: berhitung, membaca, huruf, hijaiyah, dan kosakata dalam berbagai bahasa.",
+  "primaryAction": {
+    "label": "Buka aplikasi belajar",
+    "href": "app/index.html"
+  },
+  "features": [
+    {
+      "title": "Belajar sambil bermain",
+      "description": "Aktivitas interaktif membantu anak berlatih dengan suasana yang menyenangkan."
+    },
+    {
+      "title": "Materi beragam",
+      "description": "Berhitung, pola, bentuk, huruf, hijaiyah, cerita, dan kosakata tersedia dalam satu aplikasi."
+    },
+    {
+      "title": "Untuk pendamping belajar",
+      "description": "Guru dan orang tua dapat menggunakan materi sebagai bagian dari latihan terarah."
+    }
+  ],
+  "footerLinks": [
+    { "label": "Privasi", "href": "privacy.html" },
+    { "label": "Ketentuan", "href": "terms.html" }
+  ]
+}

@@ -19,14 +19,14 @@
   /* daftar menu yang boleh diatur (kunci = nama berkas html tanpa .html) */
   var MENU = [
     {k:"belajar",  nama:"Pusat Belajar",      ikon:"🎯"},
-    {k:"huruf",    nama:"Belajar Huruf A–Z", ikon:"🔤"},
-    {k:"kosakata", nama:"Kosakata 11 Bahasa", ikon:"🍎"},
-    {k:"hijaiyah", nama:"Hijaiyah",           ikon:"🕌"},
-    {k:"flashcard",nama:"Flashcard",          ikon:"🃏"},
-    {k:"tracing",  nama:"Latihan Menulis",    ikon:"✍️"},
+    {k:"flashcard",nama:"Flash Card",         ikon:"🃏"},
     {k:"mewarnai", nama:"Mewarnai",           ikon:"🎨"},
     {k:"story",    nama:"Cerita Rakyat",      ikon:"📖"},
-    {k:"print",    nama:"Aset Cetak",         ikon:"🖨️"},
+    {k:"tracing",  nama:"Latihan Menulis",    ikon:"✍️"},
+    {k:"print",    nama:"Cetak",              ikon:"🖨️"},
+    {k:"huruf",    nama:"Belajar Huruf A–Z",  ikon:"🔤"},
+    {k:"kosakata", nama:"Kosakata 11 Bahasa", ikon:"🍎"},
+    {k:"hijaiyah", nama:"Hijaiyah",           ikon:"🕌"},
     {k:"situs",    nama:"Tentang Sekolah",    ikon:"🏫"}
   ];
   var SEMUA = MENU.map(function(m){ return m.k; });

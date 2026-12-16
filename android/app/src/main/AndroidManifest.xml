@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Hitung Ceria — Android
-  Catatan privasi (penting untuk sekolah): aplikasi TIDAK meminta izin internet,
-  lokasi, kamera, atau kontak. Semua data belajar tersimpan di perangkat.
-  Izin mikrofon hanya diminta saat guru memakai fitur "Rekam suara guru".
+  Koneksi internet hanya diperlukan bila sekolah mengaktifkan sinkronisasi cloud
+  atau konten daring. Lokasi, kamera, dan kontak tidak digunakan.
+  Izin mikrofon dipakai untuk fitur opsional "Rekam suara guru".
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Koneksi dipakai hanya untuk sinkronisasi cloud opsional dan media daring. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- mikrofon HANYA untuk fitur opsional "Rekam suara guru" -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -27,7 +30,7 @@
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
             android:name=".MainActivity"
-            android:screenOrientation="fullSensor"
+            android:screenOrientation="landscape"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"

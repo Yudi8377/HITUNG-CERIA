@@ -1,59 +1,111 @@
 #!/usr/bin/env node
 /* ============================================================
-   deploy.js — menyiapkan folder "deploy" siap unggah
-   Mengisi js/config-cloud.js dari variabel lingkungan:
-     SUPABASE_URL, SUPABASE_ANON_KEY
-   (aman: anon key memang dipublikasikan di aplikasi client)
+   deploy.js — siapkan salinan web siap unggah dan webDir Capacitor.
+   SUPABASE_URL dan SUPABASE_ANON_KEY disuntikkan HANYA ke salinan output;
+   berkas sumber app/js/config-cloud.js tidak pernah diubah.
    ============================================================ */
 const fs = require("fs");
 const path = require("path");
 
-const root = path.join(__dirname, "..");
+const root = path.resolve(__dirname, "..");
 const appDir = path.join(root, "app");
-const outDir = path.join(root, "deploy");
+const outputs = [
+  path.join(root, "www"),
+  path.join(root, "deploy", "app")
+];
 
 const url = (process.env.SUPABASE_URL || "").trim();
 const key = (process.env.SUPABASE_ANON_KEY || "").trim();
 
-function copyDir(from, to){
+function cloudConfig(){
+  if (!url && !key) return { url:"", key:"" };
+  if (!url || !key){
+    console.warn("Peringatan: SUPABASE_URL dan SUPABASE_ANON_KEY harus diisi bersama; output dibuat offline.");
+    return { url:"", key:"" };
+  }
+
+  let parsed;
+  try{ parsed = new URL(url); }
+  catch{ throw new Error("SUPABASE_URL bukan URL yang valid."); }
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash){
+    throw new Error("SUPABASE_URL harus URL HTTPS tanpa kredensial, query, atau fragment.");
+  }
+  if (/^sb_secret_/i.test(key) || jwtRole(key) === "service_role"){
+    throw new Error("SUPABASE_ANON_KEY tampak seperti secret/service_role key; build dihentikan agar rahasia tidak masuk ke aplikasi.");
+  }
+  if (/[\r\n]/.test(key)) throw new Error("SUPABASE_ANON_KEY mengandung baris baru yang tidak valid.");
+  return { url:parsed.toString().replace(/\/$/, ""), key };
+}
+
+function jwtRole(value){
+  const parts = value.split(".");
+  if (parts.length !== 3) return "";
+  try{
+    const payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(Buffer.from(payload, "base64").toString("utf8")).role || "";
+  }catch{ return ""; }
+}
+
+function copyDir(from, to, relative = ""){
   fs.mkdirSync(to, { recursive: true });
-  for (const e of fs.readdirSync(from, { withFileTypes: true })){
-    if (e.name === "node_modules" || e.name === ".git") continue;
-    const s = path.join(from, e.name), d = path.join(to, e.name);
-    if (e.isDirectory()) copyDir(s, d); else fs.copyFileSync(s, d);
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })){
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    // Prototipe superadmin berbasis localStorage bukan layanan internal aman.
+    // Jangan menyertakan panel itu dalam bundle publik/Android.
+    if (!relative && (entry.name === "admin" || entry.name === "admin-dashboard.html")) continue;
+    const src = path.join(from, entry.name);
+    const dest = path.join(to, entry.name);
+    const child = relative ? path.join(relative, entry.name) : entry.name;
+    if (entry.isDirectory()) copyDir(src, dest, child);
+    else if (entry.isFile()) fs.copyFileSync(src, dest);
   }
 }
 
-// 1) isi config cloud
-const cfgPath = path.join(appDir, "js", "config-cloud.js");
-if (fs.existsSync(cfgPath)){
-  const src = fs.readFileSync(cfgPath, "utf8");
-  const replaced = src
-    .replace(/url:\s*"[^"]*"/, `url: "${url}"`)
-    .replace(/key:\s*"[^"]*"/, `key: "${key}"`);
-  fs.writeFileSync(cfgPath, replaced);
-  console.log(url && key
-    ? `config-cloud.js -> Supabase terpasang (${url})`
-    : "config-cloud.js -> kosong (mode offline)");
+function injectConfig(outAppDir, config){
+  const configPath = path.join(outAppDir, "js", "config-cloud.js");
+  let source = fs.readFileSync(configPath, "utf8");
+  const replacements = [
+    [/^(\s*url:\s*)"(?:[^"\\]|\\.)*"/m, config.url],
+    [/^(\s*key:\s*)"(?:[^"\\]|\\.)*"/m, config.key]
+  ];
+  for (const [pattern, value] of replacements){
+    let count = 0;
+    source = source.replace(pattern, (_match, prefix)=>{
+      count++;
+      return prefix + JSON.stringify(value);
+    });
+    if (count !== 1) throw new Error(`Tidak dapat menyuntik konfigurasi pada ${path.relative(root, configPath)}.`);
+  }
+  fs.writeFileSync(configPath, source);
 }
 
-// 2) salin app -> www (untuk Capacitor) dan deploy/app (untuk web)
-for (const target of [path.join(root, "www"), path.join(outDir, "app")]){
-  fs.rmSync(target, { recursive: true, force: true });
+function buildApp(target, config){
+  fs.rmSync(target, { recursive:true, force:true });
   copyDir(appDir, target);
+  injectConfig(target, config);
+  if (!fs.existsSync(path.join(target, "index.html"))) throw new Error(`index.html tidak ditemukan pada ${path.relative(root, target)}.`);
 }
 
-// 3) pastikan file situs ikut (index.html, privacy, terms, assets, manifest)
-const need = ["index.html", "privacy.html", "terms.html", "site.webmanifest", "assets", "PANDUAN-DEPLOY.md"];
-const missing = need.filter(n => !fs.existsSync(path.join(outDir, n)));
-console.log("deploy/ siap" + (missing.length ? " (catatan: belum ada " + missing.join(", ") + ")" : ""));
+function summarize(dir){
+  let bytes = 0, files = 0;
+  (function walk(current){
+    for (const entry of fs.readdirSync(current, { withFileTypes:true })){
+      const file = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (entry.isFile()){ bytes += fs.statSync(file).size; files++; }
+    }
+  })(dir);
+  return `${files} file, ${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
 
-// 4) laporan ukuran
-let bytes = 0, files = 0;
-(function walk(d){
-  for (const e of fs.readdirSync(d, { withFileTypes: true })){
-    const p = path.join(d, e.name);
-    if (e.isDirectory()) walk(p); else { bytes += fs.statSync(p).size; files++; }
+try{
+  const config = cloudConfig();
+  for (const output of outputs){
+    buildApp(output, config);
+    console.log(`${path.relative(root, output)} siap: ${summarize(output)}`);
   }
-})(outDir);
-console.log(`${files} file, ${(bytes/1024).toFixed(0)} KB`);
+  console.log(config.url ? `Cloud Supabase disuntik ke output (${config.url}).` : "Output berjalan dalam mode offline.");
+}catch(error){
+  console.error(`Build deploy gagal: ${error.message}`);
+  process.exitCode = 1;
+}

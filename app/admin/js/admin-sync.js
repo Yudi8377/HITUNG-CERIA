@@ -133,19 +133,61 @@
   function masihBawaan(){ return !!auth().bawaan; }
 
   /* ---------------- Supabase ---------------- */
+  function normalizeUrl(value){
+    try{
+      const parsed = new URL(String(value || "").trim());
+      const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname.toLowerCase());
+      if ((parsed.protocol !== "https:" && !(parsed.protocol === "http:" && localHost))
+          || parsed.username || parsed.password || parsed.search || parsed.hash) return "";
+      return parsed.href.replace(/\/+$/, "");
+    }catch(e){ return ""; }
+  }
+  function isSecretKey(value){
+    const key = String(value || "").trim();
+    if (/^sb_secret_/i.test(key)) return true;
+    const parts = key.split(".");
+    if (parts.length !== 3) return false;
+    try{
+      const payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(atob(payload)).role === "service_role";
+    }catch(e){ return false; }
+  }
   function cloud(){
-    try{ return JSON.parse(localStorage.getItem(KUNCI_CLOUD) || "null") ||
-      { url:"", key:"", email:"", token:null, kedaluwarsa:0 }; }
-    catch(e){ return { url:"", key:"", email:"", token:null, kedaluwarsa:0 }; }
+    let c;
+    try{ c = JSON.parse(localStorage.getItem(KUNCI_CLOUD) || "null"); }catch(e){}
+    if (!c || typeof c !== "object" || Array.isArray(c)) c = { url:"", key:"", email:"", token:null, kedaluwarsa:0 };
+    let changed = false;
+    // Refresh token versi lama tidak dipakai; hapus dari localStorage.
+    if (Object.prototype.hasOwnProperty.call(c, "refresh")){ delete c.refresh; changed = true; }
+    if (c.token && (!Number.isFinite(Number(c.kedaluwarsa)) || Number(c.kedaluwarsa) <= Date.now())){
+      c.token = null; c.kedaluwarsa = 0; changed = true;
+    }
+    const url = normalizeUrl(c.url);
+    const key = String(c.key || "").trim();
+    if ((c.url || c.key) && (!url || !key || isSecretKey(key))){
+      c.url = ""; c.key = ""; c.token = null; c.kedaluwarsa = 0;
+      changed = true;
+    } else if (url && key){
+      if (c.url !== url || c.key !== key) changed = true;
+      c.url = url; c.key = key;
+    }
+    if (changed) simpanCloud(c);
+    return c;
   }
   function simpanCloud(c){ try{ localStorage.setItem(KUNCI_CLOUD, JSON.stringify(c)); }catch(e){} }
   function atur(url, key, email){
+    const normalizedUrl = normalizeUrl(url);
+    const publicKey = String(key || "").trim();
+    if (!normalizedUrl || !publicKey || isSecretKey(publicKey)) return false;
     const c = cloud();
-    c.url = String(url||"").trim().replace(/\/+$/,"");
-    c.key = String(key||"").trim();
+    if (c.url !== normalizedUrl || c.key !== publicKey){
+      c.token = null; c.refresh = null; c.kedaluwarsa = 0;
+    }
+    c.url = normalizedUrl;
+    c.key = publicKey;
     c.email = String(email||"").trim();
     simpanCloud(c);
-    return terkonfigurasi();
+    return true;
   }
   function terkonfigurasi(){ const c = cloud(); return !!(c.url && c.key); }
   function masuk(){ const c = cloud(); return !!(c.token && c.kedaluwarsa > Date.now()+5000); }
@@ -180,7 +222,6 @@
     if (!res.ok) throw new Error(d.error_description || d.msg || "Email/sandi ditolak");
     c.email = email || c.email;
     c.token = d.access_token;
-    c.refresh = d.refresh_token;
     c.kedaluwarsa = Date.now() + ((d.expires_in || 3600) * 1000);
     simpanCloud(c);
     return true;

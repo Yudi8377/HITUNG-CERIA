@@ -1,5 +1,6 @@
 /* Jalur rekaman nama huruf dan contoh kata pada modul Belajar Huruf A–Z.
-   Bahasa Indonesia berada di folder audio/abc/; 10 bahasa lain punya folder sendiri. */
+   Bahasa Indonesia berada di folder audio/abc/; 10 bahasa lain punya folder sendiri.
+   Arti kata adalah bahasa Indonesia dan dibacakan dengan voice Indonesia tersendiri. */
 (function(root, factory){
   const api = factory();
   if (root) root.HCHurufAudio = api;

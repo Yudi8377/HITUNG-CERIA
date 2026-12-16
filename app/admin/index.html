@@ -477,10 +477,11 @@
           <h2>Sinkronisasi Supabase</h2>
           <div class="sub">Opsional — untuk beberapa admin di perangkat berbeda</div>
           <div class="f">
-            <label>Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co">
-            <label style="margin-top:8px">Anon public key</label><input id="sbKey" placeholder="eyJhbGciOi...">
-            <label style="margin-top:8px">Email admin</label><input id="sbEmail" placeholder="admin@sekolah.sch.id">
-            <label style="margin-top:8px">Sandi admin</label><input type="password" id="sbSandi" placeholder="••••••••">
+            <label>Project URL</label><input type="url" id="sbUrl" autocomplete="url" placeholder="https://xxxx.supabase.co">
+            <label style="margin-top:8px">Anon/public key</label><input type="password" id="sbKey" autocomplete="off" spellcheck="false" placeholder="anon/publishable key — bukan secret">
+            <label style="margin-top:8px">Email admin</label><input type="email" id="sbEmail" autocomplete="username" autocapitalize="none" placeholder="admin@sekolah.sch.id">
+            <label style="margin-top:8px">Sandi admin</label><input type="password" id="sbSandi" autocomplete="current-password" placeholder="••••••••">
+            <div class="sub">Gunakan anon/public key saja. Secret atau service_role key ditolak dan tidak boleh dimasukkan ke aplikasi.</div>
             <div class="row" style="margin-top:10px;flex-wrap:wrap">
               <button class="btn pri" id="btnSbMasuk">Masuk</button>
               <button class="btn ghost" id="btnSbUji">Uji koneksi</button>
@@ -642,7 +643,7 @@
       <tr><td>Hijaiyah Arab</td><td>28 kartu · 7 halaman</td><td><span class="tag aktif">tersedia</span></td></tr>
       <tr><td>Menulis A–Z</td><td>lembar kerja</td><td><span class="tag aktif">tersedia</span></td></tr>
       <tr><td>Mewarnai</td><td>12 gambar</td><td><span class="tag aktif">tersedia</span></td></tr></table>
-      <div class="row" style="margin-top:10px"><a class="btn ghost" href="print.html" style="text-decoration:none">Buka halaman Aset Cetak</a></div>`);
+      <div class="row" style="margin-top:10px"><a class="btn ghost" href="../print.html" style="text-decoration:none">Buka halaman Aset Cetak</a></div>`);
   }
   $("pgSimpan").onclick = ()=>{
     const teks = $("pgTeks").value.trim();
@@ -1127,25 +1128,32 @@
     $("sbUrl").value = c.url || ""; $("sbKey").value = c.key || ""; $("sbEmail").value = c.email || "";
     if (c.url) statusCloud(S.masuk() ? "Masuk sebagai " + (c.email||"admin") + ". Sinkronisasi siap." : "URL tersimpan. Masuk dengan email & sandi admin.", S.masuk() ? "ok" : "");
   })();
-  const cfgCloud = ()=>{ S.atur($("sbUrl").value, $("sbKey").value, $("sbEmail").value); };
+  const cfgCloud = ()=>{
+    const ok = S.atur($("sbUrl").value, $("sbKey").value, $("sbEmail").value);
+    if (!ok) statusCloud("Gunakan URL HTTPS (localhost untuk uji lokal) dan anon/public key. Secret/service_role key ditolak.", "err");
+    return ok;
+  };
   $("btnSbMasuk").onclick = async ()=>{
-    cfgCloud();
-    try{ await S.login($("sbEmail").value.trim(), $("sbSandi").value); statusCloud("Masuk. Tekan Uji koneksi lalu Kirim data.", "ok"); toast("Masuk ke Supabase"); }
+    if (!cfgCloud()) return;
+    try{ await S.login($("sbEmail").value.trim(), $("sbSandi").value); $("sbSandi").value=""; statusCloud("Masuk. Tekan Uji koneksi lalu Kirim data.", "ok"); toast("Masuk ke Supabase"); }
     catch(e){ statusCloud("Gagal masuk: " + e.message, "err"); }
   };
   $("btnSbUji").onclick = async ()=>{
-    cfgCloud(); statusCloud("Menguji…");
+    if (!cfgCloud()) return;
+    statusCloud("Menguji…");
     const r = await S.uji(); statusCloud(r.pesan, r.ok ? "ok" : "err"); toast(r.ok ? "Supabase terhubung" : "Belum terhubung");
   };
   $("btnSbDorong").onclick = async ()=>{
-    cfgCloud(); statusCloud("Mengirim data…");
+    if (!cfgCloud()) return;
+    statusCloud("Mengirim data…");
     try{ const h = await S.dorong();
       statusCloud("Terkirim: " + Object.entries(h).map(([k,v])=>k+" "+v).join(", "), "ok");
       tulisLog("Sinkronisasi: kirim data ke Supabase"); toast("Data terkirim"); }
     catch(e){ statusCloud("Gagal kirim: " + e.message, "err"); }
   };
   $("btnSbTarik").onclick = async ()=>{
-    cfgCloud(); statusCloud("Mengambil data…");
+    if (!cfgCloud()) return;
+    statusCloud("Mengambil data…");
     try{ const h = await S.tarik();
       statusCloud("Diambil: " + Object.entries(h).map(([k,v])=>k+" "+v).join(", "), "ok");
       tulisLog("Sinkronisasi: ambil data dari Supabase"); toast("Data diperbarui"); pindah("ringkas"); }

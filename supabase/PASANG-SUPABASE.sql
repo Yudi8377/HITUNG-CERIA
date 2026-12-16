@@ -1,5 +1,5 @@
 -- ============================================================================
---  HITUNG CERIA — PASANG-SUPABASE.sql  (v17.6)
+--  HITUNG CERIA — PASANG-SUPABASE.sql  (v17.9)
 --
 --  SATU berkas untuk menyalakan fitur sekolah/cloud.
 --  Cara pakai:
@@ -7,8 +7,8 @@
 --    2. Tempel SELURUH isi berkas ini → Run
 --    3. Selesai. Aman dijalankan berulang (tidak menghapus data).
 --
---  Berisi: skema dasar + tabel dashboard admin + data contoh 1 sekolah.
---  Tidak ada data pribadi anak: hanya nama panggilan + kode kelas.
+--  Berisi: skema dasar + tabel dashboard admin; tidak memasukkan data contoh.
+--  Untuk demo nonproduksi, gunakan supabase/seed-demo.sql secara terpisah.
 -- ============================================================================
 
 -- ============================ BAGIAN 1: SKEMA ==============================
@@ -25,7 +25,7 @@ create extension if not exists "pgcrypto";
 --   2. Row Level Security (guru hanya melihat sekolahnya sendiri)
 --   3. RPC aman untuk perangkat anak (tanpa login, hanya kode kelas)
 --   4. View untuk dasbor guru
---   5. Data contoh (opsional, bisa dihapus)
+--   5. Data demo hanya melalui seed-demo.sql (jangan pada project produksi)
 -- ============================================================================
 
 create extension if not exists "pgcrypto";
@@ -124,17 +124,24 @@ create index if not exists idx_events_created  on public.app_events(created_at d
 -- ---------------------------------------------------------------------------
 create or replace function public.my_school_id()
 returns uuid
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = pg_catalog
 as $$
   select school_id from public.teachers where id = auth.uid()
 $$;
 
 create or replace function public.is_head_or_admin()
 returns boolean
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = pg_catalog
 as $$
   select coalesce((select role in ('head','admin') from public.teachers where id = auth.uid()), false)
 $$;
+
+-- RLS policies may call these helpers only for authenticated users; do not
+-- leave the default EXECUTE privilege open to PUBLIC/anon.
+revoke all on function public.my_school_id() from public, anon, authenticated, service_role;
+grant execute on function public.my_school_id() to authenticated, service_role;
+revoke all on function public.is_head_or_admin() from public, anon, authenticated, service_role;
+grant execute on function public.is_head_or_admin() to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- 3. ROW LEVEL SECURITY
@@ -170,6 +177,11 @@ create policy p_teacher_school on public.teachers
   for select to authenticated using (school_id = public.my_school_id());
 create policy p_teacher_self on public.teachers
   for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+-- Guru boleh mengubah nama profilnya sendiri, tetapi tidak dapat memindahkan
+-- akun ke sekolah lain atau menaikkan role melalui REST/PostgREST.
+revoke update on table public.teachers from public, anon, authenticated;
+revoke update (id, school_id, full_name, role, created_at) on table public.teachers from public, anon, authenticated;
+grant update (full_name) on table public.teachers to authenticated;
 
 -- kelas
 create policy p_class_read on public.classes
@@ -177,7 +189,7 @@ create policy p_class_read on public.classes
 create policy p_class_write on public.classes
   for all to authenticated
   using (school_id = public.my_school_id() and public.is_head_or_admin())
-  with check (school_id = public.my_school_id());
+  with check (school_id = public.my_school_id() and public.is_head_or_admin());
 
 -- siswa
 create policy p_student_read on public.students
@@ -225,20 +237,24 @@ create policy p_events_read on public.app_events
 -- 4a. Cek kode kelas (dipakai saat guru memasang kode di tablet)
 create or replace function public.class_info(p_code text)
 returns table (class_name text, school_name text, students int, license_active boolean)
-language plpgsql stable security definer set search_path = public
+language plpgsql stable security definer set search_path = pg_catalog
 as $$
 begin
+  if p_code is null or upper(btrim(p_code)) !~ '^[A-Z0-9]{6}$' then
+    return;
+  end if;
+
   return query
   select c.name, s.name,
          (select count(*)::int from public.students st where st.class_id = c.id),
          coalesce(s.is_active and (s.license_until is null or s.license_until >= current_date), false)
   from public.classes c
   join public.schools s on s.id = c.school_id
-  where upper(c.join_code) = upper(p_code)
+  where upper(c.join_code) = upper(btrim(p_code))
   limit 1;
 end $$;
 
--- 4b. Kirim hasil level dari tablet (idempoten per siswa+island+level+waktu)
+-- 4b. Kirim hasil level dari tablet; validasi payload publik sebelum menulis data.
 create or replace function public.submit_progress(
   p_code text,
   p_nickname text,
@@ -254,16 +270,63 @@ create or replace function public.submit_progress(
   p_skills jsonb default '[]'::jsonb   -- [{"skill":"count","attempts":5,"correct":4}, ...]
 )
 returns jsonb
-language plpgsql security definer set search_path = public
+language plpgsql security definer set search_path = pg_catalog
 as $$
 declare
-  v_class   public.classes%rowtype;
-  v_school  public.schools%rowtype;
-  v_student uuid;
-  v_count   int;
-  v_item    jsonb;
+  v_class       public.classes%rowtype;
+  v_school      public.schools%rowtype;
+  v_student     uuid;
+  v_count       int;
+  v_item        jsonb;
+  v_skill       text;
+  v_attempts    int;
+  v_correct     int;
+  v_seen_skills text[] := array[]::text[];
 begin
-  select * into v_class from public.classes where upper(join_code) = upper(p_code);
+  if p_code is null or upper(btrim(p_code)) !~ '^[A-Z0-9]{6}$'
+     or p_nickname is null or char_length(btrim(p_nickname)) not between 1 and 14
+     or (p_avatar is not null and (btrim(p_avatar) = '' or char_length(p_avatar) > 8))
+     or (p_device is not null and (btrim(p_device) = '' or char_length(p_device) > 64))
+     or p_island is null or p_island not in ('count','compare','add','sub','pattern','shape','letters','story')
+     or p_level is null or p_level not between 1 and 6
+     or p_stars is null or p_stars not between 0 and 3
+     or p_correct is null or p_correct < 0 or p_correct > 100
+     or p_wrong is null or p_wrong < 0 or p_wrong > 100
+     or (p_correct::bigint + p_wrong::bigint) > 100
+     or p_seconds is null or p_seconds not between 0 and 36000
+     or coalesce(p_lang, 'id') not in ('id','en','ar') then
+    return jsonb_build_object('ok', false, 'error', 'PAYLOAD_TIDAK_VALID');
+  end if;
+
+  p_skills := coalesce(p_skills, '[]'::jsonb);
+  if jsonb_typeof(p_skills) <> 'array'
+     or octet_length(p_skills::text) > 2048 then
+    return jsonb_build_object('ok', false, 'error', 'SKILL_TIDAK_VALID');
+  end if;
+  if jsonb_array_length(p_skills) > 8 then
+    return jsonb_build_object('ok', false, 'error', 'SKILL_TIDAK_VALID');
+  end if;
+
+  for v_item in select value from jsonb_array_elements(p_skills) as items(value) loop
+    if jsonb_typeof(v_item) <> 'object' then
+      return jsonb_build_object('ok', false, 'error', 'SKILL_TIDAK_VALID');
+    end if;
+    v_skill := v_item->>'skill';
+    if coalesce(v_skill, '') not in ('count','compare','add','sub','pattern','shape','letter','spelling')
+       or v_skill = any(v_seen_skills)
+       or coalesce(v_item->>'attempts', '') !~ '^[0-9]{1,3}$'
+       or coalesce(v_item->>'correct', '') !~ '^[0-9]{1,3}$' then
+      return jsonb_build_object('ok', false, 'error', 'SKILL_TIDAK_VALID');
+    end if;
+    v_attempts := (v_item->>'attempts')::int;
+    v_correct := (v_item->>'correct')::int;
+    if v_attempts > 500 or v_correct > v_attempts then
+      return jsonb_build_object('ok', false, 'error', 'SKILL_TIDAK_VALID');
+    end if;
+    v_seen_skills := array_append(v_seen_skills, v_skill);
+  end loop;
+
+  select * into v_class from public.classes where upper(join_code) = upper(btrim(p_code));
   if not found then
     return jsonb_build_object('ok', false, 'error', 'KODE_KELAS_TIDAK_DITEMUKAN');
   end if;
@@ -280,15 +343,15 @@ begin
   end if;
 
   insert into public.students (class_id, nickname, avatar, device_id)
-  values (v_class.id, p_nickname, coalesce(p_avatar,'🐰'), p_device)
+  values (v_class.id, btrim(p_nickname), coalesce(p_avatar,'🐰'), p_device)
   on conflict (class_id, nickname) do update
     set avatar = excluded.avatar,
         device_id = coalesce(excluded.device_id, public.students.device_id)
   returning id into v_student;
 
   insert into public.level_results (student_id, island, level, stars, correct, wrong, seconds, lang)
-  values (v_student, p_island, greatest(1, least(6, p_level)), greatest(0, least(3, p_stars)),
-          greatest(0, p_correct), greatest(0, p_wrong), greatest(0, p_seconds), coalesce(p_lang,'id'));
+  values (v_student, p_island, p_level, p_stars,
+          p_correct, p_wrong, p_seconds, coalesce(p_lang,'id'));
 
   -- perbarui penguasaan skill (akumulatif)
   for v_item in select * from jsonb_array_elements(coalesce(p_skills, '[]'::jsonb)) loop
@@ -307,14 +370,67 @@ end $$;
 
 -- 4c. Telemetri anonim (tanpa data pribadi)
 create or replace function public.track_event(
-  p_anon text, p_event text, p_island text default null, p_payload jsonb default null
-) returns void
-language plpgsql security definer set search_path = public
+  p_anon text,
+  p_event text,
+  p_island text default null,
+  p_payload jsonb default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = pg_catalog
 as $$
+declare
+  v_anon text;
+  v_key text;
+  v_value jsonb;
 begin
+  if coalesce(p_event, '') not in (
+       'app_open','level_start','answer_correct','answer_wrong','level_complete',
+       'teacher_voice_record','worksheet_print','report_print','teacher_dashboard_open'
+     )
+     or (p_island is not null and p_island not in ('count','compare','add','sub','pattern','shape','letters','story'))
+     or (p_payload is not null and jsonb_typeof(p_payload) is distinct from 'object')
+     or (p_payload is not null and octet_length(p_payload::text) > 1024) then
+    raise exception 'invalid telemetry payload' using errcode = '22023';
+  end if;
+
+  if p_payload is not null then
+    for v_key, v_value in select key, value from jsonb_each(p_payload) as item(key, value) loop
+      if v_key not in ('island', 'level', 'skill', 'stars', 'acc') then
+        raise exception 'invalid telemetry field' using errcode = '22023';
+      end if;
+      if v_key in ('island', 'skill') and jsonb_typeof(v_value) is distinct from 'string' then
+        raise exception 'invalid telemetry field type' using errcode = '22023';
+      end if;
+      if v_key in ('level', 'stars', 'acc') and jsonb_typeof(v_value) is distinct from 'number' then
+        raise exception 'invalid telemetry field type' using errcode = '22023';
+      end if;
+      if v_key = 'island' and v_value #>> '{}' not in ('count','compare','add','sub','pattern','shape','letters','story') then
+        raise exception 'invalid telemetry island' using errcode = '22023';
+      end if;
+      if v_key = 'skill' and (char_length(v_value #>> '{}') > 32 or v_value #>> '{}' !~ '^[a-z0-9_-]+$') then
+        raise exception 'invalid telemetry skill' using errcode = '22023';
+      end if;
+      if v_key = 'level' and (v_value #>> '{}') !~ '^[1-6]$' then
+        raise exception 'invalid telemetry level' using errcode = '22023';
+      end if;
+      if v_key = 'stars' and (v_value #>> '{}') !~ '^[0-3]$' then
+        raise exception 'invalid telemetry stars' using errcode = '22023';
+      end if;
+      if v_key = 'acc' and (v_value #>> '{}') !~ '^(100|[0-9]{1,2})$' then
+        raise exception 'invalid telemetry accuracy' using errcode = '22023';
+      end if;
+    end loop;
+  end if;
+
+  v_anon := left(coalesce(p_anon, 'anon'), 40);
+  if v_anon !~ '^[A-Za-z0-9_-]{1,40}$' then v_anon := 'anon'; end if;
+
   insert into public.app_events (anon_id, event, island, payload)
-  values (left(coalesce(p_anon,'anon'), 40), left(p_event, 60), left(p_island, 30), p_payload);
-end $$;
+  values (v_anon, p_event, p_island, p_payload);
+end;
+$$;
 
 -- izinkan perangkat tanpa login memanggil 3 fungsi di atas
 revoke all on function public.class_info(text) from public;
@@ -377,48 +493,25 @@ select
   coalesce(round(100.0 * sm.correct / nullif(sm.attempts,0)), 0) as accuracy
 from public.skill_mastery sm;
 
--- view mewarisi RLS tabel dasar bila security_invoker diaktifkan (Postgres 15+)
-do $$
-begin
-  begin
-    execute 'alter view public.v_class_overview  set (security_invoker = true)';
-    execute 'alter view public.v_student_progress set (security_invoker = true)';
-    execute 'alter view public.v_skill_mastery   set (security_invoker = true)';
-  exception when others then
-    raise notice 'security_invoker tidak didukung (versi Postgres lama) — view tetap aman karena guru hanya melihat data sekolahnya melalui policy tabel';
-  end;
-end $$;
+-- PostgreSQL 15+ diperlukan. Gagal di sini harus menghentikan pemasangan:
+-- view milik postgres tanpa security_invoker dapat melewati RLS tabel dasar.
+alter view public.v_class_overview  set (security_invoker = true);
+alter view public.v_student_progress set (security_invoker = true);
+alter view public.v_skill_mastery   set (security_invoker = true);
+
+-- Demo data is intentionally not inserted by this production installation bundle.
+-- For an isolated development project only, use supabase/seed-demo.sql manually.
 
 -- ---------------------------------------------------------------------------
--- 6. DATA CONTOH (opsional — hapus blok ini bila tidak diperlukan)
--- ---------------------------------------------------------------------------
-do $$
-declare
-  v_school uuid;
-  v_class  uuid;
-begin
-  if not exists (select 1 from public.schools) then
-    insert into public.schools (name, city, plan, max_students, license_until, is_active)
-    values ('TK Contoh Ceria', 'Mojokerto', 'small', 60, current_date + interval '1 year', true)
-    returning id into v_school;
-
-    insert into public.classes (school_id, name, academic_year, join_code)
-    values (v_school, 'TK A - Mawar', '2026/2027', 'CERIA1')
-    returning id into v_class;
-
-    insert into public.students (class_id, nickname, avatar) values
-      (v_class, 'Nia',  '🐱'),
-      (v_class, 'Budi', '🐯'),
-      (v_class, 'Sari', '🦊');
-  end if;
-end $$;
-
--- ---------------------------------------------------------------------------
--- Selesai. Langkah berikutnya (manual, di dashboard Supabase):
---   Authentication → Users → Add user  (email + password guru)
---   lalu jalankan:
---     insert into public.teachers (id, school_id, full_name, role)
---     select '<USER-UUID-GURU>', id, 'Bu Rina', 'teacher' from public.schools limit 1;
+-- Selesai. Data sekolah tidak dibuat otomatis. Langkah awal (manual):
+--   1. insert into public.schools (name, city, plan, max_students)
+--      values ('Nama Sekolah', 'Kota', 'trial', 30) returning id;
+--   2. Authentication → Users → Add user (email + password guru), salin UID.
+--   3. insert into public.teachers (id, school_id, full_name, role)
+--      values ('<USER-UUID-GURU>', '<SCHOOL-UUID>', 'Nama Guru', 'head');
+--      Gunakan role 'teacher' untuk guru biasa; jangan biarkan pengguna mengubah
+--      role atau school_id sendiri melalui REST.
+--   4. Buat kelas dengan kode acak 6 karakter (jangan gunakan kode demo CERIA1).
 -- ---------------------------------------------------------------------------
 
 
@@ -438,9 +531,11 @@ create table if not exists public.admins (
 );
 
 create or replace function public.is_admin()
-returns boolean language sql stable security definer set search_path = public as $$
+returns boolean language sql stable security definer set search_path = pg_catalog as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
+revoke all on function public.is_admin() from public, anon, authenticated, service_role;
+grant execute on function public.is_admin() to authenticated, service_role;
 
 -- ---------- 2. tabel bisnis ----------
 create table if not exists public.admin_sekolah (
@@ -529,6 +624,18 @@ begin
   execute 'alter table public.admins enable row level security';
 end $$;
 
+-- Hak API diberikan eksplisit; RLS di atas tetap membatasi tabel bisnis kepada admin.
+-- Tanpa grant SELECT pada tabel dasar, view security_invoker tidak dapat dibaca.
+grant usage on schema public to authenticated, anon;
+revoke all on table public.admins from public, anon, authenticated;
+revoke all on table public.admin_sekolah, public.admin_paket, public.admin_langganan,
+  public.admin_tiket, public.admin_audit from public, anon, authenticated;
+grant select, insert, update, delete on table public.admin_sekolah, public.admin_paket,
+  public.admin_langganan, public.admin_tiket, public.admin_audit to authenticated;
+revoke all on table public.admin_pengumuman from public, anon, authenticated;
+grant select on table public.admin_pengumuman to anon, authenticated;
+grant insert, update, delete on table public.admin_pengumuman to authenticated;
+
 -- ---------- 5. view ringkas untuk laporan bulanan ----------
 create or replace view public.v_laporan_bulanan as
 select
@@ -542,6 +649,10 @@ select
   (select count(*) from public.admin_tiket where status='terjawab-ai') as tiket_ai,
   (select count(*) from public.admin_tiket where status='selesai')    as tiket_selesai;
 
+-- View harus memakai hak pemanggil agar RLS tabel admin berlaku; jangan
+-- biarkan grant default Supabase membuat agregat bisnis terbaca publik.
+alter view public.v_laporan_bulanan set (security_invoker = true);
+revoke all on public.v_laporan_bulanan from public, anon, authenticated;
 grant select on public.v_laporan_bulanan to authenticated;
 
 -- ============================================================

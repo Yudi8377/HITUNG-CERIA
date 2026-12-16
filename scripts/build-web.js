@@ -6,13 +6,16 @@ const src = path.join(__dirname, "..", "app");
 const out = path.join(__dirname, "..", "www");
 const SKIP = new Set(["node_modules", ".git"]);
 
-function copyDir(from, to) {
+function copyDir(from, to, relative = "") {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     if (SKIP.has(entry.name)) continue;
+    // Prototipe superadmin localStorage tidak boleh ikut dalam app publik/Android.
+    if (!relative && (entry.name === "admin" || entry.name === "admin-dashboard.html")) continue;
     const s = path.join(from, entry.name);
     const d = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
+    const child = relative ? path.join(relative, entry.name) : entry.name;
+    if (entry.isDirectory()) copyDir(s, d, child);
     else fs.copyFileSync(s, d);
   }
 }

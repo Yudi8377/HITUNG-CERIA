@@ -1,9 +1,9 @@
 # Build Android — Hitung Ceria
 
 ## 1. Prasyarat (sekali saja)
-- **Node.js 18+**
+- **Node.js 22+** (sesuai `package.json` dan CI)
 - **Android Studio** (Ladybug/2024.2 atau lebih baru) + **Android SDK 35**
-- **JDK 17** (bawaan Android Studio)
+- **JDK 17+** (CI proyek memakai JDK 21)
 
 ## 2. Jalankan di emulator / HP
 ```bash
@@ -44,17 +44,18 @@ Tambahkan di `android/app/build.gradle` → `android { signingConfigs { release 
 | Item | Status di proyek ini |
 |---|---|
 | Tanpa iklan pihak ketiga | ✅ tidak ada SDK iklan |
-| Tanpa pembelian dalam aplikasi pada versi gratis | ✅ |
-| Kebijakan privasi | ✅ `docs/PRIVACY-POLICY.md` |
-| Data Safety form | ✅ tidak ada data dikirim ke server |
-| Izin minimum | ✅ hanya `RECORD_AUDIO` (opsional, untuk fitur rekam suara guru) |
-| Dukungan tablet & orientasi | ✅ `supports-screens`, `fullSensor` |
-| Rating konten | Isi formulir "Education, ages 3+" |
-| Uji internal → tertutup → produksi | Disarankan 2–4 minggu |
+| Pembelian dalam aplikasi | Tidak ada checkout di aplikasi saat ini; jangan klaim lisensi berbayar sudah diotomatisasi |
+| Kebijakan privasi | ✅ halaman tersedia; tinjauan hukum/Play Console tetap diperlukan |
+| Data Safety form | ⚠️ Isi sesuai alur nyata: cloud Supabase dan telemetri opsional dapat mengirim data saat diaktifkan |
+| Izin | `INTERNET` untuk cloud/layanan daring; `RECORD_AUDIO` opsional untuk rekam suara guru |
+| Dukungan tablet & orientasi | Perlu diverifikasi pada perangkat sasaran |
+| Paket rilis bertanda tangan | ❌ belum dikonfigurasi; siapkan keystore secara aman sebelum unggah |
+| CI rilis | Saat ini workflow membangun APK debug; belum menghasilkan AAB rilis bertanda tangan |
+| Rating konten | Isi formulir sesuai konten aktual aplikasi |
+| Uji internal → tertutup → produksi | Belum dibuktikan; lakukan uji internal dan closed testing sebelum produksi |
 
 ## 6. Catatan teknis
-- Aplikasi berjalan **100% offline** (WebView + aset lokal, service worker tidak diperlukan di APK).
-- Data belajar anak disimpan di `localStorage` WebView di perangkat.
-- `android:allowBackup="false"` agar data anak tidak ikut backup cloud otomatis.
-- Untuk edisi sekolah dengan sinkronisasi server, tambahkan plugin
-  `@capacitor/preferences` atau `@capacitor-community/http` dan hubungkan ke API sekolah.
+- Fitur inti dapat digunakan offline; sinkronisasi kelas Supabase dan layanan daring yang dikonfigurasi memerlukan internet. Service worker tidak diperlukan di APK.
+- Data belajar disimpan di `localStorage` WebView; bila cloud kelas diaktifkan, nama panggilan/avatar dan hasil belajar dapat dikirim ke project Supabase yang dikonfigurasi. Lihat `app/privacy.html` dan `docs/PRIVACY-POLICY.md`.
+- `android:allowBackup="false"` menonaktifkan pencadangan Android otomatis, tetapi tidak menghapus data yang telah dikirim ke Supabase.
+- Build rilis belum dapat dianggap siap sampai keystore dikonfigurasi, AAB bertanda tangan dibangun, dan berkas diuji melalui Play Console internal/tertutup.

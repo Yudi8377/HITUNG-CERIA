@@ -1,5 +1,6 @@
 /* ============================================================
-   config-cloud.js — diisi otomatis saat deploy (scripts/deploy.js)
+   config-cloud.js — nilai sumber sengaja kosong.
+   scripts/deploy.js mengisi salinan output tanpa mengubah berkas ini.
    Kosongkan bila aplikasi hanya dipakai offline.
    Aman dipublikasikan: hanya URL project + anon public key.
    ============================================================ */

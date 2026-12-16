@@ -1,0 +1,147 @@
+/* Page-aligned translation of this app's Keong Mas edition, not a replacement retelling. */
+(function(root){
+'use strict';
+root.HCStoryTranslations=root.HCStoryTranslations||{};
+root.HCStoryTranslations.keong={
+en:{judul:'The Golden Snail',moral:'Sincere kindness will bear sweet fruit in the end.',halaman:[
+'In a kingdom in East Java lived two princesses with very different characters. Both were beautiful, but only one had a noble heart. Princess Candra Wangi always helped the people, while Princess Galuh Ajeng thought only of herself.',
+'One morning, while they were walking in the palace garden, Galuh Ajeng saw a bee trapped in the pond. She ignored it. Candra Wangi carefully rescued the bee so that it could fly again.',
+'To thank her, the bee showed her a flower-filled cave behind a waterfall. Inside grew a golden tree bearing glittering robes. Only a kind-hearted person could wear them.',
+'Candra Wangi was not greedy. She took just one small robe, enough to wear at the people’s festival. But Galuh Ajeng followed her secretly and hurriedly took every robe that remained.',
+'When the festival came, Candra Wangi looked simple yet radiant. The people cheered happily. Galuh Ajeng, wearing the most beautiful robe, looked stiff and unhappy instead. Jealousy burned in her heart.',
+'That night, Galuh Ajeng visited an old witch. She asked for her older sister to be sent away. The witch gave her a black egg. Galuh Ajeng carried out the deed with a heavy heart, for she knew it was wrong.',
+'The next morning, Candra Wangi could not be found in her palace. All that remained was a golden snail beside the garden well. It shone, but could not speak. Galuh Ajeng covered the well and walked away, her heart pounding.',
+'Several months later, an old woman selling cloth passed the quiet garden. She found the golden snail and took it home. She put it in a water jar to keep it safe.',
+'That night, the old woman was startled to hear a gentle sound from the kitchen. A warm meal was already on the table, and the house had been swept clean. She waited every night, and the same thing kept happening.',
+'One night she pretended to sleep. She saw the golden snail turn into a beautiful woman who lit the stove and swept the floor. The old woman immediately hugged her, and Candra Wangi told her everything through her tears.',
+'The news spread as far as the home of a prince from a neighbouring kingdom. The prince came and was captivated by Candra Wangi’s kindness. He realised that he had long been searching for a woman of noble character.',
+'The prince brought Candra Wangi back to the palace. He visited the well and said, “If only someone had asked, I would have searched for her long ago.” Galuh Ajeng finally confessed and apologised. Candra Wangi forgave her, for her kind heart had never changed.'
+]},
+ar:{judul:'الحلزون الذهبي',moral:'اللطف الصادق يؤتي ثماره الطيبة في النهاية.',halaman:[
+'في مملكة في جاوة الشرقية عاشت أميرتان مختلفتان جدًا في الطباع. كانتا جميلتين، لكن واحدة فقط كانت نبيلة القلب. كانت الأميرة تشاندرا وانغي تساعد الناس دائمًا، أما الأميرة غالوه أجينغ فلم تفكر إلا في نفسها.',
+'ذات صباح، بينما كانتا تتمشيان في حديقة القصر، رأت غالوه أجينغ نحلة عالقة في البركة، فتجاهلتها. أما تشاندرا وانغي فأنقذتها بحذر حتى استطاعت الطيران من جديد.',
+'ردًا للجميل، أرت النحلة الأميرة كهفًا مليئًا بالأزهار خلف شلال. نمت داخله شجرة ذهبية تحمل أردية متلألئة. ولم يكن يستطيع ارتداءها إلا أصحاب القلوب الطيبة.',
+'لم تكن تشاندرا وانغي طماعة. أخذت رداءً صغيرًا واحدًا فقط لتلبسه في احتفال الناس. لكن غالوه أجينغ تبعتها خفية، وأخذت بسرعة كل الأردية المتبقية.',
+'عندما جاء الاحتفال، ظهرت تشاندرا وانغي بسيطة ولكنها متألقة. هتف الناس فرحين. أما غالوه أجينغ التي ارتدت أجمل رداء فبدت متيبسة وحزينة. أحرقت الغيرة قلبها.',
+'في تلك الليلة ذهبت غالوه أجينغ إلى ساحرة عجوز. طلبت منها إبعاد أختها الكبرى. أعطتها الساحرة بيضة سوداء. نفذت غالوه أجينغ الأمر بقلب مثقل، لأنها كانت تعرف أن فعلتها خطأ.',
+'في الصباح التالي لم يجد أحد تشاندرا وانغي في قصرها. لم يبقَ إلا حلزون ذهبي عند بئر الحديقة. كان يلمع، لكنه لا يستطيع الكلام. غطّت غالوه أجينغ البئر ومضت وقلبها يخفق.',
+'بعد أشهر مرت عجوز تبيع القماش أمام الحديقة الهادئة. وجدت الحلزون الذهبي وأخذته إلى بيتها. وضعته في جرة ماء ليبقى آمنًا.',
+'في تلك الليلة اندهشت العجوز حين سمعت صوتًا خافتًا من المطبخ. كانت وجبة دافئة جاهزة على المائدة، وكان البيت قد كُنس ونُظّف. راحت تنتظر كل ليلة، وكان الأمر نفسه يتكرر.',
+'ذات ليلة تظاهرت بالنوم. رأت الحلزون الذهبي يتحول إلى امرأة جميلة تشعل الموقد وتكنس الأرض. عانقتها العجوز فورًا، وروت تشاندرا وانغي كل شيء وهي تبكي.',
+'انتشر الخبر حتى وصل إلى مقر أمير من المملكة المجاورة. جاء الأمير وأعجب بطيبة قلب تشاندرا وانغي. أدرك أنه كان يبحث منذ زمن عن امرأة نبيلة الخلق.',
+'أعاد الأمير تشاندرا وانغي إلى القصر. زار البئر وقال: «لو طلب أحد مني ذلك، لبحثت عنها منذ زمن». اعترفت غالوه أجينغ أخيرًا وطلبت السماح. سامحتها تشاندرا وانغي، لأن طيبة قلبها لم تتغير قط.'
+]},
+zh:{judul:'金螺姑娘',moral:'真诚的善意，终会结出甜美的果实。',halaman:[
+'在东爪哇的一个王国里，住着两位性格截然不同的公主。她们都很美丽，但只有一位心地高尚。钱德拉·旺吉公主总是帮助百姓，而加卢·阿正公主只想着自己。',
+'一天早晨，她们在王宫花园散步。加卢·阿正看见一只蜜蜂困在池塘里，却没有理会。钱德拉·旺吉小心地救起蜜蜂，让它重新飞了起来。',
+'为了报恩，蜜蜂带她看了瀑布后面一个开满鲜花的山洞。洞里长着一棵金树，树上结着闪闪发亮的长袍。只有心地善良的人才能穿上它们。',
+'钱德拉·旺吉并不贪心。她只拿了一件小长袍，够在民众的庆典上穿就好。加卢·阿正却偷偷跟着她，急忙拿走了剩下的所有长袍。',
+'庆典到了，钱德拉·旺吉衣着朴素，却依然光彩照人。百姓们欢呼起来。穿着最漂亮长袍的加卢·阿正反而显得僵硬、不快乐。嫉妒灼烧着她的心。',
+'那天晚上，加卢·阿正去找一位老巫婆，请她除去自己的姐姐。巫婆给了她一枚黑色的蛋。她怀着沉重的心情做了这件事，因为她也知道这样做是错的。',
+'第二天早晨，王宫里找不到钱德拉·旺吉了。花园井边只剩一只金螺。金螺闪着光，却不会说话。加卢·阿正盖住井口，心怦怦直跳地离开了。',
+'几个月后，一位卖布的老奶奶经过寂静的花园。她发现了金螺，把它带回家，放进水缸里好好保护起来。',
+'那天晚上，厨房里轻轻的声响让老奶奶吃了一惊。桌上已经摆好了热饭，屋子也扫得干干净净。她每天夜里等待，同样的事总会发生。',
+'一天晚上，她假装睡觉。她看见金螺变成一位美丽的女子，生火做饭，打扫地板。老奶奶立刻抱住她。钱德拉·旺吉流着泪，把一切都说了出来。',
+'消息传到了邻国一位王子的住处。王子前来，被钱德拉·旺吉的善良打动。他意识到，自己一直寻找的正是一位品德高尚的女子。',
+'王子带钱德拉·旺吉回到王宫。他来到井边，说：“要是有人开口求助，我早就去找她了。”加卢·阿正终于承认了错误，请求原谅。钱德拉·旺吉原谅了她，因为她的善心从未改变。'
+]},
+hi:{judul:'सुनहरा घोंघा',moral:'सच्ची दयालुता अंत में मीठा फल देती है।',halaman:[
+'पूर्वी जावा के एक राज्य में दो राजकुमारियाँ रहती थीं जिनके स्वभाव बहुत अलग थे। दोनों सुंदर थीं, पर केवल एक का हृदय उदार था। राजकुमारी चंद्रा वांगी हमेशा प्रजा की मदद करती थीं, जबकि राजकुमारी गलुह अजेंग केवल अपने बारे में सोचती थीं।',
+'एक सुबह महल के बगीचे में टहलते समय गलुह अजेंग ने तालाब में फँसी एक मधुमक्खी देखी। उन्होंने ध्यान नहीं दिया। चंद्रा वांगी ने सावधानी से उसे बचाया और वह फिर उड़ सकी।',
+'उपकार का बदला देने के लिए मधुमक्खी ने उन्हें झरने के पीछे फूलों से भरी एक गुफा दिखाई। उसमें एक सुनहरा पेड़ था जिस पर चमकते चोगे लगते थे। वे केवल भले हृदय वाले लोग पहन सकते थे।',
+'चंद्रा वांगी लालची नहीं थीं। उन्होंने केवल एक छोटा चोगा लिया, जो प्रजा के उत्सव में पहनने के लिए काफ़ी था। लेकिन गलुह अजेंग चुपके से पीछे गईं और जल्दी-जल्दी बचे हुए सारे चोगे उठा लिए।',
+'उत्सव आया तो चंद्रा वांगी सादगी में भी चमक रही थीं। प्रजा ने खुशी से जयकार की। सबसे सुंदर चोगा पहने गलुह अजेंग उलटे अकड़ी हुई और दुखी दिख रही थीं। ईर्ष्या से उनका मन जल रहा था।',
+'उस रात गलुह अजेंग एक बूढ़ी जादूगरनी से मिलीं। उन्होंने बड़ी बहन को रास्ते से हटाने को कहा। जादूगरनी ने एक काला अंडा दिया। गलुह अजेंग ने भारी मन से यह काम किया, क्योंकि वह खुद जानती थीं कि यह गलत है।',
+'अगली सुबह चंद्रा वांगी महल में नहीं मिलीं। बगीचे के कुएँ के पास बस एक सुनहरा घोंघा बचा था। वह चमकता था, पर बोल नहीं सकता था। गलुह अजेंग ने कुआँ ढक दिया और धड़कते दिल से चली गईं।',
+'कुछ महीनों बाद कपड़ा बेचने वाली एक बूढ़ी अम्मा उस शांत बगीचे के सामने से गुज़रीं। उन्हें सुनहरा घोंघा मिला और वह उसे घर ले गईं। सुरक्षित रखने के लिए उन्होंने उसे पानी के मटके में रखा।',
+'उस रात रसोई से धीमी आवाज़ सुनकर अम्मा चौंकीं। मेज़ पर गरम खाना रखा था और घर में झाड़ू लग चुकी थी। वह हर रात इंतज़ार करतीं और यही बात बार-बार होती।',
+'एक रात उन्होंने सोने का नाटक किया। उन्होंने देखा कि सुनहरा घोंघा एक सुंदर स्त्री बन गया, जिसने चूल्हा जलाया और फ़र्श बुहारा। अम्मा ने तुरंत उसे गले लगा लिया। चंद्रा वांगी ने रोते हुए सारी बात बताई।',
+'यह खबर पड़ोसी राज्य के एक राजकुमार के घर तक पहुँची। राजकुमार आए और चंद्रा वांगी की दयालुता से मोहित हो गए। उन्होंने जाना कि वह लंबे समय से ऐसी ही नेक स्वभाव वाली स्त्री खोज रहे थे।',
+'राजकुमार चंद्रा वांगी को महल वापस लाए। कुएँ के पास जाकर बोले, “काश किसी ने कहा होता, तो मैं बहुत पहले ही उन्हें खोजता।” गलुह अजेंग ने अंत में सच स्वीकार किया और माफ़ी माँगी। चंद्रा वांगी ने उन्हें माफ़ कर दिया, क्योंकि उनका दयालु हृदय कभी नहीं बदला था।'
+]},
+es:{judul:'El caracol dorado',moral:'La bondad sincera acaba dando frutos dulces.',halaman:[
+'En un reino de Java Oriental vivían dos princesas de carácter muy distinto. Ambas eran hermosas, pero solo una tenía un corazón noble. La princesa Candra Wangi siempre ayudaba al pueblo, mientras que la princesa Galuh Ajeng solo pensaba en sí misma.',
+'Una mañana, mientras paseaban por el jardín del palacio, Galuh Ajeng vio una abeja atrapada en el estanque. No le hizo caso. Candra Wangi la rescató con cuidado hasta que pudo volver a volar.',
+'Para darle las gracias, la abeja le mostró una cueva llena de flores detrás de una cascada. Dentro crecía un árbol de oro que daba mantos relucientes. Solo las personas de buen corazón podían llevarlos.',
+'Candra Wangi no era codiciosa. Tomó solo un manto pequeño, suficiente para la fiesta del pueblo. Pero Galuh Ajeng la siguió a escondidas y se llevó apresuradamente todos los mantos que quedaban.',
+'Cuando llegó la fiesta, Candra Wangi iba sencilla, pero estaba radiante. El pueblo la aclamó con alegría. Galuh Ajeng, que llevaba el manto más hermoso, parecía rígida y desdichada. La envidia le quemaba el corazón.',
+'Aquella noche, Galuh Ajeng visitó a una vieja bruja. Le pidió que apartara a su hermana mayor. La bruja le dio un huevo negro. Galuh Ajeng llevó a cabo la acción con pesar, pues sabía que estaba obrando mal.',
+'A la mañana siguiente no encontraron a Candra Wangi en el palacio. Solo quedaba un caracol dorado junto al pozo del jardín. Brillaba, pero no podía hablar. Galuh Ajeng tapó el pozo y se marchó con el corazón acelerado.',
+'Unos meses después, una anciana que vendía telas pasó por el jardín silencioso. Encontró el caracol dorado y se lo llevó a casa. Lo puso en una tinaja de agua para protegerlo.',
+'Esa noche, la anciana se sorprendió al oír un suave ruido en la cocina. Había comida caliente en la mesa y la casa estaba barrida. Esperó cada noche y siempre sucedía lo mismo.',
+'Una noche fingió dormir. Vio al caracol dorado convertirse en una mujer hermosa que encendía el fogón y barría el suelo. La anciana la abrazó enseguida, y Candra Wangi le contó todo entre lágrimas.',
+'La noticia llegó a la residencia de un príncipe del reino vecino. El príncipe acudió y quedó cautivado por la bondad de Candra Wangi. Comprendió que llevaba mucho tiempo buscando a una mujer de corazón noble.',
+'El príncipe llevó a Candra Wangi de regreso al palacio. Visitó el pozo y dijo: «Si alguien me lo hubiera pedido, la habría buscado hace mucho». Galuh Ajeng por fin confesó y pidió perdón. Candra Wangi la perdonó, porque su buen corazón nunca había cambiado.'
+]},
+fr:{judul:'L’escargot d’or',moral:'La bonté sincère finit par porter de doux fruits.',halaman:[
+'Dans un royaume de Java oriental vivaient deux princesses aux caractères très différents. Toutes deux étaient belles, mais une seule avait un cœur noble. La princesse Candra Wangi aidait toujours le peuple, tandis que Galuh Ajeng ne pensait qu’à elle-même.',
+'Un matin, en se promenant dans le jardin du palais, Galuh Ajeng aperçut une abeille prisonnière de l’étang. Elle l’ignora. Candra Wangi la secourut avec précaution pour qu’elle puisse s’envoler de nouveau.',
+'Pour la remercier, l’abeille lui montra une grotte fleurie derrière une cascade. Un arbre d’or y poussait, portant des robes étincelantes. Seules les personnes au cœur bon pouvaient les porter.',
+'Candra Wangi n’était pas avide. Elle ne prit qu’une petite robe, juste de quoi se vêtir pour la fête du peuple. Mais Galuh Ajeng la suivit en secret et emporta précipitamment toutes les robes restantes.',
+'Le jour de la fête, Candra Wangi était vêtue simplement, mais restait rayonnante. Le peuple l’acclama joyeusement. Galuh Ajeng, qui portait la plus belle robe, semblait au contraire raide et malheureuse. La jalousie lui brûlait le cœur.',
+'Ce soir-là, Galuh Ajeng alla trouver une vieille sorcière. Elle lui demanda d’écarter sa sœur aînée. La sorcière lui donna un œuf noir. Galuh Ajeng accomplit son geste le cœur lourd, car elle savait elle-même qu’il était mauvais.',
+'Le lendemain matin, Candra Wangi était introuvable au palais. Il ne restait qu’un escargot d’or près du puits du jardin. Il brillait, mais ne pouvait pas parler. Galuh Ajeng couvrit le puits et s’éloigna, le cœur battant.',
+'Quelques mois plus tard, une vieille vendeuse de tissus passa devant le jardin silencieux. Elle trouva l’escargot d’or et le rapporta chez elle. Elle le déposa dans une jarre d’eau pour le protéger.',
+'Cette nuit-là, la vieille femme fut surprise par un léger bruit dans la cuisine. Un repas chaud l’attendait sur la table et la maison avait été balayée. Elle attendit chaque nuit, et la même chose se reproduisait.',
+'Une nuit, elle fit semblant de dormir. Elle vit l’escargot d’or devenir une belle femme qui allumait le fourneau et balayait le sol. La vieille femme la serra aussitôt dans ses bras, et Candra Wangi lui raconta tout en pleurant.',
+'La nouvelle parvint jusqu’à la demeure d’un prince du royaume voisin. Le prince vint et fut charmé par la bonté de Candra Wangi. Il comprit qu’il cherchait depuis longtemps une femme au cœur noble.',
+'Le prince ramena Candra Wangi au palais. Il alla près du puits et dit : « Si seulement quelqu’un me l’avait demandé, je l’aurais cherchée depuis longtemps. » Galuh Ajeng finit par avouer et demanda pardon. Candra Wangi lui pardonna, car sa bonté n’avait jamais changé.'
+]},
+ja:{judul:'金の巻き貝',moral:'心からの優しさは、最後にはよい実を結びます。',halaman:[
+'東ジャワのある王国に、性格がまるで違う二人の姫がいました。二人とも美しかったのですが、心が気高いのは一人だけでした。チャンドラ・ワンギ姫はいつも人々を助け、ガル・アジェン姫は自分のことばかり考えていました。',
+'ある朝、二人が宮殿の庭を歩いていると、ガル・アジェンは池で動けなくなったハチを見つけましたが、知らんぷりをしました。チャンドラ・ワンギはハチをそっと助け、再び飛べるようにしました。',
+'お礼に、ハチは滝の裏にある花いっぱいの洞窟を教えました。中には金の木が育ち、きらめく衣が実っていました。その衣は、心の優しい人だけが着られるものでした。',
+'チャンドラ・ワンギは欲張りませんでした。人々のお祭りで着るための小さな衣を、一着だけ取りました。けれどもガル・アジェンはこっそり後をつけ、残りの衣を慌てて全部持っていきました。',
+'祭りの日、チャンドラ・ワンギは飾り気がなくても輝いていました。人々は喜んで歓声を上げました。一番美しい衣を着たガル・アジェンは、かえってぎこちなく、不幸そうでした。嫉妬で心が燃えるようでした。',
+'その夜、ガル・アジェンは年老いた魔女を訪ね、姉を追い払ってほしいと頼みました。魔女は黒い卵を一つ渡しました。ガル・アジェンは重い心でその行いを実行しました。自分でも間違いだと分かっていたのです。',
+'翌朝、宮殿でチャンドラ・ワンギの姿が見つかりませんでした。庭の井戸のそばに金の巻き貝が一匹いるだけでした。光っていましたが、話すことはできませんでした。ガル・アジェンは井戸にふたをし、胸をどきどきさせて去りました。',
+'数か月後、布を売るおばあさんが静かな庭の前を通りました。金の巻き貝を見つけ、家へ連れて帰りました。安全なように、水がめの中へ入れました。',
+'その夜、おばあさんは台所からの小さな音に驚きました。食卓には温かい料理が並び、家はきれいに掃かれていました。毎晩待っていると、同じことが繰り返されました。',
+'ある晩、おばあさんは眠ったふりをしました。金の巻き貝が美しい女性に変わり、かまどに火をたき、床を掃くのを見ました。すぐに抱きしめると、チャンドラ・ワンギは泣きながらすべてを話しました。',
+'話は隣国の王子の住まいにまで届きました。王子はやって来て、チャンドラ・ワンギの優しい心に引かれました。ずっと探していたのは、こんな心の気高い女性だったと気づきました。',
+'王子はチャンドラ・ワンギを宮殿へ連れ帰りました。井戸のそばへ行って言いました。「誰かが頼んでくれていたら、ずっと前から捜していたのに」。ガル・アジェンはついに打ち明け、謝りました。チャンドラ・ワンギは許しました。優しい心は少しも変わっていなかったのです。'
+]},
+ko:{judul:'황금 우렁이',moral:'진심 어린 친절은 마침내 달콤한 열매를 맺어요.',halaman:[
+'동부 자바의 한 왕국에 성격이 아주 다른 두 공주가 살았어요. 둘 다 아름다웠지만 마음이 고운 공주는 한 명뿐이었어요. 찬드라 왕이 공주는 늘 백성을 도왔고, 갈루 아정 공주는 자기만 생각했어요.',
+'어느 아침, 궁전 정원을 걷던 갈루 아정은 연못에 빠진 벌을 보았지만 모른 척했어요. 찬드라 왕이는 벌을 조심스럽게 구해 다시 날아갈 수 있게 해 주었어요.',
+'벌은 보답으로 폭포 뒤에 있는 꽃 가득한 동굴을 보여 주었어요. 그 안에는 반짝이는 겉옷이 열리는 황금 나무가 자라고 있었어요. 마음이 착한 사람만 그 옷을 입을 수 있었어요.',
+'찬드라 왕이는 욕심내지 않았어요. 백성들의 축제에 입을 작은 겉옷 한 벌만 가져갔어요. 하지만 갈루 아정은 몰래 뒤따라가 남은 옷을 모두 서둘러 가져갔어요.',
+'축제 날, 찬드라 왕이는 수수하게 입었어도 빛났어요. 백성들은 기쁘게 환호했어요. 가장 아름다운 옷을 입은 갈루 아정은 오히려 뻣뻣하고 불행해 보였어요. 질투가 마음속에서 타올랐어요.',
+'그날 밤, 갈루 아정은 늙은 마녀를 찾아갔어요. 언니를 없애 달라고 부탁했어요. 마녀는 검은 알 하나를 주었어요. 갈루 아정은 마음이 무거웠지만 그 일을 실행했어요. 자신도 잘못이라는 것을 알고 있었거든요.',
+'다음 날 아침, 궁전에서 찬드라 왕이를 찾을 수 없었어요. 정원 우물가에 황금 우렁이 한 마리만 남아 있었어요. 반짝였지만 말할 수는 없었어요. 갈루 아정은 우물을 덮고 두근거리는 가슴으로 떠났어요.',
+'몇 달 뒤, 천을 파는 할머니가 고요한 정원 앞을 지나갔어요. 황금 우렁이를 발견하고 집으로 데려갔어요. 안전하게 지내도록 물항아리에 넣어 주었어요.',
+'그날 밤, 할머니는 부엌에서 들리는 작은 소리에 놀랐어요. 식탁에는 따뜻한 밥이 차려져 있었고 집도 깨끗이 쓸려 있었어요. 매일 밤 기다려 보니 늘 같은 일이 일어났어요.',
+'어느 밤, 할머니는 자는 척했어요. 황금 우렁이가 아름다운 여인으로 변해 아궁이에 불을 때고 바닥을 쓰는 것을 보았어요. 할머니가 곧바로 안아 주자, 찬드라 왕이는 울면서 모든 일을 이야기했어요.',
+'소문은 이웃 왕국 왕자의 집까지 퍼졌어요. 왕자는 찾아와 찬드라 왕이의 착한 마음에 매료되었어요. 오랫동안 찾아온 사람이 바로 이런 고운 마음의 여인임을 깨달았어요.',
+'왕자는 찬드라 왕이를 궁전으로 데려왔어요. 우물가를 찾아가 말했어요. “누가 부탁만 했더라도 진작부터 찾았을 텐데요.” 갈루 아정은 마침내 고백하고 용서를 빌었어요. 찬드라 왕이는 용서했어요. 착한 마음은 한 번도 변하지 않았으니까요.'
+]},
+pt:{judul:'O caracol dourado',moral:'A bondade sincera acaba dando frutos doces.',halaman:[
+'Num reino de Java Oriental viviam duas princesas de personalidades muito diferentes. As duas eram bonitas, mas apenas uma tinha um coração nobre. A princesa Candra Wangi sempre ajudava o povo, enquanto a princesa Galuh Ajeng só pensava em si mesma.',
+'Uma manhã, enquanto passeavam pelo jardim do palácio, Galuh Ajeng viu uma abelha presa no lago e não ligou. Candra Wangi a salvou com cuidado, até que ela pudesse voar novamente.',
+'Em agradecimento, a abelha mostrou uma caverna florida atrás de uma cachoeira. Lá dentro crescia uma árvore de ouro que dava mantos brilhantes. Apenas pessoas de bom coração podiam usá-los.',
+'Candra Wangi não era gananciosa. Pegou somente um manto pequeno, o bastante para usar na festa do povo. Mas Galuh Ajeng a seguiu escondida e pegou às pressas todos os mantos que restavam.',
+'Quando chegou a festa, Candra Wangi estava simples, mas continuava radiante. O povo aclamou com alegria. Galuh Ajeng, usando o manto mais bonito, parecia rígida e infeliz. A inveja queimava em seu coração.',
+'Naquela noite, Galuh Ajeng procurou uma velha bruxa. Pediu que afastasse sua irmã mais velha. A bruxa lhe deu um ovo preto. Galuh Ajeng praticou o ato de coração pesado, pois ela mesma sabia que aquilo era errado.',
+'Na manhã seguinte, Candra Wangi não foi encontrada no palácio. Restava apenas um caracol dourado junto ao poço do jardim. Ele brilhava, mas não conseguia falar. Galuh Ajeng cobriu o poço e foi embora com o coração acelerado.',
+'Alguns meses depois, uma senhora que vendia tecidos passou pelo jardim silencioso. Encontrou o caracol dourado e o levou para casa. Colocou-o num pote de água para mantê-lo seguro.',
+'Naquela noite, a senhora se assustou ao ouvir um som suave na cozinha. Havia uma refeição quente na mesa e a casa estava varrida. Ela esperou todas as noites, e a mesma coisa sempre acontecia.',
+'Uma noite, fingiu dormir. Viu o caracol dourado se transformar numa bela mulher que acendia o fogão e varria o chão. A senhora a abraçou imediatamente, e Candra Wangi contou tudo chorando.',
+'A notícia chegou à residência de um príncipe do reino vizinho. O príncipe veio e ficou encantado com a bondade de Candra Wangi. Percebeu que havia muito procurava uma mulher de caráter nobre.',
+'O príncipe levou Candra Wangi de volta ao palácio. Foi até o poço e disse: “Se alguém tivesse pedido, eu a teria procurado há muito tempo.” Galuh Ajeng finalmente confessou e pediu desculpas. Candra Wangi a perdoou, pois seu coração bondoso nunca havia mudado.'
+]},
+ru:{judul:'Золотая улитка',moral:'Искренняя доброта в конце концов приносит сладкие плоды.',halaman:[
+'В одном королевстве на Восточной Яве жили две принцессы с очень разными характерами. Обе были красивы, но лишь одна обладала благородным сердцем. Принцесса Чандра Ванги всегда помогала народу, а принцесса Галух Адженг думала только о себе.',
+'Однажды утром, гуляя по дворцовому саду, Галух Адженг заметила пчелу, попавшую в пруд. Она не обратила на неё внимания. Чандра Ванги осторожно спасла пчелу, и та снова смогла летать.',
+'В благодарность пчела показала ей цветочную пещеру за водопадом. Внутри росло золотое дерево, на котором появлялись сверкающие накидки. Носить их могли только люди с добрым сердцем.',
+'Чандра Ванги не была жадной. Она взяла лишь одну небольшую накидку, чтобы надеть её на народный праздник. Но Галух Адженг тайком последовала за ней и поспешно забрала все оставшиеся накидки.',
+'На празднике Чандра Ванги была одета просто, но всё равно сияла. Люди радостно приветствовали её. А Галух Адженг в самой красивой накидке выглядела скованной и несчастной. Зависть жгла её сердце.',
+'Той ночью Галух Адженг пришла к старой колдунье. Она попросила убрать её старшую сестру. Колдунья дала ей чёрное яйцо. Галух Адженг совершила свой поступок с тяжёлым сердцем, потому что сама знала, что поступает плохо.',
+'Наутро Чандру Ванги во дворце не нашли. Осталась лишь золотая улитка у садового колодца. Она сияла, но не могла говорить. Галух Адженг закрыла колодец и ушла с колотящимся сердцем.',
+'Через несколько месяцев мимо тихого сада проходила старушка, продававшая ткани. Она нашла золотую улитку и принесла домой. Чтобы уберечь её, старушка посадила улитку в кувшин с водой.',
+'В ту ночь старушка удивилась, услышав тихий звук из кухни. На столе уже стоял горячий ужин, а дом был чисто подметён. Она ждала каждую ночь, и всё повторялось.',
+'Однажды ночью она притворилась спящей. Она увидела, как золотая улитка превратилась в красивую женщину, которая разожгла печь и подмела пол. Старушка сразу обняла её, и Чандра Ванги со слезами обо всём рассказала.',
+'Весть дошла до дома принца из соседнего королевства. Принц приехал и был очарован добротой Чандры Ванги. Он понял, что давно искал именно такую благородную женщину.',
+'Принц привёз Чандру Ванги обратно во дворец. Он подошёл к колодцу и сказал: «Если бы кто-нибудь попросил, я бы давно её искал». Галух Адженг наконец призналась и попросила прощения. Чандра Ванги простила её, ведь её доброе сердце никогда не менялось.'
+]}
+};
+})(window);
