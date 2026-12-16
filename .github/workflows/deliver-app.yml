@@ -40,6 +40,9 @@ jobs:
           cp deploy/terms.html _site/terms.html
           cp -r deploy/assets _site/assets
           cp -r deploy/app _site/app
+          python3 scripts/build-offline-preview.py
+          node scripts/build-review-site.js
+          node scripts/build-audience-site.js
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

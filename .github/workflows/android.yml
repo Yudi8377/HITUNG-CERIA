@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      parent_app:
+        description: Build separate parent-only Android preview
+        type: boolean
+        default: false
       neural_arabic:
         description: Generate neural Arabic story narration on this branch
         type: boolean
@@ -19,8 +23,12 @@ permissions:
 
 jobs:
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true
+    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true && inputs.parent_app != true
     uses: ./.github/workflows/deliver-app.yml
+    secrets: inherit
+  parent:
+    if: github.event_name == 'workflow_dispatch' && inputs.parent_app == true
+    uses: ./.github/workflows/parent-app.yml
     secrets: inherit
   apk:
     if: github.event_name != 'workflow_dispatch'
