@@ -1,0 +1,46 @@
+name: Build parent-only Android preview
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  parent-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Test parent report UI and session privacy
+        run: node test/parent-browser-test.js
+      - name: Generate independent parent project
+        run: node scripts/prepare-parent-android.js
+      - name: Build parent installer
+        working-directory: .cache/parent-android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Verify packaged parent-only web payload
+        run: python3 scripts/verify-parent-apk.py
+      - name: Prepare installer
+        run: |
+          cp .cache/parent-android/android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk
+          sha256sum Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk > Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parent-android-preview
+          path: |
+            Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk
+            Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk.sha256
+      - name: Publish clearly labeled parent preview (not latest child release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "parent-preview-${GITHUB_RUN_ID}" Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk.sha256 --target "$GITHUB_SHA" --prerelease --title "Orang Tua v0.1.0 — APK pratinjau terpisah" --notes "Debug-signed parent-only APK; applicationId id.hitungceria.parent. Does not replace child app. Report backend intentionally unconfigured: only explicit fictional sample works until school links and server access are verified. No live child reports, push notifications or AI. Parent UI tested in Chromium; packaged web payload hash-verified. Physical Android QA and production signing remain pending."
