@@ -88,7 +88,14 @@ jobs:
           tar xf /tmp/hc-neural/model.tar.bz2 -C /tmp/hc-neural
           ls /tmp/hc-neural/vits-piper-ar_JO-kareem-medium
       - name: Generate all 222 neural recordings
-        run: python tools/gen-story-ar-neural.py --model-dir /tmp/hc-neural/vits-piper-ar_JO-kareem-medium
+        run: |
+          if python tools/gen-story-ar-neural.py --model-dir /tmp/hc-neural/vits-piper-ar_JO-kareem-medium > /tmp/neural.log 2>&1; then
+            cat /tmp/neural.log
+          else
+            cat /tmp/neural.log
+            python -c "import pathlib; s=pathlib.Path('/tmp/neural.log').read_text()[-6000:]; print('::error::'+s.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))"
+            exit 1
+          fi
       - name: Preserve voice model card
         run: |
           curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/MODEL_CARD -o app/audio/cerita/ar-neural-v1/MODEL_CARD.txt
