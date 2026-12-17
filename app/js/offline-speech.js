@@ -16,7 +16,7 @@ function sequenceSources(lang,text){
  if(/[0-9][.,][0-9]/.test(spoken))return null;
  const operators=lang==='id'?{'+':'ditambah','-':'dikurangi','×':'dikali','÷':'dibagi','=':'sama dengan','<':'lebih kecil dari','>':'lebih besar dari'}:{'+':'plus','-':'minus','×':'times','÷':'divided by','=':'equals','<':'less than','>':'greater than'};
  // A lexical hyphen (kupu-kupu / one-to-one) is not subtraction.
- spoken=spoken.replace(/(?<=[\p{L}\p{M}])-(?=[\p{L}\p{M}])/gu,' ');
+ spoken=spoken.replace(/([\p{L}\p{M}])-(?=[\p{L}\p{M}])/gu,'$1 ');
  spoken=spoken.replace(/[+\-×÷=<>]/g,sign=>' '+operators[sign]+' ');
  const tokens=spoken.match(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*|[0-9]+/gu)||[];
  if(!tokens.length)return null;
