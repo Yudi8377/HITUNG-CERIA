@@ -80,6 +80,7 @@
     if (!layarLebar()) return;
     if (document.getElementById("hcPerbarui")) return;      /* halaman sudah punya sendiri */
     var kotak = document.createElement("div");
+    kotak.setAttribute("data-hc-auto-footer", "");
     kotak.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:9999;text-align:right;" +
       "font-family:system-ui,-apple-system,'Segoe UI',sans-serif";
     var b = document.createElement("button");

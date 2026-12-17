@@ -6,6 +6,7 @@ const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
 const INTI = [
+  "./js/footer-autohide.js",
   "./css/adaptive-layout.css",
   "./css/language-fonts.css",
   "./js/adaptive-layout.js",

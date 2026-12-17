@@ -1,0 +1,139 @@
+{
+  "basis": "Source bytes, not installed or compressed APK size",
+  "totalBytes": 267580025,
+  "fileCount": 6103,
+  "categories": {
+    "existing-audio": {
+      "files": 4891,
+      "storedBytes": 127949267,
+      "expandedBytes": 127949267
+    },
+    "3d-images": {
+      "files": 239,
+      "storedBytes": 47925959,
+      "expandedBytes": 47925959
+    },
+    "printable-materials": {
+      "files": 147,
+      "storedBytes": 43474027,
+      "expandedBytes": 43474027
+    },
+    "other-web-assets": {
+      "files": 383,
+      "storedBytes": 37672726,
+      "expandedBytes": 37672726
+    },
+    "fonts": {
+      "files": 363,
+      "storedBytes": 8016439,
+      "expandedBytes": 8016439
+    },
+    "web-code-and-data": {
+      "files": 80,
+      "storedBytes": 2541607,
+      "expandedBytes": 2541607
+    }
+  },
+  "largestFiles": [
+    {
+      "path": "print/menulis/MENULIS-A-Z-SEMUA.pdf",
+      "storedBytes": 3341337,
+      "expandedBytes": 3341337
+    },
+    {
+      "path": "print/flashcard/08-hijaiyah-arab-SEMUA.pdf",
+      "storedBytes": 2828277,
+      "expandedBytes": 2828277
+    },
+    {
+      "path": "print/flashcard/01-alfabet-indonesia-SEMUA.pdf",
+      "storedBytes": 2720207,
+      "expandedBytes": 2720207
+    },
+    {
+      "path": "print/mewarnai/MEWARNAI-SEMUA.pdf",
+      "storedBytes": 2702683,
+      "expandedBytes": 2702683
+    },
+    {
+      "path": "print/flashcard/02-angka-0-20-SEMUA.pdf",
+      "storedBytes": 1797330,
+      "expandedBytes": 1797330
+    },
+    {
+      "path": "assets3d/cookie.png",
+      "storedBytes": 1732848,
+      "expandedBytes": 1732848
+    },
+    {
+      "path": "assets3d/cat.png",
+      "storedBytes": 1405674,
+      "expandedBytes": 1405674
+    },
+    {
+      "path": "assets3d/ball.png",
+      "storedBytes": 1335714,
+      "expandedBytes": 1335714
+    },
+    {
+      "path": "assets3d/fish.png",
+      "storedBytes": 1315946,
+      "expandedBytes": 1315946
+    },
+    {
+      "path": "print/flashcard/04-hewan-SEMUA.pdf",
+      "storedBytes": 1119004,
+      "expandedBytes": 1119004
+    },
+    {
+      "path": "assets3d/carrot.png",
+      "storedBytes": 1100937,
+      "expandedBytes": 1100937
+    },
+    {
+      "path": "assets3d/rabbit.png",
+      "storedBytes": 1064161,
+      "expandedBytes": 1064161
+    },
+    {
+      "path": "assets3d/balloon.png",
+      "storedBytes": 1036194,
+      "expandedBytes": 1036194
+    },
+    {
+      "path": "assets3d/duck.png",
+      "storedBytes": 891150,
+      "expandedBytes": 891150
+    },
+    {
+      "path": "assets3d/apple.png",
+      "storedBytes": 879059,
+      "expandedBytes": 879059
+    },
+    {
+      "path": "icons/logo-rounded-1024.png",
+      "storedBytes": 861715,
+      "expandedBytes": 861715
+    },
+    {
+      "path": "icons/icon-1024.png",
+      "storedBytes": 767465,
+      "expandedBytes": 767465
+    },
+    {
+      "path": "print/flashcard/03-buah-SEMUA.pdf",
+      "storedBytes": 766998,
+      "expandedBytes": 766998
+    },
+    {
+      "path": "assets3d/star.png",
+      "storedBytes": 751260,
+      "expandedBytes": 751260
+    },
+    {
+      "path": "js/three.min.js",
+      "storedBytes": 669884,
+      "expandedBytes": 669884
+    }
+  ]
+}
