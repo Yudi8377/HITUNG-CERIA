@@ -14,7 +14,7 @@ const isWebkit=process.env.HC_AUDIO_BROWSER==='webkit';
 const browser=await (isWebkit?webkit:chromium).launch(isWebkit?{headless:true}:{executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});const NativeAudio=window.Audio;window.Audio=function(src){const a=new NativeAudio(src);(window.__created||(window.__created=[])).push(a);window.__played=a;a.addEventListener('ended',()=>window.__ended=true);return a;};});
+ await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});const NativeAudio=window.Audio;window.Audio=function(src){const a=new NativeAudio(src);(window.__created||(window.__created=[])).push(a);window.__played=a;a.addEventListener('ended',()=>window.__ended=true);a.addEventListener('play',()=>{(window.__playedSources||(window.__playedSources=[])).push(a.getAttribute('src'));});return a;};});
  await page.goto('http://127.0.0.1:'+server.address().port+'/__audio_test.html');
  for(const lang of audit.languages){
   const cases=[true,false].map(generated=>audit.files.find(r=>r.language===lang&&r.generated===generated)).filter(Boolean);
@@ -33,9 +33,9 @@ try{
    await page.evaluate(()=>HCOfflineSpeech.stop());
   }
  }
- await page.evaluate(()=>{window.__created=[];window.__failed=false;document.querySelector('#play').onclick=()=>{window.__accepted=HCOfflineSpeech.play('en','12 + 12',()=>window.__failed=true);};});
- await page.locator('#play').click();await page.waitForFunction(()=>window.__failed||(window.__created.length===3&&window.__played.currentTime>0.03));
- assert.equal(await page.evaluate(()=>window.__accepted&&!window.__failed&&window.__created.length===3),true,'dynamic operator/number sequence without device TTS');
+ await page.evaluate(()=>{window.__created=[];window.__playedSources=[];window.__failed=false;document.querySelector('#play').onclick=()=>{window.__accepted=HCOfflineSpeech.play('en','12 + 12',()=>window.__failed=true);};});
+ await page.locator('#play').click();await page.waitForFunction(()=>window.__failed||(window.__playedSources.length===3&&window.__played.currentTime>0.03));
+ assert.equal(await page.evaluate(()=>window.__accepted&&!window.__failed&&window.__playedSources.length===3&&window.__created.length===1),true,'dynamic operator/number sequence without device TTS');
  await page.evaluate(()=>HCOfflineSpeech.stop());
  assert.deepEqual(errors,[]);console.log((isWebkit?'WebKit: ':'Chromium: ')+'local-pack-browser-test: all 11 locales decode non-silent bundled PCM and play on user tap without speechSynthesis. No human pronunciation, physical-device or iOS certification.');
 }finally{await browser.close();await new Promise(ok=>server.close(ok));}

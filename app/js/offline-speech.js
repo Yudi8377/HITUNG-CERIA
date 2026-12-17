@@ -24,15 +24,17 @@ function sequenceSources(lang,text){
 function play(lang,text,onUnavailable,isCurrent){
  const sources=sequenceSources(lang,text);if(!sources)return false;
  stop();const id=epoch;let index=0,failed=false;
+ // Reuse the user-activated element for Safari/iOS sequence continuation.
+ const audio=current=new root.Audio();audio.preload='auto';
  const active=()=>{try{return id===epoch&&(!isCurrent||isCurrent()!==false);}catch(_){return false;}};
  const fail=error=>{if(!active()||failed)return;failed=true;stop();if(typeof onUnavailable==='function')onUnavailable(error);};
  function next(){
   if(!active()){if(id===epoch)stop();return;}
   if(index>=sources.length){stop();return;}
-  const audio=current=new root.Audio(sources[index++]);audio.preload='auto';
-  const thisFailure=error=>{if(current===audio)fail(error);};
+  const ticket=++index;audio.src=sources[ticket-1];
+  const thisFailure=error=>{if(current===audio&&index===ticket)fail(error);};
   audio.onerror=thisFailure;
-  audio.onended=()=>{if(id===epoch&&current===audio)next();};
+  audio.onended=()=>{if(id===epoch&&current===audio&&index===ticket)next();};
   try{const promise=audio.play();if(promise&&promise.catch)promise.catch(thisFailure);}catch(error){thisFailure(error);}
  }
  if(isCurrent)timer=setInterval(()=>{if(id===epoch&&!active())stop();},100);
