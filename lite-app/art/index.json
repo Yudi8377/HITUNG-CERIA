@@ -1031,14 +1031,14 @@
       "sha256": "468818a284a274d494654ec7ff883c868b03d5d20b7ef042d7408b65650aac72"
     },
     "art/menu-math.webp": {
-      "source": "app/assets3d/icon-angka-rgba.png",
-      "bytes": 9660,
-      "sha256": "385ade174fe3e85e68359e2d8eccfbbb182d465c1314f819cee2a6da3deb68fc"
+      "source": "app/assets3d/learn-numbers.png",
+      "bytes": 2546,
+      "sha256": "b8e6f9711d6b1ada4683ea2d49e3d8123919482b26e3ac7d4df1c24e2756a1cc"
     },
     "art/menu-letters.webp": {
-      "source": "app/assets3d/icon-huruf-rgba.png",
-      "bytes": 7668,
-      "sha256": "723b274c7c57d501a6717fcaed8c87ca99e3343dc0ad1c2dd654843bbb75e8ee"
+      "source": "app/assets3d/learn-letters.png",
+      "bytes": 2406,
+      "sha256": "271f03a4f2310b8505b3b3fd3b345dcbdc92385e83a608e16c1bea1526c6edfc"
     },
     "art/menu-words.webp": {
       "source": "app/assets3d/module-flashcards.png",
