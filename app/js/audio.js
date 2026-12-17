@@ -52,6 +52,7 @@ const Audio3 = (function(){
         return;
       }
     }catch(e){ /* lanjut ke TTS */ }
+    stopSpeak();
     const spokenLanguage=opts.language || (st.lang==='en'?'en':'id');
     if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(spokenLanguage,text,()=>{console.warn('Narasi tidak dapat diputar. Ketuk ulang tombol suara.');}))return;
     if (!ttsOk) return;

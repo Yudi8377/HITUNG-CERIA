@@ -26,6 +26,8 @@ jobs:
         with:
           path: .cache/offline-speech/pack
           key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}
+      - name: Install MP3 decoder for required audio validation
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install gTTS==2.5.4
       - name: Generate and decode-check complete static narration corpus
         run: python3 scripts/generate-offline-speech.py
