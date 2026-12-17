@@ -1,0 +1,37 @@
+name: Validate ESM workspace and publish structured bundle
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  esm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm test && npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - name: Verify workspace forms, roles, safe rendering and session clearing
+        run: node test/workspace-browser-test.js && node test/esm-workspace-browser-test.js
+      - name: Collect existing preview installers without rebuilding or overwriting them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/bundle-apks
+          gh release download child-core-50067767935 --pattern HC-Anak-Inti-v105-preview.apk --dir .cache/bundle-apks
+          echo '17f97987205a74fdf1025f0634a19eb145d4a3e2f6ef41fe7ec8af0cc403b359  .cache/bundle-apks/HC-Anak-Inti-v105-preview.apk' | sha256sum --check
+          gh release download teacher-preview-49865435407 --pattern Hitung-Ceria-Guru-v0.1.0-preview.apk --dir .cache/bundle-apks
+          gh release download parent-preview-49859225288 --pattern Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk --dir .cache/bundle-apks
+      - name: Build one ESM delivery folder, manifests and ZIP (no production readiness claim)
+        run: |
+          node scripts/build-release-bundle.js --apk-dir .cache/bundle-apks
+          cd .cache
+          sha256sum HC-Terstruktur-preview.zip > HC-Terstruktur-preview.zip.sha256
+      - name: Publish revised structured bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "esm-workspace-${GITHUB_RUN_ID}" .cache/HC-Terstruktur-preview.zip .cache/HC-Terstruktur-preview.zip.sha256 --target "$GITHUB_SHA" --prerelease --title "ESM workbench — authenticated document workflows" --notes "Structured ESM sidebar, registers and detailed forms across 9 company modules: ERP, CRM, HRD/payroll proposals, Accounting proposals, Inventory movement proposals, Product, Schools, Sales and Management. Server document save/submission/independent review/revisions/audit; no fabricated transaction data. Includes 3 unchanged preview APKs and backend reference SQL. NOT a full commercial ERP: no general-ledger posting, statutory payroll/bank payment, posted stock ledger, automated tenant/device activation or commercial readiness certification. READINESS.json remains false. See 07-operasional/ESM.md and PANDUAN.md before deployment."
