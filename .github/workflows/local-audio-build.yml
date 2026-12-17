@@ -1,10 +1,17 @@
 name: Build local multilingual offline audio preview
 on:
   workflow_call:
+    inputs:
+      audio_run:
+        description: Reuse completed per-language artifacts from this repository run
+        type: string
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
   narrate:
+    if: inputs.audio_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -60,6 +67,7 @@ jobs:
           name: local-speech-${{ matrix.language }}
           path: .cache/offline-speech/pack/
   apk:
+    if: always() && (needs.narrate.result == 'success' || inputs.audio_run != '')
     needs: narrate
     runs-on: ubuntu-latest
     steps:
@@ -79,10 +87,14 @@ jobs:
       - run: node scripts/collect-offline-speech.js
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.audio_run || github.run_id }}
           pattern: local-speech-*
           merge-multiple: true
           path: .cache/offline-speech/pack
-      - run: python scripts/generate-local-speech.py --finalize && node scripts/verify-offline-speech-pack.js
+      - env:
+          HC_AUDIO_SOURCE_RUN: ${{ inputs.audio_run || github.run_id }}
+        run: python scripts/generate-local-speech.py --finalize && node scripts/verify-offline-speech-pack.js
       - name: Build child-only audio preview, separate from installed v101
         env:
           HC_REQUIRE_OFFLINE_AUDIO: '1'

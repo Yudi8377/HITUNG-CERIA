@@ -34,7 +34,7 @@ if args.finalize:
     manifest={r['key']:r['file'] for r in rows}
     (OUT/'js').mkdir(parents=True,exist_ok=True)
     (OUT/'js/offline-audio-manifest.js').write_text('window.HCOfflineAudioManifest='+json.dumps(manifest,ensure_ascii=False)+';\n')
-    audit={'version':102,'engine':'Local CPU: eSpeak NG, Kokoro ONNX, Mimic3 via sherpa-onnx','entries':len(rows),'newClips':sum(r['generate'] for r in rows),'languages':sorted({r['language'] for r in rows}),'humanPronunciationReview':False,'physicalDeviceReview':False,'productionApproved':False,'localeChecks':audits,'files':files}
+    audit={'sourceAudioRun':os.environ.get('HC_AUDIO_SOURCE_RUN',''),'version':102,'engine':'Local CPU: eSpeak NG, Kokoro ONNX, Mimic3 via sherpa-onnx','entries':len(rows),'newClips':sum(r['generate'] for r in rows),'languages':sorted({r['language'] for r in rows}),'humanPronunciationReview':False,'physicalDeviceReview':False,'productionApproved':False,'localeChecks':audits,'files':files}
     (OUT/'audio').mkdir(exist_ok=True)
     (OUT/'audio/LOCAL-NARRATION-NOTICE.txt').write_text((ROOT/'docs/local-audio-preview-notice.txt').read_text())
     (OUT/'AUDIT.json').write_text(json.dumps(audit,ensure_ascii=False))
