@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm');const context={window:{}};vm.runInNewContext(fs.readFileSync('workspace-app/esm/profiles.js','utf8'),context);const profiles=context.window.HCESMProfiles;
+const updates=Object.entries(profiles).map(([module,p])=>{const visible=p.groups.flatMap(g=>g[1].split(','));return `update public.hc_esm_schema set definition=jsonb_set(definition,'{fields}',(select jsonb_agg(case when f->>'key'=any(array[${visible.map(k=>"'"+k+"'").join(',')}]::text[]) then f else jsonb_set(f,'{required}','false') end order by ord) from jsonb_array_elements(definition->'fields') with ordinality e(f,ord))) where module='${module}';`;});
+fs.writeFileSync('supabase/esm-department-profiles.sql','-- Additive: preserve all existing document fields and data; only retire irrelevant mandatory inputs.\nbegin;\n'+updates.join('\n')+`\ncreate or replace function public.hc_esm_list(p_module text,p_search text default '',p_status text default '') returns jsonb language plpgsql stable security definer set search_path=pg_catalog,public as $$ begin
+if not public.hc_esm_allowed(p_module,'read') then raise exception 'Module access denied';end if;
+if p_search is null or length(p_search)>120 or p_status is null or p_status not in ('','draft','submitted','returned','approved','archived') then raise exception 'Invalid filter';end if;
+return (select coalesce(jsonb_agg(to_jsonb(d) order by d.updated_at desc),'[]'::jsonb) from (select * from public.hc_esm_documents where module=p_module and (p_status='' or status=p_status) and (p_search='' or exists(select 1 from jsonb_each_text(payload) v where strpos(lower(v.value),lower(p_search))>0)) order by updated_at desc,id limit 200) d);end $$;
+commit;\n`);
+console.log('Generated department profile migration; no records modified.');
