@@ -20,7 +20,7 @@ function create(trust){
  }
  async function verifyPack(envelope){
   await verifySignature(envelope);const {manifest:m,content:c}=envelope.signed;root.HCPackPolicy.validate(m);
-  if(m.minimumAppVersion>103||m.totalBytes>RAW_LIMIT||!c||!text(c.title,120)||!m.languages.includes(c.language))throw Error('Paket tidak kompatibel dengan versi inti ini.');
+  if(m.minimumAppVersion>104||m.totalBytes>RAW_LIMIT||!c||!text(c.title,120)||!m.languages.includes(c.language))throw Error('Paket tidak kompatibel dengan versi inti ini.');
   const refs=new Set(m.files.map(f=>f.path));const audio=p=>typeof p==='string'&&p.startsWith('audio/')&&/\.(mp3|wav)$/.test(p)&&refs.has(p);
   if(c.type==='vocabulary'){
    if(!Array.isArray(c.items)||!c.items.length||c.items.length>300||c.items.some(i=>!text(i.word,160)||!text(i.meaning,160)||!text(i.emoji,40)||!audio(i.audio)))throw Error('Isi kosakata tidak valid.');

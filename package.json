@@ -2,7 +2,7 @@
   "name": "hitung-ceria",
   "version": "1.0.0",
   "private": true,
-  "description": "Hitung Ceria 3D \u2014 simulasi belajar berhitung & membaca TK/PAUD (web + Android)",
+  "description": "Hitung Ceria 3D — simulasi belajar berhitung & membaca TK/PAUD (web + Android)",
   "engines": {
     "node": ">=22"
   },
@@ -36,7 +36,9 @@
     "build:audiences": "node scripts/build-audience-site.js",
     "test:parent:browser": "node test/parent-browser-test.js",
     "prepare:parent:android": "node scripts/prepare-parent-android.js",
-    "test:lite:browser": "node test/lite-browser-test.js"
+    "test:lite:browser": "node test/lite-browser-test.js",
+    "test:lite:art": "node test/lite-art-browser-test.js",
+    "prepare:lite:art": "node scripts/prepare-lite-art.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
@@ -50,7 +52,8 @@
     "@electric-sql/pglite": "0.6.3",
     "acorn": "^8.15.0",
     "linkedom": "^0.18.15",
-    "playwright": "^1.66.0"
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
   },
   "overrides": {
     "@capacitor/cli": {
