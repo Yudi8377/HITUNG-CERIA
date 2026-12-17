@@ -1,0 +1,2164 @@
+{
+  "formatVersion": 1,
+  "words": {
+    "apel": "art/word-apel.webp",
+    "pisang": "art/word-pisang.webp",
+    "jeruk": "art/word-jeruk.webp",
+    "anggur": "art/word-anggur.webp",
+    "semangka": "art/word-semangka.webp",
+    "nanas": "art/word-nanas.webp",
+    "mangga": "art/word-mangga.webp",
+    "ceri": "art/word-ceri.webp",
+    "delima": "art/word-delima.webp",
+    "stroberi": "art/word-stroberi.webp",
+    "lemon": "art/word-lemon.webp",
+    "kelapa": "art/word-kelapa.webp",
+    "roti": "art/word-roti.webp",
+    "kue": "art/word-kue.webp",
+    "susu": "art/word-susu.webp",
+    "air": "art/word-air.webp",
+    "nasi": "art/word-nasi.webp",
+    "telur": "art/word-telur.webp",
+    "keju": "art/word-keju.webp",
+    "eskrim": "art/word-eskrim.webp",
+    "madu": "art/word-madu.webp",
+    "sayur": "art/word-sayur.webp",
+    "wortel": "art/word-wortel.webp",
+    "tomat": "art/word-tomat.webp",
+    "jagung": "art/word-jagung.webp",
+    "kentang": "art/word-kentang.webp",
+    "kucing": "art/word-kucing.webp",
+    "anjing": "art/word-anjing.webp",
+    "bebek": "art/word-bebek.webp",
+    "ayam": "art/word-ayam.webp",
+    "sapi": "art/word-sapi.webp",
+    "kambing": "art/word-kambing.webp",
+    "domba": "art/word-domba.webp",
+    "kuda": "art/word-kuda.webp",
+    "kelinci": "art/word-kelinci.webp",
+    "singa": "art/word-singa.webp",
+    "harimau": "art/word-harimau.webp",
+    "gajah": "art/word-gajah.webp",
+    "ikan": "art/word-ikan.webp",
+    "burung": "art/word-burung.webp",
+    "kupu-kupu": "art/word-kupu-kupu.webp",
+    "kura-kura": "art/word-kura-kura.webp",
+    "katak": "art/word-katak.webp",
+    "monyet": "art/word-monyet.webp",
+    "beruang": "art/word-beruang.webp",
+    "lebah": "art/word-lebah.webp",
+    "semut": "art/word-semut.webp",
+    "ulat": "art/word-ulat.webp",
+    "pinguin": "art/word-pinguin.webp",
+    "zirafah": "art/word-zirafah.webp",
+    "gurita": "art/word-gurita.webp",
+    "ikan hiu": "art/word-ikan-hiu.webp",
+    "mata": "art/word-mata.webp",
+    "hidung": "art/word-hidung.webp",
+    "mulut": "art/word-mulut.webp",
+    "telinga": "art/word-telinga.webp",
+    "tangan": "art/word-tangan.webp",
+    "kaki": "art/word-kaki.webp",
+    "rambut": "art/word-rambut.webp",
+    "gigi": "art/word-gigi.webp",
+    "lidah": "art/word-lidah.webp",
+    "perut": "art/word-perut.webp",
+    "jantung": "art/word-jantung.webp",
+    "rumah": "art/word-rumah.webp",
+    "pintu": "art/word-pintu.webp",
+    "jendela": "art/word-jendela.webp",
+    "kursi": "art/word-kursi.webp",
+    "meja": "art/word-meja.webp",
+    "tempat tidur": "art/word-tempat-tidur.webp",
+    "buku": "art/word-buku.webp",
+    "pensil": "art/word-pensil.webp",
+    "tas": "art/word-tas.webp",
+    "sepatu": "art/word-sepatu.webp",
+    "baju": "art/word-baju.webp",
+    "topi": "art/word-topi.webp",
+    "jam": "art/word-jam.webp",
+    "kunci": "art/word-kunci.webp",
+    "sendok": "art/word-sendok.webp",
+    "gelas": "art/word-gelas.webp",
+    "piring": "art/word-piring.webp",
+    "sabun": "art/word-sabun.webp",
+    "handuk": "art/word-handuk.webp",
+    "lampu": "art/word-lampu.webp",
+    "bola": "art/word-bola.webp",
+    "balon": "art/word-balon.webp",
+    "layang-layang": "art/word-layang-layang.webp",
+    "mobil": "art/word-mobil.webp",
+    "sepeda": "art/word-sepeda.webp",
+    "pesawat": "art/word-pesawat.webp",
+    "kapal": "art/word-kapal.webp",
+    "kereta": "art/word-kereta.webp",
+    "payung": "art/word-payung.webp",
+    "amplop": "art/word-amplop.webp",
+    "bendera": "art/word-bendera.webp",
+    "rumah sakit": "art/word-rumah-sakit.webp",
+    "sekolah": "art/word-sekolah.webp",
+    "masjid": "art/word-masjid.webp",
+    "bintang": "art/word-bintang.webp",
+    "bulan": "art/word-bulan.webp",
+    "matahari": "art/word-matahari.webp",
+    "awan": "art/word-awan.webp",
+    "hujan": "art/word-hujan.webp",
+    "pohon": "art/word-pohon.webp",
+    "bunga": "art/word-bunga.webp",
+    "rumput": "art/word-rumput.webp",
+    "gunung": "art/word-gunung.webp",
+    "laut": "art/word-laut.webp",
+    "pasir": "art/word-pasir.webp",
+    "tanah": "art/word-tanah.webp",
+    "api": "art/word-api.webp",
+    "es": "art/word-es.webp",
+    "angin": "art/word-angin.webp",
+    "warna": "art/word-warna.webp",
+    "angka": "art/word-angka.webp",
+    "huruf": "art/word-huruf.webp"
+  },
+  "letters": {
+    "A": "art/word-apel.webp",
+    "B": "art/word-bola.webp",
+    "C": "art/word-ceri.webp",
+    "D": "art/word-delima.webp",
+    "E": "art/word-es.webp",
+    "F": "art/letter-f.webp",
+    "G": "art/word-gajah.webp",
+    "H": "art/letter-h.webp",
+    "I": "art/word-ikan.webp",
+    "J": "art/word-jeruk.webp",
+    "K": "art/word-kucing.webp",
+    "L": "art/word-lampu.webp",
+    "M": "art/word-mobil.webp",
+    "N": "art/word-nanas.webp",
+    "O": "art/letter-o.webp",
+    "P": "art/word-pisang.webp",
+    "Q": "art/letter-q.webp",
+    "R": "art/word-rumah.webp",
+    "S": "art/word-sapi.webp",
+    "T": "art/word-tangan.webp",
+    "U": "art/letter-u.webp",
+    "V": "art/letter-v.webp",
+    "W": "art/word-wortel.webp",
+    "X": "art/letter-x.webp",
+    "Y": "art/letter-y.webp",
+    "Z": "art/letter-z.webp"
+  },
+  "menus": {
+    "math": "art/menu-math.webp",
+    "letters": "art/menu-letters.webp",
+    "words": "art/menu-words.webp",
+    "story": "art/menu-story.webp"
+  },
+  "stories": {
+    "cerita-toba": [
+      "art/story-toba-0.webp",
+      "art/story-toba-1.webp",
+      "art/story-toba-2.webp",
+      "art/story-toba-3.webp",
+      "art/story-toba-4.webp",
+      "art/story-toba-5.webp",
+      "art/story-toba-6.webp",
+      "art/story-toba-7.webp",
+      "art/story-toba-8.webp",
+      "art/story-toba-9.webp",
+      "art/story-toba-10.webp",
+      "art/story-toba-11.webp",
+      "art/story-toba-12.webp"
+    ],
+    "cerita-malin": [
+      "art/story-malin-0.webp",
+      "art/story-malin-1.webp",
+      "art/story-malin-2.webp",
+      "art/story-malin-3.webp",
+      "art/story-malin-4.webp",
+      "art/story-malin-5.webp",
+      "art/story-malin-6.webp",
+      "art/story-malin-7.webp",
+      "art/story-malin-8.webp",
+      "art/story-malin-9.webp",
+      "art/story-malin-10.webp",
+      "art/story-malin-11.webp",
+      "art/story-malin-12.webp"
+    ],
+    "cerita-timun": [
+      "art/story-timun-0.webp",
+      "art/story-timun-1.webp",
+      "art/story-timun-2.webp",
+      "art/story-timun-3.webp",
+      "art/story-timun-4.webp",
+      "art/story-timun-5.webp",
+      "art/story-timun-6.webp",
+      "art/story-timun-7.webp",
+      "art/story-timun-8.webp",
+      "art/story-timun-9.webp",
+      "art/story-timun-10.webp",
+      "art/story-timun-11.webp",
+      "art/story-timun-12.webp"
+    ],
+    "cerita-keong": [
+      "art/story-keong-0.webp",
+      "art/story-keong-1.webp",
+      "art/story-keong-2.webp",
+      "art/story-keong-3.webp",
+      "art/story-keong-4.webp",
+      "art/story-keong-5.webp",
+      "art/story-keong-6.webp",
+      "art/story-keong-7.webp",
+      "art/story-keong-8.webp",
+      "art/story-keong-9.webp",
+      "art/story-keong-10.webp",
+      "art/story-keong-11.webp",
+      "art/story-keong-12.webp"
+    ],
+    "cerita-bawang": [
+      "art/story-bawang-0.webp",
+      "art/story-bawang-1.webp",
+      "art/story-bawang-2.webp",
+      "art/story-bawang-3.webp",
+      "art/story-bawang-4.webp",
+      "art/story-bawang-5.webp",
+      "art/story-bawang-6.webp",
+      "art/story-bawang-7.webp",
+      "art/story-bawang-8.webp",
+      "art/story-bawang-9.webp",
+      "art/story-bawang-10.webp",
+      "art/story-bawang-11.webp",
+      "art/story-bawang-12.webp"
+    ],
+    "cerita-sangkuriang": [
+      "art/story-sangkuriang-0.webp",
+      "art/story-sangkuriang-1.webp",
+      "art/story-sangkuriang-2.webp",
+      "art/story-sangkuriang-3.webp",
+      "art/story-sangkuriang-4.webp",
+      "art/story-sangkuriang-5.webp",
+      "art/story-sangkuriang-6.webp",
+      "art/story-sangkuriang-7.webp",
+      "art/story-sangkuriang-8.webp",
+      "art/story-sangkuriang-9.webp",
+      "art/story-sangkuriang-10.webp",
+      "art/story-sangkuriang-11.webp",
+      "art/story-sangkuriang-12.webp"
+    ],
+    "cerita-lutung": [
+      "art/story-lutung-0.webp",
+      "art/story-lutung-1.webp",
+      "art/story-lutung-2.webp",
+      "art/story-lutung-3.webp",
+      "art/story-lutung-4.webp",
+      "art/story-lutung-5.webp",
+      "art/story-lutung-6.webp",
+      "art/story-lutung-7.webp",
+      "art/story-lutung-8.webp",
+      "art/story-lutung-9.webp",
+      "art/story-lutung-10.webp",
+      "art/story-lutung-11.webp",
+      "art/story-lutung-12.webp"
+    ],
+    "cerita-jaka": [
+      "art/story-jaka-0.webp",
+      "art/story-jaka-1.webp",
+      "art/story-jaka-2.webp",
+      "art/story-jaka-3.webp",
+      "art/story-jaka-4.webp",
+      "art/story-jaka-5.webp",
+      "art/story-jaka-6.webp",
+      "art/story-jaka-7.webp",
+      "art/story-jaka-8.webp",
+      "art/story-jaka-9.webp",
+      "art/story-jaka-10.webp",
+      "art/story-jaka-11.webp",
+      "art/story-jaka-12.webp",
+      "art/story-jaka-13.webp"
+    ],
+    "cerita-ande": [
+      "art/story-ande-0.webp",
+      "art/story-ande-1.webp",
+      "art/story-ande-2.webp",
+      "art/story-ande-3.webp",
+      "art/story-ande-4.webp",
+      "art/story-ande-5.webp",
+      "art/story-ande-6.webp",
+      "art/story-ande-7.webp",
+      "art/story-ande-8.webp",
+      "art/story-ande-9.webp",
+      "art/story-ande-10.webp",
+      "art/story-ande-11.webp",
+      "art/story-ande-12.webp"
+    ],
+    "cerita-cindelaras": [
+      "art/story-cindelaras-0.webp",
+      "art/story-cindelaras-1.webp",
+      "art/story-cindelaras-2.webp",
+      "art/story-cindelaras-3.webp",
+      "art/story-cindelaras-4.webp",
+      "art/story-cindelaras-5.webp",
+      "art/story-cindelaras-6.webp",
+      "art/story-cindelaras-7.webp",
+      "art/story-cindelaras-8.webp",
+      "art/story-cindelaras-9.webp",
+      "art/story-cindelaras-10.webp",
+      "art/story-cindelaras-11.webp",
+      "art/story-cindelaras-12.webp"
+    ],
+    "cerita-surabaya": [
+      "art/story-surabaya-0.webp",
+      "art/story-surabaya-1.webp",
+      "art/story-surabaya-2.webp",
+      "art/story-surabaya-3.webp",
+      "art/story-surabaya-4.webp",
+      "art/story-surabaya-5.webp",
+      "art/story-surabaya-6.webp",
+      "art/story-surabaya-7.webp",
+      "art/story-surabaya-8.webp",
+      "art/story-surabaya-9.webp",
+      "art/story-surabaya-10.webp",
+      "art/story-surabaya-11.webp",
+      "art/story-surabaya-12.webp"
+    ],
+    "cerita-banyuwangi": [
+      "art/story-banyuwangi-0.webp",
+      "art/story-banyuwangi-1.webp",
+      "art/story-banyuwangi-2.webp",
+      "art/story-banyuwangi-3.webp",
+      "art/story-banyuwangi-4.webp",
+      "art/story-banyuwangi-5.webp",
+      "art/story-banyuwangi-6.webp",
+      "art/story-banyuwangi-7.webp",
+      "art/story-banyuwangi-8.webp",
+      "art/story-banyuwangi-9.webp",
+      "art/story-banyuwangi-10.webp",
+      "art/story-banyuwangi-11.webp",
+      "art/story-banyuwangi-12.webp"
+    ],
+    "cerita-kancil": [
+      "art/story-kancil-0.webp",
+      "art/story-kancil-1.webp",
+      "art/story-kancil-2.webp",
+      "art/story-kancil-3.webp",
+      "art/story-kancil-4.webp",
+      "art/story-kancil-5.webp",
+      "art/story-kancil-6.webp",
+      "art/story-kancil-7.webp",
+      "art/story-kancil-8.webp",
+      "art/story-kancil-9.webp",
+      "art/story-kancil-10.webp",
+      "art/story-kancil-11.webp",
+      "art/story-kancil-12.webp"
+    ],
+    "cerita-kancil2": [
+      "art/story-kancil2-0.webp",
+      "art/story-kancil2-1.webp",
+      "art/story-kancil2-2.webp",
+      "art/story-kancil2-3.webp",
+      "art/story-kancil2-4.webp",
+      "art/story-kancil2-5.webp",
+      "art/story-kancil2-6.webp",
+      "art/story-kancil2-7.webp",
+      "art/story-kancil2-8.webp",
+      "art/story-kancil2-9.webp",
+      "art/story-kancil2-10.webp",
+      "art/story-kancil2-11.webp",
+      "art/story-kancil2-12.webp"
+    ],
+    "cerita-batu": [
+      "art/story-batu-0.webp",
+      "art/story-batu-1.webp",
+      "art/story-batu-2.webp",
+      "art/story-batu-3.webp",
+      "art/story-batu-4.webp",
+      "art/story-batu-5.webp",
+      "art/story-batu-6.webp",
+      "art/story-batu-7.webp",
+      "art/story-batu-8.webp",
+      "art/story-batu-9.webp",
+      "art/story-batu-10.webp",
+      "art/story-batu-11.webp",
+      "art/story-batu-12.webp"
+    ],
+    "cerita-putrihijau": [
+      "art/story-putrihijau-0.webp",
+      "art/story-putrihijau-1.webp",
+      "art/story-putrihijau-2.webp",
+      "art/story-putrihijau-3.webp",
+      "art/story-putrihijau-4.webp",
+      "art/story-putrihijau-5.webp",
+      "art/story-putrihijau-6.webp",
+      "art/story-putrihijau-7.webp",
+      "art/story-putrihijau-8.webp",
+      "art/story-putrihijau-9.webp",
+      "art/story-putrihijau-10.webp",
+      "art/story-putrihijau-11.webp",
+      "art/story-putrihijau-12.webp"
+    ],
+    "cerita-bromo": [
+      "art/story-bromo-0.webp",
+      "art/story-bromo-1.webp",
+      "art/story-bromo-2.webp",
+      "art/story-bromo-3.webp",
+      "art/story-bromo-4.webp",
+      "art/story-bromo-5.webp",
+      "art/story-bromo-6.webp",
+      "art/story-bromo-7.webp",
+      "art/story-bromo-8.webp",
+      "art/story-bromo-9.webp",
+      "art/story-bromo-10.webp",
+      "art/story-bromo-11.webp",
+      "art/story-bromo-12.webp"
+    ]
+  },
+  "sources": {
+    "art/word-apel.webp": {
+      "source": "app/assets3d/learn-apple.png",
+      "bytes": 1956,
+      "sha256": "d457ed132d988506fcf53eab1e14fc1f5e4f6b09861099ad7fcdad569047e61b"
+    },
+    "art/word-pisang.webp": {
+      "source": "app/assets3d/learn-banana.png",
+      "bytes": 2508,
+      "sha256": "226a9fdafabf5d3c9d54332fa32f52a78d93a219ac3dadd0e16e1f8567923393"
+    },
+    "art/word-jeruk.webp": {
+      "source": "app/assets3d/learn-orange.png",
+      "bytes": 3372,
+      "sha256": "ef3ab6294974ee0b51c928f623e4c91b8b3ee9398008899f6cebe4dcd6bafb4d"
+    },
+    "art/word-anggur.webp": {
+      "source": "app/assets3d/learn-grapes.png",
+      "bytes": 2820,
+      "sha256": "4eabc89021b9e4a1d4cf1beee5cd2f846b9b246bb19e3acc8e7414ce489fc84f"
+    },
+    "art/word-semangka.webp": {
+      "source": "app/assets3d/learn-watermelon.png",
+      "bytes": 2910,
+      "sha256": "649e53acc4124cb7130ab99333bbea459afb0d42a2b25c77f63ed90a11f858f4"
+    },
+    "art/word-nanas.webp": {
+      "source": "app/assets3d/learn-pineapple.png",
+      "bytes": 2350,
+      "sha256": "d51dfce6651965beb62bbd2043294519351a2b654cc95d7fc7b96d6152017b9b"
+    },
+    "art/word-mangga.webp": {
+      "source": "app/assets3d/learn-mango.png",
+      "bytes": 2728,
+      "sha256": "e9282c27f4142fa6b1adc7d6871baad46303689ae47d95e33ac249c5d4af07b5"
+    },
+    "art/word-ceri.webp": {
+      "source": "app/assets3d/learn-cherry.png",
+      "bytes": 2670,
+      "sha256": "fc4a9f6d6356ae7ed4900a109caad4d6c50d900ea7646c2bc4cc6f61a2ad8d35"
+    },
+    "art/word-delima.webp": {
+      "source": "app/assets3d/learn-pomegranate.png",
+      "bytes": 4492,
+      "sha256": "4e0c4a024223dd9abdbfca6b9ca06a3130f65e9f203b91e6ac4a5362dfb96d95"
+    },
+    "art/word-stroberi.webp": {
+      "source": "app/assets3d/learn-strawberry.png",
+      "bytes": 2564,
+      "sha256": "4de83accc4ca642569ba25130edf41f454a8c308c98e5a042a13c0b73d78afd6"
+    },
+    "art/word-lemon.webp": {
+      "source": "app/assets3d/learn-lemon.png",
+      "bytes": 3516,
+      "sha256": "80e9fa1dab71bc56a6df331f7092b76f07dfcc8a7cff0d62828757e15588b8ea"
+    },
+    "art/word-kelapa.webp": {
+      "source": "app/assets3d/learn-coconut.png",
+      "bytes": 3492,
+      "sha256": "3b6e6cfe91d8e36e44f3796f543c0eda6613779f5a61d36086ad461268fa02c1"
+    },
+    "art/word-roti.webp": {
+      "source": "app/assets3d/learn-bread.png",
+      "bytes": 4286,
+      "sha256": "24cb863c4ba8a0514bc4358cc8f6e4fca70247e61ef6120b4e1eb60a1fe96b07"
+    },
+    "art/word-kue.webp": {
+      "source": "app/assets3d/learn-cake.png",
+      "bytes": 2732,
+      "sha256": "da717d00ab0528247e99ad85aff0e0c0ce3fc2c1a0febf174156fe17c39daa11"
+    },
+    "art/word-susu.webp": {
+      "source": "app/assets3d/learn-milk.png",
+      "bytes": 1794,
+      "sha256": "f882a15c69c1e4c0f72e088505b83b66c99e45b903465329d0dd030840f7198f"
+    },
+    "art/word-air.webp": {
+      "source": "app/assets3d/learn-water.png",
+      "bytes": 2634,
+      "sha256": "5376c4f0c6b633fd415ede995e920cd08d7db053122cb68a23f885cec80b6dd0"
+    },
+    "art/word-nasi.webp": {
+      "source": "app/assets3d/learn-rice.png",
+      "bytes": 2770,
+      "sha256": "e01e0cc80f4eba93b8dd02defffe216a2c189cd41ce7771ab972229d709a145b"
+    },
+    "art/word-telur.webp": {
+      "source": "app/assets3d/learn-egg.png",
+      "bytes": 1496,
+      "sha256": "ca8e097e28dc91f38e0eb45f3b549749601a7ea9938ad92706bd05002ab7225a"
+    },
+    "art/word-keju.webp": {
+      "source": "app/assets3d/learn-cheese.png",
+      "bytes": 2520,
+      "sha256": "3e25b43b0cb127a1209768a9366ba83876f4ea037578b5d92c0ca9238855f0a9"
+    },
+    "art/word-eskrim.webp": {
+      "source": "app/assets3d/learn-icecream.png",
+      "bytes": 1816,
+      "sha256": "e077c9ad3eb615116c14c153ebb4c64b7bd6993a5924e6135d1f4004811c071b"
+    },
+    "art/word-madu.webp": {
+      "source": "app/assets3d/learn-honey.png",
+      "bytes": 3156,
+      "sha256": "2017e7b346ed8ee5a32ffeee3fc432ea846d8e46d69fbc9b17f1dde543fba99a"
+    },
+    "art/word-sayur.webp": {
+      "source": "app/assets3d/learn-vegetables.png",
+      "bytes": 3344,
+      "sha256": "9a7ddc655dbb2bf5afbfc41fad53f698554235516cb046e19193d6a755f64aa1"
+    },
+    "art/word-wortel.webp": {
+      "source": "app/assets3d/learn-carrot.png",
+      "bytes": 2356,
+      "sha256": "c9e57c085cf8290738d4da98a0293a68fff81ccd4e251743276c7757b74d62db"
+    },
+    "art/word-tomat.webp": {
+      "source": "app/assets3d/learn-tomato.png",
+      "bytes": 3770,
+      "sha256": "8e8ceeceea9509145c04541d1789df1c7c5162fb83dce374ac2ea860ce41b6f9"
+    },
+    "art/word-jagung.webp": {
+      "source": "app/assets3d/learn-corn.png",
+      "bytes": 2980,
+      "sha256": "c761a6d035e258c565365256953e136199482fcb74c6255020aa80872c105299"
+    },
+    "art/word-kentang.webp": {
+      "source": "app/assets3d/learn-potato.png",
+      "bytes": 2300,
+      "sha256": "90ca3e296839dfe3f79592a36c72090f92db66eb09e4bb8fc35689cba0c3d56d"
+    },
+    "art/word-kucing.webp": {
+      "source": "app/assets3d/learn-cat.png",
+      "bytes": 3224,
+      "sha256": "de87f0ac0e91a050f9b709f94f77f4c4f5fa887177ee57569166107fef5f158b"
+    },
+    "art/word-anjing.webp": {
+      "source": "app/assets3d/learn-dog.png",
+      "bytes": 3070,
+      "sha256": "595ef22800834702b988896bcfcf48fce173f9a1ed68f5dc3a682dced8bc0aa6"
+    },
+    "art/word-bebek.webp": {
+      "source": "app/assets3d/learn-duck.png",
+      "bytes": 2816,
+      "sha256": "2d48b23a853abab82bb7874888d0052745308b2693a96266a82f2c21eb6f51e2"
+    },
+    "art/word-ayam.webp": {
+      "source": "app/assets3d/learn-chicken.png",
+      "bytes": 3204,
+      "sha256": "9c86f8b014988b7cab7d5310ef23509aa5244af3e3ff831b0cfc41f7556ec08b"
+    },
+    "art/word-sapi.webp": {
+      "source": "app/assets3d/learn-cow.png",
+      "bytes": 4008,
+      "sha256": "1e26588c7c2df1a0083993acbb3e405472a2195ceedbaf6fade87feb6f31a4a3"
+    },
+    "art/word-kambing.webp": {
+      "source": "app/assets3d/learn-goat.png",
+      "bytes": 2972,
+      "sha256": "f07a5df1b4102050d67d275fc41e7b1b1f469f6ed05f4cfa3fe35f17f549588f"
+    },
+    "art/word-domba.webp": {
+      "source": "app/assets3d/learn-sheep.png",
+      "bytes": 4098,
+      "sha256": "fa1408e64a573c5da7180ffdbfbd04581d7a36d699a07a1885df10266f455b61"
+    },
+    "art/word-kuda.webp": {
+      "source": "app/assets3d/learn-horse.png",
+      "bytes": 3778,
+      "sha256": "3e6076f34fc57342cc7a17ce9cdbf18e1b9bb53f05297604b367174a9d909b46"
+    },
+    "art/word-kelinci.webp": {
+      "source": "app/assets3d/learn-rabbit.png",
+      "bytes": 2868,
+      "sha256": "27fc62cbd9caa0adc27d5fbc729e108c93cf01042d949ef9968e2d4ddc48addf"
+    },
+    "art/word-singa.webp": {
+      "source": "app/assets3d/learn-lion.png",
+      "bytes": 5570,
+      "sha256": "e74c288fedf37f6f313cb2e5834386642b65479d312ac3b22a075c48b6cc03f4"
+    },
+    "art/word-harimau.webp": {
+      "source": "app/assets3d/learn-tiger.png",
+      "bytes": 5818,
+      "sha256": "e6ddf63e8325e7b3bf2ca5ca14bd5cf66f0435c792d9cf03e760fd9335aff7e8"
+    },
+    "art/word-gajah.webp": {
+      "source": "app/assets3d/learn-elephant.png",
+      "bytes": 3032,
+      "sha256": "a030c89890abc7bf30fb1eca41725cf32efe9946895e86cd844729e3784592cd"
+    },
+    "art/word-ikan.webp": {
+      "source": "app/assets3d/learn-fish.png",
+      "bytes": 2226,
+      "sha256": "0fc76b8ef0826aacbfa71d62422b62db01243989294a4188388251ebeeef562a"
+    },
+    "art/word-burung.webp": {
+      "source": "app/assets3d/learn-bird.png",
+      "bytes": 3404,
+      "sha256": "cc9e4b2754de8c64b8d2929b6923d3be1a0df8576a7eb8bd99b222d9834a9772"
+    },
+    "art/word-kupu-kupu.webp": {
+      "source": "app/assets3d/learn-butterfly.png",
+      "bytes": 5606,
+      "sha256": "726d5a530a736a6ff25fc8a917bd0aac8b06f6176ed3c6ee3f2dfafaaa4b33ea"
+    },
+    "art/word-kura-kura.webp": {
+      "source": "app/assets3d/learn-turtle.png",
+      "bytes": 3500,
+      "sha256": "09be34e918e83471da5891ea34ff2caff8e70f772110a013c67773bcc24d7c04"
+    },
+    "art/word-katak.webp": {
+      "source": "app/assets3d/learn-frog.png",
+      "bytes": 2848,
+      "sha256": "a5694f119f1772b45cd20c1e652357b16f499e27d963a882f6bb2250d2795bf0"
+    },
+    "art/word-monyet.webp": {
+      "source": "app/assets3d/learn-monkey.png",
+      "bytes": 3876,
+      "sha256": "c6e7466da2e67dccdcf230eba5d54570efcf8599ac124dff83ec45e5e2d35b8b"
+    },
+    "art/word-beruang.webp": {
+      "source": "app/assets3d/learn-bear.png",
+      "bytes": 3216,
+      "sha256": "a29f5151ddc59078cbba18344f2060d5e8f691730edc56c8c720b78b6be942a8"
+    },
+    "art/word-lebah.webp": {
+      "source": "app/assets3d/learn-bee.png",
+      "bytes": 3208,
+      "sha256": "d4f7e581f1eedd2bb7453e5b01e78ef95aee52f6245c185bf7c9a41a5d93dc04"
+    },
+    "art/word-semut.webp": {
+      "source": "app/assets3d/learn-ant.png",
+      "bytes": 3146,
+      "sha256": "86a9bee7e9bc35331c7af08ed2f47e3ee303fc957f52081a6d18860a5ae475cd"
+    },
+    "art/word-ulat.webp": {
+      "source": "app/assets3d/learn-caterpillar.png",
+      "bytes": 3346,
+      "sha256": "98aeb9d6ae971bc8b142c40e1409452684ca511793f6bd2fd83a4b6049c66d5b"
+    },
+    "art/word-pinguin.webp": {
+      "source": "app/assets3d/learn-penguin.png",
+      "bytes": 3020,
+      "sha256": "002c72515786d49b36c8cead2309c6097336e333473f80960ff36a052fe06d89"
+    },
+    "art/word-zirafah.webp": {
+      "source": "app/assets3d/learn-giraffe.png",
+      "bytes": 2768,
+      "sha256": "816afa628b546c51d8281008916c49d02368e013af8858cb040fc522629c36a5"
+    },
+    "art/word-gurita.webp": {
+      "source": "app/assets3d/learn-octopus.png",
+      "bytes": 5054,
+      "sha256": "7b4d52e985262710268b78b2c8c8dd038ae12561be0c008903bc0b4092d1b7a5"
+    },
+    "art/word-ikan-hiu.webp": {
+      "source": "app/assets3d/learn-shark.png",
+      "bytes": 2416,
+      "sha256": "5945b3a263b27e5f1e7c0b95cded47f2661eb1f8d04ebabb2228ae69b7ee2542"
+    },
+    "art/word-mata.webp": {
+      "source": "app/assets3d/learn-eye.png",
+      "bytes": 2270,
+      "sha256": "7c45975d81576ee4739dcf291e63454e1e0d090c0c83a5b3b21ae72e12ad9952"
+    },
+    "art/word-hidung.webp": {
+      "source": "app/assets3d/learn-nose.png",
+      "bytes": 1120,
+      "sha256": "b30da019cc58e17f63787e266591c2f0294f41240b526c877515d3971243c64a"
+    },
+    "art/word-mulut.webp": {
+      "source": "app/assets3d/learn-mouth.png",
+      "bytes": 1984,
+      "sha256": "92faf8adc546e5abfd2fc0656a118a4cc7ad1e3b558aa7d9f324eee9b9bec75a"
+    },
+    "art/word-telinga.webp": {
+      "source": "app/assets3d/learn-ear.png",
+      "bytes": 1670,
+      "sha256": "b1b826d03072312e159e52566135d34c7a92d744216c505bfc2963c832982bd8"
+    },
+    "art/word-tangan.webp": {
+      "source": "app/assets3d/learn-hand.png",
+      "bytes": 1950,
+      "sha256": "41ca10c08aaf139253a875ddae5574db37645e737ba9348f59958e64265c9a20"
+    },
+    "art/word-kaki.webp": {
+      "source": "app/assets3d/learn-foot.png",
+      "bytes": 1696,
+      "sha256": "63cf7d8daa5cec4a04fd84a08784bc28a640bb695279416537f8a82fa9d5f8c6"
+    },
+    "art/word-rambut.webp": {
+      "source": "app/assets3d/learn-hair.png",
+      "bytes": 6240,
+      "sha256": "bfb353569d0b4a9a93eeb53be3a3b559a66130eb6bb833bbef323a46acdfda35"
+    },
+    "art/word-gigi.webp": {
+      "source": "app/assets3d/learn-teeth.png",
+      "bytes": 3242,
+      "sha256": "cd9ff7f0f505c44e7b816a1d8dbcaf0a9d70e88edb7597bcaabba82643d98dfc"
+    },
+    "art/word-lidah.webp": {
+      "source": "app/assets3d/learn-tongue.png",
+      "bytes": 2518,
+      "sha256": "5ba930d3d18bd0e04ab5adc0b0bfc2d905c30bb9169df280a69e48b0ef607570"
+    },
+    "art/word-perut.webp": {
+      "source": "app/assets3d/learn-belly.png",
+      "bytes": 2994,
+      "sha256": "4cdb4a9c159f7c9fb5241b93d457531f63491a2543112cf6a4593b51965b364f"
+    },
+    "art/word-jantung.webp": {
+      "source": "app/assets3d/learn-heart.png",
+      "bytes": 2086,
+      "sha256": "b9e6eee6b39c8fe5219096f6d58875120827f5dc50c5b77a8df4c7c189b91f13"
+    },
+    "art/word-rumah.webp": {
+      "source": "app/assets3d/learn-house.png",
+      "bytes": 5782,
+      "sha256": "8ec7cc430f2ddf0beb80d789704e8967b1302b76e52620e1bb7a41e6ebd576eb"
+    },
+    "art/word-pintu.webp": {
+      "source": "app/assets3d/learn-door.png",
+      "bytes": 2116,
+      "sha256": "8ba94ce74595e81dcae293a04e6891748fae65f6b976eb022c15b850d60860a2"
+    },
+    "art/word-jendela.webp": {
+      "source": "app/assets3d/learn-window.png",
+      "bytes": 2724,
+      "sha256": "4769499b6fb9e28ec246da572c6f5a51c9a30864d8ec54a2415e4a2473910c5d"
+    },
+    "art/word-kursi.webp": {
+      "source": "app/assets3d/learn-chair.png",
+      "bytes": 2038,
+      "sha256": "672d70e4b6389ba568ae5749711d5effe4d2d78f0afb9f8247f7477f7183f88b"
+    },
+    "art/word-meja.webp": {
+      "source": "app/assets3d/learn-table.png",
+      "bytes": 1950,
+      "sha256": "365e0e772d04b4f90963acd03964cfc64dedd43d89c1a77154dc815fab63e3ba"
+    },
+    "art/word-tempat-tidur.webp": {
+      "source": "app/assets3d/learn-bed.png",
+      "bytes": 2692,
+      "sha256": "421099b131e29a0f707b6cef7ff948215ffa610dcfbf4f1899620aab1c9f6b44"
+    },
+    "art/word-buku.webp": {
+      "source": "app/assets3d/learn-book.png",
+      "bytes": 3736,
+      "sha256": "878c7b93684e2e68eaecbc9a0a9431adae80254dea47995e12ca09ca74357186"
+    },
+    "art/word-pensil.webp": {
+      "source": "app/assets3d/learn-pencil.png",
+      "bytes": 2342,
+      "sha256": "683a6b8a64378f5946c6beee1248abc35ae69228abb283c23dfbd657511fc483"
+    },
+    "art/word-tas.webp": {
+      "source": "app/assets3d/learn-bag.png",
+      "bytes": 4380,
+      "sha256": "8b316badc4c24a1d0c68f96fa4a866a04db690b7d932a291186c4799b03f8457"
+    },
+    "art/word-sepatu.webp": {
+      "source": "app/assets3d/learn-shoes.png",
+      "bytes": 4938,
+      "sha256": "3f18c6622280c9a8908ffd13a1a81b659477be5499059e119e6198a862b54b4c"
+    },
+    "art/word-baju.webp": {
+      "source": "app/assets3d/learn-shirt.png",
+      "bytes": 2022,
+      "sha256": "caa0836e740ef89ba8f58841d3d8903e549e0c9004dffe5abda355bb7b676469"
+    },
+    "art/word-topi.webp": {
+      "source": "app/assets3d/learn-hat.png",
+      "bytes": 3958,
+      "sha256": "b849219c973501daef45616d70bed4e962c397d3198d73ff7d3372f777a62eba"
+    },
+    "art/word-jam.webp": {
+      "source": "app/assets3d/learn-clock.png",
+      "bytes": 3684,
+      "sha256": "8047c6c89cc2b1ad3d84d143d6865f96bd2d2b3c4bb1311c457d50a5d8499302"
+    },
+    "art/word-kunci.webp": {
+      "source": "app/assets3d/learn-key.png",
+      "bytes": 2206,
+      "sha256": "996c82e05f8f7943ba2e239ee60ff22a3e1c813e72b0eed073d371d3907e5eac"
+    },
+    "art/word-sendok.webp": {
+      "source": "app/assets3d/learn-spoon.png",
+      "bytes": 1622,
+      "sha256": "d889b3a5feb4334a87dbf531ceff406b59bced1d3f357272c66882ae8a31056f"
+    },
+    "art/word-gelas.webp": {
+      "source": "app/assets3d/learn-glass.png",
+      "bytes": 1522,
+      "sha256": "229e90800ae50090ffb4b43b61a4efa075ee24c9003b94b6bedb733249d6c464"
+    },
+    "art/word-piring.webp": {
+      "source": "app/assets3d/learn-plate.png",
+      "bytes": 2254,
+      "sha256": "f94e7a6bd558654537352c219890b455f8858b53a7740957744e2ff3236959ff"
+    },
+    "art/word-sabun.webp": {
+      "source": "app/assets3d/learn-soap.png",
+      "bytes": 1614,
+      "sha256": "be5ebaa3149b31ecfb992e82e09ca32a5812df9fa4526478cbc45769de1e23c8"
+    },
+    "art/word-handuk.webp": {
+      "source": "app/assets3d/learn-towel.png",
+      "bytes": 5088,
+      "sha256": "93ee0e39dfeb993daf7036b2bb745932424f03b2a23ef4dc0176aa636928b545"
+    },
+    "art/word-lampu.webp": {
+      "source": "app/assets3d/learn-lamp.png",
+      "bytes": 1506,
+      "sha256": "74f44933013f49a68b51af09126f6ca12c0f83938c3a532193c566d214bb092a"
+    },
+    "art/word-bola.webp": {
+      "source": "app/assets3d/learn-ball.png",
+      "bytes": 2398,
+      "sha256": "fb40c4bfab7da1df9511f2f4abbf7af7268e92c1af3d62daca6fc279382fefe0"
+    },
+    "art/word-balon.webp": {
+      "source": "app/assets3d/learn-balloon.png",
+      "bytes": 1322,
+      "sha256": "5b472d400c635430f4746fa900f29f293bc0d7c0fe7e0655b73226f359edbff5"
+    },
+    "art/word-layang-layang.webp": {
+      "source": "app/assets3d/learn-kite.png",
+      "bytes": 3894,
+      "sha256": "306f89875c4c9ddc7b7c7dfecae5db4077718c668655da480131206a614bc027"
+    },
+    "art/word-mobil.webp": {
+      "source": "app/assets3d/learn-car.png",
+      "bytes": 3516,
+      "sha256": "1999f2785c5e40f14e672b6363bf69b7c61c391918ca25888843cbdf181aa01c"
+    },
+    "art/word-sepeda.webp": {
+      "source": "app/assets3d/learn-bicycle.png",
+      "bytes": 5804,
+      "sha256": "34468fdcca9d2d92d4c1e08c925956eb0b1860522c54f0ce37877ce79c642eec"
+    },
+    "art/word-pesawat.webp": {
+      "source": "app/assets3d/learn-airplane.png",
+      "bytes": 2368,
+      "sha256": "aa18701f4c86455de3e98d2915a09d498ca90bcb34f1f4961bf976a14e714a1c"
+    },
+    "art/word-kapal.webp": {
+      "source": "app/assets3d/learn-ship.png",
+      "bytes": 4516,
+      "sha256": "2454dee2c625d233f0a9996dd1ee14c744d6633158f1b5b77a62e8335d03613d"
+    },
+    "art/word-kereta.webp": {
+      "source": "app/assets3d/learn-train.png",
+      "bytes": 4044,
+      "sha256": "0925626a9588ae5d5c1f1c4d2fddacb4fde11048f4139927112b508a1d5103c9"
+    },
+    "art/word-payung.webp": {
+      "source": "app/assets3d/learn-umbrella.png",
+      "bytes": 3202,
+      "sha256": "9cdfb1d9eff924cc900adfb21342ae76645428c986cbcd6e7677f47f1ae23134"
+    },
+    "art/word-amplop.webp": {
+      "source": "app/assets3d/learn-envelope.png",
+      "bytes": 1202,
+      "sha256": "e8cf47c103d954d5327efa15e8979081baafb3706ce9ab0be2b4f52d1ca2887c"
+    },
+    "art/word-bendera.webp": {
+      "source": "app/assets3d/learn-flag.png",
+      "bytes": 1624,
+      "sha256": "138565b731a19e0fefa1b02e659c8828ec0aedcaa17f9d58203825f14c2fc797"
+    },
+    "art/word-rumah-sakit.webp": {
+      "source": "app/assets3d/learn-hospital.png",
+      "bytes": 4640,
+      "sha256": "935ed523166037d40a7c1f1c87f553eead611d05379dc345fdba4961ea363522"
+    },
+    "art/word-sekolah.webp": {
+      "source": "app/assets3d/learn-school.png",
+      "bytes": 5692,
+      "sha256": "6cc1a6dd43b02dcce3f4792edca489db8f154f3e87e60c1353c71b4cdbbe0adb"
+    },
+    "art/word-masjid.webp": {
+      "source": "app/assets3d/learn-mosque.png",
+      "bytes": 5084,
+      "sha256": "b0fc041fb531c8c9f05d7791f03198677db22653f81cc301f6715c16bd4e90fa"
+    },
+    "art/word-bintang.webp": {
+      "source": "app/assets3d/learn-star.png",
+      "bytes": 2184,
+      "sha256": "8bf98065b2dd4cf4fbd51a9b409faf40222db29127e845e10f40cb86588063bc"
+    },
+    "art/word-bulan.webp": {
+      "source": "app/assets3d/learn-moon.png",
+      "bytes": 1382,
+      "sha256": "7caa6680915787b48549070d72920c1743a2b5b0f815eb448374a16a827ae0e9"
+    },
+    "art/word-matahari.webp": {
+      "source": "app/assets3d/learn-sun.png",
+      "bytes": 2752,
+      "sha256": "ca3d01cf0648ac6366ceed4c9a764bef525f08aeb92325e7b6171131c3737c8b"
+    },
+    "art/word-awan.webp": {
+      "source": "app/assets3d/learn-cloud.png",
+      "bytes": 1432,
+      "sha256": "33e14a02d596d049fef64f07f0aac16e90cf0507406a44acb941d1130e43bab3"
+    },
+    "art/word-hujan.webp": {
+      "source": "app/assets3d/learn-rain.png",
+      "bytes": 4026,
+      "sha256": "3ed0905e50d75426f3d57fa093d648a05f69a8031f4e561c3519e5ce7d7dea0f"
+    },
+    "art/word-pohon.webp": {
+      "source": "app/assets3d/learn-tree.png",
+      "bytes": 6414,
+      "sha256": "b9551dbdda1e0add3d0e1beb3da8fe6b532826630d94a6e9898a666b5b04719d"
+    },
+    "art/word-bunga.webp": {
+      "source": "app/assets3d/learn-flower.png",
+      "bytes": 2680,
+      "sha256": "3c817e59d4849ed523dffc4aa46031aec799eae13f25151bbf309194dfd2598e"
+    },
+    "art/word-rumput.webp": {
+      "source": "app/assets3d/learn-grass.png",
+      "bytes": 3672,
+      "sha256": "a189b1f084285d15d6b89993d3ee3b0883a12fb85b4d92d0067450d2bd1cf5d2"
+    },
+    "art/word-gunung.webp": {
+      "source": "app/assets3d/learn-mountain.png",
+      "bytes": 3282,
+      "sha256": "552e672b2ef81902bde9967ad50c784bd51720d1d1f98b6821a2c917a7ba527e"
+    },
+    "art/word-laut.webp": {
+      "source": "app/assets3d/learn-sea.png",
+      "bytes": 2006,
+      "sha256": "704a46067aa7e3e60f7a370cbd2f2ef3c76dadc56c3cd48fc851935a7ca657cb"
+    },
+    "art/word-pasir.webp": {
+      "source": "app/assets3d/learn-sand.png",
+      "bytes": 3986,
+      "sha256": "e21332ae951e3d57a5ed61ddfa5ef0e0d777274efde6b2431fdbc45113a483de"
+    },
+    "art/word-tanah.webp": {
+      "source": "app/assets3d/learn-soil.png",
+      "bytes": 5390,
+      "sha256": "b6df5e6dc50a5def78766acea92923e02ceef4d8bf9309b6ae558a9cfb4fd9d7"
+    },
+    "art/word-api.webp": {
+      "source": "app/assets3d/learn-fire.png",
+      "bytes": 2146,
+      "sha256": "101cc857d881d0f7659a39529207730a60d8461fbb78cef5edeb12c32d13903c"
+    },
+    "art/word-es.webp": {
+      "source": "app/assets3d/learn-ice.png",
+      "bytes": 3450,
+      "sha256": "f0dc681d540f23581f2277db1eae27ab802daf9dd7dc5347220b7ce68188e47d"
+    },
+    "art/word-angin.webp": {
+      "source": "app/assets3d/learn-wind.png",
+      "bytes": 1782,
+      "sha256": "a736b0b57d3b9d037159101a9b458e9b432cc2ba4b9420c5956d81ffc831acad"
+    },
+    "art/word-warna.webp": {
+      "source": "app/assets3d/learn-colors.png",
+      "bytes": 3262,
+      "sha256": "d4c5b3bec27d6ac15cbb322f440a3dbff3cf535da6c0bca3e11dc1dde42c5519"
+    },
+    "art/word-angka.webp": {
+      "source": "app/assets3d/learn-numbers.png",
+      "bytes": 2546,
+      "sha256": "b8e6f9711d6b1ada4683ea2d49e3d8123919482b26e3ac7d4df1c24e2756a1cc"
+    },
+    "art/word-huruf.webp": {
+      "source": "app/assets3d/learn-letters.png",
+      "bytes": 2406,
+      "sha256": "271f03a4f2310b8505b3b3fd3b345dcbdc92385e83a608e16c1bea1526c6edfc"
+    },
+    "art/letter-f.webp": {
+      "source": "lite-app/art/custom-photo.webp",
+      "bytes": 4296,
+      "sha256": "e91bde80bc8187c6e9af6270dc2e9bb3926e6ada6eb92b76a7fa7bb88711f9da"
+    },
+    "art/letter-h.webp": {
+      "source": "app/assets3d/learn-heart.png",
+      "bytes": 2086,
+      "sha256": "b9e6eee6b39c8fe5219096f6d58875120827f5dc50c5b77a8df4c7c189b91f13"
+    },
+    "art/letter-o.webp": {
+      "source": "lite-app/art/custom-torch.webp",
+      "bytes": 2200,
+      "sha256": "96ab404986d65427aaa6ff45e64a37b07642ec3513c1f7d2118c60e240893d96"
+    },
+    "art/letter-q.webp": {
+      "source": "lite-app/art/custom-quran.webp",
+      "bytes": 5166,
+      "sha256": "936ec75ac5c04f3d977d2eeac17ad90c0e252c3ff08720568a24494f70117958"
+    },
+    "art/letter-u.webp": {
+      "source": "lite-app/art/custom-snake.webp",
+      "bytes": 3454,
+      "sha256": "75313beaab70ececce21d6750de317915a90f4db939c57d474cbed59f9242ad1"
+    },
+    "art/letter-v.webp": {
+      "source": "lite-app/art/custom-vase.webp",
+      "bytes": 4154,
+      "sha256": "879c870786c176f5307ddb0596a667e47dee6f50302eeb8c7803ac17022aa8cd"
+    },
+    "art/letter-x.webp": {
+      "source": "lite-app/art/custom-xylophone.webp",
+      "bytes": 4462,
+      "sha256": "e627fdea417008b740a541fce4a9a4cbf2bd6d33300a0be86b0b24651c48b0e9"
+    },
+    "art/letter-y.webp": {
+      "source": "lite-app/art/custom-yoyo.webp",
+      "bytes": 2132,
+      "sha256": "3373e4da78726c182561c6504e3c6523fd7bbbbd01c2b590b0255265963fa53c"
+    },
+    "art/letter-z.webp": {
+      "source": "lite-app/art/custom-zebra.webp",
+      "bytes": 6448,
+      "sha256": "468818a284a274d494654ec7ff883c868b03d5d20b7ef042d7408b65650aac72"
+    },
+    "art/menu-math.webp": {
+      "source": "app/assets3d/icon-angka-rgba.png",
+      "bytes": 9660,
+      "sha256": "385ade174fe3e85e68359e2d8eccfbbb182d465c1314f819cee2a6da3deb68fc"
+    },
+    "art/menu-letters.webp": {
+      "source": "app/assets3d/icon-huruf-rgba.png",
+      "bytes": 7668,
+      "sha256": "723b274c7c57d501a6717fcaed8c87ca99e3343dc0ad1c2dd654843bbb75e8ee"
+    },
+    "art/menu-words.webp": {
+      "source": "app/assets3d/module-flashcards.png",
+      "bytes": 4860,
+      "sha256": "63924ddd52564f717cefc89604ea35d581c6185bda90d917355db10e258dab4e"
+    },
+    "art/menu-story.webp": {
+      "source": "app/assets3d/module-story.png",
+      "bytes": 4684,
+      "sha256": "929a74811358592e98cb6b793389293cd0cf4b86823baab45790cc05603a8d79"
+    },
+    "art/story-toba-0.webp": {
+      "source": "app/cerita/gambar/toba.jpg",
+      "bytes": 4404,
+      "sha256": "c74836b6d407cfb40e4998d9adbbe454e92417336e4061b2925d512eea632d84"
+    },
+    "art/story-toba-1.webp": {
+      "source": "app/cerita/halaman/toba-01.jpg",
+      "bytes": 7352,
+      "sha256": "1d74ab89362433c882c0cd798783b867fdadbd673f3d18bbdbab7794968eb4b9"
+    },
+    "art/story-toba-2.webp": {
+      "source": "app/cerita/halaman/toba-02.jpg",
+      "bytes": 9118,
+      "sha256": "454f9d0656f6a535d02d6a1a2451e2fa8a089d0272d56648ed800ea3f569df21"
+    },
+    "art/story-toba-3.webp": {
+      "source": "app/cerita/halaman/toba-03.jpg",
+      "bytes": 5740,
+      "sha256": "b241b8bb7179faba098ffefad3d6ebc414a828e9a135af2f8ed2b15a7d9cca3a"
+    },
+    "art/story-toba-4.webp": {
+      "source": "app/cerita/halaman/toba-04.jpg",
+      "bytes": 7572,
+      "sha256": "67863688e80883155de554d0ce46f7c84ed3e47ea4194a98da752d6a195f4e78"
+    },
+    "art/story-toba-5.webp": {
+      "source": "app/cerita/halaman/toba-05.jpg",
+      "bytes": 11818,
+      "sha256": "b2307b3c9f4da2a33816735c2a0091dda3a23cbec817506851f6110f6c072367"
+    },
+    "art/story-toba-6.webp": {
+      "source": "app/cerita/halaman/toba-06.jpg",
+      "bytes": 7772,
+      "sha256": "3d523ddd6ef4e01f249bcc984232de064ff2d59ca1be2475c84b796866453d48"
+    },
+    "art/story-toba-7.webp": {
+      "source": "app/cerita/halaman/toba-07.jpg",
+      "bytes": 7616,
+      "sha256": "048e2cb0efb92af0beabedcef647b60231ed649e51fce48e04ac0c51864d4fb7"
+    },
+    "art/story-toba-8.webp": {
+      "source": "app/cerita/halaman/toba-08.jpg",
+      "bytes": 4310,
+      "sha256": "c06de8badcf7ce9050c9c5a508c0ced486deef034c176066340e613d4e25aae7"
+    },
+    "art/story-toba-9.webp": {
+      "source": "app/cerita/halaman/toba-09.jpg",
+      "bytes": 4308,
+      "sha256": "ad0f2c4a05ee0e46156ae7d699717d2ff17ef3da819afe2ea34f6d1422acae58"
+    },
+    "art/story-toba-10.webp": {
+      "source": "app/cerita/halaman/toba-10.jpg",
+      "bytes": 5866,
+      "sha256": "3775a9a917c8da65ca331080b76255ecd1b63c047d919b297a32a7942d7aee14"
+    },
+    "art/story-toba-11.webp": {
+      "source": "app/cerita/halaman/toba-11.jpg",
+      "bytes": 2862,
+      "sha256": "2166c9c700c1fa5a6f58a1bbeae54035d4ec5bad7d1f63e11198be8330671b44"
+    },
+    "art/story-toba-12.webp": {
+      "source": "app/cerita/halaman/toba-12.jpg",
+      "bytes": 7538,
+      "sha256": "3ebfe349aff329405d30bc0414e56ac12541737150f9a4f4a3a147ee0d41a4c9"
+    },
+    "art/story-malin-0.webp": {
+      "source": "app/cerita/gambar/malin.jpg",
+      "bytes": 10638,
+      "sha256": "b7d562852989a1569d21c9791dc00360f02635227fef077732b7192ba551a2a9"
+    },
+    "art/story-malin-1.webp": {
+      "source": "app/cerita/halaman/malin-01.jpg",
+      "bytes": 7074,
+      "sha256": "9862bc34e1c6d4f9a399c3eb5fde6fd85ecdc5273e22e97a8254eb088794cc28"
+    },
+    "art/story-malin-2.webp": {
+      "source": "app/cerita/halaman/malin-02.jpg",
+      "bytes": 7208,
+      "sha256": "8b71fb1b524b898043313a81518be17fb343e0263dc75f344861e8e9f9b71018"
+    },
+    "art/story-malin-3.webp": {
+      "source": "app/cerita/halaman/malin-03.jpg",
+      "bytes": 7390,
+      "sha256": "5df0303567b883338aee0ec04dc43dcecaf1f95e04b75a015ed5ef11179035b3"
+    },
+    "art/story-malin-4.webp": {
+      "source": "app/cerita/halaman/malin-04.jpg",
+      "bytes": 7822,
+      "sha256": "544dd388148e5a5efe4966ced2c0948764956c9e1b55b73e503408aff5d83817"
+    },
+    "art/story-malin-5.webp": {
+      "source": "app/cerita/halaman/malin-05.jpg",
+      "bytes": 7302,
+      "sha256": "9691e9c33abbd3a0f50fc5f1f00320d5cf16ce6f1614371d0465b6a0c0b9a5ec"
+    },
+    "art/story-malin-6.webp": {
+      "source": "app/cerita/halaman/malin-06.jpg",
+      "bytes": 8706,
+      "sha256": "7c44c41f427fdf97dfe679a3d2bff31d3dfc8fa3567506b53515fc7c8186dc67"
+    },
+    "art/story-malin-7.webp": {
+      "source": "app/cerita/halaman/malin-07.jpg",
+      "bytes": 4716,
+      "sha256": "796a432db455b68653b4062a2e2f7a6aacf5b25e218de1ad59959448f392d23f"
+    },
+    "art/story-malin-8.webp": {
+      "source": "app/cerita/halaman/malin-08.jpg",
+      "bytes": 7928,
+      "sha256": "2d7b918a669908319552c739af86cb883c23d0951177099b4691be743af10de2"
+    },
+    "art/story-malin-9.webp": {
+      "source": "app/cerita/halaman/malin-09.jpg",
+      "bytes": 6794,
+      "sha256": "8b39f14ffd416e60234c2c24cbf877d8f9ea4ad30c2735efbcc76f120aed50ee"
+    },
+    "art/story-malin-10.webp": {
+      "source": "app/cerita/halaman/malin-10.jpg",
+      "bytes": 5208,
+      "sha256": "e9257c86297daf70110952448a1721d28613aef627cf437ccb6f2ccfd5bb9489"
+    },
+    "art/story-malin-11.webp": {
+      "source": "app/cerita/halaman/malin-11.jpg",
+      "bytes": 6810,
+      "sha256": "811f7f61c50c30b294dce3d37057d131c14513b86ac8c6d41d2d511510aeac6e"
+    },
+    "art/story-malin-12.webp": {
+      "source": "app/cerita/halaman/malin-12.jpg",
+      "bytes": 6010,
+      "sha256": "27483fa7552ed309b2a5262ccc80befcd299ecc41a9e0d6427c52c4f44498674"
+    },
+    "art/story-timun-0.webp": {
+      "source": "app/cerita/gambar/timun.jpg",
+      "bytes": 10928,
+      "sha256": "39df29b56abda46f1ad2a806eb6acd4486da259086f12049e0ecaaf2cbed59dd"
+    },
+    "art/story-timun-1.webp": {
+      "source": "app/cerita/halaman/timun-01.jpg",
+      "bytes": 6510,
+      "sha256": "4058d6c9451f7a221a66aef303bcc7193b867c22f2a587cfc9beedf981a8ee6c"
+    },
+    "art/story-timun-2.webp": {
+      "source": "app/cerita/halaman/timun-02.jpg",
+      "bytes": 6910,
+      "sha256": "94c0ac354b118ac517618462f9e96f9e54f31f355729a9d8fe42c7099b2167ce"
+    },
+    "art/story-timun-3.webp": {
+      "source": "app/cerita/halaman/timun-03.jpg",
+      "bytes": 9212,
+      "sha256": "29244acbc5f9fe5a259382dbcb94f8390f87e17a76583b49edbfb83545ad00ec"
+    },
+    "art/story-timun-4.webp": {
+      "source": "app/cerita/halaman/timun-04.jpg",
+      "bytes": 7102,
+      "sha256": "6aa1f9e9a69ce97772a1f5d1c0d38fcf65525c4de3744d5f2dc3c81c0ed72ad6"
+    },
+    "art/story-timun-5.webp": {
+      "source": "app/cerita/halaman/timun-05.jpg",
+      "bytes": 9242,
+      "sha256": "d65d5e5ed6df79639250af4d7577079bc2a6417ea9d9641c97f6b64b004822ae"
+    },
+    "art/story-timun-6.webp": {
+      "source": "app/cerita/halaman/timun-06.jpg",
+      "bytes": 6808,
+      "sha256": "25f29513d15ad662929a1215866100648aed3a791e1fbc5b5f44b86f0786d481"
+    },
+    "art/story-timun-7.webp": {
+      "source": "app/cerita/halaman/timun-07.jpg",
+      "bytes": 8402,
+      "sha256": "2548ffad7d8b428042ea785286298460ab938808a442646b53320d608ebf6716"
+    },
+    "art/story-timun-8.webp": {
+      "source": "app/cerita/halaman/timun-08.jpg",
+      "bytes": 9114,
+      "sha256": "794d11e82e6e8d03d83ff21f8c52487b69a4589c9e0cd019c1c450ba034a49e4"
+    },
+    "art/story-timun-9.webp": {
+      "source": "app/cerita/halaman/timun-09.jpg",
+      "bytes": 9012,
+      "sha256": "ef24c589779736716089b76b940c88769064e983b94852b6309ded91c3dcff0c"
+    },
+    "art/story-timun-10.webp": {
+      "source": "app/cerita/halaman/timun-10.jpg",
+      "bytes": 3138,
+      "sha256": "8baeab1a5d4da080fe99b3bd3137487fdf5ab5301acba3e731ab29452f4d24a5"
+    },
+    "art/story-timun-11.webp": {
+      "source": "app/cerita/halaman/timun-11.jpg",
+      "bytes": 8644,
+      "sha256": "62638a6ef7914e9c25a1cdea4249342c4c5470c31972ed0530ad37326b56cfc4"
+    },
+    "art/story-timun-12.webp": {
+      "source": "app/cerita/halaman/timun-12.jpg",
+      "bytes": 8188,
+      "sha256": "61a3bf40ff2f830ebcee30e05d2032f5edecb5093ce37a11fca2766780426068"
+    },
+    "art/story-keong-0.webp": {
+      "source": "app/cerita/gambar/keong.jpg",
+      "bytes": 5762,
+      "sha256": "c784dc8a618389f6fa3a2750e66963827a7bc97dcf8c06bbfe42c292b90bf99f"
+    },
+    "art/story-keong-1.webp": {
+      "source": "app/cerita/halaman/keong-01.jpg",
+      "bytes": 8616,
+      "sha256": "d625b22eff298949a0d2c9785fb5cadc30b80bf2f98536acb0069180089fb7af"
+    },
+    "art/story-keong-2.webp": {
+      "source": "app/cerita/halaman/keong-02.jpg",
+      "bytes": 7766,
+      "sha256": "fb9999dd0bb12f90bb216ff0e24e300536fc7e3884fa81dda75118126ee88eec"
+    },
+    "art/story-keong-3.webp": {
+      "source": "app/cerita/halaman/keong-03.jpg",
+      "bytes": 8336,
+      "sha256": "fdf57fd91e2a3414797a1c33b178294f04b8d39fc4018e31a35d1a008a922095"
+    },
+    "art/story-keong-4.webp": {
+      "source": "app/cerita/halaman/keong-04.jpg",
+      "bytes": 8256,
+      "sha256": "588a3623aea534bd0c55e66fd2048019a94dcd1d94848c0301f0bd60b12260b1"
+    },
+    "art/story-keong-5.webp": {
+      "source": "app/cerita/halaman/keong-05.jpg",
+      "bytes": 8764,
+      "sha256": "f791e29a099e4985361a4c4e80106f880e0e04c56425eca5237216454ff0807a"
+    },
+    "art/story-keong-6.webp": {
+      "source": "app/cerita/halaman/keong-06.jpg",
+      "bytes": 6414,
+      "sha256": "1bd552b6539c3238230f40b255b718a3eb0567f8712847ca0f56cf21e8a91d26"
+    },
+    "art/story-keong-7.webp": {
+      "source": "app/cerita/halaman/keong-07.jpg",
+      "bytes": 6458,
+      "sha256": "67b88ada9910a18324a945c6f7efc16333a9aa659c5ada9ccf035d5780519fbe"
+    },
+    "art/story-keong-8.webp": {
+      "source": "app/cerita/halaman/keong-08.jpg",
+      "bytes": 8418,
+      "sha256": "f8ebc05095315551fe470b4abdaf16bfb248783f66d78ba0743744e78f3976f6"
+    },
+    "art/story-keong-9.webp": {
+      "source": "app/cerita/halaman/keong-09.jpg",
+      "bytes": 6736,
+      "sha256": "ffb85cfc98727e6d76d76f6c73e3438a25b4893cab168f166eafc013b93e4803"
+    },
+    "art/story-keong-10.webp": {
+      "source": "app/cerita/halaman/keong-10.jpg",
+      "bytes": 7242,
+      "sha256": "e88a79a1995d8513343c14815e04cb03e53e81f062b37013686ab8df25e0560a"
+    },
+    "art/story-keong-11.webp": {
+      "source": "app/cerita/halaman/keong-11.jpg",
+      "bytes": 9354,
+      "sha256": "c89e8bc50271203038d692294b1196237c416f4e822ceaeaf71c50522f1a507e"
+    },
+    "art/story-keong-12.webp": {
+      "source": "app/cerita/halaman/keong-12.jpg",
+      "bytes": 11554,
+      "sha256": "4351cbd20907d5f7c775cffd34479beec69f63ac9718490c0f923944f943d1c2"
+    },
+    "art/story-bawang-0.webp": {
+      "source": "app/cerita/gambar/bawang.jpg",
+      "bytes": 8384,
+      "sha256": "574ecd89ac793d7a1c539d4b600742dcb1ba0bcc4c23512da3c3a6951b8f94ec"
+    },
+    "art/story-bawang-1.webp": {
+      "source": "app/cerita/halaman/bawang-01.jpg",
+      "bytes": 8682,
+      "sha256": "d0bb6441dd282f8c765926718be7314fdb1c21b900a280d8832b95e0e4975907"
+    },
+    "art/story-bawang-2.webp": {
+      "source": "app/cerita/halaman/bawang-02.jpg",
+      "bytes": 6262,
+      "sha256": "8c3f8ff1b38c1c91a9d8bfb00dafd3b5532f4d2fc7be4c1ebd2735222404832b"
+    },
+    "art/story-bawang-3.webp": {
+      "source": "app/cerita/halaman/bawang-03.jpg",
+      "bytes": 6956,
+      "sha256": "073a40efc89a3a6e6fa0a1f483bbe7e448f1e642a3c7d098e962793cef08b3ff"
+    },
+    "art/story-bawang-4.webp": {
+      "source": "app/cerita/halaman/bawang-04.jpg",
+      "bytes": 7628,
+      "sha256": "fde33b3e69bd801fb5fa284434b0de88115e14fed3bd22665e8973810d68ab50"
+    },
+    "art/story-bawang-5.webp": {
+      "source": "app/cerita/halaman/bawang-05.jpg",
+      "bytes": 7778,
+      "sha256": "b314ada30f908e75b538fa9ccc5add3dd7c3b9073bed9af58cdd0c206641e9b0"
+    },
+    "art/story-bawang-6.webp": {
+      "source": "app/cerita/halaman/bawang-06.jpg",
+      "bytes": 7066,
+      "sha256": "1d0a7c8346c3b5aa8b7c183642611a5801c427a80f8baf0bb872f22b4e03d7a4"
+    },
+    "art/story-bawang-7.webp": {
+      "source": "app/cerita/halaman/bawang-07.jpg",
+      "bytes": 6868,
+      "sha256": "c5198775a06272d1bf5627e4f73debad170ad9ce337cc8ee7532b1d7cbe09c9a"
+    },
+    "art/story-bawang-8.webp": {
+      "source": "app/cerita/halaman/bawang-08.jpg",
+      "bytes": 7076,
+      "sha256": "b8cf87be0fc7605a3af4a1a4b0ff906fa0a76300935a2c4183262870be358135"
+    },
+    "art/story-bawang-9.webp": {
+      "source": "app/cerita/halaman/bawang-09.jpg",
+      "bytes": 8390,
+      "sha256": "1c9c43efddd9e2a3c86d554bd428a4b0a1d97bf7fc94935ba7fbee8d1a80601c"
+    },
+    "art/story-bawang-10.webp": {
+      "source": "app/cerita/halaman/bawang-10.jpg",
+      "bytes": 7400,
+      "sha256": "ba84bd43cce914af8452382685bf180573aa6f518a3d0eacdb4cff4bc9b9fdcb"
+    },
+    "art/story-bawang-11.webp": {
+      "source": "app/cerita/halaman/bawang-11.jpg",
+      "bytes": 9296,
+      "sha256": "a855208f4e9c94f4636939db80feccd383dcd3540122dc2d82181bc7c8111027"
+    },
+    "art/story-bawang-12.webp": {
+      "source": "app/cerita/halaman/bawang-12.jpg",
+      "bytes": 8708,
+      "sha256": "91ffad81a71fb8b78310a2571ccfaca9179452c63e364b2fb23604dac5df26b5"
+    },
+    "art/story-sangkuriang-0.webp": {
+      "source": "app/cerita/gambar/sangkuriang.jpg",
+      "bytes": 11724,
+      "sha256": "28a5897bf8a47201df92dc4612d21439674a4aaf4d1903649ed387860fc1497e"
+    },
+    "art/story-sangkuriang-1.webp": {
+      "source": "app/cerita/halaman/sangkuriang-01.jpg",
+      "bytes": 8830,
+      "sha256": "10b9bbc12670636dba8f6cd4f28f94dcfb20b1e6d6ae7a78feb3e89d82f5249b"
+    },
+    "art/story-sangkuriang-2.webp": {
+      "source": "app/cerita/halaman/sangkuriang-02.jpg",
+      "bytes": 7976,
+      "sha256": "7e214488cd1d44214b63632bbcc6de44ecb5b9e4bc3ecef3a4ccb4d307638fb7"
+    },
+    "art/story-sangkuriang-3.webp": {
+      "source": "app/cerita/halaman/sangkuriang-03.jpg",
+      "bytes": 6954,
+      "sha256": "3c7791edb5a81dddcf3e3d1c63beab7606ff13b872e6c314c777e34ac0dd034d"
+    },
+    "art/story-sangkuriang-4.webp": {
+      "source": "app/cerita/halaman/sangkuriang-04.jpg",
+      "bytes": 6630,
+      "sha256": "a1d0d83a9db441cd6e54741a03f3a6938c31493086c3bd0e8b8c3272570d625a"
+    },
+    "art/story-sangkuriang-5.webp": {
+      "source": "app/cerita/halaman/sangkuriang-05.jpg",
+      "bytes": 7746,
+      "sha256": "536487ce9a1cb24a98e49c1baa8406178dbdec9464d3127973f8b08b9718c6bd"
+    },
+    "art/story-sangkuriang-6.webp": {
+      "source": "app/cerita/halaman/sangkuriang-06.jpg",
+      "bytes": 8244,
+      "sha256": "3f894af022f03d11a93eabc69469b7ce51a679814766026b1e0b46bc950d416a"
+    },
+    "art/story-sangkuriang-7.webp": {
+      "source": "app/cerita/halaman/sangkuriang-07.jpg",
+      "bytes": 8586,
+      "sha256": "82562634f1140e071f84f368ca8a645af658029dbd1515f62e7a461cf9f19305"
+    },
+    "art/story-sangkuriang-8.webp": {
+      "source": "app/cerita/halaman/sangkuriang-08.jpg",
+      "bytes": 6094,
+      "sha256": "70f65c5704673c5ff8705048b1c8061c13f15743ae830475e99dcc34750a2cd3"
+    },
+    "art/story-sangkuriang-9.webp": {
+      "source": "app/cerita/halaman/sangkuriang-09.jpg",
+      "bytes": 7156,
+      "sha256": "af81c377f3f6ed86a35c33f5f86fef0668736be1a10d789f56c32b240de4c882"
+    },
+    "art/story-sangkuriang-10.webp": {
+      "source": "app/cerita/halaman/sangkuriang-10.jpg",
+      "bytes": 5478,
+      "sha256": "6ca61c6e7c2924aa3509b35f2538be7deb3a79253baa6b5aa0b38b9a29d21623"
+    },
+    "art/story-sangkuriang-11.webp": {
+      "source": "app/cerita/halaman/sangkuriang-11.jpg",
+      "bytes": 7524,
+      "sha256": "495d384be0712a539f5ff8ab85fc12270d0313219c59900f76953a9e2d8edae0"
+    },
+    "art/story-sangkuriang-12.webp": {
+      "source": "app/cerita/halaman/sangkuriang-12.jpg",
+      "bytes": 8046,
+      "sha256": "d6125da28ca2a388e28df28f07179527a23084765f9d0dc273a15c71f89c6785"
+    },
+    "art/story-lutung-0.webp": {
+      "source": "app/cerita/gambar/lutung.jpg",
+      "bytes": 9416,
+      "sha256": "9103701f2cf6c4691a67836ed965049affcebc37d98090493552d8bfef35dfcc"
+    },
+    "art/story-lutung-1.webp": {
+      "source": "app/cerita/halaman/lutung-01.jpg",
+      "bytes": 8300,
+      "sha256": "9a2a6476362712267c5c8cdfa1aad6d1819a607d93f2a2714010b23347d50277"
+    },
+    "art/story-lutung-2.webp": {
+      "source": "app/cerita/halaman/lutung-02.jpg",
+      "bytes": 7350,
+      "sha256": "525aa7a7a0d1f226d0d62a6eed4aeef94525aad129cfffaafd0e0ce5cc762035"
+    },
+    "art/story-lutung-3.webp": {
+      "source": "app/cerita/halaman/lutung-03.jpg",
+      "bytes": 6380,
+      "sha256": "0563088298b81540781476ac7d1aee7fb14a11b9fe1b28fa91733174ce760898"
+    },
+    "art/story-lutung-4.webp": {
+      "source": "app/cerita/halaman/lutung-04.jpg",
+      "bytes": 7938,
+      "sha256": "87983fca853a0e5b366af490afa70b3039eaae980757c9569cffcb78048d6583"
+    },
+    "art/story-lutung-5.webp": {
+      "source": "app/cerita/halaman/lutung-05.jpg",
+      "bytes": 8042,
+      "sha256": "0e616eb0c8a472f63e1efc304a068ca7b4cf0652d51bec77fa0d4cf3c7169696"
+    },
+    "art/story-lutung-6.webp": {
+      "source": "app/cerita/halaman/lutung-06.jpg",
+      "bytes": 8398,
+      "sha256": "0fb64c65f7d8ad3636321d47f0a1ad48921dca4a2e890a393099442219743f52"
+    },
+    "art/story-lutung-7.webp": {
+      "source": "app/cerita/halaman/lutung-07.jpg",
+      "bytes": 5756,
+      "sha256": "7dd841db7afea7349b9ba415bf96f2e918a8f651c143b4e5bcaf84ddeb088848"
+    },
+    "art/story-lutung-8.webp": {
+      "source": "app/cerita/halaman/lutung-08.jpg",
+      "bytes": 8022,
+      "sha256": "67fc97bc49df2b126d9e8c3ea26b6312d6491cc10ee6d259256eebce51a66c73"
+    },
+    "art/story-lutung-9.webp": {
+      "source": "app/cerita/halaman/lutung-09.jpg",
+      "bytes": 8096,
+      "sha256": "4fb0b133c7b335c2d28468fe9b1e4da7b62d5e0acba368feb58bc54746f07271"
+    },
+    "art/story-lutung-10.webp": {
+      "source": "app/cerita/halaman/lutung-10.jpg",
+      "bytes": 8958,
+      "sha256": "56ff8f5b9ccc1661714dba66e6295222917ce1c4da3aac5374836cedbc285b8d"
+    },
+    "art/story-lutung-11.webp": {
+      "source": "app/cerita/halaman/lutung-11.jpg",
+      "bytes": 7186,
+      "sha256": "d9a0bd8c94fdec19bfdb7e197cf1afe106193f521e8cbad3c148334aa62a4b14"
+    },
+    "art/story-lutung-12.webp": {
+      "source": "app/cerita/halaman/lutung-12.jpg",
+      "bytes": 6026,
+      "sha256": "829ab1fad5c507dd84c5285bfc41f751f84d6fd268f74dc252534a1be5fc4d29"
+    },
+    "art/story-jaka-0.webp": {
+      "source": "app/cerita/gambar/jaka.jpg",
+      "bytes": 8218,
+      "sha256": "69990bd97754e829ffcc08cab49b9ab8eaa409f6d825c032999d45e6acf4b28a"
+    },
+    "art/story-jaka-1.webp": {
+      "source": "app/cerita/halaman/jaka-01.jpg",
+      "bytes": 7962,
+      "sha256": "f9444ff5b124219da35ca8fb3b2c8d13afd420208a3074c081bbd66d1fb636a6"
+    },
+    "art/story-jaka-2.webp": {
+      "source": "app/cerita/halaman/jaka-02.jpg",
+      "bytes": 8720,
+      "sha256": "db375fd067ad689972acc5fa815a5e4c6ed13d710eaefce62f660a05f32a194b"
+    },
+    "art/story-jaka-3.webp": {
+      "source": "app/cerita/halaman/jaka-03.jpg",
+      "bytes": 7282,
+      "sha256": "c63ac08d33065a94b03f4f7ba445ca3943e69efa82a2025d1ab9e4f96f95efa4"
+    },
+    "art/story-jaka-4.webp": {
+      "source": "app/cerita/halaman/jaka-04.jpg",
+      "bytes": 6462,
+      "sha256": "a5b1e44c3ca209fa9050c36786d0f7c567eeca3fdc6be79ac3312e0e2beeafc2"
+    },
+    "art/story-jaka-5.webp": {
+      "source": "app/cerita/halaman/jaka-05.jpg",
+      "bytes": 6168,
+      "sha256": "16d04ce259bc9ec953df558300b1dbe3d1c02a80b17944b22d62e7c6949302bd"
+    },
+    "art/story-jaka-6.webp": {
+      "source": "app/cerita/halaman/jaka-06.jpg",
+      "bytes": 8318,
+      "sha256": "867d45a6d17ed1f7185f32aca8a665826cd3be9ce6f5a62e378a4f10f2f88858"
+    },
+    "art/story-jaka-7.webp": {
+      "source": "app/cerita/halaman/jaka-07.jpg",
+      "bytes": 7786,
+      "sha256": "65b946b2d143f30115994ad40bb9c62da2482f5dc5a6383212e662c28653e130"
+    },
+    "art/story-jaka-8.webp": {
+      "source": "app/cerita/halaman/jaka-08.jpg",
+      "bytes": 6078,
+      "sha256": "182a132882089fb5acaba65afbdd277416f6302884840fbc9f296f01af9f23bf"
+    },
+    "art/story-jaka-9.webp": {
+      "source": "app/cerita/halaman/jaka-09.jpg",
+      "bytes": 7578,
+      "sha256": "ac30db57df8ad2d5bc57222fee53278902760c34f3b9a929628cd3ecf678afdb"
+    },
+    "art/story-jaka-10.webp": {
+      "source": "app/cerita/halaman/jaka-10.jpg",
+      "bytes": 7096,
+      "sha256": "8a8356bd71e41bc05a81fa5b03e6c1d11c69b6f6e20c59c15324d06d22963719"
+    },
+    "art/story-jaka-11.webp": {
+      "source": "app/cerita/halaman/jaka-11.jpg",
+      "bytes": 5020,
+      "sha256": "bf4873135c15f66e8473c24b98176735270b482e6e22e28e21ed8874ded545f8"
+    },
+    "art/story-jaka-12.webp": {
+      "source": "app/cerita/halaman/jaka-12.jpg",
+      "bytes": 4834,
+      "sha256": "d9377c453488196c202e40d7916ced675d4a6ef7f86810e97a36405e23e2f525"
+    },
+    "art/story-jaka-13.webp": {
+      "source": "app/cerita/halaman/jaka-13.jpg",
+      "bytes": 6384,
+      "sha256": "6643bda2839b5e90eb9d9d594b2cb70eb5c97e7a35449eb9fc8111a560e0cbaa"
+    },
+    "art/story-ande-0.webp": {
+      "source": "app/cerita/gambar/ande.jpg",
+      "bytes": 8186,
+      "sha256": "e277b48b3ff03d471011e6db972bd76db0af6a06cc1d646e2037d8c872505b62"
+    },
+    "art/story-ande-1.webp": {
+      "source": "app/cerita/halaman/ande-01.jpg",
+      "bytes": 9476,
+      "sha256": "08948995e62d6ac48b5d6583200799a3867c2b7c3f5a85f0f32bccdf3e661fd0"
+    },
+    "art/story-ande-2.webp": {
+      "source": "app/cerita/halaman/ande-02.jpg",
+      "bytes": 4950,
+      "sha256": "b028febf30df0f83ca8841c259c44eeff86d47c88dfacc3724913be34d8e4171"
+    },
+    "art/story-ande-3.webp": {
+      "source": "app/cerita/halaman/ande-03.jpg",
+      "bytes": 8982,
+      "sha256": "f7dfd4d0b81e560f2058fc5d9ca0c07cdcb5e4595691b0d9e9d9973c7245f56e"
+    },
+    "art/story-ande-4.webp": {
+      "source": "app/cerita/halaman/ande-04.jpg",
+      "bytes": 7906,
+      "sha256": "7a869160cfcc64666270f241b9bcbb15878754a7c432bc07eb487c4b6d860717"
+    },
+    "art/story-ande-5.webp": {
+      "source": "app/cerita/halaman/ande-05.jpg",
+      "bytes": 8458,
+      "sha256": "5f44ab9baf16e78fee8e3b57bf634066564c077473e84e5ca8c5fe486488f53b"
+    },
+    "art/story-ande-6.webp": {
+      "source": "app/cerita/halaman/ande-06.jpg",
+      "bytes": 8034,
+      "sha256": "c66a3e989ea5f853d5f7279c8ba667e1aeaa4078bf8d91247d2cdbcdd3870962"
+    },
+    "art/story-ande-7.webp": {
+      "source": "app/cerita/halaman/ande-07.jpg",
+      "bytes": 9596,
+      "sha256": "cf07765fc67fd85a6570c2cb4492c4fdc862e51c4b226e210479c0dc851977b5"
+    },
+    "art/story-ande-8.webp": {
+      "source": "app/cerita/halaman/ande-08.jpg",
+      "bytes": 7154,
+      "sha256": "8d937998e8497dd4718bb6bf93ccc4d0842465bfeb737b252c0ba77d4e688c55"
+    },
+    "art/story-ande-9.webp": {
+      "source": "app/cerita/halaman/ande-09.jpg",
+      "bytes": 8394,
+      "sha256": "a3c697eece5f881af59c10abdd735af7d7f8da012060435cfb58c36d7f41b5c5"
+    },
+    "art/story-ande-10.webp": {
+      "source": "app/cerita/halaman/ande-10.jpg",
+      "bytes": 7330,
+      "sha256": "e1515abc0599c3968a9656ba2c893a8be1952b5494280ebe3a061b0b75e5710f"
+    },
+    "art/story-ande-11.webp": {
+      "source": "app/cerita/halaman/ande-11.jpg",
+      "bytes": 7310,
+      "sha256": "e49d8d532bf6c6eef352e11f34f754f9ff0636dfab18df1deead4225402c50aa"
+    },
+    "art/story-ande-12.webp": {
+      "source": "app/cerita/halaman/ande-12.jpg",
+      "bytes": 9644,
+      "sha256": "0a7f5bf06de917d2a7b839b8b2dd21225b5f08e3a30c0e7e68cd2c924dc982b6"
+    },
+    "art/story-cindelaras-0.webp": {
+      "source": "app/cerita/gambar/cindelaras.jpg",
+      "bytes": 8876,
+      "sha256": "9bfc6e4a931bb8bf15eb1e98099463b39a69b7e92f0542da10609c3e7ad67d5e"
+    },
+    "art/story-cindelaras-1.webp": {
+      "source": "app/cerita/halaman/cindelaras-01.jpg",
+      "bytes": 6588,
+      "sha256": "f2f52284552a6ba95dbb4795154c3edcf0470b40852444399be8ba97c4c3ae2a"
+    },
+    "art/story-cindelaras-2.webp": {
+      "source": "app/cerita/halaman/cindelaras-02.jpg",
+      "bytes": 6854,
+      "sha256": "698723e47fb32fbbeae41cd4af5283e9c23d4ef357823d999b1904f74633e816"
+    },
+    "art/story-cindelaras-3.webp": {
+      "source": "app/cerita/halaman/cindelaras-03.jpg",
+      "bytes": 6700,
+      "sha256": "0b2a284397ce6785a73cbc2accdf69ea0b33b7984ac06deb2179a4c22dd3176c"
+    },
+    "art/story-cindelaras-4.webp": {
+      "source": "app/cerita/halaman/cindelaras-04.jpg",
+      "bytes": 7002,
+      "sha256": "4cf405fe74b9af00c79a4dfec6156c1b994f9152b57f8934051b06b8ab478601"
+    },
+    "art/story-cindelaras-5.webp": {
+      "source": "app/cerita/halaman/cindelaras-05.jpg",
+      "bytes": 8100,
+      "sha256": "deb132d4e0ec09e99978384f37d1738bed08559c2978a8c7cccef2bf799e5a28"
+    },
+    "art/story-cindelaras-6.webp": {
+      "source": "app/cerita/halaman/cindelaras-06.jpg",
+      "bytes": 7218,
+      "sha256": "a413503dbf6d6e464d9582f6681950feb00b85e5aa6dbf17d1540e196da1bb87"
+    },
+    "art/story-cindelaras-7.webp": {
+      "source": "app/cerita/halaman/cindelaras-07.jpg",
+      "bytes": 8472,
+      "sha256": "a74485cc2f7880a464c70459619c63e89923aebb547581b941279a8af9fb2727"
+    },
+    "art/story-cindelaras-8.webp": {
+      "source": "app/cerita/halaman/cindelaras-08.jpg",
+      "bytes": 8640,
+      "sha256": "a1327088de52dd6dd00a826681cc20d56e01d568171776bc470e796396479980"
+    },
+    "art/story-cindelaras-9.webp": {
+      "source": "app/cerita/halaman/cindelaras-09.jpg",
+      "bytes": 8074,
+      "sha256": "a2eac3adf816bee851172805be5569ceec39c5282121f4889f1461ed607841e5"
+    },
+    "art/story-cindelaras-10.webp": {
+      "source": "app/cerita/halaman/cindelaras-10.jpg",
+      "bytes": 7798,
+      "sha256": "4d6587e9aae6416f5ce30cfa1b543fc94bb80dae58c30de96af5cbaa41367300"
+    },
+    "art/story-cindelaras-11.webp": {
+      "source": "app/cerita/halaman/cindelaras-11.jpg",
+      "bytes": 6174,
+      "sha256": "5c89006eb50bdec39de351de5d9a98eab8c3c19f29abfd898de90104880003e2"
+    },
+    "art/story-cindelaras-12.webp": {
+      "source": "app/cerita/halaman/cindelaras-12.jpg",
+      "bytes": 8210,
+      "sha256": "48aedc7d85c23745a55a1bd69032909a645db899d435f0a89618f42408476e57"
+    },
+    "art/story-surabaya-0.webp": {
+      "source": "app/cerita/gambar/surabaya.jpg",
+      "bytes": 14038,
+      "sha256": "d5ccb9046bc167d5f410389e779f8df9c4c0eb3c4ee03aecd50e262d095cfe78"
+    },
+    "art/story-surabaya-1.webp": {
+      "source": "app/cerita/halaman/surabaya-01.jpg",
+      "bytes": 8708,
+      "sha256": "cd0b7d8186dc5ca66ee618270e1f27e438ff7b8caa0c52a6318ac275db113636"
+    },
+    "art/story-surabaya-2.webp": {
+      "source": "app/cerita/halaman/surabaya-02.jpg",
+      "bytes": 9788,
+      "sha256": "efd0c721656f71823706fa0c40d6d6ff37552e141adc156e2d40e39180af0638"
+    },
+    "art/story-surabaya-3.webp": {
+      "source": "app/cerita/halaman/surabaya-03.jpg",
+      "bytes": 7724,
+      "sha256": "d02cc61dea247a7473c945bb6b10f46a5cb20a670db44abd1c6eb5d98fffd88a"
+    },
+    "art/story-surabaya-4.webp": {
+      "source": "app/cerita/halaman/surabaya-04.jpg",
+      "bytes": 7426,
+      "sha256": "e361233d2061c2dea6f202e8d65e4f79bd347f6a50e197e7fa21a73e6f77ff3e"
+    },
+    "art/story-surabaya-5.webp": {
+      "source": "app/cerita/halaman/surabaya-05.jpg",
+      "bytes": 7306,
+      "sha256": "50fbb36ca2a5724a0ce9a983a6520423c8fa4359fc8b809a63a1827b5fa2359a"
+    },
+    "art/story-surabaya-6.webp": {
+      "source": "app/cerita/halaman/surabaya-06.jpg",
+      "bytes": 6404,
+      "sha256": "cbe100f09334b53ec54f5b15d4906c2f9cc2023aea8eae5561f704d6125139f1"
+    },
+    "art/story-surabaya-7.webp": {
+      "source": "app/cerita/halaman/surabaya-07.jpg",
+      "bytes": 10022,
+      "sha256": "cef871fe84422366a98b53499fd9f7b07d64694b1cc652432b3c25e468a4736e"
+    },
+    "art/story-surabaya-8.webp": {
+      "source": "app/cerita/halaman/surabaya-08.jpg",
+      "bytes": 7682,
+      "sha256": "2b0283632ffd3d3d7233491c79630ce78ba43a375f3dfd61392b0c6ed8fd2361"
+    },
+    "art/story-surabaya-9.webp": {
+      "source": "app/cerita/halaman/surabaya-09.jpg",
+      "bytes": 5566,
+      "sha256": "f652eccf00a03e76b32e817d7b86d2bae50a8e706649e9318534d94e0470cb7a"
+    },
+    "art/story-surabaya-10.webp": {
+      "source": "app/cerita/halaman/surabaya-10.jpg",
+      "bytes": 6450,
+      "sha256": "a60822a1e4d61aedb7db337dfcf3a84847269905d0935a925ca653650081d6f5"
+    },
+    "art/story-surabaya-11.webp": {
+      "source": "app/cerita/halaman/surabaya-11.jpg",
+      "bytes": 7914,
+      "sha256": "8e9c0bd7505d065909c637705d9b2cf46b98b757465bd9377e16ac4d8bff67be"
+    },
+    "art/story-surabaya-12.webp": {
+      "source": "app/cerita/halaman/surabaya-12.jpg",
+      "bytes": 7148,
+      "sha256": "7baf3cd6171a5d4db4b800f87ab61266d9a67d9d5d439fe6fd6d72d02f16595a"
+    },
+    "art/story-banyuwangi-0.webp": {
+      "source": "app/cerita/gambar/banyuwangi.jpg",
+      "bytes": 7196,
+      "sha256": "3414eac3afbdb164a99aace60629cb2e28ec8051179d8f41c4ade226cff554b3"
+    },
+    "art/story-banyuwangi-1.webp": {
+      "source": "app/cerita/halaman/banyuwangi-01.jpg",
+      "bytes": 8038,
+      "sha256": "2c2ba837110df639c1f5f138cc98b96a6d757c9c8a7ee9b66e7e893f54bc7f13"
+    },
+    "art/story-banyuwangi-2.webp": {
+      "source": "app/cerita/halaman/banyuwangi-02.jpg",
+      "bytes": 5780,
+      "sha256": "a26ed3795adbca08214d5f09b848ec4790e2e0560e078d65db063e8adf1465db"
+    },
+    "art/story-banyuwangi-3.webp": {
+      "source": "app/cerita/halaman/banyuwangi-03.jpg",
+      "bytes": 4320,
+      "sha256": "68c32c896e81f8de9dc7d6b1fbb0101cdd9be16b40532182cac5f234fc4f2e30"
+    },
+    "art/story-banyuwangi-4.webp": {
+      "source": "app/cerita/halaman/banyuwangi-04.jpg",
+      "bytes": 6440,
+      "sha256": "ad934a663fe85120fcc3a22fc684b89b1ef5d84eea534672905129eca5132913"
+    },
+    "art/story-banyuwangi-5.webp": {
+      "source": "app/cerita/halaman/banyuwangi-05.jpg",
+      "bytes": 8196,
+      "sha256": "50eaa7b863fc2c02103ea6855e5a7b44918585e790d3d405973c3d4df63c2546"
+    },
+    "art/story-banyuwangi-6.webp": {
+      "source": "app/cerita/halaman/banyuwangi-06.jpg",
+      "bytes": 7644,
+      "sha256": "4bd4720fb933dd815553791070fcb8d147800b76a2528604a73ba2fe62fe07a2"
+    },
+    "art/story-banyuwangi-7.webp": {
+      "source": "app/cerita/halaman/banyuwangi-07.jpg",
+      "bytes": 8304,
+      "sha256": "90a14d41481887873e30e0431213679ca6141b9b1b542db35f989e029bda78aa"
+    },
+    "art/story-banyuwangi-8.webp": {
+      "source": "app/cerita/halaman/banyuwangi-08.jpg",
+      "bytes": 8100,
+      "sha256": "18d01967c0a7ff8e4105787fb669d46c21f90b2a7c1f14a5483df16549e051d0"
+    },
+    "art/story-banyuwangi-9.webp": {
+      "source": "app/cerita/halaman/banyuwangi-09.jpg",
+      "bytes": 7120,
+      "sha256": "284ce5d1b4f236edde72fb8e611fe97041bf7b0fec5dbcc8e08eac8b37da01c5"
+    },
+    "art/story-banyuwangi-10.webp": {
+      "source": "app/cerita/halaman/banyuwangi-10.jpg",
+      "bytes": 7828,
+      "sha256": "d017a40d9a4575703c884c19734508431aacea1e27347c0598330a4bfb45b271"
+    },
+    "art/story-banyuwangi-11.webp": {
+      "source": "app/cerita/halaman/banyuwangi-11.jpg",
+      "bytes": 9316,
+      "sha256": "7f5f5a93a085ad33e7a8d8c27cdfeb18a36ea0724831affb8707cb296745c3ec"
+    },
+    "art/story-banyuwangi-12.webp": {
+      "source": "app/cerita/halaman/banyuwangi-12.jpg",
+      "bytes": 7176,
+      "sha256": "68f7dbf40abbcd3a33c7203a42e5f258e24685b63efe09ed47b15c41b1962f22"
+    },
+    "art/story-kancil-0.webp": {
+      "source": "app/cerita/gambar/kancil.jpg",
+      "bytes": 8070,
+      "sha256": "cae7641087c7e5566d9e4fc90bde1a3b0e61783a8c855cd989a1e79c39716371"
+    },
+    "art/story-kancil-1.webp": {
+      "source": "app/cerita/halaman/kancil-01.jpg",
+      "bytes": 9226,
+      "sha256": "fd54f6f1c6d7aefa839bbb0ce0bf1e3e8f3731229af57132ff5c603c180f2b07"
+    },
+    "art/story-kancil-2.webp": {
+      "source": "app/cerita/halaman/kancil-02.jpg",
+      "bytes": 8602,
+      "sha256": "40de96cb0d96cb48ee833528f5e0b89f73a4f3a4f18ff1770d97c8190af5a33d"
+    },
+    "art/story-kancil-3.webp": {
+      "source": "app/cerita/halaman/kancil-03.jpg",
+      "bytes": 7348,
+      "sha256": "61c9f61c4e42b8efdba093d2a738305b0134e1e86239762be4d0740ee63880a1"
+    },
+    "art/story-kancil-4.webp": {
+      "source": "app/cerita/halaman/kancil-04.jpg",
+      "bytes": 7398,
+      "sha256": "5ffae7ad4af7eec466e7201dd5c51ec0180de91bbf20b0b442ac7d17298d71db"
+    },
+    "art/story-kancil-5.webp": {
+      "source": "app/cerita/halaman/kancil-05.jpg",
+      "bytes": 7506,
+      "sha256": "6f6fc79d76da4785e9dedaba56820f7a6bc8d93bfda3b9ebc0ed84aa049ae077"
+    },
+    "art/story-kancil-6.webp": {
+      "source": "app/cerita/halaman/kancil-06.jpg",
+      "bytes": 6896,
+      "sha256": "e961f9270cc8fe6f7085ccc9f12b005031449145777c7501c7f86e1230a56b74"
+    },
+    "art/story-kancil-7.webp": {
+      "source": "app/cerita/halaman/kancil-07.jpg",
+      "bytes": 6680,
+      "sha256": "52dafd33df39a5169a82dc22cc7546aa91536a2d94eb581237d31a7a269c4b82"
+    },
+    "art/story-kancil-8.webp": {
+      "source": "app/cerita/halaman/kancil-08.jpg",
+      "bytes": 8250,
+      "sha256": "c2e202c7672f7945d580d5684ad9b8fdbfedc90016512262f82d156a6ba5eba9"
+    },
+    "art/story-kancil-9.webp": {
+      "source": "app/cerita/halaman/kancil-09.jpg",
+      "bytes": 7828,
+      "sha256": "29a661f8d6814c7ab5ccc7031959d36cbea3b5a63a7b6912aefb8e25e7c091ee"
+    },
+    "art/story-kancil-10.webp": {
+      "source": "app/cerita/halaman/kancil-10.jpg",
+      "bytes": 8828,
+      "sha256": "191913e3da4eda856aae23bbb3c3b000fe67459399ade7c0564d2acffc274f25"
+    },
+    "art/story-kancil-11.webp": {
+      "source": "app/cerita/halaman/kancil-11.jpg",
+      "bytes": 6546,
+      "sha256": "9c3a7f01227941a8fe62e39500c8d9de6d48fd67ec9dd38662b68028a4ddf219"
+    },
+    "art/story-kancil-12.webp": {
+      "source": "app/cerita/halaman/kancil-12.jpg",
+      "bytes": 9382,
+      "sha256": "810bc43d90f4b94a052b8758ded7c14f9455d6b6407e9407d4196388f0897a28"
+    },
+    "art/story-kancil2-0.webp": {
+      "source": "app/cerita/gambar/kancil2.jpg",
+      "bytes": 14650,
+      "sha256": "aaa6d734e5e48aa2c04c8b0e37ba90978ad229c756e4365d2537251181979937"
+    },
+    "art/story-kancil2-1.webp": {
+      "source": "app/cerita/halaman/kancil2-01.jpg",
+      "bytes": 9130,
+      "sha256": "487b993279e3ab6444952e1cef550aefa8855ec40ff3f6b775326ed46409c418"
+    },
+    "art/story-kancil2-2.webp": {
+      "source": "app/cerita/halaman/kancil2-02.jpg",
+      "bytes": 8314,
+      "sha256": "2ed22b0dc1b1229b03cd6418197cf69123eec2ad933dd017b3b81215ee737d55"
+    },
+    "art/story-kancil2-3.webp": {
+      "source": "app/cerita/halaman/kancil2-03.jpg",
+      "bytes": 8678,
+      "sha256": "aae4b591ce2a206ce242f4691c83b28ed1c560a006b713ce29083e97aaec1a6b"
+    },
+    "art/story-kancil2-4.webp": {
+      "source": "app/cerita/halaman/kancil2-04.jpg",
+      "bytes": 8740,
+      "sha256": "27d566be27b869899e5e52042a2f75b956c7f1464fa79d45023103a2fdf3e3ee"
+    },
+    "art/story-kancil2-5.webp": {
+      "source": "app/cerita/halaman/kancil2-05.jpg",
+      "bytes": 8584,
+      "sha256": "5358be0b3a09ff8ec9777f714c290a07707a6043eb3edfbfd28654f3011c462c"
+    },
+    "art/story-kancil2-6.webp": {
+      "source": "app/cerita/halaman/kancil2-06.jpg",
+      "bytes": 8360,
+      "sha256": "2e902385dce3832290ddda627f8d7ebecd2c1e657319646a49eba56cf208e915"
+    },
+    "art/story-kancil2-7.webp": {
+      "source": "app/cerita/halaman/kancil2-07.jpg",
+      "bytes": 7668,
+      "sha256": "7bddaf5213e16caa73d0d103cd81100895da92139a20095db61ed08d60b973b9"
+    },
+    "art/story-kancil2-8.webp": {
+      "source": "app/cerita/halaman/kancil2-08.jpg",
+      "bytes": 9158,
+      "sha256": "0785d8a525f9cd2768436e82c42b4574385bce4c4828fe01a1d349f09dd41053"
+    },
+    "art/story-kancil2-9.webp": {
+      "source": "app/cerita/halaman/kancil2-09.jpg",
+      "bytes": 7512,
+      "sha256": "3012d15e9dcdfd4d38697ed9c24841289818d570abad135ba9e0a3c88a4485f4"
+    },
+    "art/story-kancil2-10.webp": {
+      "source": "app/cerita/halaman/kancil2-10.jpg",
+      "bytes": 8718,
+      "sha256": "7b7d2a9c46508dccbdde6db0bd713af85451fe9bd8f2ded53ca78fc99e9d26c1"
+    },
+    "art/story-kancil2-11.webp": {
+      "source": "app/cerita/halaman/kancil2-11.jpg",
+      "bytes": 9154,
+      "sha256": "03bc46da8739d4e8f6bab1ab719833c7540aaaf7c9aae19129ab410483d80765"
+    },
+    "art/story-kancil2-12.webp": {
+      "source": "app/cerita/halaman/kancil2-12.jpg",
+      "bytes": 8798,
+      "sha256": "ec555136c0a0b9372e4f6680874ea14075cc7f4c19ad01c46fb55ac96118e5a9"
+    },
+    "art/story-batu-0.webp": {
+      "source": "app/cerita/gambar/batu.jpg",
+      "bytes": 6692,
+      "sha256": "41a94688a754096ec9b974e5183ec7d56fa800e0cafff3dc033e3291282260fa"
+    },
+    "art/story-batu-1.webp": {
+      "source": "app/cerita/halaman/batu-01.jpg",
+      "bytes": 8228,
+      "sha256": "a218eeca3cb0636da4a93f8b2f962f131a093f819b651527e611ab765a370cfb"
+    },
+    "art/story-batu-2.webp": {
+      "source": "app/cerita/halaman/batu-02.jpg",
+      "bytes": 7438,
+      "sha256": "b38c329a6c7270520f2e022462890da549f018361d3270546147d9b0e56b9614"
+    },
+    "art/story-batu-3.webp": {
+      "source": "app/cerita/halaman/batu-03.jpg",
+      "bytes": 7272,
+      "sha256": "632956bde79da03ea118c8764bef7011872ce60ba8bff05ee1aa0e70a2dbba15"
+    },
+    "art/story-batu-4.webp": {
+      "source": "app/cerita/halaman/batu-04.jpg",
+      "bytes": 6982,
+      "sha256": "e791d1f3556088a6c317d5163895587b1f0c5a830644960350f9742eaa792c8f"
+    },
+    "art/story-batu-5.webp": {
+      "source": "app/cerita/halaman/batu-05.jpg",
+      "bytes": 6530,
+      "sha256": "6c5b66a74f501c5fa08bf6d849bb42a7bbfbc10203e78c2d080844a4e55ed487"
+    },
+    "art/story-batu-6.webp": {
+      "source": "app/cerita/halaman/batu-06.jpg",
+      "bytes": 8224,
+      "sha256": "3d5a3a984f89e5665ed80213dcfc64afc04a3a4b7bb99d806c73b4a6262565d4"
+    },
+    "art/story-batu-7.webp": {
+      "source": "app/cerita/halaman/batu-07.jpg",
+      "bytes": 8988,
+      "sha256": "594597b96e0c48d9e98447e55d54542e76918d5e9feced7aeb4f0396f314cbc1"
+    },
+    "art/story-batu-8.webp": {
+      "source": "app/cerita/halaman/batu-08.jpg",
+      "bytes": 7034,
+      "sha256": "daaba849d832e70e3be8071a13e212eb41252c92cb18c7f5ec1ecf0a99a1dd2d"
+    },
+    "art/story-batu-9.webp": {
+      "source": "app/cerita/halaman/batu-09.jpg",
+      "bytes": 8016,
+      "sha256": "b2d8403829f2f7a4b1f3edc9cfae78d8b653c7e535b329b2b8b03ae459007eb6"
+    },
+    "art/story-batu-10.webp": {
+      "source": "app/cerita/halaman/batu-10.jpg",
+      "bytes": 6626,
+      "sha256": "40e254fb2b4230e15dd613546d97c5ddcf9b36d9337b278002ded3a012b7a060"
+    },
+    "art/story-batu-11.webp": {
+      "source": "app/cerita/halaman/batu-11.jpg",
+      "bytes": 7700,
+      "sha256": "a2cb45db878e583df50dc5ef97df40c7d17f7657f05bb131c5b24ae31e559a6d"
+    },
+    "art/story-batu-12.webp": {
+      "source": "app/cerita/halaman/batu-12.jpg",
+      "bytes": 9398,
+      "sha256": "890f880ce436acf7704476fe43325396a08feb57387b772428cbdb222f8aae48"
+    },
+    "art/story-putrihijau-0.webp": {
+      "source": "app/cerita/gambar/putrihijau.jpg",
+      "bytes": 7260,
+      "sha256": "5d8a4e7a60aa628e97a098447a5dd90208ef69af5626f6a0835582136643c3be"
+    },
+    "art/story-putrihijau-1.webp": {
+      "source": "app/cerita/halaman/putrihijau-01.jpg",
+      "bytes": 7492,
+      "sha256": "91991007f3c77810d0f7992493eb1dca697f232b435d89b0fc4af0825b1ea534"
+    },
+    "art/story-putrihijau-2.webp": {
+      "source": "app/cerita/halaman/putrihijau-02.jpg",
+      "bytes": 8624,
+      "sha256": "fdc91f1f29f55e0fcb07bee02a6f59d7ce324a8bb0e46b660605c0968839096b"
+    },
+    "art/story-putrihijau-3.webp": {
+      "source": "app/cerita/halaman/putrihijau-03.jpg",
+      "bytes": 8136,
+      "sha256": "5b3ca0fb04cdea9ae6ac12ef2e7079a2408158a70756ba26192aba7c9f0ee599"
+    },
+    "art/story-putrihijau-4.webp": {
+      "source": "app/cerita/halaman/putrihijau-04.jpg",
+      "bytes": 8590,
+      "sha256": "5a8479767e20beb83f625b6e21307b50656e7e48f165a7ea623b18ea72b7b458"
+    },
+    "art/story-putrihijau-5.webp": {
+      "source": "app/cerita/halaman/putrihijau-05.jpg",
+      "bytes": 7360,
+      "sha256": "bf06af51f21c1edf0810f9dc8242d824a189d01f553b0f8eb05a0180457eba91"
+    },
+    "art/story-putrihijau-6.webp": {
+      "source": "app/cerita/halaman/putrihijau-06.jpg",
+      "bytes": 7370,
+      "sha256": "9ce04208ddda41e6c60b365d37c7a56563d4a4ee605e5850229680c9f6e30dcd"
+    },
+    "art/story-putrihijau-7.webp": {
+      "source": "app/cerita/halaman/putrihijau-07.jpg",
+      "bytes": 8092,
+      "sha256": "53110c7704e91210b1dec3f470ca45d27ebabd3ddf30428401546de3393bd1e9"
+    },
+    "art/story-putrihijau-8.webp": {
+      "source": "app/cerita/halaman/putrihijau-08.jpg",
+      "bytes": 6142,
+      "sha256": "2c0026050e13af65154353b388b5e8e4656073baccc66c380b6de39b931ace3d"
+    },
+    "art/story-putrihijau-9.webp": {
+      "source": "app/cerita/halaman/putrihijau-09.jpg",
+      "bytes": 5966,
+      "sha256": "27f9662712b673570d8045880edb0453bece93f60d630363742997526b09640e"
+    },
+    "art/story-putrihijau-10.webp": {
+      "source": "app/cerita/halaman/putrihijau-10.jpg",
+      "bytes": 6438,
+      "sha256": "293c95d7acc19f10b36fc89b2a67d4e2fd63a178305160245fb368b80b591ddf"
+    },
+    "art/story-putrihijau-11.webp": {
+      "source": "app/cerita/halaman/putrihijau-11.jpg",
+      "bytes": 9184,
+      "sha256": "6d0e12f2a7cc27f91182b39f1ea20b074a7e7f4d93352fa8df2880ea1e194045"
+    },
+    "art/story-putrihijau-12.webp": {
+      "source": "app/cerita/halaman/putrihijau-12.jpg",
+      "bytes": 7698,
+      "sha256": "96ca6a95a94fe738b18087028a98f2977cacabbf5b08306e55672cba58856cc6"
+    },
+    "art/story-bromo-0.webp": {
+      "source": "app/cerita/gambar/bromo.jpg",
+      "bytes": 5472,
+      "sha256": "c5ebf0ae767eab9173bea11996b06356efbd05ee0db8025585191b8d644a15a1"
+    },
+    "art/story-bromo-1.webp": {
+      "source": "app/cerita/halaman/bromo-01.jpg",
+      "bytes": 5672,
+      "sha256": "2ebd261cf902048cccb21d0061f69ee4bfa0439d0dea8761a151fc787ca5062d"
+    },
+    "art/story-bromo-2.webp": {
+      "source": "app/cerita/halaman/bromo-02.jpg",
+      "bytes": 7478,
+      "sha256": "7877c876483c8c4b228609f7b38f7c643b55a90dfacade12ce597d4ac7d89852"
+    },
+    "art/story-bromo-3.webp": {
+      "source": "app/cerita/halaman/bromo-03.jpg",
+      "bytes": 4570,
+      "sha256": "0c7fccb3c900127a9e44e778923b313fbe1f3fd8545ea1293951ea5be060b7a4"
+    },
+    "art/story-bromo-4.webp": {
+      "source": "app/cerita/halaman/bromo-04.jpg",
+      "bytes": 7290,
+      "sha256": "a594eab3ab30211314500cd7a3cb330ef776775b5f45664cd3791ca7f5e7ed00"
+    },
+    "art/story-bromo-5.webp": {
+      "source": "app/cerita/halaman/bromo-05.jpg",
+      "bytes": 9068,
+      "sha256": "838ea80a116796a722beda861dce3f98571b2aecbf58709f934a0bcbbace6f2b"
+    },
+    "art/story-bromo-6.webp": {
+      "source": "app/cerita/halaman/bromo-06.jpg",
+      "bytes": 5216,
+      "sha256": "91a2b7c9e7dc05830466747080c882d1456caec5b96a0699b400453626192fe9"
+    },
+    "art/story-bromo-7.webp": {
+      "source": "app/cerita/halaman/bromo-07.jpg",
+      "bytes": 6924,
+      "sha256": "8daf43ad2e29237e524ca90dd8867688e93d1471c97e7554b288a428e0d90747"
+    },
+    "art/story-bromo-8.webp": {
+      "source": "app/cerita/halaman/bromo-08.jpg",
+      "bytes": 6734,
+      "sha256": "cd8571d58430cedc7f74b9fcbac590160d518389e41f099bf7b0cc5639020b32"
+    },
+    "art/story-bromo-9.webp": {
+      "source": "app/cerita/halaman/bromo-09.jpg",
+      "bytes": 5654,
+      "sha256": "f708df1b9ea618cbb3038e15f78591c844707107dccd899c2cb0d4e1cdeae449"
+    },
+    "art/story-bromo-10.webp": {
+      "source": "app/cerita/halaman/bromo-10.jpg",
+      "bytes": 3704,
+      "sha256": "d6635c88e42e84d855da88923a45ab15c8eb5806a40e218c1b2011acf436972f"
+    },
+    "art/story-bromo-11.webp": {
+      "source": "app/cerita/halaman/bromo-11.jpg",
+      "bytes": 4708,
+      "sha256": "3c98e836f0635b143e7c7a882ce8b4b1a11b94ee72a17ac67fa30926512be6b8"
+    },
+    "art/story-bromo-12.webp": {
+      "source": "app/cerita/halaman/bromo-12.jpg",
+      "bytes": 4800,
+      "sha256": "10ee8766a2efaa3dc2d64b928b887d1611fcf14d55e156a33d74bd1b85729d2a"
+    }
+  }
+}
