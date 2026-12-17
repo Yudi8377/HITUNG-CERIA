@@ -100,7 +100,7 @@ def generate(row):
     subprocess.run(['ffmpeg','-v','error','-i',str(dest),'-f','null','-'],check=True)
 
 if args.probe:
-    sample=next(r for r in selected if r['generate'] and len(r['text'])>15)
+    sample=max((r for r in selected if r['generate']),key=lambda r:len(r['text']),default=max(selected,key=lambda r:len(r['text'])))
     try: generate(sample)
     except Exception as error: raise RuntimeError(lang+' probe '+repr(sample['text'])+': '+repr(error)) from error
     print('Local language probe OK:',lang,flush=True)
