@@ -63,3 +63,16 @@ pending license and human pronunciation review.
    iOS Safari/WebView checks and signed iOS packaging if requested.
 6. Record final APK size, offline behavior and installation/signing/data-preservation
    strategy. Keep v101 installed until migration is validated.
+
+## First executed result
+
+GitHub Actions run https://github.com/Yudi8377/HITUNG-CERIA/actions/runs/49958959963
+completed successfully. The local-probe job took 42 seconds in total (including
+setup, download, synthesis, encode/decode and artifact upload; **not** a pure
+inference benchmark). Archive verification and both Indonesian synthesis probes
+passed. Audio and measured timings are in the run artifact
+`local-id-feasibility-not-production-approved`.
+
+The sandbox could not download that artifact because the artifact storage host
+returned EOF; no listening review or exact generation timing is claimed here.
+Production licensing, pronunciation and device checks remain pending.
