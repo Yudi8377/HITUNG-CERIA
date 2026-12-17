@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'.cache/lite-android');fs.rmSync(out,{recursive:true,force:true});
+const result=require('./build-lite').build(path.join(out,'www'),false);if(result.coreBytes>5*1024*1024)throw Error('Core asset budget exceeded (5 MiB)');
+fs.writeFileSync(path.join(out,'package.json'),JSON.stringify({name:'hitung-ceria-child-lite',version:'0.1.0',private:true,dependencies:{'@capacitor/core':require('@capacitor/core/package.json').version,'@capacitor/android':require('@capacitor/android/package.json').version}}));
+fs.symlinkSync(path.join(root,'node_modules'),path.join(out,'node_modules'),'dir');fs.writeFileSync(path.join(out,'capacitor.config.json'),JSON.stringify({appId:'id.hitungceria.lite',appName:'HC Anak Inti',webDir:'www',android:{allowMixedContent:false,webContentsDebuggingEnabled:false},server:{androidScheme:'https'}}));
+for(const args of [['add','android'],['sync','android']])execFileSync(process.execPath,[path.join(root,'node_modules/@capacitor/cli/bin/capacitor'),...args],{cwd:out,stdio:'inherit'});
+const manifest=path.join(out,'android/app/src/main/AndroidManifest.xml');fs.writeFileSync(manifest,fs.readFileSync(manifest,'utf8').replace('android:allowBackup="true"','android:allowBackup="false"').replace('android:supportsRtl="true"','android:supportsRtl="true" android:usesCleartextTraffic="false"').replace('android:name=".MainActivity"','android:name=".MainActivity" android:screenOrientation="fullUser" android:resizeableActivity="true"'));
+const gradle=path.join(out,'android/app/build.gradle');fs.writeFileSync(gradle,fs.readFileSync(gradle,'utf8').replace('versionCode 1','versionCode 103').replace(/versionName "[^"]+"/,'versionName "0.1.103-lite-preview"'));
+console.log('Independent child core project:',out,result.coreBytes,'web asset bytes; no optional pack payload bundled.');

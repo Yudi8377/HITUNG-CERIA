@@ -1,0 +1,45 @@
+name: Build child core and signed optional content
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  lite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci && npm test
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Check core, signed content, interrupted installs and offline playback
+        run: |
+          node test/lite-browser-test.js
+          HC_LITE_BROWSER=webkit node test/lite-browser-test.js
+      - name: Assemble public packs from signed definitions; no private key in CI
+        run: node scripts/build-lite.js --packs
+      - name: Prepare isolated child core native project
+        run: node scripts/prepare-lite-android.js
+      - name: Build installable core APK
+        working-directory: .cache/lite-android/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Verify core-only APK identity, bytes and strict size budget
+        run: |
+          python3 scripts/verify-lite-apk.py
+          python3 scripts/audit-child-size.py --apk .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk --output .cache/HC-Anak-Inti-v103-SIZE.json
+      - name: Prepare separate installer and downloadable public content
+        run: |
+          cp .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk HC-Anak-Inti-v103-preview.apk
+          sha256sum HC-Anak-Inti-v103-preview.apk > HC-Anak-Inti-v103-preview.apk.sha256
+          cp .cache/HC-Anak-Inti-v103-SIZE.json HC-Anak-Inti-v103-SIZE.json
+      - name: Publish measured preview without replacing full v102
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "child-core-${GITHUB_RUN_ID}" HC-Anak-Inti-v103-preview.apk HC-Anak-Inti-v103-preview.apk.sha256 HC-Anak-Inti-v103-SIZE.json .cache/lite-web/packs/*.hcpack --target "$GITHUB_SHA" --prerelease --title "HC Anak Inti v103 — core + optional signed packs" --notes "Separate debug-signed id.hitungceria.lite; keep v101/v102 and their data. Indonesian numeracy 0–10, alphabet A–Z and 12 basic words offline. 28 optional signed data-only packs: vocabulary in 11 languages plus 17 Indonesian stories. Download or offline file import, ECDSA P-256 signature and asset hashes, atomic install, cancellation, no learner-progress deletion on package removal. Chromium/WebKit automated tests passed, not physical J7 Pro/iOS QA. A focused lightweight edition, not feature parity with full 3D/print/coloring app. No school backend, entitlements or real family reporting activated. Production Android update signing and publisher-key backup require separate operational setup."

@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      child_lite:
+        description: Build isolated lightweight child APK and optional signed packs
+        type: boolean
+        default: false
       audit_size:
         description: Measure existing published v102 APK by asset category
         type: boolean
@@ -47,6 +51,9 @@ permissions:
   id-token: write
 
 jobs:
+  child-lite:
+    if: github.event_name == 'workflow_dispatch' && inputs.child_lite == true
+    uses: ./.github/workflows/child-lite.yml
   child-size-audit:
     if: github.event_name == 'workflow_dispatch' && inputs.audit_size == true
     uses: ./.github/workflows/child-size-audit.yml
@@ -59,7 +66,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.local_audio_research == true
     uses: ./.github/workflows/local-speech-research.yml
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.child_lite != true && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:

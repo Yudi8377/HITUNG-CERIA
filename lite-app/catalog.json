@@ -1,0 +1,318 @@
+{
+  "signed": {
+    "keyId": "hc-content-2026-01",
+    "formatVersion": 1,
+    "revision": 1,
+    "entries": [
+      {
+        "id": "kosakata-id",
+        "title": "Kosakata · ID",
+        "language": "id",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 834548,
+        "transferBytes": 1144833,
+        "sha256": "ae32698b902076e8e363a693229813631791116819f17ee7c8981b29c9900424",
+        "file": "kosakata-id.hcpack"
+      },
+      {
+        "id": "kosakata-en",
+        "title": "Kosakata · EN",
+        "language": "en",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1433444,
+        "transferBytes": 1943791,
+        "sha256": "cb5492663d2511e9dc17525178f326220dcc5719c980895aeaad06eaa1048e78",
+        "file": "kosakata-en.hcpack"
+      },
+      {
+        "id": "kosakata-ar",
+        "title": "Kosakata · AR",
+        "language": "ar",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1619492,
+        "transferBytes": 2193046,
+        "sha256": "987c8a3fb033b1639696ddc8dc558661a9c9de42c5411b598f35888804dfce81",
+        "file": "kosakata-ar.hcpack"
+      },
+      {
+        "id": "kosakata-zh",
+        "title": "Kosakata · ZH",
+        "language": "zh",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 2086816,
+        "transferBytes": 2870001,
+        "sha256": "6de6cbbfd5f37a798012d064d57dce59c848e4e7c81d3ba2856bab5a60665585",
+        "file": "kosakata-zh.hcpack"
+      },
+      {
+        "id": "kosakata-hi",
+        "title": "Kosakata · HI",
+        "language": "hi",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1521484,
+        "transferBytes": 2063517,
+        "sha256": "1f5d94653a10f378057364a4b00d84fcfd81a98ad61443d4c5fab04db77b2a34",
+        "file": "kosakata-hi.hcpack"
+      },
+      {
+        "id": "kosakata-es",
+        "title": "Kosakata · ES",
+        "language": "es",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1488452,
+        "transferBytes": 2017179,
+        "sha256": "0b9a6fab72f0a35a655e9cceb55be4e05834f72de19bb06d4f6e942713689a78",
+        "file": "kosakata-es.hcpack"
+      },
+      {
+        "id": "kosakata-fr",
+        "title": "Kosakata · FR",
+        "language": "fr",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1422788,
+        "transferBytes": 1929684,
+        "sha256": "e2475a23b968baca75a1640052cb8fd565ceca2d655486726139773dde95526f",
+        "file": "kosakata-fr.hcpack"
+      },
+      {
+        "id": "kosakata-ja",
+        "title": "Kosakata · JA",
+        "language": "ja",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1546044,
+        "transferBytes": 2100190,
+        "sha256": "8c0f4278a94de3a1d44983281931c376b26eb7b7de55582f83068f5d14f2b07a",
+        "file": "kosakata-ja.hcpack"
+      },
+      {
+        "id": "kosakata-ko",
+        "title": "Kosakata · KO",
+        "language": "ko",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1658500,
+        "transferBytes": 2272485,
+        "sha256": "5c433b3471c726782cc1416c5de4d435cc84961173b341f17305d4839b8e3700",
+        "file": "kosakata-ko.hcpack"
+      },
+      {
+        "id": "kosakata-pt",
+        "title": "Kosakata · PT",
+        "language": "pt",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1496948,
+        "transferBytes": 2028514,
+        "sha256": "e3e92569702606992e64f3cd1c0450ed01d5c390bb6cf4d8abbd79df3751b496",
+        "file": "kosakata-pt.hcpack"
+      },
+      {
+        "id": "kosakata-ru",
+        "title": "Kosakata · RU",
+        "language": "ru",
+        "type": "vocabulary",
+        "version": 1,
+        "totalBytes": 1480676,
+        "transferBytes": 2007430,
+        "sha256": "cc297e7917b028e4c4502fc260805df864ab94627cb0d69a8f8601b7b5cba80f",
+        "file": "kosakata-ru.hcpack"
+      },
+      {
+        "id": "cerita-toba",
+        "title": "Danau Toba",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 2093286,
+        "transferBytes": 2797317,
+        "sha256": "6aedbe9637b9b796f3b50236b06b2601046327db385e5c63005d32ddc74149cb",
+        "file": "cerita-toba.hcpack"
+      },
+      {
+        "id": "cerita-malin",
+        "title": "Malin Kundang",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1658966,
+        "transferBytes": 2217901,
+        "sha256": "3217478503a3c2ca977c290993377688520f6513202db4163702372aa1e56ef6",
+        "file": "cerita-malin.hcpack"
+      },
+      {
+        "id": "cerita-timun",
+        "title": "Timun Mas",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1895077,
+        "transferBytes": 2532792,
+        "sha256": "642f80070797fd2b8b9b505b3c4397dba392b9586da5fe0482ed9321827b2315",
+        "file": "cerita-timun.hcpack"
+      },
+      {
+        "id": "cerita-keong",
+        "title": "Keong Mas",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1791457,
+        "transferBytes": 2394740,
+        "sha256": "9c922ea9122e1e9f265155eb21ca3353150a8aec27a2d8a7a0629ff7a4e12412",
+        "file": "cerita-keong.hcpack"
+      },
+      {
+        "id": "cerita-bawang",
+        "title": "Bawang Merah & Bawang Putih",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1762510,
+        "transferBytes": 2356112,
+        "sha256": "e1f78e16e6fab2341a3c709657c68d7ab6525ce5093cf3d4aa1cdb158e6eeff0",
+        "file": "cerita-bawang.hcpack"
+      },
+      {
+        "id": "cerita-sangkuriang",
+        "title": "Sangkuriang",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1568698,
+        "transferBytes": 2097597,
+        "sha256": "beb7ce2c52fc8b2ec9bb18081985b3a6fed54fa74a731e89b22b9f7a757ec011",
+        "file": "cerita-sangkuriang.hcpack"
+      },
+      {
+        "id": "cerita-lutung",
+        "title": "Lutung Kasarung",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1594728,
+        "transferBytes": 2132267,
+        "sha256": "35659ffdbf8d8e6c20ef6720e2de442fe5b26a27ee20aa8e40a4b6c9ffd3f273",
+        "file": "cerita-lutung.hcpack"
+      },
+      {
+        "id": "cerita-jaka",
+        "title": "Jaka Tarub",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1661218,
+        "transferBytes": 2221349,
+        "sha256": "2866799abb6c766995b773b06c811b5451725a51d96749f672e7f5fc614009b5",
+        "file": "cerita-jaka.hcpack"
+      },
+      {
+        "id": "cerita-ande",
+        "title": "Ande-Ande Lumut",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1753167,
+        "transferBytes": 2343538,
+        "sha256": "a1f3de3060a89e34e0978977f733086c9c79a81d45cadc027a6f08aff0fae971",
+        "file": "cerita-ande.hcpack"
+      },
+      {
+        "id": "cerita-cindelaras",
+        "title": "Cindelaras",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1604623,
+        "transferBytes": 2145447,
+        "sha256": "15dd5c2fc394ae2647db584593f053f810789f6de6a09db4eaf2df91be0ea804",
+        "file": "cerita-cindelaras.hcpack"
+      },
+      {
+        "id": "cerita-surabaya",
+        "title": "Sura & Baya",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1418899,
+        "transferBytes": 1897677,
+        "sha256": "3485fbf0c1d0ddbf4e1e331658a48336702b0742d7e0b1867db21ac3c30e10fe",
+        "file": "cerita-surabaya.hcpack"
+      },
+      {
+        "id": "cerita-banyuwangi",
+        "title": "Banyuwangi",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1576679,
+        "transferBytes": 2108209,
+        "sha256": "c6f6ddc4116402f48dc3fddea0b268a8a6dc1a97287e49e9d39f587aa9b8190b",
+        "file": "cerita-banyuwangi.hcpack"
+      },
+      {
+        "id": "cerita-kancil",
+        "title": "Kancil & Buaya",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1551063,
+        "transferBytes": 2073952,
+        "sha256": "72009ee8a5915d9c64dbdf62c09922923752560015a04edc2662636250fe1df8",
+        "file": "cerita-kancil.hcpack"
+      },
+      {
+        "id": "cerita-kancil2",
+        "title": "Kancil & Harimau",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1469737,
+        "transferBytes": 1965432,
+        "sha256": "59682dfc50b897bb01600457253141b54b91d2dbc21771400f0b3af73d61079a",
+        "file": "cerita-kancil2.hcpack"
+      },
+      {
+        "id": "cerita-batu",
+        "title": "Batu Menangis",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1431836,
+        "transferBytes": 1914858,
+        "sha256": "d72cf42075c3c4af51f63dac46a44ffde977270e9204b329439433b26a115880",
+        "file": "cerita-batu.hcpack"
+      },
+      {
+        "id": "cerita-putrihijau",
+        "title": "Putri Hijau",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1527530,
+        "transferBytes": 2042666,
+        "sha256": "82b355857901e3ce66f5f532f8411bc4bdde4d6be94feb432266dcbcc9e7cbb8",
+        "file": "cerita-putrihijau.hcpack"
+      },
+      {
+        "id": "cerita-bromo",
+        "title": "Gunung Bromo",
+        "language": "id",
+        "type": "story",
+        "version": 1,
+        "totalBytes": 1532666,
+        "transferBytes": 2049488,
+        "sha256": "27551bb61fa68913988d1836dc0fcede68f686a1e8cd8865e49aa3afbf3d5d0d",
+        "file": "cerita-bromo.hcpack"
+      }
+    ]
+  },
+  "signature": "iUfBMR1/m5EDrFbVJ+WkqhAyxmEQpILV4yl9hM1d0FT8okYKzwjiiO4M7exMfGsyqkh/0h/pWiNGv9mKtgc3Pg=="
+}
