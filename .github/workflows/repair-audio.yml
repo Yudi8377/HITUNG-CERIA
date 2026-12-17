@@ -6,7 +6,7 @@ permissions:
 jobs:
   audio-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,15 +22,23 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node scripts/collect-offline-speech.js
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: .cache/offline-speech/pack
           key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}
+          restore-keys: |
+            speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}-
       - name: Install MP3 decoder for required audio validation
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install gTTS==2.5.4
       - name: Generate and decode-check complete static narration corpus
         run: python3 scripts/generate-offline-speech.py
+      - name: Preserve completed clips even when provider stops or build fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/offline-speech/pack
+          key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}-${{ github.run_id }}
       - name: Build child-only web payload; require complete audio pack
         env:
           HC_REQUIRE_OFFLINE_AUDIO: '1'

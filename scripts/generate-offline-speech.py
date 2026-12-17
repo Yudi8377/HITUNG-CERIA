@@ -23,15 +23,16 @@ def generate(row):
     target.parent.mkdir(parents=True,exist_ok=True)
     if not target.exists() or target.stat().st_size<200:
         temp=target.with_suffix('.part')
-        for attempt in range(3):
+        for attempt in range(5):
             try:
+                time.sleep(1.5)
                 gTTS(row['text'],lang=row['language'],lang_check=False,slow=False,timeout=(10,90)).save(str(temp))
                 if temp.stat().st_size<200: raise RuntimeError('Empty audio')
                 temp.replace(target)
                 break
             except Exception:
-                if attempt==2: raise
-                time.sleep(15*(attempt+1))
+                if attempt==4: raise
+                time.sleep(min(600,120*(attempt+1)))
     result=subprocess.run(['ffmpeg','-v','error','-i',str(target),'-f','null','-'],capture_output=True)
     if result.returncode: target.unlink(missing_ok=True); raise RuntimeError('Undecodable MP3: '+row['file'])
 # Fail early if provider is unavailable or any requested language is rejected.
@@ -39,7 +40,7 @@ for lang in sorted({r['language'] for r in rows}):
     sample=next(r for r in rows if r['language']==lang and r['generate'])
     generate(sample)
     print('Language probe OK:',lang,flush=True)
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
     futures={pool.submit(generate,row):row for row in rows}
     completed=0
     for future in concurrent.futures.as_completed(futures):
