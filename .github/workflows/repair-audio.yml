@@ -1,0 +1,75 @@
+name: Audit and build offline multilingual audio preview
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  audio-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/collect-offline-speech.js
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/offline-speech/pack
+          key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}
+          restore-keys: |
+            speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}-
+      - name: Install MP3 decoder for required audio validation
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install gTTS==2.5.4
+      - name: Generate and decode-check complete static narration corpus
+        run: python3 scripts/generate-offline-speech.py
+      - name: Preserve completed clips even when provider stops or build fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/offline-speech/pack
+          key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}-${{ github.run_id }}
+      - name: Build child-only web payload; require complete audio pack
+        env:
+          HC_REQUIRE_OFFLINE_AUDIO: '1'
+        run: |
+          npm run deploy:build
+          npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/build.gradle')
+          s=p.read_text().replace('versionCode 101','versionCode 102').replace('versionName "1.0.101"','versionName "1.0.102-audio-preview"').replace('applicationIdSuffix ".debug"','applicationIdSuffix ".audio102"')
+          p.write_text(s)
+          PY
+      - run: npx playwright install --with-deps chromium
+      - run: node test/child-browser-test.js
+      - name: Build independent audio preview APK (keep v101 installed)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - run: python3 tools/verify-apk-assets.py
+      - name: Prepare auditable narration pack and installer
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-Anak-v102-Audio-Preview.apk
+          sha256sum Hitung-Ceria-Anak-v102-Audio-Preview.apk > Hitung-Ceria-Anak-v102-Audio-Preview.apk.sha256
+          tar -czf Hitung-Ceria-Audio-v102.tar.gz -C .cache/offline-speech/pack .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-v102-audit
+          path: .cache/offline-speech/pack/AUDIT.json
+      - name: Publish only after complete synthesis and asset audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "child-audio-preview-${GITHUB_RUN_ID}" Hitung-Ceria-Anak-v102-Audio-Preview.apk Hitung-Ceria-Anak-v102-Audio-Preview.apk.sha256 Hitung-Ceria-Audio-v102.tar.gz --target "$GITHUB_SHA" --prerelease --title "Anak v102 — audio offline preview (bukan update v101)" --notes "Separate debug package; keep v101 installed to preserve its data. Static multilingual MP3 pack, no device TTS needed for covered corpus. No teacher dashboard. Full pack decode/hash audit; not a pronunciation certificate or proof of physical J7 Pro/iOS compatibility. Not a Play Store release."

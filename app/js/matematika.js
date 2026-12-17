@@ -212,6 +212,7 @@
     }, 650);
   }
   function speakNumber(number) {
+    if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(lang,String(number)))return;
     const url = `audio/kamus/${lang}/angka-n${number}.mp3`;
     const audio = new Audio(url);
     audio.play().catch(() => {

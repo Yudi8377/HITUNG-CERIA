@@ -7,6 +7,14 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      teacher_app:
+        description: Build separate teacher Android preview
+        type: boolean
+        default: false
+      repair_audio:
+        description: Generate complete static multilingual MP3 audio preview
+        type: boolean
+        default: false
       parent_app:
         description: Build separate parent-only Android preview
         type: boolean
@@ -23,12 +31,20 @@ permissions:
 
 jobs:
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true && inputs.parent_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:
-    if: github.event_name == 'workflow_dispatch' && inputs.parent_app == true
+    if: github.event_name == 'workflow_dispatch' && inputs.parent_app == true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/parent-app.yml
+    secrets: inherit
+  teacher:
+    if: github.event_name == 'workflow_dispatch' && inputs.teacher_app == true && inputs.repair_audio != true
+    uses: ./.github/workflows/teacher-app.yml
+    secrets: inherit
+  audio-repair:
+    if: github.event_name == 'workflow_dispatch' && inputs.repair_audio == true
+    uses: ./.github/workflows/repair-audio.yml
     secrets: inherit
   apk:
     if: github.event_name != 'workflow_dispatch'

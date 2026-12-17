@@ -54,6 +54,8 @@ const HCKosakataAudio = (() => {
      jika tak ada suara dengan locale yang sesuai, laporkan gagal agar UI tidak
      tanpa sengaja melafalkan kata dengan bahasa lain. */
   function speak(language, text, platform, onUnavailable, isCurrent) {
+    const audioHost=platform||(typeof window!=='undefined'?window:null);
+    if(audioHost&&audioHost.HCOfflineSpeech&&audioHost.HCOfflineSpeech.play(language,text,onUnavailable,isCurrent))return true;
     const locale = LOCALE[language];
     const host = platform || (typeof window !== "undefined" ? window : null);
     const synth = host && host.speechSynthesis;
