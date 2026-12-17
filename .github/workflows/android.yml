@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      audit_size:
+        description: Measure existing published v102 APK by asset category
+        type: boolean
+        default: false
       local_audio_run:
         description: Optional completed audio artifact run to reuse (same repository)
         type: string
@@ -43,6 +47,9 @@ permissions:
   id-token: write
 
 jobs:
+  child-size-audit:
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_size == true
+    uses: ./.github/workflows/child-size-audit.yml
   local-audio-build:
     if: github.event_name == 'workflow_dispatch' && inputs.local_audio_build == true
     uses: ./.github/workflows/local-audio-build.yml
@@ -52,7 +59,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.local_audio_research == true
     uses: ./.github/workflows/local-speech-research.yml
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:
@@ -91,6 +98,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: node scripts/deploy.js
+
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: node test/footer-autohide-browser-test.js && node test/child-browser-test.js
 
       - name: Sinkronkan web ke Android (Capacitor)
         run: npx cap sync android

@@ -1,0 +1,49 @@
+{
+  "basis": "APK ZIP compressed entries",
+  "totalBytes": 462898853,
+  "fileCount": 10467,
+  "categories": {
+    "new-local-audio": {
+      "files": 3941,
+      "storedBytes": 196633821,
+      "expandedBytes": 196633821
+    },
+    "existing-audio": {
+      "files": 4893,
+      "storedBytes": 128558508,
+      "expandedBytes": 129585203
+    },
+    "3d-images": {
+      "files": 239,
+      "storedBytes": 47925959,
+      "expandedBytes": 47925959
+    },
+    "other-web-assets": {
+      "files": 380,
+      "storedBytes": 37600684,
+      "expandedBytes": 37612617
+    },
+    "printable-materials": {
+      "files": 147,
+      "storedBytes": 35033578,
+      "expandedBytes": 43474027
+    },
+    "fonts": {
+      "files": 363,
+      "storedBytes": 7810935,
+      "expandedBytes": 8016439
+    },
+    "native-and-other": {
+      "files": 432,
+      "storedBytes": 6218913,
+      "expandedBytes": 13332698
+    },
+    "web-code-and-data": {
+      "files": 72,
+      "storedBytes": 1206185,
+      "expandedBytes": 3262114
+    }
+  },
+  "auditRun": "https://github.com/Yudi8377/HITUNG-CERIA/actions/runs/49976545938",
+  "apkSha256": "8f5b969d4312a8055c4e8e11dc00a430e3dedf566bdaa89e877bb0e8f52fca94"
+}

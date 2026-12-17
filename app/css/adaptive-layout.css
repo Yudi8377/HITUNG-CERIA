@@ -70,3 +70,12 @@ html[data-page=print] .row{flex-wrap:wrap}html[data-page=print] .row .t{min-widt
 html:is([data-page=dashboard],[data-page=report]) table{display:block;max-width:100%;overflow-x:auto}
 /* School announcements stay available without obscuring language selection. */
 html[data-home-view="language-step"] #hc-announcement{display:none!important}
+
+/* Optional footer chrome is collapsed; action bars (.foot) stay untouched. */
+.hc-auto-footer{flex:none;max-width:100%;text-align:center}
+.hc-auto-footer > summary{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box;border:1px solid #dbe7ef;border-radius:22px;background:#f4f8fb;color:#466579;font:800 22px/1 system-ui;cursor:pointer;list-style:none;touch-action:manipulation}
+.hc-auto-footer > summary::-webkit-details-marker{display:none}
+.hc-auto-footer > summary:focus-visible{outline:3px solid #1b79b5;outline-offset:3px}
+.hc-auto-footer:not([open]) > .hc-auto-footer-panel{display:none!important}
+.hc-auto-footer[open] > .hc-auto-footer-panel{margin-top:5px}
+.hc-auto-footer-floating{max-width:calc(100vw - 24px);z-index:50!important}

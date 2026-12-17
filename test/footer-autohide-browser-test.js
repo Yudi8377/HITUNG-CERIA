@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{const root=path.resolve('www');const server=http.createServer((req,res)=>{
+ const name=new URL(req.url,'http://app').pathname;
+ if(name==='/__footer_test.html'){res.setHeader('Content-Type','text/html');res.end('<link rel="stylesheet" href="css/adaptive-layout.css"><div class="home-links"><button id="optional">Pengaturan tambahan</button></div><footer class="practice-footer">Petunjuk tambahan</footer><div class="foot"><button id="essential">Dengar</button></div><button id="outside">Area belajar</button><script src="js/footer-autohide.js" defer></script>');return;}
+ const file=path.resolve(root,'.'+name);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.js':'application/javascript','.css':'text/css','.html':'text/html'})[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
+ try{const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>window.HC_FOOTER_IDLE_MS=180);await page.goto('http://127.0.0.1:'+server.address().port+'/__footer_test.html');
+ assert.equal(await page.locator('details.hc-auto-footer').count(),2);assert.equal(await page.locator('#optional').isVisible(),false);assert.equal(await page.locator('#essential').isVisible(),true);
+ const shell=page.locator('details.hc-auto-footer').first(),toggle=shell.locator('summary');await toggle.click();assert.equal(await page.locator('#optional').isVisible(),true);await page.waitForFunction(()=>!document.querySelector('details').open);assert.equal(await page.locator('#optional').isVisible(),false);
+ await toggle.click();await page.locator('#optional').focus();await page.waitForTimeout(350);assert.equal(await page.locator('#optional').isVisible(),true,'keyboard focus must prevent auto-close');await page.keyboard.press('Escape');assert.equal(await shell.getAttribute('open'),null);assert.equal(await toggle.evaluate(e=>e===document.activeElement),true);
+ await toggle.click();await page.locator('#outside').click();assert.equal(await shell.getAttribute('open'),null);
+ await page.evaluate(()=>{const late=document.createElement('div');late.dataset.hcAutoFooter='';late.style.position='fixed';late.style.bottom='12px';late.innerHTML='<button>Perbarui</button>';document.body.append(late);});await page.waitForFunction(()=>document.querySelectorAll('.hc-auto-footer').length===3);assert.equal(await page.locator('.hc-auto-footer-floating').count(),1);
+ for(const width of [360,800,1280]){await page.setViewportSize({width,height:640});assert.equal(await page.locator('#essential').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);}
+ assert.deepEqual(errors,[]);console.log('footer-autohide-browser-test: closed by default, reopen, idle close, outside close, keyboard-focus retention, Escape, late update control and essential action visibility pass at 3 widths.');
+ }finally{await browser.close();await new Promise(ok=>server.close(ok));}
+})().catch(e=>{console.error(e);process.exitCode=1});
