@@ -51,6 +51,9 @@ jobs:
         run: npm run deploy:build
 
       - name: Susun folder _site (situs + aplikasi)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           set -e
           mkdir -p _site
