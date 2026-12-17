@@ -1,0 +1,1832 @@
+{
+  "modules": {
+    "overview": {
+      "title": "Ringkasan · Rencana Manajemen",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "period",
+          "label": "Periode rencana",
+          "type": "month",
+          "required": true
+        },
+        {
+          "key": "objective",
+          "label": "Sasaran strategis",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1000
+        },
+        {
+          "key": "indicator",
+          "label": "Indikator & satuan ukur",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "key": "baseline",
+          "label": "Nilai awal",
+          "type": "number",
+          "required": false,
+          "min": 0,
+          "max": 1000000000000
+        },
+        {
+          "key": "target",
+          "label": "Target",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 1000000000000
+        },
+        {
+          "key": "actual",
+          "label": "Realisasi",
+          "type": "number",
+          "required": false,
+          "min": 0,
+          "max": 1000000000000
+        },
+        {
+          "key": "dependency",
+          "label": "Ketergantungan lintas unit",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "nextReview",
+          "label": "Jadwal tinjauan berikutnya",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "erp": {
+      "title": "ERP · Implementasi & Operasional",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "workType",
+          "label": "Jenis pekerjaan",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Implementasi sekolah",
+            "Pengadaan",
+            "Produksi materi",
+            "Pemeliharaan",
+            "Dukungan layanan"
+          ]
+        },
+        {
+          "key": "school",
+          "label": "Kode sekolah terkait",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "vendor",
+          "label": "Kode / nama vendor",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "start",
+          "label": "Tanggal mulai",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "due",
+          "label": "Target selesai",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "label": "Kuantitas",
+          "type": "number",
+          "required": true,
+          "min": 1,
+          "max": 1000000
+        },
+        {
+          "key": "unit",
+          "label": "Satuan",
+          "type": "text",
+          "required": true,
+          "max": 40
+        },
+        {
+          "key": "deliverable",
+          "label": "Hasil kerja & kriteria penerimaan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "sla",
+          "label": "SLA / ketentuan dukungan",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "dependencies",
+          "label": "Ketergantungan pekerjaan",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "crm": {
+      "title": "CRM · Akun & Peluang Sekolah",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "school",
+          "label": "Nama sekolah / akun",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "segment",
+          "label": "Segmen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "PAUD",
+            "TK",
+            "Yayasan",
+            "Dinas / Mitra",
+            "Lainnya"
+          ]
+        },
+        {
+          "key": "leadSource",
+          "label": "Sumber prospek",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Referensi",
+            "Website",
+            "Acara",
+            "Outbound",
+            "Mitra"
+          ]
+        },
+        {
+          "key": "territory",
+          "label": "Wilayah",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "key": "contactRole",
+          "label": "Jabatan kontak (bukan data pribadi)",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "stage",
+          "label": "Tahap peluang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Prospek",
+            "Kualifikasi",
+            "Demo",
+            "Proposal",
+            "Negosiasi",
+            "Menang",
+            "Tidak lanjut"
+          ]
+        },
+        {
+          "key": "probability",
+          "label": "Probabilitas usulan (%)",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "expectedClose",
+          "label": "Perkiraan penutupan",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "needs",
+          "label": "Kebutuhan & ruang lingkup",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "nextAction",
+          "label": "Tindak lanjut berikutnya",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "nextContact",
+          "label": "Tanggal tindak lanjut",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "lossReason",
+          "label": "Alasan tidak lanjut / hasil negosiasi",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "accounting": {
+      "title": "Accounting · Permohonan Dokumen Keuangan",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "documentType",
+          "label": "Jenis dokumen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Permohonan invoice",
+            "Permohonan pembayaran",
+            "Memo jurnal",
+            "Nota kredit",
+            "Rekonsiliasi"
+          ]
+        },
+        {
+          "key": "counterparty",
+          "label": "Pihak lawan transaksi",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "invoiceDate",
+          "label": "Tanggal transaksi",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "due",
+          "label": "Jatuh tempo",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "debitAccount",
+          "label": "Kode akun debit usulan",
+          "type": "text",
+          "required": true,
+          "max": 80
+        },
+        {
+          "key": "creditAccount",
+          "label": "Kode akun kredit usulan",
+          "type": "text",
+          "required": true,
+          "max": 80
+        },
+        {
+          "key": "debit",
+          "label": "Nilai debit (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "credit",
+          "label": "Nilai kredit (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "taxNote",
+          "label": "Perlakuan pajak untuk ditelaah akuntan",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "paymentTerm",
+          "label": "Termin pembayaran",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "reconciliation",
+          "label": "Referensi & catatan rekonsiliasi",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "hr": {
+      "title": "HRD & Payroll · Permohonan Kepegawaian",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "employeeCode",
+          "label": "Kode pegawai",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "job",
+          "label": "Jabatan",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "employment",
+          "label": "Hubungan kerja",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Tetap",
+            "Kontrak",
+            "Paruh waktu",
+            "Konsultan"
+          ]
+        },
+        {
+          "key": "start",
+          "label": "Tanggal mulai",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "end",
+          "label": "Tanggal akhir kontrak",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "period",
+          "label": "Periode payroll",
+          "type": "month",
+          "required": true
+        },
+        {
+          "key": "base",
+          "label": "Gaji pokok usulan (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "allowance",
+          "label": "Tunjangan usulan (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "deduction",
+          "label": "Potongan usulan (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "workDays",
+          "label": "Hari kerja usulan",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 31
+        },
+        {
+          "key": "benefitNote",
+          "label": "Catatan BPJS / pajak / manfaat untuk ditelaah",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "employmentNote",
+          "label": "Catatan kontrak & persetujuan pegawai",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "catalog": {
+      "title": "Modul & Submodul · Spesifikasi Produk",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "moduleId",
+          "label": "ID modul / submodul",
+          "type": "text",
+          "required": true,
+          "max": 80
+        },
+        {
+          "key": "parent",
+          "label": "ID modul induk (opsional)",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "version",
+          "label": "Versi usulan (semver)",
+          "type": "text",
+          "required": true,
+          "max": 30
+        },
+        {
+          "key": "age",
+          "label": "Kelompok usia & kesiapan",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "key": "curriculum",
+          "label": "Kerangka & versi kurikulum",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "key": "objective",
+          "label": "Tujuan pembelajaran",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "theme",
+          "label": "Tema & scene / lingkungan",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "languages",
+          "label": "Bahasa yang diusulkan",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "dependencies",
+          "label": "Dependensi modul / sistem",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "safety",
+          "label": "Keselamatan, aksesibilitas & privasi",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "license",
+          "label": "Asal aset & status lisensi",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "acceptance",
+          "label": "Kriteria uji, pilot & penerimaan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "schools": {
+      "title": "Sekolah · Onboarding & Konfigurasi Tenant",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "school",
+          "label": "Nama sekolah",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "schoolCode",
+          "label": "Kode sekolah internal",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "registry",
+          "label": "Referensi verifikasi lembaga (contoh)",
+          "type": "text",
+          "required": false,
+          "max": 100
+        },
+        {
+          "key": "foundation",
+          "label": "Yayasan / badan penyelenggara",
+          "type": "text",
+          "required": false,
+          "max": 160
+        },
+        {
+          "key": "region",
+          "label": "Kota / wilayah",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "address",
+          "label": "Alamat",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 500
+        },
+        {
+          "key": "contactRole",
+          "label": "Jabatan PIC sekolah",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "seats",
+          "label": "Kapasitas usulan",
+          "type": "number",
+          "required": true,
+          "min": 1,
+          "max": 100000
+        },
+        {
+          "key": "start",
+          "label": "Rencana mulai layanan",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "end",
+          "label": "Rencana akhir layanan",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "curriculum",
+          "label": "Kerangka & versi kurikulum",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "key": "package",
+          "label": "Daftar modul yang diminta",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1500
+        },
+        {
+          "key": "customization",
+          "label": "Tema, scene & kebutuhan khusus",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "key": "privacy",
+          "label": "Catatan verifikasi, privasi & perjanjian layanan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "sales": {
+      "title": "Sales · Penugasan & Kebijakan Komisi",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "salesCode",
+          "label": "Kode sales",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "salesName",
+          "label": "Nama / tim sales",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "key": "territory",
+          "label": "Wilayah penugasan",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "manager",
+          "label": "Atasan / manajer",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "start",
+          "label": "Mulai berlaku",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "end",
+          "label": "Akhir berlaku",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "target",
+          "label": "Target penjualan usulan (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "rate",
+          "label": "Komisi usulan (%)",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "basis",
+          "label": "Dasar perhitungan",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Kas masuk terverifikasi",
+            "Pendapatan neto terverifikasi"
+          ]
+        },
+        {
+          "key": "exclusions",
+          "label": "Pengecualian, pajak & biaya",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "clawback",
+          "label": "Ketentuan pembatalan / clawback",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "paymentTerm",
+          "label": "Jadwal dan syarat pembayaran",
+          "type": "textarea",
+          "required": true,
+          "min": 10,
+          "max": 1000
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reference",
+          "label": "Referensi kontrak / PO / dokumen sumber",
+          "type": "text",
+          "required": false,
+          "max": 120
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    },
+    "inventory": {
+      "title": "Inventory · Dokumen Mutasi",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Kode dokumen",
+          "type": "text",
+          "required": true,
+          "max": 60
+        },
+        {
+          "key": "title",
+          "label": "Judul / nama rekaman",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "entity",
+          "label": "Entitas perusahaan / unit",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "owner",
+          "label": "PIC / penanggung jawab",
+          "type": "text",
+          "required": true,
+          "max": 100
+        },
+        {
+          "key": "department",
+          "label": "Departemen",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Direksi",
+            "Operasional",
+            "Produk & Kurikulum",
+            "Sales",
+            "Keuangan",
+            "SDM"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tanggal dokumen",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Prioritas",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Normal",
+            "Tinggi",
+            "Mendesak"
+          ]
+        },
+        {
+          "key": "costCenter",
+          "label": "Pusat biaya",
+          "type": "text",
+          "required": false,
+          "max": 80
+        },
+        {
+          "key": "sku",
+          "label": "SKU / kode barang",
+          "type": "text",
+          "required": true,
+          "max": 80
+        },
+        {
+          "key": "itemName",
+          "label": "Nama barang",
+          "type": "text",
+          "required": true,
+          "max": 160
+        },
+        {
+          "key": "warehouse",
+          "label": "Gudang / lokasi",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "key": "movement",
+          "label": "Jenis usulan mutasi",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Penerimaan",
+            "Pengeluaran",
+            "Penyesuaian"
+          ]
+        },
+        {
+          "key": "quantity",
+          "label": "Kuantitas usulan",
+          "type": "number",
+          "required": true,
+          "min": 0.001,
+          "max": 1000000
+        },
+        {
+          "key": "unit",
+          "label": "Satuan",
+          "type": "text",
+          "required": true,
+          "max": 40
+        },
+        {
+          "key": "unitCost",
+          "label": "Biaya satuan usulan (Rp)",
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "reference",
+          "label": "Referensi sumber",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "key": "inspection",
+          "label": "Pemeriksaan kondisi barang",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "currency",
+          "label": "Mata uang",
+          "type": "select",
+          "required": true,
+          "options": [
+            "IDR"
+          ]
+        },
+        {
+          "key": "budget",
+          "label": "Anggaran / nilai usulan (Rp)",
+          "type": "money",
+          "required": false
+        },
+        {
+          "key": "reason",
+          "label": "Tujuan bisnis / alasan pengajuan",
+          "type": "textarea",
+          "required": true,
+          "min": 20,
+          "max": 1500
+        },
+        {
+          "key": "risks",
+          "label": "Risiko & mitigasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        },
+        {
+          "key": "documentUrl",
+          "label": "URL dokumen pendukung HTTPS (opsional)",
+          "type": "url",
+          "required": false,
+          "max": 500
+        },
+        {
+          "key": "documentNote",
+          "label": "Daftar dokumen dan catatan verifikasi",
+          "type": "textarea",
+          "required": false,
+          "max": 1500
+        }
+      ]
+    }
+  }
+}

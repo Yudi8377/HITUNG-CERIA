@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      esm_release:
+        description: Validate and publish updated ESM workspace bundle
+        type: boolean
+        default: false
       child_lite:
         description: Build isolated lightweight child APK and optional signed packs
         type: boolean
@@ -51,6 +55,9 @@ permissions:
   id-token: write
 
 jobs:
+  esm-delivery:
+    if: github.event_name == 'workflow_dispatch' && inputs.esm_release == true
+    uses: ./.github/workflows/esm-delivery.yml
   child-lite:
     if: github.event_name == 'workflow_dispatch' && inputs.child_lite == true
     uses: ./.github/workflows/child-lite.yml
@@ -66,7 +73,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.local_audio_research == true
     uses: ./.github/workflows/local-speech-research.yml
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.child_lite != true && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.esm_release != true && inputs.child_lite != true && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:
