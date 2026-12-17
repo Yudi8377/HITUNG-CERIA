@@ -11,6 +11,9 @@ with zipfile.ZipFile(apk) as archive:
             name='assets/public/'+f.relative_to(web).as_posix()
             assert archive.read(name)==f.read_bytes(),name
             expected.add(name)
+    child_js=archive.read('assets/public/lite.js').decode()
+    assert 'function manager(' not in child_js and 'function gate(' not in child_js
+    assert b'id="packages"' not in archive.read('assets/public/index.html')
     names=archive.namelist()
     assert not any('/packs/' in n or '/guru/' in n or 'dashboard.html' in n or 'definitions.json' in n or '.pem' in n for n in names)
     extras={n for n in names if n.startswith('assets/public/') and not n.endswith('/')} - expected
@@ -20,9 +23,9 @@ with zipfile.ZipFile(apk) as archive:
 sdk=Path(os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT','/usr/local/lib/android/sdk'))
 aapt=sorted(sdk.glob('build-tools/*/aapt'))[-1]
 info=subprocess.check_output([str(aapt),'dump','badging',str(apk)],text=True)
-assert "package: name='id.hitungceria.lite.art104'" in info
-assert "versionCode='104'" in info
+assert "package: name='id.hitungceria.lite.child105'" in info
+assert "versionCode='105'" in info
 permissions=subprocess.check_output([str(aapt),'dump','permissions',str(apk)],text=True)
 for forbidden in ['RECORD_AUDIO','CAMERA','ACCESS_FINE_LOCATION','READ_CONTACTS','READ_EXTERNAL_STORAGE']:
     assert forbidden not in permissions,forbidden
-print('::notice title=Measured lite APK::'+json.dumps({'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'webAssets':len(expected),'package':'id.hitungceria.lite.art104','optionalPacksBundled':0}))
+print('::notice title=Measured lite APK::'+json.dumps({'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'webAssets':len(expected),'package':'id.hitungceria.lite.child105','optionalPacksBundled':0}))

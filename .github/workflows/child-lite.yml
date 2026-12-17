@@ -20,6 +20,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - name: Check core, signed content, interrupted installs and offline playback
         run: |
+          node test/workspace-browser-test.js
           node test/lite-browser-test.js
           HC_LITE_BROWSER=webkit node test/lite-browser-test.js
           node test/lite-art-browser-test.js
@@ -34,14 +35,25 @@ jobs:
       - name: Verify core-only APK identity, bytes and strict size budget
         run: |
           python3 scripts/verify-lite-apk.py
-          python3 scripts/audit-child-size.py --apk .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk --output .cache/HC-Anak-Inti-v104-SIZE.json
+          python3 scripts/audit-child-size.py --apk .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk --output .cache/HC-Anak-Inti-v105-SIZE.json
       - name: Prepare separate installer and downloadable public content
         run: |
-          cp .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk HC-Anak-Inti-v104-preview.apk
-          sha256sum HC-Anak-Inti-v104-preview.apk > HC-Anak-Inti-v104-preview.apk.sha256
-          cp .cache/HC-Anak-Inti-v104-SIZE.json HC-Anak-Inti-v104-SIZE.json
+          cp .cache/lite-android/android/app/build/outputs/apk/debug/app-debug.apk HC-Anak-Inti-v105-preview.apk
+          sha256sum HC-Anak-Inti-v105-preview.apk > HC-Anak-Inti-v105-preview.apk.sha256
+          cp .cache/HC-Anak-Inti-v105-SIZE.json HC-Anak-Inti-v105-SIZE.json
       - name: Publish measured preview without replacing full v102
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "child-core-${GITHUB_RUN_ID}" HC-Anak-Inti-v104-preview.apk HC-Anak-Inti-v104-preview.apk.sha256 HC-Anak-Inti-v104-SIZE.json .cache/lite-web/packs/*.hcpack --target "$GITHUB_SHA" --prerelease --title "HC Anak Inti v104 — core + optional signed packs" --notes "350 optimized 3D illustrations across menus, arithmetic, A-Z, 115 vocabulary items and 222 story pages/covers. Separate debug-signed id.hitungceria.lite.art104; keep v101/v102/v103 and their data; this independent visual preview does not migrate old progress. Indonesian numeracy 0–10, alphabet A–Z and 12 basic words offline. 28 optional signed data-only packs: vocabulary in 11 languages plus 17 Indonesian stories. Download or offline file import, ECDSA P-256 signature and asset hashes, atomic install, cancellation, no learner-progress deletion on package removal. Chromium/WebKit automated tests passed, not physical J7 Pro/iOS QA. A focused lightweight edition, not feature parity with full 3D/print/coloring app. No school backend, entitlements or real family reporting activated. Production Android update signing and publisher-key backup require separate operational setup."
+          gh release create "child-core-${GITHUB_RUN_ID}" HC-Anak-Inti-v105-preview.apk HC-Anak-Inti-v105-preview.apk.sha256 HC-Anak-Inti-v105-SIZE.json .cache/lite-web/packs/*.hcpack --target "$GITHUB_SHA" --prerelease --title "HC Anak Inti v105 — core + optional signed packs" --notes "350 optimized 3D illustrations across menus, arithmetic, A-Z, 115 vocabulary items and 222 story pages/covers. Learner-only build: package manager removed, school requests handled separately; no production entitlement enforcement claim. Separate debug-signed id.hitungceria.lite.child105; keep v101/v102/v103/v104 and their data; this independent visual preview does not migrate old progress. Indonesian numeracy 0–10, alphabet A–Z and 12 basic words offline. 28 optional signed data-only packs: vocabulary in 11 languages plus 17 Indonesian stories. Technical integrity tests cover ECDSA P-256 signatures, hashes, atomic install, cancellation and learner-progress preservation; no install/import/remove manager is shipped in the child UI. Chromium/WebKit automated tests passed, not physical J7 Pro/iOS QA. A focused lightweight edition, not feature parity with full 3D/print/coloring app. School request workflow is separate; learner entitlements, device provisioning and real family reporting are not activated. Production Android update signing and publisher-key backup require separate operational setup."
+      - name: Assemble one structured delivery bundle with all three preview APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/bundle-apks
+          cp HC-Anak-Inti-v105-preview.apk .cache/bundle-apks/
+          gh release download teacher-preview-49865435407 --pattern Hitung-Ceria-Guru-v0.1.0-preview.apk --dir .cache/bundle-apks
+          gh release download parent-preview-49859225288 --pattern Hitung-Ceria-Orang-Tua-v0.1.0-preview.apk --dir .cache/bundle-apks
+          node scripts/build-release-bundle.js --apk-dir .cache/bundle-apks
+          sha256sum .cache/HC-Terstruktur-preview.zip > .cache/HC-Terstruktur-preview.zip.sha256
+          gh release upload "child-core-${GITHUB_RUN_ID}" .cache/HC-Terstruktur-preview.zip .cache/HC-Terstruktur-preview.zip.sha256
