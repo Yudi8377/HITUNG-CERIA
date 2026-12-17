@@ -24,6 +24,6 @@
   document.addEventListener('pointerdown',event=>{if(shell.open&&!shell.contains(event.target))shell.open=false;},{passive:true});
  }
  function scan(){document.querySelectorAll(selector).forEach(mount);}
- function start(){scan();if(typeof MutationObserver==='function')new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});}
+ function start(){scan();if(typeof MutationObserver==='function')new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes){if(node.nodeType!==1)continue;if(node.matches(selector))mount(node);node.querySelectorAll(selector).forEach(mount);}}).observe(document.body,{childList:true,subtree:true});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
