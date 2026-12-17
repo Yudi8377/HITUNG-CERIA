@@ -43,6 +43,8 @@ jobs:
           s=p.read_text().replace('versionCode 101','versionCode 102').replace('versionName "1.0.101"','versionName "1.0.102-audio-preview"').replace('applicationIdSuffix ".debug"','applicationIdSuffix ".audio102"')
           p.write_text(s)
           PY
+      - run: npx playwright install --with-deps chromium
+      - run: node test/child-browser-test.js
       - name: Build independent audio preview APK (keep v101 installed)
         working-directory: android
         run: |
