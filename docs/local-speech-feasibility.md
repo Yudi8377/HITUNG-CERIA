@@ -76,3 +76,23 @@ passed. Audio and measured timings are in the run artifact
 The sandbox could not download that artifact because the artifact storage host
 returned EOF; no listening review or exact generation timing is claimed here.
 Production licensing, pronunciation and device checks remain pending.
+
+## Follow-up license findings and chosen technical-preview route
+
+Direct model-card inspection found **CC-BY-NC-SA** dataset restrictions for
+Indonesian news_tts and Russian ruslan, and an **unknown** dataset license for
+Chinese huayan. Those are not approved new generation sources for this project.
+The earlier Indonesian success remains a research feasibility result only.
+
+- https://huggingface.co/rhasspy/piper-voices/raw/main/id/id_ID/news_tts/medium/MODEL_CARD
+- https://huggingface.co/rhasspy/piper-voices/raw/main/ru/ru_RU/ruslan/medium/MODEL_CARD
+- https://huggingface.co/rhasspy/piper-voices/raw/main/zh/zh_CN/huayan/medium/MODEL_CARD
+
+The technical-preview builder therefore selects eSpeak NG for new id/ar/ru
+recordings (explicitly robotic), Kokoro ONNX for new en/es/fr/hi/ja/pt/zh, and
+CC0 Mimic3 KSS for new Korean. It reuses existing historical recordings where
+mapped; this does not certify their historical provenance. New model selection
+and credits are in `local-audio-preview-notice.txt`. Full language jobs, full
+file decode checks, exact-text/hash gates, child boot and no-device-TTS browser
+playback tests must all succeed before the independent debug APK is published.
+This is still not a production or native-speaker approval.
