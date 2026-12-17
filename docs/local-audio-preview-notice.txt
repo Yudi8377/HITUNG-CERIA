@@ -8,7 +8,8 @@ id/ar/ru: eSpeak NG (synthetic, robotic sound; not a natural-voice claim).
 Engine source and license: https://github.com/espeak-ng/espeak-ng (GPLv3).
 The engine is a build tool, not linked into or shipped inside the application.
 
-New en/es/fr/hi/ja/pt/zh recordings: Kokoro-82M v1.0 ONNX.
+New English curriculum-word recordings also use eSpeak NG, sequenced at runtime.
+Other new en/es/fr/hi/ja/pt/zh recordings: Kokoro-82M v1.0 ONNX.
 Model credited to hexgrad/Kokoro contributors; model license Apache-2.0.
 Model wrapper/source MIT: https://github.com/thewh1teagle/kokoro-onnx
 Frontend: https://github.com/hexgrad/misaki (Apache-2.0).
@@ -27,5 +28,7 @@ excluded because its inspected model card identifies an unknown license.
 
 This preview is NOT production approval, legal advice, native-speaker review,
 or evidence of physical Samsung J7 Pro/tablet/iOS compatibility. New recordings
-require listening review. Dynamic curriculum coverage is sampled, not exhaustive.
+require listening review. Dynamic id/en prompts use complete word/number/operator sequences when no exact
+recording exists. Independent-seed coverage tests are regression evidence, not a
+formal exhaustive proof. Word-sequenced speech is less fluid than narration.
 Keep the installed v101 application and learner data until migration is tested.

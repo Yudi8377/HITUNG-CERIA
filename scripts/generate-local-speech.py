@@ -22,6 +22,10 @@ if args.finalize:
         record=json.loads((OUT/f'{lang}-CHECK.json').read_text())
         assert record['complete'] and record['entries']==sum(r['language']==lang for r in rows)
         audits.append(record)
+    # Do not ship unused clips left by an earlier corpus/cache.
+    expected={r['file'] for r in rows if r['generate']}
+    for old in (OUT/'audio/offline-v102').glob('*'):
+        if old.is_file() and old.relative_to(OUT).as_posix() not in expected: old.unlink()
     files=[]
     for row in rows:
         file=(OUT if row['generate'] else ROOT/'app')/row['file']
@@ -73,7 +77,11 @@ def generate(row):
         dest.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
             wav=Path(tmp)/'speech.wav'
-            if lang in voices:
+            if lang=='en' and row.get('category')=='curriculum-token':
+                subprocess.run(['espeak-ng','-v','en-us','-s','145','-w',str(wav),'--stdin'],input=row['text'].encode(),check=True)
+                samples,rate=sf.read(wav)
+                assert len(samples)>rate*0.05 and np.isfinite(samples).all() and np.sqrt(np.mean(samples*samples))>0.0001
+            elif lang in voices:
                 text=row['text']
                 if g2p:
                     phonemes,_=g2p(text)
@@ -109,4 +117,4 @@ else:
         try: generate(row)
         except Exception as error: raise RuntimeError(lang+' corpus row '+str(index)+' '+repr(row['text'])+': '+repr(error)) from error
         if index%100==0:print(lang,index,'/',len(selected),flush=True)
-    (OUT/f'{lang}-CHECK.json').write_text(json.dumps({'language':lang,'complete':True,'entries':len(selected),'engine':'Kokoro ONNX' if lang in voices else 'Mimic3 KSS' if lang=='ko' else 'eSpeak NG (synthetic/robotic)','humanPronunciationReview':False}))
+    (OUT/f'{lang}-CHECK.json').write_text(json.dumps({'language':lang,'complete':True,'entries':len(selected),'engine':'Kokoro ONNX + eSpeak English curriculum tokens' if lang=='en' else 'Kokoro ONNX' if lang in voices else 'Mimic3 KSS' if lang=='ko' else 'eSpeak NG (synthetic/robotic)','humanPronunciationReview':False}))
