@@ -94,8 +94,10 @@ jobs:
           p=Path('android/app/build.gradle')
           p.write_text(p.read_text().replace('versionCode 101','versionCode 102').replace('versionName "1.0.101"','versionName "1.0.102-local-audio-preview"').replace('applicationIdSuffix ".debug"','applicationIdSuffix ".audio102"'))
           PY
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: node test/child-browser-test.js && node test/local-pack-browser-test.js
+      - name: Check MP3 playback in WebKit (engine check, not physical iOS QA)
+        run: HC_AUDIO_BROWSER=webkit node test/local-pack-browser-test.js
       - name: Build native APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon

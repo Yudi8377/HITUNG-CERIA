@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium,webkit}=require('playwright');
 (async()=>{
 const root=path.resolve(process.env.STORY_APP_DIR||'www');
 const audit=JSON.parse(fs.readFileSync(path.join(root,'audio/OFFLINE-AUDIT.json'),'utf8'));
@@ -10,7 +10,8 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Content-Type',({'.js':'application/javascript','.mp3':'audio/mpeg','.wav':'audio/wav'})[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
+const isWebkit=process.env.HC_AUDIO_BROWSER==='webkit';
+const browser=await (isWebkit?webkit:chromium).launch(isWebkit?{headless:true}:{executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});const NativeAudio=window.Audio;window.Audio=function(src){const a=new NativeAudio(src);window.__played=a;a.addEventListener('ended',()=>window.__ended=true);return a;};});
@@ -32,6 +33,6 @@ try{
    await page.evaluate(()=>HCOfflineSpeech.stop());
   }
  }
- assert.deepEqual(errors,[]);console.log('local-pack-browser-test: all 11 locales decode non-silent bundled PCM and play on user tap without speechSynthesis. No human pronunciation, physical-device or iOS certification.');
+ assert.deepEqual(errors,[]);console.log((isWebkit?'WebKit: ':'Chromium: ')+'local-pack-browser-test: all 11 locales decode non-silent bundled PCM and play on user tap without speechSynthesis. No human pronunciation, physical-device or iOS certification.');
 }finally{await browser.close();await new Promise(ok=>server.close(ok));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
