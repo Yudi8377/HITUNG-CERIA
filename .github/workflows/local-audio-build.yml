@@ -42,6 +42,7 @@ jobs:
           key: local-cpu-v1-${{ matrix.language }}-${{ hashFiles('scripts/generate-local-speech.py','scripts/collect-offline-speech.js','app/js/cerita-terjemahan/*.js') }}
           restore-keys: |
             local-cpu-v1-${{ matrix.language }}-${{ hashFiles('scripts/generate-local-speech.py','scripts/collect-offline-speech.js','app/js/cerita-terjemahan/*.js') }}-
+            local-cpu-v1-${{ matrix.language }}-
       - name: Probe exact locale, then generate and decode all entries
         env:
           OMP_NUM_THREADS: 2

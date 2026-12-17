@@ -54,7 +54,7 @@ if lang in voices:
         g2p=ZHG2P()
     elif lang!='en':
         from misaki.espeak import EspeakG2P
-        g2p=EspeakG2P(language='pt-br' if lang=='pt' else lang)
+        g2p=EspeakG2P(language={'pt':'pt-br','fr':'fr-fr'}.get(lang,lang))
 elif lang=='ko':
     import sherpa_onnx
     directory=models/'vits-mimic3-ko_KO-kss_low'
@@ -101,10 +101,12 @@ def generate(row):
 
 if args.probe:
     sample=next(r for r in selected if r['generate'] and len(r['text'])>15)
-    generate(sample)
+    try: generate(sample)
+    except Exception as error: raise RuntimeError(lang+' probe '+repr(sample['text'])+': '+repr(error)) from error
     print('Local language probe OK:',lang,flush=True)
 else:
     for index,row in enumerate(selected):
-        generate(row)
+        try: generate(row)
+        except Exception as error: raise RuntimeError(lang+' corpus row '+str(index)+' '+repr(row['text'])+': '+repr(error)) from error
         if index%100==0:print(lang,index,'/',len(selected),flush=True)
     (OUT/f'{lang}-CHECK.json').write_text(json.dumps({'language':lang,'complete':True,'entries':len(selected),'engine':'Kokoro ONNX' if lang in voices else 'Mimic3 KSS' if lang=='ko' else 'eSpeak NG (synthetic/robotic)','humanPronunciationReview':False}))
