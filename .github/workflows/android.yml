@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      child_lite:
+        description: Build isolated lightweight child APK and optional signed packs
+        type: boolean
+        default: false
       audit_size:
         description: Measure existing published v102 APK by asset category
         type: boolean
@@ -47,6 +51,9 @@ permissions:
   id-token: write
 
 jobs:
+  child-lite:
+    if: github.event_name == 'workflow_dispatch' && inputs.child_lite == true
+    uses: ./.github/workflows/child-lite.yml
   child-size-audit:
     if: github.event_name == 'workflow_dispatch' && inputs.audit_size == true
     uses: ./.github/workflows/child-size-audit.yml

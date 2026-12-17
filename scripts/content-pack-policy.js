@@ -21,4 +21,4 @@ function validate(manifest){
  if(total>MAX_BYTES||manifest.totalBytes!==total)fail('total size');
  return {id:manifest.id,version:manifest.version,totalBytes:total};
 }
-module.exports={validate,MAX_BYTES};
+if(typeof module!=='undefined'&&module.exports)module.exports={validate,MAX_BYTES};else window.HCPackPolicy={validate,MAX_BYTES};

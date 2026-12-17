@@ -1,0 +1,9 @@
+{
+  "keyId": "hc-content-2026-01",
+  "publicKey": {
+    "kty": "EC",
+    "x": "Y6vFzO1PJAefvkftMIAvVqDpSh7duEpzwtkNCEbtxu0",
+    "y": "zgclUxWoufyD1h8zzD0eNXWI-XFYaKc3AGzrcslNyow",
+    "crv": "P-256"
+  }
+}
