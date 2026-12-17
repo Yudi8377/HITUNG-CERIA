@@ -40,3 +40,12 @@ Pengelola .hcpack lama hanya dipakai build pengujian teknis (`technicalManager:t
 - QA fisik J7 Pro/tablet/iOS, review pedagogis, asal/lisensi aset historis, kebijakan privasi, dukungan/pemulihan dan persetujuan kontrak belum lengkap.
 
 Tidak ada pekerjaan yang berjalan diam-diam setelah percakapan berakhir. Laporan akhir harus menyebut hasil deploy, bundle, pengujian yang selesai dan gate yang masih terbuka.
+
+## Hasil publikasi terukur
+
+CI [50067767935](https://github.com/Yudi8377/HITUNG-CERIA/actions/runs/50067767935) lulus: npm/SQL/bundle, Chromium/WebKit fungsi dan ilustrasi, workspace browser, build APK, audit learner-only dan ZIP dengan ketiga APK.
+
+- [Bundle satu folder](https://github.com/Yudi8377/HITUNG-CERIA/releases/download/child-core-50067767935/HC-Terstruktur-preview.zip): **67.324.906 byte**, SHA-256 `cf898f913df8e5d0503266156ce29df214b6593698bb312826d18e26a3935e7f`.
+- [APK anak v105](https://github.com/Yudi8377/HITUNG-CERIA/releases/download/child-core-50067767935/HC-Anak-Inti-v105-preview.apk): **7.171.013 byte**, SHA-256 `17f97987205a74fdf1025f0634a19eb145d4a3e2f6ef41fe7ec8af0cc403b359`. Tidak ada manager pada HTML/JS APK terverifikasi.
+- Migrasi workspace dipasang live tanpa seed akun/membership baru. Uji impersonasi role SQL read-only pada akun operator yang ditetapkan memverifikasi scope sekolah tersedia; RLS aktif, direct read/write serta RPC anonim ditolak menurut privilege database. Bukan pengujian password/login perangkat fisik.
+- Trial belum dimulai, instalasi dan commercialReady tetap false. User harus menetapkan akun sekolah/guru nyata sebelum provisioning; tidak mengambil alih identitas tersebut dari operator.
