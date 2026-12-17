@@ -28,4 +28,4 @@ assert.deepEqual(results,{tamper:true,kept:1,aborted:true,keptAfterAbort:1,rollb
 await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();await page.getByRole('button',{name:'Kosakata · EN',exact:true}).click();await page.getByRole('button',{name:'🔊 Dengar',exact:true}).click();await page.waitForFunction(()=>window.__liteAudio?.currentTime>0.02);
 assert.deepEqual(errors,[]);console.log((isWebkit?'WebKit':'Chromium')+' lite-browser-test: core audio without TTS, 3 layouts, gated/cancellable pack download, signed file import, installed blob audio, signatures/hashes, atomic quota rollback, successful update, downgrade rejection, progress preservation and offline reload pass. Not physical-device certification.');await context.close();
 }finally{await browser.close();await new Promise(ok=>server.close(ok));}
-})().catch(e=>{console.error(e);process.exitCode=1;});
+})().catch(e=>{console.error('::error title=Lite browser test::'+String(e.stack||e).replace(/\n/g,'%0A'));process.exitCode=1;});
