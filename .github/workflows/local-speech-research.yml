@@ -1,0 +1,31 @@
+name: Research local offline voice generation (not a release)
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  local-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install sherpa-onnx==1.12.40 soundfile numpy
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Fetch and verify build-time-only research model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/local-models
+          gh release download tts-models --repo k2-fsa/sherpa-onnx --pattern vits-piper-id_ID-news_tts-medium.tar.bz2 --dir .cache/local-models
+          cd .cache/local-models
+          echo '634b0169fe41c368e9fafe128f30647f9e0301e852ce503cd78146db524f1f12  vits-piper-id_ID-news_tts-medium.tar.bz2' | sha256sum --check
+          tar --no-same-owner -xjf vits-piper-id_ID-news_tts-medium.tar.bz2
+      - name: Synthesize static Indonesian probes locally and decode MP3
+        run: python3 scripts/probe-local-speech.py --model-dir .cache/local-models/vits-piper-id_ID-news_tts-medium
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-id-feasibility-not-production-approved
+          path: .cache/local-speech-research/
