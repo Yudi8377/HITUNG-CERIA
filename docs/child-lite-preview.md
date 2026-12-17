@@ -19,3 +19,9 @@ Pengembang: ubah materi, naikkan versi di `content-packs/versions.json`, jalanka
 Aset web inti sekitar 2,62 MB, **bukan ukuran APK**. CI mengukur APK asli, memeriksa identitas dan kecocokan setiap berkas web, menolak APK ≥20 MiB atau paket opsional yang terbundel, memublikasikan laporan JSON + SHA-256. APK v102 lama 462.898.853 byte tidak diubah. Footer inti memakai pengontrol auto-collapse yang sama dengan web lengkap; Dengar/Lanjut/Hapus tetap terlihat.
 
 Web: https://yudi8377.github.io/HITUNG-CERIA/lite/ setelah deployment Pages berhasil. HTTPS/offline browser bergantung penyimpanan perangkat; pastikan kunjungan awal selesai. Pembaruan cache inti memakai digest build; paket berada di IndexedDB terpisah.
+
+## Hasil rilis terukur
+
+CI [50006605695](https://github.com/Yudi8377/HITUNG-CERIA/actions/runs/50006605695) berhasil: Chromium, WebKit, Android build dan audit APK. APK **6.669.292 byte (6,67 MB)**, 540 berkas ZIP; paket opsional terbundel **0**. Inti web 2.617.467 byte, 98 berkas inti (ditambah daftar cache). SHA-256 APK `54ea7aaff50d4f879f5dd874dc663305b92841d0f785c32d84ee71463af13418`. Ukuran lebih kecil tidak berarti kesetaraan fitur dengan v102.
+
+[Unduh APK inti v103](https://github.com/Yudi8377/HITUNG-CERIA/releases/download/child-core-50006605695/HC-Anak-Inti-v103-preview.apk) · [28 paket, checksum dan laporan JSON](https://github.com/Yudi8377/HITUNG-CERIA/releases/tag/child-core-50006605695). Pemeriksaan browser lokal tambahan memverifikasi seluruh 28 paket melalui validator browser, hash dan signature; footer inti mulai terlipat.
