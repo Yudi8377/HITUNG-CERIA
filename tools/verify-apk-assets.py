@@ -11,7 +11,7 @@ with zipfile.ZipFile(apk) as z:
         path='assets/public/'+source.relative_to(web).as_posix()
         assert hashlib.sha256(z.read(path)).digest()==hashlib.sha256(source.read_bytes()).digest(),path
         count+=1
-    assert not any('/admin/' in x or x.endswith('/admin-dashboard.html') for x in z.namelist())
+    assert not any('/admin/' in x or '/guru/' in x or x.endswith(('/admin-dashboard.html','/dashboard.html','/report.html')) for x in z.namelist()), 'Teacher/admin payload must not be bundled in the child APK'
     # Extract exactly the payload to run browser regression on APK bytes, not source.
     output=root/'.cache/apk-web'
     for name in z.namelist():

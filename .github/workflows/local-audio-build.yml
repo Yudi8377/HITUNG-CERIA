@@ -1,0 +1,129 @@
+name: Build local multilingual offline audio preview
+on:
+  workflow_call:
+    inputs:
+      audio_run:
+        description: Reuse completed per-language artifacts from this repository run
+        type: string
+        required: false
+        default: ""
+permissions:
+  actions: read
+  contents: write
+jobs:
+  narrate:
+    if: inputs.audio_run == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [id, en, ar, zh, hi, es, fr, ja, ko, pt, ru]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: node scripts/collect-offline-speech.js
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng libespeak-ng1
+      - run: pip install numpy soundfile sherpa-onnx==1.12.40 kokoro-onnx==0.4.9 'misaki[ja,zh]==0.9.4' phonemizer
+      - name: Download build-time model, never device model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          mkdir -p .cache/local-models
+          if [[ "$LANGUAGE" == ko ]]; then
+            gh release download tts-models --repo k2-fsa/sherpa-onnx --pattern vits-mimic3-ko_KO-kss_low.tar.bz2 --dir .cache/local-models
+            tar --no-same-owner -xjf .cache/local-models/vits-mimic3-ko_KO-kss_low.tar.bz2 -C .cache/local-models
+          elif [[ "$LANGUAGE" != id && "$LANGUAGE" != ar && "$LANGUAGE" != ru ]]; then
+            gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx --pattern kokoro-v1.0.int8.onnx --pattern voices-v1.0.bin --dir .cache/local-models
+          fi
+          if [[ "$LANGUAGE" == ja ]]; then python -m unidic download; fi
+          find .cache/local-models -maxdepth 1 -type f -exec sha256sum {} \;
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/offline-speech/pack
+          key: local-cpu-v1-${{ matrix.language }}-${{ hashFiles('scripts/generate-local-speech.py','scripts/collect-offline-speech.js','app/js/cerita-terjemahan/*.js') }}
+          restore-keys: |
+            local-cpu-v1-${{ matrix.language }}-${{ hashFiles('scripts/generate-local-speech.py','scripts/collect-offline-speech.js','app/js/cerita-terjemahan/*.js') }}-
+            local-cpu-v1-${{ matrix.language }}-
+      - name: Probe exact locale, then generate and decode all entries
+        env:
+          OMP_NUM_THREADS: 2
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          python scripts/generate-local-speech.py --language "$LANGUAGE" --probe
+          python scripts/generate-local-speech.py --language "$LANGUAGE"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache/offline-speech/pack
+          key: local-cpu-v1-${{ matrix.language }}-${{ hashFiles('scripts/generate-local-speech.py','scripts/collect-offline-speech.js','app/js/cerita-terjemahan/*.js') }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-speech-${{ matrix.language }}
+          path: .cache/offline-speech/pack/
+  apk:
+    if: always() && (needs.narrate.result == 'success' || inputs.audio_run != '')
+    needs: narrate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci && npm test
+      - run: pip install numpy soundfile
+      - run: node scripts/collect-offline-speech.js
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.audio_run || github.run_id }}
+          pattern: local-speech-*
+          merge-multiple: true
+          path: .cache/offline-speech/pack
+      - env:
+          HC_AUDIO_SOURCE_RUN: ${{ inputs.audio_run || github.run_id }}
+        run: python scripts/generate-local-speech.py --finalize && node scripts/verify-offline-speech-pack.js
+      - name: Build child-only audio preview, separate from installed v101
+        env:
+          HC_REQUIRE_OFFLINE_AUDIO: '1'
+        run: |
+          npm run deploy:build
+          npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/build.gradle')
+          strings=Path('android/app/src/main/res/values/strings.xml')
+          strings.write_text(strings.read_text().replace('>Hitung Ceria</string>','>HC Anak Audio v102</string>'))
+          p.write_text(p.read_text().replace('versionCode 101','versionCode 102').replace('versionName "1.0.101"','versionName "1.0.102-local-audio-preview"').replace('applicationIdSuffix ".debug"','applicationIdSuffix ".audio102"'))
+          PY
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node test/child-browser-test.js && node test/local-pack-browser-test.js
+      - name: Check MP3 playback in WebKit (engine check, not physical iOS QA)
+        run: HC_AUDIO_BROWSER=webkit node test/local-pack-browser-test.js
+      - name: Build native APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: python tools/verify-apk-assets.py
+      - name: Publish explicitly limited debug preview after all locales succeed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Hitung-Ceria-Anak-v102-Local-Audio-Preview.apk
+          sha256sum Hitung-Ceria-Anak-v102-Local-Audio-Preview.apk > Hitung-Ceria-Anak-v102-Local-Audio-Preview.apk.sha256
+          cp .cache/offline-speech/pack/AUDIT.json Audio-v102-AUDIT.json
+          tar -czf Hitung-Ceria-Audio-v102.tar.gz -C .cache/offline-speech/pack .
+          sha256sum Hitung-Ceria-Audio-v102.tar.gz > Hitung-Ceria-Audio-v102.tar.gz.sha256
+          gh release create "child-local-audio-${GITHUB_RUN_ID}" Hitung-Ceria-Anak-v102-Local-Audio-Preview.apk Hitung-Ceria-Anak-v102-Local-Audio-Preview.apk.sha256 Audio-v102-AUDIT.json Hitung-Ceria-Audio-v102.tar.gz Hitung-Ceria-Audio-v102.tar.gz.sha256 --target "$GITHUB_SHA" --prerelease --title "Anak v102 — local audio technical preview" --notes "Separate package; keep v101 installed to preserve data. Child-only UI. Static narration corpus audited in 11 languages; dynamic id/en uses word/number clips. New id/ar/ru recordings use robotic eSpeak NG, seven locales Kokoro (English curriculum words use eSpeak), Korean Mimic3; existing recordings reused. No paid TTS. Not production approved, not human pronunciation certified, not physically tested on J7 Pro or iOS. Independent-seed curriculum regression checks, not a formal exhaustive or pronunciation certification."

@@ -14,11 +14,15 @@ CACHE=ROOT/'.cache/offline-speech'
 rows=json.loads((CACHE/'corpus.json').read_text())
 OUTPUT=CACHE/'pack'
 OUTPUT.mkdir(parents=True,exist_ok=True)
+# Never leave an old completion marker after a failed or interrupted rebuild.
+(OUTPUT/'AUDIT.json').unlink(missing_ok=True)
 def generate(row):
     target=OUTPUT/row['file']
     if not row['generate']:
         source=ROOT/'app'/row['file']
         if not source.exists(): raise RuntimeError('Missing existing source: '+str(source))
+        result=subprocess.run(['ffmpeg','-v','error','-i',str(source),'-f','null','-'],capture_output=True)
+        if result.returncode: raise RuntimeError('Undecodable existing audio: '+row['file'])
         return
     target.parent.mkdir(parents=True,exist_ok=True)
     if not target.exists() or target.stat().st_size<200:

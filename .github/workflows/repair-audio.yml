@@ -39,6 +39,8 @@ jobs:
         with:
           path: .cache/offline-speech/pack
           key: speech-review-v102-${{ hashFiles('app/js/cerita*.js','app/js/cerita-terjemahan/*.js','app/js/kosakata*.js','app/js/curriculum.js','scripts/collect-offline-speech.js') }}-${{ github.run_id }}
+      - name: Verify exact corpus, manifest and all asset hashes
+        run: node scripts/verify-offline-speech-pack.js
       - name: Build child-only web payload; require complete audio pack
         env:
           HC_REQUIRE_OFFLINE_AUDIO: '1'

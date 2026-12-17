@@ -7,6 +7,18 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      local_audio_run:
+        description: Optional completed audio artifact run to reuse (same repository)
+        type: string
+        default: ""
+      local_audio_build:
+        description: Build all 11 language MP3 packs locally and independent APK preview
+        type: boolean
+        default: false
+      local_audio_research:
+        description: Probe local CPU voice generation (no release)
+        type: boolean
+        default: false
       teacher_app:
         description: Build separate teacher Android preview
         type: boolean
@@ -25,13 +37,22 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
 
 jobs:
+  local-audio-build:
+    if: github.event_name == 'workflow_dispatch' && inputs.local_audio_build == true
+    uses: ./.github/workflows/local-audio-build.yml
+    with:
+      audio_run: ${{ inputs.local_audio_run || '' }}
+  local-voices:
+    if: github.event_name == 'workflow_dispatch' && inputs.local_audio_research == true
+    uses: ./.github/workflows/local-speech-research.yml
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:

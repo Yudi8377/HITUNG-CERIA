@@ -44,6 +44,11 @@ jobs:
       - name: Uji aplikasi
         run: npm test
 
+      - name: Restore hash-pinned published narration overlay if configured
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/restore-published-audio.js
+
       - name: Siapkan aplikasi + config cloud hanya pada output
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
