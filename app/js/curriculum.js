@@ -600,6 +600,7 @@ const Curriculum = {
     q.islandId = islandId;
     q.levelIndex = idx;
     q.skill = q.skill || (this.island(islandId) || {skills:["count"]}).skills[0];
+    if(typeof window!=="undefined" && window.HCWorldNarration)window.HCWorldNarration.localize(q,lang||"id");
     return q;
   },
   totalLevels(){ return ISLANDS.reduce((s,i)=>s+i.levels.length, 0); },

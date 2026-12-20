@@ -73,6 +73,8 @@
 </div>
 
 <script src="js/learning-language.js"></script>
+<script src="js/natural-narration.js"></script>
+<script src="js/learning-speech.js"></script>
 <script src="js/kosakata-arab.js"></script>
 <script src="js/kosakata-11.js"></script>
 <script>
@@ -89,6 +91,8 @@
     $("bhs").setAttribute("aria-label", LP ? LP.text(bhs, "change") : "Ganti bahasa");
   }
   setLanguageUi();
+  var Speech=window.HCLearningSpeech, quizEpoch=0, activeQuiz=null, lastSpoken="";
+  window.addEventListener("pagehide",function(){quizEpoch++;Speech.stop();});
 
   var MENU = [
     {k:"hitung",  ico:"learn-numbers.png", nama:"Kuis Hitung",      ket:"tambah & kurang",        main:kuisHitung},
@@ -112,10 +116,12 @@
   }).join("");
   $("bhs").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
+    quizEpoch++;Speech.stop();
     bhs = b.dataset.b;
     setLanguageUi();
     [].forEach.call($("bhs").children, function(x){ x.classList.toggle("on", x === b); });
     $("sub-bhs").textContent = namaBhs(bhs);
+    if(activeQuiz)activeQuiz();
   });
   document.body.insertAdjacentHTML("beforeend",
     '<div id="sub-bhs" style="display:none">' + namaBhs(bhs) + "</div>");
@@ -129,13 +135,15 @@
     var b = e.target.closest(".kartu"); if (!b) return;
     var m = MENU.find(function(x){ return x.k === b.dataset.k; });
     if (!m) return;
+    quizEpoch++;Speech.stop();
     if (m.buka){ location.href = m.buka; return; }
+    activeQuiz=m.main;
     $("arena").style.display = "block";
     $("judulArena").textContent = m.ico + " " + m.nama;
     m.main();
     $("arena").scrollIntoView({behavior:"smooth", block:"nearest"});
   });
-  $("tutupArena").addEventListener("click", function(){ $("arena").style.display = "none"; });
+  $("tutupArena").addEventListener("click", function(){ $("arena").style.display = "none";quizEpoch++;activeQuiz=null;Speech.stop(); });
 
   function acak(a){
     a = a.slice();
@@ -154,19 +162,24 @@
     if (el) el.textContent = "Benar " + BENAR + " dari " + TOTAL;
   }
 
-  function pasangSoal(soal, pilihan, jawab){
-    var isi = '<div class="soal">' + soal + '</div><div class="pilihan">';
+  function readHub(){return Speech.speak(bhs,lastSpoken,{onUnavailable:function(){var el=$("quiz-audio-status");if(el)el.textContent=Speech.unavailableText(bhs);}});}
+  function pasangSoal(soal, pilihan, jawab, spoken){
+    var ticket=++quizEpoch;Speech.stop();lastSpoken=spoken||LP.text(bhs,"objectsPrompt");
+    var isi = '<button type="button" id="quiz-listen">🔊</button><div class="soal">' + soal + '</div><div class="pilihan">';
     pilihan.forEach(function(p, i){
       isi += '<button data-i="' + i + '">' + p + "</button>";
     });
-    isi += '</div><div class="hitung" id="hitung">Benar ' + BENAR + " dari " + TOTAL + "</div>";
+    isi += '</div><div id="quiz-audio-status" role="status" aria-live="polite"></div><div class="hitung" id="hitung">Benar ' + BENAR + " dari " + TOTAL + "</div>";
     $("isiArena").innerHTML = isi;
+    $("quiz-listen").setAttribute("aria-label",LP.text(bhs,"listen"));
+    $("quiz-listen").addEventListener("click",function(){readHub();});
+    readHub();
     $("isiArena").querySelector(".pilihan").addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b || b.disabled) return;
       var ok = (b.textContent === jawab);
       b.classList.add(ok ? "benar" : "salah");
-      catat(ok);
-      setTimeout(function(){ soalBaru(); }, ok ? 600 : 1100);
+      b.disabled=true;catat(ok);Speech.speak(bhs,LP.text(bhs,ok?"correct":"retry"));
+      setTimeout(function(){ if(ticket===quizEpoch)soalBaru(); }, ok ? 1800 : 2200);
     });
   }
   var soalBaru = function(){};
@@ -174,7 +187,7 @@
   function mulaiKuis(buat){
     soalBaru = function(){
       var s = buat();
-      pasangSoal(s.soal, s.pilihan, s.jawab);
+      pasangSoal(s.soal, s.pilihan, s.jawab, s.spoken);
     };
     soalBaru();
   }
@@ -191,7 +204,7 @@
         var c = jawab + (Math.floor(Math.random() * 7) - 3);
         if (c >= 0 && set.indexOf(c) < 0) set.push(c);
       }
-      return {soal:soal, pilihan:acak(set).map(String), jawab:String(jawab)};
+      return {soal:soal, spoken:soal.replace("= ?", "")+". "+LP.text(bhs,tambah?"askAdd":"askSubtract"), pilihan:acak(set).map(String), jawab:String(jawab)};
     });
   }
 
@@ -220,23 +233,19 @@
         if (x !== benar && salah.indexOf(x) < 0) salah.push(x);
       }
       return {soal:'<div class="gambar-besar">' + (emoji[k.k] || "📦") + "</div>Kata mana yang benar?",
-              pilihan:acak([benar].concat(salah)), jawab:benar};
+              spoken:LP.text(bhs,"objectsPrompt"), pilihan:acak([benar].concat(salah)), jawab:benar};
     });
   }
 
   /* ---------- 3. huruf awal ---------- */
   function kuisHuruf(){
     mulaiKuis(function(){
-      var romawi = HC_KOSAKATA_11.filter(function(x){ return /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s-]*$/.test(x.kata[bhs][0]); });
-      var k = romawi[Math.floor(Math.random() * romawi.length)];
-      var kata = k.kata[bhs][0];
-      var benar = kata[0].toUpperCase();
-      var huruf = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-      var salah = [];
-      while (salah.length < 3){
-        var x = huruf[Math.floor(Math.random() * huruf.length)];
-        if (x !== benar && salah.indexOf(x) < 0) salah.push(x);
-      }
+      var semua=HC_KOSAKATA_11.filter(function(x){return x.kata[bhs]&&LP.graphemes(x.kata[bhs][0],bhs).length;});
+      var k=semua[Math.floor(Math.random()*semua.length)];
+      var kata=k.kata[bhs][0];
+      var benar=LP.graphemes(kata,bhs)[0].toLocaleUpperCase();
+      var pool=Array.from(new Set(semua.map(function(x){return LP.graphemes(x.kata[bhs][0],bhs)[0].toLocaleUpperCase();}))).filter(function(x){return x!==benar;});
+      var salah=acak(pool).slice(0,3);
       return {soal:"Huruf awal dari “" + kata + "” ?", pilihan:acak([benar].concat(salah)), jawab:benar};
     });
   }
@@ -254,7 +263,7 @@
         if (set.indexOf(c) < 0) set.push(c);
       }
       return {soal:'<div class="gambar-besar" style="font-size:30px;letter-spacing:2px">' + deret + "</div>Ada berapa?",
-              pilihan:acak(set).map(String), jawab:String(n)};
+              spoken:LP.text(bhs,"askNumber"), pilihan:acak(set).map(String), jawab:String(n)};
     });
   }
 

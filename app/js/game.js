@@ -93,10 +93,14 @@ const App = (function(){
     const n = {circle:bi2("lingkaran","circle"), square:bi2("persegi","square"),
       triangle:bi2("segitiga","triangle"), rectangle:bi2("persegi panjang","rectangle"),
       star:bi2("bintang","star"), hexagon:bi2("segi enam","hexagon"), heart:bi2("hati","heart")}[s];
+    const localized=window.HCWorldNarration?.shape(Store.settings().lang,s);
+    if(localized)return localized;
     if (!n) return String(s);
     return Store.settings().lang === "en" ? n.en : n.id;
   }
   function namaBenda(kind){
+    const translated=window.HCWorldNarration?.object(Store.settings().lang,kind);
+    if(!["id","en"].includes(Store.settings().lang))return translated||"";
     const n = NAMA_BENDA[kind];
     if (!n) return String(kind || "benda");
     return Store.settings().lang === "en" ? n.en : n.id;
@@ -476,6 +480,8 @@ const App = (function(){
 
     /* teks instruksi */
     $("task-instruction").textContent = TX(q.instruction);
+    $("task-instruction").lang=Store.settings().lang;
+    $("task-instruction").dir=Store.settings().lang==="ar"?"rtl":"auto";
     $("task-equation").textContent = q.story ? "" : (q.equation || "");
     $("task-equation").style.display = q.equation ? "" : "none";
 
@@ -893,7 +899,7 @@ const App = (function(){
   function bunyiHuruf(ch){
     const info = (typeof HC_ABJAD_PETA !== "undefined") ? HC_ABJAD_PETA[String(ch).toUpperCase()] : null;
     if(!info)return;
-    const lang=Store.settings().lang==="en"?"en":"id";
+    const lang=Store.settings().lang;
     const file=(typeof HCHurufAudio!=="undefined" && HCHurufAudio.huruf(lang, info.i))
       || "audio/abc/huruf-"+("0"+info.i).slice(-2)+".mp3";
     return Audio3.speak(info.nama || String(ch),{file,language:lang});
@@ -904,7 +910,7 @@ const App = (function(){
     const kunci=String(q.answer||"").toLowerCase();
     const info=(typeof HC_KATA_PETA!=="undefined")?HC_KATA_PETA[kunci]:null;
     if(!info)return;
-    return Audio3.speak(kunci,{file:"audio/kata/"+kunci+".mp3"});
+    return Audio3.speak(kunci,{file:"audio/kata/"+kunci+".mp3",language:"id"});
   }
 
   /* susun kata */
@@ -977,7 +983,7 @@ const App = (function(){
         Audio3.sfx.wrong();
         if (World.mascotPose) World.mascotPose("oops");
         toast("💡 " + Lang.t("almost") + " — jawabannya " + displayAnswer(q), 2200);
-        const narration=Store.settings().voice?Audio3.speak(Lang.t("almost") + " " + displayAnswer(q)):Promise.resolve(false);
+        const narration=Store.settings().voice?Audio3.speak(Lang.t("almost") + " " + spokenAnswer(q)):Promise.resolve(false);
         state.busy = true;
         clearTimer();
         advanceAfterFeedback(narration,2400);
@@ -995,6 +1001,13 @@ const App = (function(){
         }
       }
     }
+  }
+  function spokenAnswer(q){
+    if(q.answerType==="shape")return namaBentuk(q.answer);
+    if(q.answer?.shape)return namaBentuk(q.answer.shape);
+    if(q.answer?.prop)return namaBenda(q.answer.prop);
+    if(q.scene?.t==="compareGroups")return String(q.scene.groups[q.answer]);
+    return Array.isArray(q.answer)?q.answer.join(", "):String(q.answer);
   }
   function displayAnswer(q){
     if (q.answer && q.answer.shape) return shapeEmoji(q.answer.shape);
@@ -1037,7 +1050,7 @@ const App = (function(){
     }
     if (q.equation){
       // tampilkan jumlah dengan jari/angka
-      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "en" ? [] : ["Coba hitung benda satu per satu"])], {rate:0.95});
+      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "id" ? ["Coba hitung benda satu per satu"] : [])], {rate:0.95});
       return;
     }
     Audio3.speak(TX(q.speak || q.instruction));
@@ -1093,7 +1106,7 @@ const App = (function(){
     if (stars >= 1){ Audio3.sfx.win(); confetti(); World.mascotMood("cheer"); }
     else { Audio3.sfx.star(); }
     if (Store.settings().voice){
-      Audio3.speak(stars === 3 ? "Sempurna! Kamu hebat!" : stars >= 1 ? "Bagus! Ayo main lagi." : "Tidak apa-apa, ayo coba lagi.");
+      Audio3.speak(Store.settings().lang === "id" ? (stars === 3 ? "Sempurna! Kamu hebat!" : stars >= 1 ? "Bagus! Ayo main lagi." : "Tidak apa-apa, ayo coba lagi.") : window.HCLearningLanguage.text(Store.settings().lang,stars>=1?"complete":"retry"));
     }
     $("star-count").textContent = Store.progress(Store.current().id).stars;
 
@@ -1182,15 +1195,19 @@ const App = (function(){
     }catch(e){}
   }
 
+  function setNarrationLanguage(code){
+    if(!window.HCLearningLanguage?.valid(code))return;
+    Audio3.stopSpeak();Store.setSetting("lang",code);Lang.set(code);
+  }
   function toggleLang(){
     // urutan: Indonesia → English → العربية → Indonesia
-    const urut = ["id", "en", "ar"];
+    const urut = window.HCWorldNarration.languages;
     const kini = Store.settings().lang || "id";
     const next = urut[(urut.indexOf(kini) + 1) % urut.length];
     Store.setSetting("lang", next);
     Lang.set(next);
-    Audio3.speak(next === "en" ? "English" : next === "ar" ? "العربية" : "Bahasa Indonesia",
-                 { lang: next === "ar" ? "ar-SA" : undefined });
+    Audio3.stopSpeak();
+    Audio3.speak(window.HCLearningLanguage.language(next).native,{language:next});
   }
 
   /* ============================================================
@@ -1239,8 +1256,7 @@ const App = (function(){
         <button class="tog ${st.analytics?"on":""}" data-k="analytics"></button></div>
       <div class="switch-row"><span>🌐 ${Lang.t("language")}</span>
         <select class="select" id="sel-lang">
-          <option value="id" ${st.lang==="id"?"selected":""}>Bahasa Indonesia</option>
-          <option value="en" ${st.lang==="en"?"selected":""}>English</option>
+          ${window.HCLearningLanguage.LANGUAGES.map(l=>`<option value="${l.code}" ${st.lang===l.code?"selected":""}>${l.native}</option>`).join("")}
         </select></div>
       <div class="switch-row"><span>🎙 ${Lang.t("recordVoice")}<small>${Lang.t("recordVoiceSub")}</small></span>
         <button class="btn btn-ghost btn-sm" id="btn-record-voice">${Lang.t("recordVoiceBtn")}</button></div>
@@ -1268,7 +1284,7 @@ const App = (function(){
       if (k === "music") Audio3.applyMusicSetting();
       if (k === "voice"){
         $("btn-voice").textContent = v ? "🔊" : "🔇";
-        if (v) Audio3.speak("Suara aktif");
+        if (v) Audio3.speak(Store.settings().lang==="id"?"Suara aktif":Lang.t("soundOn"));
         else Audio3.stopSpeak();
       }
       Audio3.sfx.tap();
@@ -1297,6 +1313,11 @@ const App = (function(){
       if (e.target.id === "sel-lang"){
         Store.setSetting("lang", e.target.value);
         Lang.set(e.target.value);
+        Audio3.stopSpeak();
+        if(state.screen==="scr-play"){
+          state.questions=state.questions.map((q,i)=>i<state.qIndex?q:Curriculum.makeQuestion(state.islandId,state.levelIndex,e.target.value));
+          nextQuestion();
+        }
         if (state.screen === "scr-map") openMap();
       }
       if (e.target.id === "sel-time") Store.setSetting("timeLimit", Number(e.target.value));
@@ -1788,14 +1809,14 @@ const App = (function(){
     confirm_(Lang.t("resetConfirm"), ()=>{ Store.resetAll(); openTeacher(); });
   }
 
-  window.addEventListener("hc-narration-unavailable", ()=>toast(Store.settings().lang === "en" ? "Audio unavailable. Please tap the sound button again." : "Suara belum dapat diputar. Ketuk ulang tombol suara.", 2500));
+  window.addEventListener("hc-narration-unavailable", ()=>toast(window.HCLearningLanguage.unavailableText(Store.settings().lang), 5000));
 
   /* pegangan untuk pengujian otomatis & dasbor guru (tidak dipakai gameplay) */
   if (typeof window !== "undefined"){
     window.HC_GAME = { state, currentQ, answerChoice, startLevel, nextLevel };
   }
 
-  return { boot, openMap, openProfiles, openLevels, startLevel };
+  return { boot, openMap, openProfiles, openLevels, startLevel, setNarrationLanguage };
 })();
 
 document.addEventListener("DOMContentLoaded", ()=>{

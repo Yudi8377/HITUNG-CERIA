@@ -14,6 +14,8 @@
   let score = 0;
   let locked = false;
   const TOTAL = 10;
+  let questionEpoch = 0;
+  const Speech = window.HCLearningSpeech;
 
   function shuffle(list) {
     const result = list.slice();
@@ -69,6 +71,7 @@
     prompt.lang = lang;
     prompt.dir = lang === "ar" ? "rtl" : "auto";
     $("math-question").appendChild(prompt);
+    const listen=document.createElement("button");listen.type="button";listen.id="math-listen";listen.className="listen-button";listen.textContent="🔊";listen.setAttribute("aria-label",label("listen"));listen.addEventListener("click",speakQuestion);$("math-question").appendChild(listen);
   }
   function setQuestionDirection() {
     $("math-question").dir = lang === "ar" ? "rtl" : "ltr";
@@ -101,6 +104,8 @@
     return { kind: "compare", groups, answer: groups[0].value > groups[1].value ? "left" : "right" };
   }
   function renderQuestion() {
+    questionEpoch++;
+    Speech.stop();
     locked = false;
     question = makeQuestion();
     $("math-question").innerHTML = "";
@@ -119,16 +124,11 @@
       word.textContent = question.word;
       word.lang = lang;
       word.dir = lang === "ar" ? "rtl" : "auto";
-      const say = document.createElement("button");
-      say.type = "button";
-      say.className = "listen-button";
-      say.textContent = "🔊";
-      say.setAttribute("aria-label", label("listen"));
-      say.addEventListener("click", () => speakNumber(question.answer));
-      target.append(word, say);
+      target.appendChild(word);
       $("math-question").appendChild(target);
       renderNumberAnswers(makeNumberChoices(question.answer));
       $("math-footer-tip").textContent = label("askNumber");
+      speakQuestion();
       return;
     }
 
@@ -155,6 +155,7 @@
       $("math-question").appendChild(visuals);
       renderNumberAnswers(makeNumberChoices(question.answer));
       $("math-footer-tip").textContent = label(lesson === "tambah" ? "askAdd" : "askSubtract");
+      speakQuestion();
       return;
     }
 
@@ -176,6 +177,7 @@
       $("math-answers").appendChild(button);
     });
     $("math-footer-tip").textContent = label("askCompare");
+    speakQuestion();
   }
   function renderNumberAnswers(answers) {
     answers.forEach(number => {
@@ -192,6 +194,7 @@
     if (locked || !question) return;
     const correct = String(answer) === String(question.answer);
     if (!correct) {
+      Speech.speak(lang,label("retry"));
       button.classList.add("incorrect");
       button.disabled = true;
       $("math-feedback").textContent = label("retry");
@@ -205,25 +208,29 @@
     $("math-feedback").style.color = "#23946e";
     $("math-score").textContent = `⭐ ${format(score)}`;
     $("math-answers").querySelectorAll("button").forEach(item => { item.disabled = true; });
-    window.setTimeout(() => {
+    const epoch=questionEpoch;
+    const praise=Speech.speak(lang,label("correct"));
+    Promise.all([new Promise(r=>window.setTimeout(r,650)),Promise.race([praise,new Promise(r=>window.setTimeout(r,6000))])]).then(() => {
+      if(epoch!==questionEpoch)return;
       asked++;
       if (asked >= TOTAL) finish();
       else renderQuestion();
-    }, 650);
-  }
-  function speakNumber(number) {
-    if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(lang,String(number)))return;
-    const url = `audio/kamus/${lang}/angka-n${number}.mp3`;
-    const audio = new Audio(url);
-    audio.play().catch(() => {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-      const voice = new SpeechSynthesisUtterance(question && question.word || String(number));
-      voice.lang = LP.language(lang).locale;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(voice);
     });
   }
+  const operators={id:["ditambah","dikurangi"],en:["plus","minus"],ar:["زائد","ناقص"],zh:["加","减"],hi:["जोड़","घटा"],es:["más","menos"],fr:["plus","moins"],ja:["たす","ひく"],ko:["더하기","빼기"],pt:["mais","menos"],ru:["плюс","минус"]};
+  function numberWord(n){const e=HC_ANGKA.find(e=>e.n===n);return e?.v[lang]?.[0]||String(n);}
+  function speakQuestion(){
+    if(!question||!Speech)return Promise.resolve(false);
+    if(question.kind==="number")return speakNumber(question.answer);
+    const text=question.kind==="compare"?label("askCompare"):
+      `${numberWord(question.a)} ${operators[lang][lesson==="tambah"?0:1]} ${numberWord(question.b)}. ${label(lesson==="tambah"?"askAdd":"askSubtract")}`;
+    return Speech.speak(lang,text,{onUnavailable:()=>{$("math-feedback").textContent=Speech.unavailableText(lang);}});
+  }
+  function speakNumber(number) {
+    return Speech.speak(lang,numberWord(number),{file:`audio/kamus/${lang}/angka-n${number}.mp3`,onUnavailable:()=>{$("math-feedback").textContent=Speech.unavailableText(lang);}});
+  }
   function finish() {
+    Speech.stop();
     $("math-card").classList.add("hidden");
     $("math-finish").classList.remove("hidden");
     $("math-finish-stars").textContent = "⭐".repeat(Math.max(1, Math.min(3, Math.ceil(score / 4))));
@@ -264,6 +271,7 @@
   });
   $("math-language").addEventListener("change", event => selectLanguage(event.target.value));
   $("math-again").addEventListener("click", reset);
+  window.addEventListener("pagehide",()=>{questionEpoch++;Speech.stop();});
 
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";

@@ -261,22 +261,24 @@ const I18N = {
 
 const Lang = {
   cur: "id",
-  init(l){ this.cur = (l === "en") ? "en" : "id"; },
+  init(l){ this.cur = ["id","en","ar","zh","hi","es","fr","ja","ko","pt","ru"].includes(l) ? l : "id"; },
   t(key, vars){
+    const localized=typeof window!=="undefined" && window.HCWorldNarration?.ui(this.cur,key);
+    if(localized)return localized;
     const dict = I18N[this.cur] || I18N.id;
     let s = dict[key] != null ? dict[key] : (I18N.id[key] != null ? I18N.id[key] : key);
     if (vars) for (const k in vars) s = s.replace(new RegExp("\\{"+k+"\\}","g"), vars[k]);
     return s;
   },
   set(l){
-    this.cur = (l === "en" || l === "ar") ? l : "id";
+    this.init(l);
     document.documentElement.lang = this.cur;
     document.querySelectorAll("[data-i18n]").forEach(el=>{
       const k = el.getAttribute("data-i18n");
       el.textContent = this.t(k);
     });
     const lbl = document.getElementById("lang-label");
-    if (lbl) lbl.textContent = this.cur === "en" ? "English" : this.cur === "ar" ? "العربية" : "Indonesia";
+    if (lbl) lbl.textContent = typeof window!=="undefined" && window.HCLearningLanguage ? window.HCLearningLanguage.language(this.cur).native : this.cur;
     document.documentElement.dir = "ltr";   // antarmuka utama tetap LTR; modul hijaiyah yang RTL sendiri
   }
 ,

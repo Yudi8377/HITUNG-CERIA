@@ -85,7 +85,7 @@ const Audio3 = (function(){
         if(blob)return playFile(URL.createObjectURL(blob),true);
       }
     }catch(e){if(!active())return false;}
-    const language=opts.language || (st.lang==="en"?"en":"id");
+    const language=opts.language || (locales[st.lang]?st.lang:"id");
     if(typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural)return playFile(natural,false); // Never concatenate a replacement sentence.
@@ -100,7 +100,7 @@ const Audio3 = (function(){
       if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true)))return result;
       currentFinish=null;
     }
-    if(!ttsOk)return false;
+    if(!ttsOk){unavailable();return false;}
     const voice=naturalDevice || pickVoice(language);
     if(!voice){unavailable();return false;} // Never switch to a wrong-language default.
     return new Promise(resolve=>{

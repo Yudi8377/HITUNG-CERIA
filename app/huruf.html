@@ -150,6 +150,7 @@
     <div class="bicara">
       <button class="b1" id="btnHuruf">🔊 Nama huruf</button>
       <button class="b2" id="btnKata">🔊 Kata</button>
+      <button class="b2" id="btnArti" type="button">🔊 Arti Indonesia</button>
     </div>
 
     <div class="kata-kartu" id="kartuKata" role="button" tabindex="0">
@@ -423,6 +424,7 @@
     /* Arti selalu bahasa Indonesia, walau kata contohnya sedang berbahasa asing. */
     var arti = document.getElementById("artiKata");
     arti.textContent = kt.arti;
+    document.getElementById("btnArti").hidden = bhs === "id";
     arti.setAttribute("lang", "id");
     var lbl = document.getElementById("bhsKata");
     if (lbl) lbl.textContent = info.bendera + " " + info.nama +
@@ -440,13 +442,14 @@
     putarUrut([sumberHuruf(idx)]);
     toast(infoBhs(bhs).nama + " · " + namaHurufAktif(idx) + " — " + h.besar + " " + h.kecil);
   }
+  document.getElementById("btnArti").addEventListener("click",function(){hentikanSuara();dengarArtiIndonesia(kataUntuk(idx),bhs);});
   function dengarKata(){
     var i = idx;
     var h = HC_ABJAD[i];
     if (!h) return;
     var bahasa = bhs;
     var kt = kataUntuk(i);
-    putarUrut([sumberKata(i, bahasa)], function(){ dengarArtiIndonesia(kt, bahasa); });
+    putarUrut([sumberKata(i, bahasa)]);
     toast(kt.kata + " — " + kt.arti);
   }
   function dengarHurufDanKata(){
@@ -455,7 +458,7 @@
     if (!h) return;
     var bahasa = bhs;
     var kt = kataUntuk(i);
-    putarUrut([sumberHuruf(i, bahasa), sumberKata(i, bahasa)], function(){ dengarArtiIndonesia(kt, bahasa); });
+    putarUrut([sumberHuruf(i, bahasa), sumberKata(i, bahasa)]);
     toast(infoBhs(bahasa).nama + ": " + namaHurufAktif(i) + " · " + kt.kata + " — " + kt.arti);
   }
 

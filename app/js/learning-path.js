@@ -176,11 +176,11 @@
       return;
     }
     if (event.target.closest("#lp-open-profile")) {
-      if (root.App) root.App.openProfiles(); else showProfiles();
+      if (root.App) { root.App.setNarrationLanguage?.(selected); root.App.openProfiles(); } else showProfiles();
       return;
     }
     if (event.target.closest("#lp-open-world")) {
-      if (root.App) root.App.openMap();
+      if (root.App) { root.App.setNarrationLanguage?.(selected); root.App.openMap(); }
       return;
     }
     const route = event.target.closest("a[data-lp-route]");
