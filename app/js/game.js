@@ -9,6 +9,7 @@ const App = (function(){
 
   const state = {
     screen:"profiles",
+    questionEpoch:0,
     islandId:null,
     levelIndex:0,
     questions:[],
@@ -31,6 +32,8 @@ const App = (function(){
      UTIL
      ============================================================ */
   function show(id){
+    state.questionEpoch++;
+    Audio3.stopSpeak();
     document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
     const s = $(id); if (s) s.classList.remove("hidden");
     state.screen = id;
@@ -455,6 +458,8 @@ const App = (function(){
   function currentQ(){ return state.questions[state.qIndex]; }
 
   function nextQuestion(){
+    const epoch=++state.questionEpoch;
+    Audio3.stopSpeak();
     if (state.qIndex >= state.questions.length) return finishLevel();
     state.busy = false;
     state.triesThisQ = 0;
@@ -481,11 +486,13 @@ const App = (function(){
     renderAnswers(q);
 
     /* narasi suara */
-    setTimeout(()=> speakCurrent(), 260);
-    /* soal kata: putar rekaman kata (mp3) setelah narasi instruksi */
-    if (q.scene && (q.scene.t === "wordPicture" || q.scene.t === "wordbuild")){
-      setTimeout(()=>{ if (!state.busy) bunyiKataSusun(q); }, 1900);
-    }
+    setTimeout(()=>{
+      if(epoch!==state.questionEpoch || state.screen!=="scr-play" || state.busy)return;
+      Promise.resolve(speakCurrent()).then(()=>{
+        if(epoch!==state.questionEpoch || state.screen!=="scr-play" || state.busy)return;
+        if(q.scene && (q.scene.t==="wordPicture" || q.scene.t==="wordbuild"))bunyiKataSusun(q);
+      });
+    }, 260);
     startTimer(q);
   }
 
@@ -520,7 +527,7 @@ const App = (function(){
   function speakCurrent(){
     const q = currentQ();
     if (!q) return;
-    Audio3.speak(TX(q.speak != null ? q.speak : q.instruction));
+    return Audio3.speak(TX(q.speak != null ? q.speak : q.instruction));
   }
 
   function buildScene(q){
@@ -800,7 +807,7 @@ const App = (function(){
         state.markers.push(p);
         World.markProp(p, state.taps);
         Audio3.sfx.count();
-        if (Store.settings().voice) Audio3.speak(String(state.taps), {pitch:1.3, rate:0.95});
+        if (Store.settings().voice) Audio3.speak(String(state.taps), {rate:0.95});
         World.floatText(state.taps, new THREE.Vector3(p.position.x, p.position.y + 1.3, p.position.z), "#1d3557");
         if (state.taps >= q.answer){
           setTimeout(()=> resolve(true, state.taps), 420);
@@ -813,7 +820,7 @@ const App = (function(){
         state.markers.push(target);
         World.markProp(target, idx);
         Audio3.sfx.count();
-        Audio3.speak(String(idx), {pitch:1.3, rate:0.95});
+        Audio3.speak(String(idx), {rate:0.95});
       } else {
         const pos = state.markers.indexOf(target);
         if (pos >= 0){
@@ -883,33 +890,21 @@ const App = (function(){
   }
 
   /* bunyikan nama huruf (mp3) bila hurufnya ada di data A-Z */
-  let audioHuruf = null;
   function bunyiHuruf(ch){
-    try{
-      const info = (typeof HC_ABJAD_PETA !== "undefined") ? HC_ABJAD_PETA[String(ch).toUpperCase()] : null;
-      if (!info) return;
-      if (!audioHuruf) audioHuruf = new Audio();
-      audioHuruf.pause();
-      const lang = Store.settings().lang === "en" ? "en" : "id";
-      audioHuruf.src = (typeof HCHurufAudio !== "undefined" && HCHurufAudio.huruf(lang, info.i))
-        || "audio/abc/huruf-" + ("0" + info.i).slice(-2) + ".mp3";
-      const pr = audioHuruf.play();
-      if (pr && pr.catch) pr.catch(()=>{});
-    }catch(e){}
+    const info = (typeof HC_ABJAD_PETA !== "undefined") ? HC_ABJAD_PETA[String(ch).toUpperCase()] : null;
+    if(!info)return;
+    const lang=Store.settings().lang==="en"?"en":"id";
+    const file=(typeof HCHurufAudio!=="undefined" && HCHurufAudio.huruf(lang, info.i))
+      || "audio/abc/huruf-"+("0"+info.i).slice(-2)+".mp3";
+    return Audio3.speak(info.nama || String(ch),{file,language:lang});
   }
 
-  /* bunyikan kata yang sedang disusun (MP3 rekaman, bukan TTS) */
+  /* Original word recordings are retained; one audio owner prevents overlap. */
   function bunyiKataSusun(q){
-    try{
-      const kunci = String(q.answer || "").toLowerCase();
-      const info = (typeof HC_KATA_PETA !== "undefined") ? HC_KATA_PETA[kunci] : null;
-      if (!info) return;
-      if (!state.audioKata) state.audioKata = new Audio();
-      state.audioKata.pause();
-      state.audioKata.src = "audio/kata/" + kunci + ".mp3";
-      const pr = state.audioKata.play();
-      if (pr && pr.catch) pr.catch(()=>{});
-    }catch(e){}
+    const kunci=String(q.answer||"").toLowerCase();
+    const info=(typeof HC_KATA_PETA!=="undefined")?HC_KATA_PETA[kunci]:null;
+    if(!info)return;
+    return Audio3.speak(kunci,{file:"audio/kata/"+kunci+".mp3"});
   }
 
   /* susun kata */
@@ -942,6 +937,17 @@ const App = (function(){
   /* ============================================================
      RESOLUSI JAWABAN
      ============================================================ */
+  function advanceAfterFeedback(narration,minimum){
+    const epoch=state.questionEpoch;
+    let timeout;
+    const spoken=Promise.race([Promise.resolve(narration).catch(()=>false),new Promise(resolve=>{timeout=setTimeout(resolve,8000);})]);
+    Promise.all([spoken,new Promise(resolve=>setTimeout(resolve,minimum))]).then(()=>{
+      clearTimeout(timeout);
+      if(epoch!==state.questionEpoch || state.screen!=="scr-play")return;
+      state.qIndex++;nextQuestion();
+    });
+  }
+
   function resolve(correct, value){
     const q = currentQ();
     const skill = q.skill || "count";
@@ -956,14 +962,11 @@ const App = (function(){
       const praise = [Lang.t("great"), Lang.t("super"), Lang.t("goodJob"), Lang.t("perfect")];
       const msg = praise[Math.floor(Math.random()*praise.length)];
       toast("✅ " + msg, 1200);
-      if (Store.settings().voice) Audio3.speak(msg, {pitch:1.25});
+      const narration=Store.settings().voice?Audio3.speak(msg):Promise.resolve(false);
       confettiLite();
       // lanjut
       clearTimer();
-      setTimeout(()=>{
-        state.qIndex++;
-        nextQuestion();
-      }, 1150);
+      advanceAfterFeedback(narration,1150);
     } else {
       state.triesThisQ++;
       if (state.triesThisQ >= 2){
@@ -974,13 +977,10 @@ const App = (function(){
         Audio3.sfx.wrong();
         if (World.mascotPose) World.mascotPose("oops");
         toast("💡 " + Lang.t("almost") + " — jawabannya " + displayAnswer(q), 2200);
-        if (Store.settings().voice) Audio3.speak(Lang.t("almost") + " " + displayAnswer(q));
+        const narration=Store.settings().voice?Audio3.speak(Lang.t("almost") + " " + displayAnswer(q)):Promise.resolve(false);
         state.busy = true;
         clearTimer();
-        setTimeout(()=>{
-          state.qIndex++;
-          nextQuestion();
-        }, 2400);
+        advanceAfterFeedback(narration,2400);
       } else {
         // salah pertama: bukan dihitung salah, beri kesempatan lagi (ramah anak)
         Audio3.sfx.wrong();
@@ -1025,23 +1025,19 @@ const App = (function(){
     if (q.scene && q.scene.t === "counters"){
       // sorot satu per satu
       hint = Lang.t("iCountAll");
-      Audio3.speak(TX(q.instruction));
-      // animasi hitung
       const props = World.allProps().filter(o=>o.userData.pickPayload && o.userData.pickPayload.type === "prop");
       props.sort((a,b)=> a.position.x - b.position.x);
-      props.forEach((p, i)=>{
-        setTimeout(()=>{
-          World.markProp(p, i+1);
-          Audio3.sfx.count();
-          Audio3.speak(String(i+1), {pitch:1.3});
-        }, i*520);
+      Audio3.speakSequence([TX(q.speak || q.instruction), ...props.map((p,i)=>String(i+1))], {
+        beforeEach(index){
+          if(index===0)return;
+          World.markProp(props[index-1],index);Audio3.sfx.count();
+        }
       });
       return;
     }
     if (q.equation){
       // tampilkan jumlah dengan jari/angka
-      Audio3.speak(TX(q.speak || q.instruction));
-      Audio3.speak("Coba hitung benda satu per satu", {rate:0.9});
+      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "en" ? [] : ["Coba hitung benda satu per satu"])], {rate:0.95});
       return;
     }
     Audio3.speak(TX(q.speak || q.instruction));
@@ -1791,6 +1787,8 @@ const App = (function(){
   function confirmReset(){
     confirm_(Lang.t("resetConfirm"), ()=>{ Store.resetAll(); openTeacher(); });
   }
+
+  window.addEventListener("hc-narration-unavailable", ()=>toast(Store.settings().lang === "en" ? "Audio unavailable. Please tap the sound button again." : "Suara belum dapat diputar. Ketuk ulang tombol suara.", 2500));
 
   /* pegangan untuk pengujian otomatis & dasbor guru (tidak dipakai gameplay) */
   if (typeof window !== "undefined"){

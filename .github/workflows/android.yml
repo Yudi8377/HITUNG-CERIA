@@ -115,7 +115,7 @@ jobs:
 
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: node test/footer-autohide-browser-test.js && node test/child-browser-test.js
+      - run: node test/footer-autohide-browser-test.js && node test/child-browser-test.js && node test/natural-narration-browser-test.js
 
       - name: Sinkronkan web ke Android (Capacitor)
         run: npx cap sync android

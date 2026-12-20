@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "scope": "Two Indonesian navigation phrases, eight count questions, eight tap-all instructions, three comparison questions, ten number instructions, five feedback phrases, three result messages one counting hint, one pattern question, seven shape questions, voice-enabled confirmation and one apple initial-letter question and ten standalone count numbers. Other curriculum narration is NOT fully replaced.",
+  "voice": "voice-02 (synthetic voice selected earlier in this session)",
+  "recording": "Each question generated as a complete utterance; no word concatenation.",
+  "processing": "Mono MP3, 44.1 kHz, 64 kbps; loudness target -18 LUFS / true peak -2 dBTP.",
+  "humanPronunciationReview": false,
+  "deviceAcceptance": false,
+  "files": [
+    {
+      "language": "id",
+      "text": "Mau belajar apa hari ini?",
+      "file": "audio/narration-id-v1/where-to.mp3",
+      "bytes": 12581,
+      "sha256": "6341b6e62918e57f85d237da6365d4b6affbbe4d1b381b9683b215a4cc089fbe"
+    },
+    {
+      "language": "id",
+      "text": "Siapa yang mau bermain?",
+      "file": "audio/narration-id-v1/who-plays.mp3",
+      "bytes": 11954,
+      "sha256": "8f0c564f040e35cc70ccaf0d6b1fc25b4ccb8d8e1a0f8c2d1b6843a2fe1055c0"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bebek?",
+      "file": "audio/narration-id-v1/count-duck.mp3",
+      "bytes": 8820,
+      "sha256": "3d409b2f8804e50e3f413d303dfd1e34c48722e4e7251ed461e6260e93a2c101"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa apel?",
+      "file": "audio/narration-id-v1/count-apple.mp3",
+      "bytes": 7775,
+      "sha256": "415fd8d5021025e09b13d1ea7bb896e552dff91f14a0e84d8c22535d3a5e89fc"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bola?",
+      "file": "audio/narration-id-v1/count-ball.mp3",
+      "bytes": 8193,
+      "sha256": "a64e2f6c43bb21768bf1012f229a487f0e8ad60f86034a0079b27696fd1a5ba7"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bintang?",
+      "file": "audio/narration-id-v1/count-star.mp3",
+      "bytes": 9656,
+      "sha256": "488b025c21ab7dc7a97c86fb41739e342fec53abb4e293025a8b01e2857dc8ab"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa ikan?",
+      "file": "audio/narration-id-v1/count-fish.mp3",
+      "bytes": 7984,
+      "sha256": "3b5cbeb7ea4ac339969fc52c619340162ac630eaaf158a4667db762a6a52e64a"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa wortel?",
+      "file": "audio/narration-id-v1/count-carrot.mp3",
+      "bytes": 9447,
+      "sha256": "087fb74498e95ad50195fa228109cd57aae300098d8fe7c5ebe26b002e4a7e09"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa kue?",
+      "file": "audio/narration-id-v1/count-cookie.mp3",
+      "bytes": 7984,
+      "sha256": "ae4fffe61aad6dca3ef3e97ceb0ec3530715426e718363bbfe36c7e35fdb4032"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa balon?",
+      "file": "audio/narration-id-v1/count-balloon.mp3",
+      "bytes": 8820,
+      "sha256": "1d5736428f3a77c150da7af108c8c488a1798087e0bdf5f501e3b4d818158d78"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua bebek. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-duck.mp3",
+      "bytes": 16343,
+      "sha256": "a0b9bfdc962b6f26e2bdb42245a1b433b3e6dea8758dd9fb5dfa92d2b32f7c4a"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua apel. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-apple.mp3",
+      "bytes": 15716,
+      "sha256": "5c369ac434fc1939ffc171503cc044c9820525ecee2e6f5231dacdc0fba3608b"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua bola. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-ball.mp3",
+      "bytes": 15298,
+      "sha256": "ed07fae87761e7388b1abb9df4bd0eddb076595cc47e822819b4b2624d22966b"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua bintang. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-star.mp3",
+      "bytes": 17179,
+      "sha256": "2552f94d5ae211053c5e7b4068b87e3280e146216f097b3ef3b193ee3641b5f0"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua ikan. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-fish.mp3",
+      "bytes": 15716,
+      "sha256": "8cc0e8973b82cb13f719dde5d39cda6e46544830e29738721ceeb83d71f7a179"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua wortel. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-carrot.mp3",
+      "bytes": 16761,
+      "sha256": "76e2535a3f0e4c015138f142bdc34834d9b3d44fb9fc898ec25a12e385322b68"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua kue. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-cookie.mp3",
+      "bytes": 15298,
+      "sha256": "f91975b653e96d41dc160762eae69bed880ff9d82feff72347951c69f6dfbd41"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk semua balon. Satu, dua, tiga!",
+      "file": "audio/narration-id-v1/tap-all-balloon.mp3",
+      "bytes": 16343,
+      "sha256": "df6437502cbe59df07b25a8a242a44ad08464edeff952e9dbd27d5554156e3ae"
+    },
+    {
+      "language": "id",
+      "text": "Mana bilangan yang lebih besar?",
+      "file": "audio/narration-id-v1/compare-number.mp3",
+      "bytes": 15925,
+      "sha256": "4e064e9df5636c8c3acfef11feb4ba559d0897f31306e5ec0dc53b56b144e9ad"
+    },
+    {
+      "language": "id",
+      "text": "Mana yang lebih banyak?",
+      "file": "audio/narration-id-v1/compare-quantity.mp3",
+      "bytes": 12163,
+      "sha256": "34e826af23a91be47b7936c56d5b26a8f34dc2514c423097e57a747601cc249b"
+    },
+    {
+      "language": "id",
+      "text": "Hebat!",
+      "file": "audio/narration-id-v1/praise-great.mp3",
+      "bytes": 4222,
+      "sha256": "94795eb9f9f8752de066f0c31a0ee05b1bab0f958fbfb72fcdff2bbd782a687e"
+    },
+    {
+      "language": "id",
+      "text": "Keren sekali!",
+      "file": "audio/narration-id-v1/praise-super.mp3",
+      "bytes": 6730,
+      "sha256": "104c609d31efa6525e3d143ed10085f683eacbb235a7c742ea8d748213c9c5c5"
+    },
+    {
+      "language": "id",
+      "text": "Bagus!",
+      "file": "audio/narration-id-v1/praise-good.mp3",
+      "bytes": 4431,
+      "sha256": "e53e8e8858b3239c0f9ffb3f9cffb258c5995428140c3975d24da90d93252ee2"
+    },
+    {
+      "language": "id",
+      "text": "Sempurna!",
+      "file": "audio/narration-id-v1/praise-perfect.mp3",
+      "bytes": 4640,
+      "sha256": "74ab4f23f60b07f1b4effbd7a76d1e43af4894128b461452418d3653ccf48669"
+    },
+    {
+      "language": "id",
+      "text": "Coba lagi ya",
+      "file": "audio/narration-id-v1/try-again.mp3",
+      "bytes": 5894,
+      "sha256": "e42308a491c0fa8ec254d550cbd41570b081ce062c92ad06bc148859a7e8cc9e"
+    },
+    {
+      "language": "id",
+      "text": "Sempurna! Kamu hebat!",
+      "file": "audio/narration-id-v1/result-perfect.mp3",
+      "bytes": 10283,
+      "sha256": "8b8d2a5d6b24d93d5372421019e22b45e3bd56988b83a12fc3fca2d2c9675ced"
+    },
+    {
+      "language": "id",
+      "text": "Bagus! Ayo main lagi.",
+      "file": "audio/narration-id-v1/result-good.mp3",
+      "bytes": 10283,
+      "sha256": "8e247d4f078c3d9831fc11f6fa3e151c71a2f57b69d4bfddb8bfc7965feb5397"
+    },
+    {
+      "language": "id",
+      "text": "Tidak apa-apa, ayo coba lagi.",
+      "file": "audio/narration-id-v1/result-retry.mp3",
+      "bytes": 14253,
+      "sha256": "e822dc6d1f8669983a33bd308d8560655b0471c553b16c588431d9ed7dee9634"
+    },
+    {
+      "language": "id",
+      "text": "Coba hitung benda satu per satu",
+      "file": "audio/narration-id-v1/hint-count.mp3",
+      "bytes": 15716,
+      "sha256": "5cb85463a297a4153ecdc1b37ad9684e0939f580c250f15c104bf246453dce1b"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk kelompok dari yang paling sedikit ke paling banyak",
+      "file": "audio/narration-id-v1/compare-order.mp3",
+      "bytes": 28255,
+      "sha256": "b92345fd2add28882be5e1fe273716a6fa1036864944de457f35d2bf695434b4"
+    },
+    {
+      "language": "id",
+      "text": "Apa gambar berikutnya?",
+      "file": "audio/narration-id-v1/pattern-next.mp3",
+      "bytes": 11327,
+      "sha256": "c030abeb315597164b818186589321eefa8d6d7f1d22c877a39c86d90a54488a"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk bintang?",
+      "file": "audio/narration-id-v1/shape-star.mp3",
+      "bytes": 10283,
+      "sha256": "f32f3eff404b2f51c614369b997bcde612140fad2c573e989f1d31afe1d7c7d1"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk hati?",
+      "file": "audio/narration-id-v1/shape-heart.mp3",
+      "bytes": 8611,
+      "sha256": "f7aa129608b80ec58a4c617b3b042b05eb9cf2b95a7bba9a1b7c2f2fe30c2807"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk lingkaran?",
+      "file": "audio/narration-id-v1/shape-circle.mp3",
+      "bytes": 11327,
+      "sha256": "cd1e94aa3a0d9b7d4e462ac12dc769ff850815ff1d73cedbdae05d0cc51aee4e"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk persegi panjang?",
+      "file": "audio/narration-id-v1/shape-rectangle.mp3",
+      "bytes": 14462,
+      "sha256": "5003c12a872b547091272493cba2bc4df08257f898c63c8543daa6b232f02259"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk persegi?",
+      "file": "audio/narration-id-v1/shape-square.mp3",
+      "bytes": 10074,
+      "sha256": "6f0c9a4e419bda36f34cf99d364f0b8056e5cb1b0826a9932ea2717f4ca74515"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk segi enam?",
+      "file": "audio/narration-id-v1/shape-hexagon.mp3",
+      "bytes": 11327,
+      "sha256": "e27b0a5ffeff71ea9a7e18544d297101ed52decfa0c379d7c945eff99d9c7b02"
+    },
+    {
+      "language": "id",
+      "text": "Mana bentuk segitiga?",
+      "file": "audio/narration-id-v1/shape-triangle.mp3",
+      "bytes": 10700,
+      "sha256": "16c65601b728351efe03d6822c3e8744873964c330beed7e2c56018978042ec7"
+    },
+    {
+      "language": "id",
+      "text": "Suara aktif",
+      "file": "audio/narration-id-v1/voice-on.mp3",
+      "bytes": 5685,
+      "sha256": "6b9e41b5a2b0358c3aa506a2a816824a9a3ee8ba80c15b40e0ed666ee6a69089"
+    },
+    {
+      "language": "id",
+      "text": "APEL. Huruf apa di awal kata APEL?",
+      "file": "audio/narration-id-v1/letters-apple-initial.mp3",
+      "bytes": 17179,
+      "sha256": "d091263667f46872a4ccf61f38fb404bd942f7063818e7362adfae26d1d406b4"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 1",
+      "spokenText": "Ketuk bilangan satu",
+      "file": "audio/narration-id-v1/tap-number-1.mp3",
+      "bytes": 9865,
+      "sha256": "b27b8848c4d2f2ef2e801fb099f3786b8ae11f1e1507a741da6908ce7f79b999"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 2",
+      "spokenText": "Ketuk bilangan dua",
+      "file": "audio/narration-id-v1/tap-number-2.mp3",
+      "bytes": 9447,
+      "sha256": "463df41b6dc980755c290bd6380350e1cedec1a3f709853ef6c8d7a54041129e"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 3",
+      "spokenText": "Ketuk bilangan tiga",
+      "file": "audio/narration-id-v1/tap-number-3.mp3",
+      "bytes": 9447,
+      "sha256": "6ba17c1c9bee8b7966e5e95f3f4e5690165d0c3c55677a9d8d25dc1168c67421"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 4",
+      "spokenText": "Ketuk bilangan empat",
+      "file": "audio/narration-id-v1/tap-number-4.mp3",
+      "bytes": 10700,
+      "sha256": "6ef6ab1598ee77718643db72854f14f7ea256dad84e0b281323e33cd65f2fffd"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 5",
+      "spokenText": "Ketuk bilangan lima",
+      "file": "audio/narration-id-v1/tap-number-5.mp3",
+      "bytes": 9865,
+      "sha256": "6c1d01802b72064bd4372c0adf7e5db34f958d2be918e7e37d878b6f1c3326ba"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 6",
+      "spokenText": "Ketuk bilangan enam",
+      "file": "audio/narration-id-v1/tap-number-6.mp3",
+      "bytes": 9656,
+      "sha256": "64bda6f8f43a6576e31142431122b6fdc770da4ed8d6ff7e2c3b657897958c17"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 7",
+      "spokenText": "Ketuk bilangan tujuh",
+      "file": "audio/narration-id-v1/tap-number-7.mp3",
+      "bytes": 10492,
+      "sha256": "57aadbacf0046d956eff0fc5d2765e7f48b52573038feba696e60dc841a1f5dd"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 8",
+      "spokenText": "Ketuk bilangan delapan",
+      "file": "audio/narration-id-v1/tap-number-8.mp3",
+      "bytes": 11327,
+      "sha256": "1fffa0c82d96986906dc57b75fe516602c9a185304ad0b20de42e75b513ef57f"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 9",
+      "spokenText": "Ketuk bilangan sembilan",
+      "file": "audio/narration-id-v1/tap-number-9.mp3",
+      "bytes": 11745,
+      "sha256": "706c236def1a5a4e83ec524bd05288aa224c167c32cebb54e4e9e62bde49e56a"
+    },
+    {
+      "language": "id",
+      "text": "Ketuk bilangan 10",
+      "spokenText": "Ketuk bilangan sepuluh",
+      "file": "audio/narration-id-v1/tap-number-10.mp3",
+      "bytes": 11327,
+      "sha256": "b297853db24b73e0351832cbabd9387cc38348498d5fe02a601250fdee9d46ad"
+    },
+    {
+      "language": "id",
+      "text": "1",
+      "spokenText": "satu",
+      "file": "audio/narration-id-v1/number-1.mp3",
+      "bytes": 4222,
+      "sha256": "451c8a3d17664bc71578340c286b1b0cc6ae0419e3cc2448d38576da21dd6f7d"
+    },
+    {
+      "language": "id",
+      "text": "2",
+      "spokenText": "dua",
+      "file": "audio/narration-id-v1/number-2.mp3",
+      "bytes": 3804,
+      "sha256": "19604c2987c7462446975023766d97411a0bde8d26db2825ff21011a57890494"
+    },
+    {
+      "language": "id",
+      "text": "3",
+      "spokenText": "tiga",
+      "file": "audio/narration-id-v1/number-3.mp3",
+      "bytes": 4013,
+      "sha256": "247246ee77032910d2f00e5968dc9d1b41d4b1d36d542dd0417188553ad86ca1"
+    },
+    {
+      "language": "id",
+      "text": "4",
+      "spokenText": "empat",
+      "file": "audio/narration-id-v1/number-4.mp3",
+      "bytes": 4222,
+      "sha256": "b870f4528d908cfaa87f95212de2a626c27efad3c62a192826c6cbb3036e2616"
+    },
+    {
+      "language": "id",
+      "text": "5",
+      "spokenText": "lima",
+      "file": "audio/narration-id-v1/number-5.mp3",
+      "bytes": 4013,
+      "sha256": "85049e1380483fddba2b16374057754c62f47a67becc1c43f65c7235be0112bf"
+    },
+    {
+      "language": "id",
+      "text": "6",
+      "spokenText": "enam",
+      "file": "audio/narration-id-v1/number-6.mp3",
+      "bytes": 4013,
+      "sha256": "396c2e2808994827aedfa3c3b25c56536994bb4ffb23e27f522265134efe5614"
+    },
+    {
+      "language": "id",
+      "text": "7",
+      "spokenText": "tujuh",
+      "file": "audio/narration-id-v1/number-7.mp3",
+      "bytes": 4013,
+      "sha256": "08033f30fea3dcc866f32ea42709992bd30c66603c40a3fb7bf2444d72839bb9"
+    },
+    {
+      "language": "id",
+      "text": "8",
+      "spokenText": "delapan",
+      "file": "audio/narration-id-v1/number-8.mp3",
+      "bytes": 4222,
+      "sha256": "45b97a533b81d7c9f098b51bc86bb6755d52105ab698e99562672982b8432084"
+    },
+    {
+      "language": "id",
+      "text": "9",
+      "spokenText": "sembilan",
+      "file": "audio/narration-id-v1/number-9.mp3",
+      "bytes": 4431,
+      "sha256": "769efe50e76766d8c736597f6bc9592cef9a50b6413237de3fd01761ba52ae76"
+    },
+    {
+      "language": "id",
+      "text": "10",
+      "spokenText": "sepuluh",
+      "file": "audio/narration-id-v1/number-10.mp3",
+      "bytes": 4222,
+      "sha256": "316f8e2c86dec6f6335319cc43a57cc13101bea6a34c6a0dc51826e7f197a99b"
+    }
+  ]
+}
