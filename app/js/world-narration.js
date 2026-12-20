@@ -15,7 +15,7 @@ ru:['Сколько здесь предметов?','Нажимай на каж�
 const shapes={ar:['دائرة','مربع','مثلث','مستطيل','نجمة','سداسي','قلب'],zh:['圆形','正方形','三角形','长方形','星形','六边形','心形'],hi:['वृत्त','वर्ग','त्रिभुज','आयत','तारा','षट्भुज','दिल'],es:['círculo','cuadrado','triángulo','rectángulo','estrella','hexágono','corazón'],fr:['cercle','carré','triangle','rectangle','étoile','hexagone','cœur'],ja:['まる','正方形','三角形','長方形','ほし','六角形','ハート'],ko:['원','정사각형','삼각형','직사각형','별','육각형','하트'],pt:['círculo','quadrado','triângulo','retângulo','estrela','hexágono','coração'],ru:['круг','квадрат','треугольник','прямоугольник','звезда','шестиугольник','сердце']};
 const shapeKeys=['circle','square','triangle','rectangle','star','hexagon','heart'];
 function shape(language,key){return shapes[language]?.[shapeKeys.indexOf(key)]||null;}
-function localize(q,lang){if(!data[lang])return q;
+function localize(q,lang){if(!data[lang]){if(lang==='id'||lang==='en')q.narrationLanguage=lang;return q;}
  const s=q.scene||{},v={...s,n:q.answer,word:q.word||s.word,letter:s.huruf||s.target||String(q.answer).toUpperCase(),shape:shape(lang,q.answer),name:String(q.instruction.en||'').split(' ')[0]};let key;
  if(q.story)key=s.t==='add'?'storyAdd':'storySub';
  else if(s.t==='counters'&&q.skill==='add'){key='missing';const nums=q.equation.match(/\d+/g);v.a=nums[0];v.sum=nums[1];}

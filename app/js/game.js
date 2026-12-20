@@ -187,6 +187,10 @@ const App = (function(){
     World.setReducedMotion(Store.settings().reduceMotion);
     applyBigButtons(Store.settings().bigButtons);
 
+    const worldLanguage=$("world-language");
+    worldLanguage.innerHTML=window.HCLearningLanguage.LANGUAGES.map(l=>`<option value="${l.code}">${l.native}</option>`).join("");
+    worldLanguage.value=Store.settings().lang;
+    worldLanguage.addEventListener("change",()=>changeWorldLanguage(worldLanguage.value));
     /* tombol HUD */
     $("btn-back").addEventListener("click", onBack);
     $("btn-settings").addEventListener("click", openSettings);
@@ -377,7 +381,7 @@ const App = (function(){
         <h3>${TX(isl.title)}</h3>
         <p>${TX(isl.sub)}</p>
         <div class="bar"><i style="width:${pct}%"></i></div>
-        <p style="margin-top:6px">${done}/${isl.levels.length} level</p>`;
+        <p style="margin-top:6px">${done}/${isl.levels.length} ${Lang.t("lvl")}</p>`;
       b.addEventListener("click", ()=>{ Audio3.sfx.whoosh(); openLevels(isl.id); });
       grid.appendChild(b);
     });
@@ -411,7 +415,7 @@ const App = (function(){
       if (prevDone){
         b.addEventListener("click", ()=>{ Audio3.sfx.whoosh(); startLevel(islandId, i); });
       } else {
-        b.addEventListener("click", ()=>{ toast("Mainkan level " + i + " dulu ya 🙂"); Audio3.sfx.wrong(); });
+        b.addEventListener("click", ()=>{ toast(Lang.t("levelFirst",{n:i})+" 🙂"); Audio3.sfx.wrong(); });
       }
       path.appendChild(b);
     });
@@ -525,7 +529,7 @@ const App = (function(){
         if (!state.busy){
           state.wrong++;
           Store.recordAnswer(q.skill || "count", false);
-          toast("⏱ Waktu habis");
+          toast("⏱ "+Lang.t("timeUp"));
           state.qIndex++; nextQuestion();
         }
       }
@@ -984,7 +988,7 @@ const App = (function(){
         track("answer_wrong", {island: q.islandId, skill});
         Audio3.sfx.wrong();
         if (World.mascotPose) World.mascotPose("oops");
-        toast("💡 " + Lang.t("almost") + " — jawabannya " + displayAnswer(q), 2200);
+        toast("💡 " + Lang.t("almost") + " — " + displayAnswer(q), 2200);
         const narration=Store.settings().voice?Audio3.speak(Lang.t("almost") + " " + spokenAnswer(q)):Promise.resolve(false);
         state.busy = true;
         clearTimer();
@@ -1081,7 +1085,7 @@ const App = (function(){
     $("result-breakdown").innerHTML = `
       <div class="rb"><span>${Lang.t("resultCorrect")}</span><b class="ok">${state.correct}/${total}</b></div>
       <div class="rb"><span>${Lang.t("resultWrong")}</span><b class="no">${state.wrong}</b></div>
-      <div class="rb"><span>⏱ Waktu</span><b>${fmtSec(seconds)}</b></div>
+      <div class="rb"><span>⏱ ${Lang.t("time")}</span><b>${fmtSec(seconds)}</b></div>
       <div class="rb"><span>★ ${Lang.t("starsEarned")}</span><b>+${stars}</b></div>`;
 
     track("level_complete", {island: state.islandId, level: state.levelIndex+1, stars, acc: Math.round(acc*100)});
@@ -1201,16 +1205,26 @@ const App = (function(){
     if(!window.HCLearningLanguage?.valid(code))return;
     Audio3.stopSpeak();Store.setSetting("lang",code);Lang.set(code);
   }
+  function changeWorldLanguage(code){
+    setNarrationLanguage(code);
+    window.HCLearningLanguage.set(code);
+    if(state.screen==="scr-play"){
+      // Re-localize the existing question; do not reset answers, objects or progress.
+      state.questions.forEach(q=>window.HCWorldNarration.localize(q,code));
+      const q=currentQ();
+      $("task-instruction").textContent=TX(q.instruction);
+      $("task-instruction").lang=code;$("task-instruction").dir=code==="ar"?"rtl":"auto";
+      renderAnswers(q);
+      $("hud-title").textContent=TX(Curriculum.island(state.islandId).title);
+      $("hud-sub").textContent=Lang.t("lvl")+" "+(state.levelIndex+1)+" · "+TX(Curriculum.level(state.islandId,state.levelIndex).title);
+      if(!state.busy)speakCurrent();
+    }else if(state.screen==="scr-map")openMap();
+    else if(state.screen==="scr-levels")openLevels(state.islandId);
+
+  }
   function toggleLang(){
     if(state.screen==="scr-profiles" && window.HCLearningPath){window.HCLearningPath.showLanguage();return;}
-    // urutan: Indonesia → English → العربية → Indonesia
-    const urut = window.HCWorldNarration.languages;
-    const kini = Store.settings().lang || "id";
-    const next = urut[(urut.indexOf(kini) + 1) % urut.length];
-    Store.setSetting("lang", next);
-    Lang.set(next);
-    Audio3.stopSpeak();
-    Audio3.speak(window.HCLearningLanguage.language(next).native,{language:next});
+    $("world-language")?.focus();
   }
 
   /* ============================================================
@@ -1314,14 +1328,7 @@ const App = (function(){
 
     $("modal-body").addEventListener("change", (e)=>{
       if (e.target.id === "sel-lang"){
-        Store.setSetting("lang", e.target.value);
-        Lang.set(e.target.value);
-        Audio3.stopSpeak();
-        if(state.screen==="scr-play"){
-          state.questions=state.questions.map((q,i)=>i<state.qIndex?q:Curriculum.makeQuestion(state.islandId,state.levelIndex,e.target.value));
-          nextQuestion();
-        }
-        if (state.screen === "scr-map") openMap();
+        changeWorldLanguage(e.target.value);
       }
       if (e.target.id === "sel-time") Store.setSetting("timeLimit", Number(e.target.value));
     });

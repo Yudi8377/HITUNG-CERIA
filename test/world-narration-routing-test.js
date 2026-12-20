@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   let seed=9;const math=Object.create(Math);math.random=()=>((seed=seed*16807%2147483647)-1)/2147483646;
   let offline=0,spoken=[],files=[],naturalAvailable=true,failTTS=false;
   const settings={voice:true,lang:'id'};
-  const window={addEventListener(){},speechSynthesis:{getVoices:()=>naturalAvailable?[{name:'Google Bahasa Indonesia',lang:'id-ID'}]:[{name:'Basic',lang:'id-ID'}],cancel(){},speak(u){spoken.push(u);queueMicrotask(()=>failTTS?u.onerror():u.onend());}},HCOfflineSpeech:{stop(){},play(lang,text,fail,active,done){offline++;queueMicrotask(()=>{if(active())done();});return true;}}};
+  const window={addEventListener(){},speechSynthesis:{getVoices:()=>naturalAvailable?[{name:'Google Bahasa Indonesia',lang:'id-ID'}]:[{name:'Basic',lang:'id-ID'}],cancel(){},speak(u){spoken.push(u);queueMicrotask(()=>failTTS?u.onerror():u.onend());}},HCOfflineSpeech:{stop(){},play(lang,text,fail,active,done,options){assert.equal(options.wholeOnly,true);offline++;queueMicrotask(()=>{if(active())done();});return true;}}};
   class Audio{constructor(src){this.src=src;files.push(src);}play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}}
   const c=vm.createContext({window,Math:math,Intl,Audio,SpeechSynthesisUtterance:class{constructor(t){this.text=t;}},Store:{settings:()=>settings},console,setInterval,clearInterval});
   for(const f of ['huruf-abc.js','i18n.js','curriculum.js','natural-narration.js','audio.js'])vm.runInContext(fs.readFileSync('app/js/'+f,'utf8'),c);

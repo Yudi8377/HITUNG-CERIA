@@ -3,7 +3,7 @@
    Menambah bahasa baru = tambahkan satu objek di I18N.
    ============================================================ */
 const I18N = {
-  id: {
+  id: {time:"Waktu",timeUp:"Waktu habis",levelFirst:"Mainkan level {n} dulu ya",
     tagline: "Belajar berhitung & membaca di dunia 3D",
     whoPlays: "Siapa yang mau bermain?",
     newPlayer: "Pemain baru",
@@ -129,7 +129,7 @@ const I18N = {
     printReport: "Rapor",
     open: "Buka",
   },
-  en: {
+  en: {time:"Time",timeUp:"Time is up",levelFirst:"Complete level {n} first",
     tagline: "Learn counting & reading in a 3D world",
     whoPlays: "Who wants to play?",
     newPlayer: "New player",
@@ -263,6 +263,8 @@ const Lang = {
   cur: "id",
   init(l){ this.cur = ["id","en","ar","zh","hi","es","fr","ja","ko","pt","ru"].includes(l) ? l : "id"; },
   t(key, vars){
+    const worldUI=typeof window!=="undefined" && window.HCWorldLocales?.ui(this.cur,key);
+    if(worldUI){let text=worldUI;if(vars)for(const k in vars)text=text.split("{"+k+"}").join(vars[k]);return text;}
     const localized=typeof window!=="undefined" && window.HCWorldNarration?.ui(this.cur,key);
     if(localized)return localized;
     const dict = I18N[this.cur] || I18N.id;
@@ -277,6 +279,8 @@ const Lang = {
       const k = el.getAttribute("data-i18n");
       el.textContent = this.t(k);
     });
+    const worldSelect=document.getElementById("world-language");
+    if(worldSelect)worldSelect.value=this.cur;
     const lbl = document.getElementById("lang-label");
     if (lbl) lbl.textContent = typeof window!=="undefined" && window.HCLearningLanguage ? window.HCLearningLanguage.language(this.cur).native : this.cur;
     document.documentElement.dir = "ltr";   // antarmuka utama tetap LTR; modul hijaiyah yang RTL sendiri

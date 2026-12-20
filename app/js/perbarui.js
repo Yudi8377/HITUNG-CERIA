@@ -7,7 +7,7 @@
    Tidak perlu Ctrl+Shift+R lagi. */
 (function(){
   /* versi kode yang sedang dipasang (dipakai sebagai label bila sw belum menjawab) */
-  var VERSI_APLIKASI = "v113-kabi-guide";
+  var VERSI_APLIKASI = "v114-world-language";
   var nativeApp = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
   if (nativeApp) {
     if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(list){ list.forEach(function(reg){ reg.unregister(); }); }).catch(function(){});
