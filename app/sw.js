@@ -1,11 +1,13 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v112-learning-speech";
+const VERSI = "v113-kabi-guide";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
 const INTI = [
+  "./js/home-guide.js",
+  "./js/update-guard.js",
   "./js/world-narration.js",
   "./js/learning-speech.js",
   "./js/natural-narration.js",

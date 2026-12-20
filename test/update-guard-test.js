@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+let speaking=false,resumed=0;
+const window={HC_GAME:{state:{screen:'scr-play'}},HCKabiGuide:{isSpeaking:()=>speaking}};
+vm.runInNewContext(fs.readFileSync('app/js/update-guard.js','utf8'),{window});
+assert.equal(window.__hcDeferReload(()=>resumed++),true);
+assert.equal(window.HCUpdateGuard.flush(),false);
+window.HC_GAME.state.screen='scr-map';speaking=true;
+assert.equal(window.HCUpdateGuard.flush(),false);
+speaking=false;assert.equal(window.HCUpdateGuard.flush(),true);assert.equal(resumed,1);
+assert.equal(window.HCUpdateGuard.flush(),false);assert.equal(window.__hcDeferReload(()=>resumed++),false);
+const html=fs.readFileSync('app/index.html','utf8');
+assert.ok(html.includes('js/home-guide.js'));assert.ok(!html.includes('serviceWorker.register('));
+console.log('update-guard-test: one update owner; game and Kabi defer reload until idle, resume exactly once.');

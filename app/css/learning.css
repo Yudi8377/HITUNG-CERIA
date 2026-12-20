@@ -384,3 +384,14 @@
 .word-hint-card .learning-object-art{width:64px;height:64px;max-width:100%;flex:none}
 .object-emoji{max-width:100%;min-width:0}
 .learning-object-art{max-width:100%;box-sizing:border-box;border-radius:16px}
+
+/* Local Kabi narrator controls remain keyboard accessible and inside the layout. */
+.kabi-guide{flex:0 0 auto;min-width:0;margin:8px 12px;padding:9px 12px;border:1px solid #b9dfed;border-radius:16px;background:#f3fbff;color:#173b54;box-shadow:0 3px 0 #dcecf3;font-size:13px}
+.kabi-guide-actions{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}
+.kabi-guide button{min-height:40px;max-width:100%;border:1px solid #9dcddf;border-radius:11px;padding:6px 10px;background:white;color:#173b54;font:inherit;font-weight:800;cursor:pointer;white-space:normal}
+.kabi-guide button:focus-visible{outline:3px solid #237baf;outline-offset:2px}
+.kabi-guide p{margin:0;overflow-wrap:anywhere;max-height:4em;overflow:auto;line-height:1.35}
+.kabi-guide[data-state="speaking"]{border-color:#458fbc;background:#e4f5ff}
+.kabi-guide[data-state="unavailable"]{border-color:#c48139;background:#fff6e8}
+.language-option-count{display:inline-block;background:#d9efff;border-radius:8px;padding:2px 5px}
+@media(max-width:480px){.kabi-guide{margin:5px 8px;padding:7px 9px;font-size:12px}.kabi-guide p{max-height:3em}.kabi-guide button{min-height:40px}}
