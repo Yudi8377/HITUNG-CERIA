@@ -49,6 +49,7 @@
     if (hud) hud.classList.add("hidden");
     const shell = $("home-shell");
     if (shell) shell.dir = selected === "ar" ? "rtl" : "ltr";
+    root.HCKabiGuide?.mount(selected,which);
   }
 
   function makeLanguageButtons() {
@@ -137,6 +138,7 @@
   }
 
   function launch(link) {
+    root.HCKabiGuide?.stop(false);
     const url = new URL(link.href, root.location.href);
     url.searchParams.delete("lang");
     root.location.href = url.pathname + url.search + url.hash;
@@ -165,6 +167,7 @@
     const languageButton = event.target.closest("[data-lp-lang]");
     if (languageButton) {
       showTrail(languageButton.dataset.lpLang, true);
+      root.HCKabiGuide?.play();
       return;
     }
     if (event.target.closest("#lp-change-language")) {
@@ -176,10 +179,12 @@
       return;
     }
     if (event.target.closest("#lp-open-profile")) {
+      root.HCKabiGuide?.stop(false);
       if (root.App) { root.App.setNarrationLanguage?.(selected); root.App.openProfiles(); } else showProfiles();
       return;
     }
     if (event.target.closest("#lp-open-world")) {
+      root.HCKabiGuide?.stop(false);
       if (root.App) { root.App.setNarrationLanguage?.(selected); root.App.openMap(); }
       return;
     }

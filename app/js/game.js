@@ -37,6 +37,8 @@ const App = (function(){
     document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
     const s = $(id); if (s) s.classList.remove("hidden");
     state.screen = id;
+    if(id!=="scr-profiles")window.HCKabiGuide?.stop(false);
+    window.HCUpdateGuard?.flush();
     $("hud").classList.toggle("hidden", id === "scr-profiles");
   }
   function toast(msg, ms){
@@ -1200,6 +1202,7 @@ const App = (function(){
     Audio3.stopSpeak();Store.setSetting("lang",code);Lang.set(code);
   }
   function toggleLang(){
+    if(state.screen==="scr-profiles" && window.HCLearningPath){window.HCLearningPath.showLanguage();return;}
     // urutan: Indonesia → English → العربية → Indonesia
     const urut = window.HCWorldNarration.languages;
     const kini = Store.settings().lang || "id";

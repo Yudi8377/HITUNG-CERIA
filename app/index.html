@@ -71,7 +71,7 @@
 
       <section class="home-step learning-step hidden" id="learning-step" aria-labelledby="lp-trail-title">
         <header class="trail-header">
-          <button type="button" class="lp-back" id="lp-change-language">🌐 <span data-lp="change">Ganti bahasa</span></button>
+          <button type="button" class="lp-back" id="lp-change-language">🌐 <span data-lp="change">Ganti bahasa</span> <b class="language-option-count">11</b></button>
           <div class="trail-title-wrap">
             <span class="trail-kicker" data-lp="trailKicker">PETUALANGANMU</span>
             <h1 id="lp-trail-title" data-lp="trailTitle">Jalur Belajar</h1>
@@ -284,69 +284,12 @@
 <script src="js/admin-data.js"></script>
 <script src="js/kosakata-11.js"></script>
 <script src="js/learning-language.js"></script>
+<script src="js/learning-speech.js"></script>
+<script src="js/update-guard.js"></script>
+<script src="js/home-guide.js"></script>
 <script src="js/game.js"></script>
 <script src="js/learning-path.js"></script>
-<script>
-  /* Service worker + pembaruan otomatis.
-     Masalah lama: setelah versi baru diunggah, browser masih memakai berkas lama
-     karena service worker menahan cache. Sekarang:
-       - sw.js didaftarkan dengan updateViaCache:"none" (selalu ambil versi server)
-       - setiap kali ada versi baru terpasang, halaman dimuat ulang SEKALI otomatis
-     Sehingga pengguna tidak perlu Ctrl+Shift+R lagi. */
-  if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    /* pesan dari service worker: saat cache baru aktif, halaman dimuat ulang
-       sekali supaya kode terbaru langsung terpakai (tanpa Ctrl+Shift+R) */
-    navigator.serviceWorker.addEventListener("message", function(ev){
-      var d = ev.data || {};
-      if (d.jenis === "hc-versi-baru" || d.jenis === "hc-cache-bersih"){
-        if (window.__hcSudahMuatUlang) return;
-        window.__hcSudahMuatUlang = true;
-        try{
-          var t = +sessionStorage.getItem("hc-sw-reload") || 0;
-          if (Date.now() - t < 20000) return;
-          sessionStorage.setItem("hc-sw-reload", String(Date.now()));
-        }catch(e){}
-        location.replace(location.pathname + "?v=" + Date.now());
-      }
-    });
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
-        function periksa(){ reg.update().catch(function(){}); }
-        periksa();                                   // langsung saat halaman dibuka
-        document.addEventListener("visibilitychange", function(){
-          if (document.visibilityState === "visible") periksa();
-        });
-        setInterval(periksa, 20 * 60 * 1000);        // berkala selama aplikasi terbuka
-        window.__hcPeriksaVersi = periksa;
-        function muatUlang(){
-          if (window.__hcSudahMuatUlang) return;
-          window.__hcSudahMuatUlang = true;
-          // pengaman: paling banyak satu muat-ulang otomatis per menit, supaya
-          // tidak pernah terjadi muat-ulang berulang-ulang di perangkat lambat
-          try{
-            const t = +sessionStorage.getItem("hc-sw-reload") || 0;
-            if (Date.now() - t < 60000) return;
-            sessionStorage.setItem("hc-sw-reload", String(Date.now()));
-          }catch(e){}
-          location.reload();
-        }
-        if (reg.waiting) muatUlang();
-        reg.addEventListener("updatefound", function(){
-          const baru = reg.installing;
-          if (!baru) return;
-          baru.addEventListener("statechange", function(){
-            if (baru.state === "installed" && navigator.serviceWorker.controller) muatUlang();
-          });
-        });
-      }).catch(function(){});
-      navigator.serviceWorker.addEventListener("controllerchange", function(){
-        if (window.__hcSudahMuatUlang) return;
-        window.__hcSudahMuatUlang = true;
-        location.reload();
-      });
-    });
-  }
-</script>
+<!-- Service worker registration/update is owned by js/perbarui.js. -->
 
 <script src="js/sekolah.js" defer></script>
 <script src="js/perbarui.js" defer></script>
