@@ -138,10 +138,11 @@ assert.match(page, /var eja = namaHurufAktif\(i\)/, "displayed letter name follo
 assert.match(page, /tulis\.setAttribute\("lang", bhs\)/, "example word declares its real language for assistive speech");
 assert.match(page, /arti\.setAttribute\("lang", "id"\)/, "all meaning text declares Indonesian for assistive speech");
 assert.match(page, /HCKosakataAudio\.speak\("id", arti, window, suaraTidakAda, masihAktif\)/, "meaning is spoken only with an Indonesian-locale voice and current playback token");
-assert.match(page, /putarUrut\(\[sumberKata\(i, bahasa\)\], function\(\)\{\s*dengarArtiIndonesia\(kt, bahasa\);\s*\}\)/, "word playback is followed by Indonesian meaning speech");
-assert.match(page, /putarUrut\(\[sumberHuruf\(i, bahasa\), sumberKata\(i, bahasa\)\], function\(\)\{\s*dengarArtiIndonesia\(kt, bahasa\);\s*\}\)/, "Dengar sequence speaks letter, selected-language word, then Indonesian meaning");
+assert.match(page, /putarUrut\(\[sumberKata\(i, bahasa\)\]\);/, "word playback does not append an automatic second-language translator");
+assert.match(page, /putarUrut\(\[sumberHuruf\(i, bahasa\), sumberKata\(i, bahasa\)\]\);/, "Dengar sequence speaks letter and selected-language word only");
 assert.doesNotMatch(page, /audio\/abc\/(?:[a-z]{2}\/)?arti-/, "meaning never uses recordings stored under a foreign-language voice folder");
 assert.match(page, /function bacaSoal\(h, jenis\)\{\s*if \(h\) putarUrut\(\[sumberHuruf\(h\.i\)\]\);/, "letter quiz uses selected-language audio");
 assert.match(page, /putar\(sumberHuruf\(h\.i\)\)/, "correct quiz answer uses selected-language audio");
 
 console.log("huruf-language-test: all 11 language maps, 572 example/letter audio assets, 260 Indonesian meanings, UI locale tags, and playback paths pass");
+assert.match(page, /getElementById\("btnArti"\)\.addEventListener/, "Indonesian meaning is an explicit separate action");

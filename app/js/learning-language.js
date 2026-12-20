@@ -817,5 +817,9 @@
     return output;
   }
 
-  root.HCLearningLanguage = Object.freeze({ ARTWORK, artwork, LANGUAGES, KEYS, COPY, STEPS, valid, current, set, text, language, number, graphemes });
+  const missing={id:'Suara belum tersedia. Coba lagi saat online atau pasang suara Bahasa Indonesia di perangkat.',en:'Audio unavailable. Try online or install an English voice on this device.',ar:'الصوت غير متاح. حاول عبر الإنترنت أو ثبّت صوتًا عربيًا على الجهاز.',zh:'音频不可用。请联网重试或在设备上安装中文语音。',hi:'आवाज़ उपलब्ध नहीं है। ऑनलाइन फिर कोशिश करें या डिवाइस पर हिन्दी आवाज़ स्थापित करें।',es:'Audio no disponible. Conéctate o instala una voz en español.',fr:'Audio indisponible. Connectez-vous ou installez une voix française.',ja:'音声を再生できません。接続して再試行するか、日本語の音声を端末にインストールしてください。',ko:'음성을 재생할 수 없습니다. 인터넷에 연결하거나 기기에 한국어 음성을 설치하세요.',pt:'Áudio indisponível. Conecte-se ou instale uma voz em português.',ru:'Звук недоступен. Подключитесь к интернету или установите русский голос.'};
+
+  function unavailableText(language){return missing[language]||missing.en;}
+
+  root.HCLearningLanguage = Object.freeze({ unavailableText, ARTWORK, artwork, LANGUAGES, KEYS, COPY, STEPS, valid, current, set, text, language, number, graphemes });
 })(typeof window !== "undefined" ? window : globalThis);
