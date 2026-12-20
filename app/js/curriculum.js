@@ -607,4 +607,4 @@ const Curriculum = {
   itemByKind, bi, numberChoices
 };
 
-if (typeof window !== "undefined") window.Curriculum = Curriculum;
+if (typeof window !== "undefined") { window.HCWorldLocales?.decorate(Curriculum); window.Curriculum = Curriculum; }

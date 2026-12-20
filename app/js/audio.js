@@ -76,16 +76,18 @@ const Audio3 = (function(){
         try{const started=audio.play();if(started&&started.catch)started.catch(fail);}catch(e){fail();}
       });
     }
+    const language=opts.language || (locales[st.lang]?st.lang:"id");
+    // The legacy teacher recorder stores Indonesian phrases without locale metadata.
+    // Do not play these untagged clips for numbers shared with another language.
     // Keep intentionally recorded teacher overrides. A late IndexedDB lookup must
     // never resurrect an obsolete question after another prompt or navigation.
     try{
-      if(typeof VoiceBank!=="undefined"){
+      if(language==="id" && typeof VoiceBank!=="undefined"){
         const blob=await VoiceBank.get(VoiceBank.hash(String(text)));
         if(!active())return false;
         if(blob)return playFile(URL.createObjectURL(blob),true);
       }
     }catch(e){if(!active())return false;}
-    const language=opts.language || (locales[st.lang]?st.lang:"id");
     if(typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural)return playFile(natural,false); // Never concatenate a replacement sentence.
@@ -97,7 +99,7 @@ const Audio3 = (function(){
     const naturalDevice=preferred && /natural|neural|online|google/i.test(preferred.name||'') ? preferred : null;
     if(!naturalDevice && window.HCOfflineSpeech){
       const result=new Promise(resolve=>{currentFinish=resolve;});
-      if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true)))return result;
+      if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true),{wholeOnly:true}))return result;
       currentFinish=null;
     }
     if(!ttsOk){unavailable();return false;}

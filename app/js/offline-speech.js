@@ -23,8 +23,9 @@ function sequenceSources(lang,text){
  const sources=tokens.map(token=>source(lang,token));
  return sources.every(Boolean)?sources:null;
 }
-function play(lang,text,onUnavailable,isCurrent,onComplete){
- const sources=sequenceSources(lang,text);if(!sources)return false;
+function play(lang,text,onUnavailable,isCurrent,onComplete,options){
+ const exact=source(lang,text);
+ const sources=options?.wholeOnly?(exact?[exact]:null):sequenceSources(lang,text);if(!sources)return false;
  stop();const id=epoch;let index=0,failed=false;
  // Reuse the user-activated element for Safari/iOS sequence continuation.
  const audio=current=new root.Audio();audio.preload='auto';

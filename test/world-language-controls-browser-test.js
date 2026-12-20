@@ -1,0 +1,46 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright');
+(async()=>{
+const root=path.resolve('www'),server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+new URL(req.url,'http://app').pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();res.setHeader('Content-Type',({'.js':'application/javascript','.html':'text/html','.css':'text/css'})[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+try{
+browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
+for(const width of [375,768,1440]){
+const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.addInitScript(()=>{window.__speech=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru'].map(lang=>({lang,name:'Test '+lang})),speak(u){__speech.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},cancel(){},addEventListener(){},removeEventListener(){}}});window.Audio=class{play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};navigator.serviceWorker.register=()=>new Promise(()=>{});});
+await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+await page.evaluate(()=>{Store.addPlayer('World check','duck');Store.setSetting('reduceMotion',true);App.openMap();});
+assert.equal(await page.locator('#world-language option').count(),11);
+console.log('world control width',width);
+for(const language of ['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru']){
+await page.selectOption('#world-language',language);
+const count=await page.evaluate(async language=>{
+const localized=!['id','en'].includes(language);let checked=0;
+for(const island of Curriculum.islands){
+if(localized&&(!island.title[language]||!island.sub[language]))throw Error('Missing island '+language+'/'+island.id);
+for(let level=0;level<1;level++){
+if(!island.levels[level].title[language])throw Error('Missing level label');
+HC_GAME.startLevel(island.id,level);HC_GAME.state.busy=true;
+if(document.querySelector('#world-language').getBoundingClientRect().width<=0)throw Error('Hidden language control');
+const q=HC_GAME.currentQ();
+if(document.querySelector('#task-instruction').textContent!==q.instruction[language])throw Error('Wrong instruction');
+if(!await Audio3.speak(q.speak[language]))throw Error('Missing narration route');checked++;
+}
+}
+return checked;
+},language);
+assert.equal(count,8);
+}
+// Mid-question language changes must preserve the question and accumulated state.
+const preserved=await page.evaluate(()=>{
+HC_GAME.startLevel('count',3);HC_GAME.state.taps=2;HC_GAME.state.correct=3;
+const q=HC_GAME.currentQ(),answer=q.answer,select=document.querySelector('#world-language');
+select.value='ja';select.dispatchEvent(new Event('change',{bubbles:true}));
+return q===HC_GAME.currentQ()&&q.answer===answer&&HC_GAME.state.taps===2&&HC_GAME.state.correct===3&&q.instruction.ja===document.querySelector('#task-instruction').textContent;
+});assert.equal(preserved,true);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+assert.deepEqual(errors,[]);await page.close();
+}
+console.log('world-language-controls-browser-test: visible 11-language selector, 8 islands in 11 languages at 3 widths, localized labels/instructions, narration routing and preserved active question PASS. Mock speech, not human listening or installed packs.');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});
