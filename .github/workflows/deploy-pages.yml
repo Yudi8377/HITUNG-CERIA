@@ -55,6 +55,12 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: npm run deploy:build
 
+      - name: Siapkan browser untuk verifikasi narasi
+        run: npx playwright install --with-deps chromium
+
+      - name: Verifikasi narasi utuh dan cache offline pada output rilis
+        run: node test/natural-narration-browser-test.js
+
       - name: Susun folder _site (situs + aplikasi)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

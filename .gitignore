@@ -42,3 +42,6 @@ internal-platform-dist/
 
 # Private content publisher key: never commit or publish
 /.signing/
+
+# Local audio decoding tools, never shipped
+.venv/

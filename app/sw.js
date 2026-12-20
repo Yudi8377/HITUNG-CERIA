@@ -1,11 +1,74 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v101";
+const VERSI = "v111-narration-id6";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
 const INTI = [
+  "./js/natural-narration.js",
+  "./audio/narration-id-v1/where-to.mp3",
+  "./audio/narration-id-v1/who-plays.mp3",
+  "./audio/narration-id-v1/count-duck.mp3",
+  "./audio/narration-id-v1/count-apple.mp3",
+  "./audio/narration-id-v1/count-ball.mp3",
+  "./audio/narration-id-v1/count-star.mp3",
+  "./audio/narration-id-v1/count-fish.mp3",
+  "./audio/narration-id-v1/count-carrot.mp3",
+  "./audio/narration-id-v1/count-cookie.mp3",
+  "./audio/narration-id-v1/count-balloon.mp3",
+  "./audio/narration-id-v1/tap-all-duck.mp3",
+  "./audio/narration-id-v1/tap-all-apple.mp3",
+  "./audio/narration-id-v1/tap-all-ball.mp3",
+  "./audio/narration-id-v1/tap-all-star.mp3",
+  "./audio/narration-id-v1/tap-all-fish.mp3",
+  "./audio/narration-id-v1/tap-all-carrot.mp3",
+  "./audio/narration-id-v1/tap-all-cookie.mp3",
+  "./audio/narration-id-v1/tap-all-balloon.mp3",
+  "./audio/narration-id-v1/compare-number.mp3",
+  "./audio/narration-id-v1/compare-quantity.mp3",
+  "./audio/narration-id-v1/praise-great.mp3",
+  "./audio/narration-id-v1/praise-super.mp3",
+  "./audio/narration-id-v1/praise-good.mp3",
+  "./audio/narration-id-v1/praise-perfect.mp3",
+  "./audio/narration-id-v1/try-again.mp3",
+  "./audio/narration-id-v1/result-perfect.mp3",
+  "./audio/narration-id-v1/result-good.mp3",
+  "./audio/narration-id-v1/result-retry.mp3",
+  "./audio/narration-id-v1/hint-count.mp3",
+  "./audio/narration-id-v1/compare-order.mp3",
+  "./audio/narration-id-v1/pattern-next.mp3",
+  "./audio/narration-id-v1/shape-star.mp3",
+  "./audio/narration-id-v1/shape-heart.mp3",
+  "./audio/narration-id-v1/shape-circle.mp3",
+  "./audio/narration-id-v1/shape-rectangle.mp3",
+  "./audio/narration-id-v1/shape-square.mp3",
+  "./audio/narration-id-v1/shape-hexagon.mp3",
+  "./audio/narration-id-v1/shape-triangle.mp3",
+  "./audio/narration-id-v1/voice-on.mp3",
+  "./audio/narration-id-v1/letters-apple-initial.mp3",
+  "./audio/narration-id-v1/tap-number-1.mp3",
+  "./audio/narration-id-v1/tap-number-2.mp3",
+  "./audio/narration-id-v1/tap-number-3.mp3",
+  "./audio/narration-id-v1/tap-number-4.mp3",
+  "./audio/narration-id-v1/tap-number-5.mp3",
+  "./audio/narration-id-v1/tap-number-6.mp3",
+  "./audio/narration-id-v1/tap-number-7.mp3",
+  "./audio/narration-id-v1/tap-number-8.mp3",
+  "./audio/narration-id-v1/tap-number-9.mp3",
+  "./audio/narration-id-v1/tap-number-10.mp3",
+  "./audio/narration-id-v1/number-1.mp3",
+  "./audio/narration-id-v1/number-2.mp3",
+  "./audio/narration-id-v1/number-3.mp3",
+  "./audio/narration-id-v1/number-4.mp3",
+  "./audio/narration-id-v1/number-5.mp3",
+  "./audio/narration-id-v1/number-6.mp3",
+  "./audio/narration-id-v1/number-7.mp3",
+  "./audio/narration-id-v1/number-8.mp3",
+  "./audio/narration-id-v1/number-9.mp3",
+  "./audio/narration-id-v1/number-10.mp3",
+
+
   "./js/footer-autohide.js",
   "./css/adaptive-layout.css",
   "./css/language-fonts.css",
@@ -139,10 +202,13 @@ self.addEventListener("fetch", e => {
       const c = await caches.open(CACHE_ASET);
       try {
         const r = await fetch(req);
-        if (r && r.ok) c.put(req, r.clone());
+        // Cache only complete responses; Cache.put rejects partial (206) media.
+        if (r && r.status === 200) await c.put(req, r.clone());
         return r;
       } catch (err) {
-        const hit = await c.match(req);
+        // Curated narration is precached in CACHE_INTI, not CACHE_ASET.
+        // Do not rely on the browser's HTTP media cache masking this lookup.
+        const hit = (await c.match(req)) || (await caches.match(req));
         return hit || Response.error();
       }
     })());

@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 
+require("./build-natural-narration").build(path.resolve(__dirname, ".."));
 const src = path.join(__dirname, "..", "app");
 const out = path.join(__dirname, "..", "www");
 const SKIP = new Set(["node_modules", ".git"]);

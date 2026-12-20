@@ -23,7 +23,7 @@ function sequenceSources(lang,text){
  const sources=tokens.map(token=>source(lang,token));
  return sources.every(Boolean)?sources:null;
 }
-function play(lang,text,onUnavailable,isCurrent){
+function play(lang,text,onUnavailable,isCurrent,onComplete){
  const sources=sequenceSources(lang,text);if(!sources)return false;
  stop();const id=epoch;let index=0,failed=false;
  // Reuse the user-activated element for Safari/iOS sequence continuation.
@@ -32,7 +32,7 @@ function play(lang,text,onUnavailable,isCurrent){
  const fail=error=>{if(!active()||failed)return;failed=true;stop();if(typeof onUnavailable==='function')onUnavailable(error);};
  function next(){
   if(!active()){if(id===epoch)stop();return;}
-  if(index>=sources.length){stop();return;}
+  if(index>=sources.length){stop();if(typeof onComplete==='function')onComplete();return;}
   const ticket=++index;audio.src=sources[ticket-1];
   const thisFailure=error=>{if(current===audio&&index===ticket)fail(error);};
   audio.onerror=thisFailure;

@@ -1,7 +1,7 @@
 /* ============================================================
    audio.js — narasi suara (TTS) + efek suara + musik latar
-   Tidak memakai file audio eksternal: semua suara dibuat di
-   perangkat (Web Audio) sehingga aplikasi tetap ringan & offline.
+   Prioritas: rekaman guru → rekaman eksplisit/kurasi → TTS natural Indonesia → audio lama → TTS.
+   Tidak semua narasi lama telah diganti; lihat manifest paket narasi.
    ============================================================ */
 const Audio3 = (function(){
   let ctx = null, musicGain = null, sfxGain = null, musicTimer = null, musicStep = 0;
@@ -18,61 +18,113 @@ const Audio3 = (function(){
     if (ttsOk){
       const loadV = () => { voices = window.speechSynthesis.getVoices() || []; };
       loadV();
-      window.speechSynthesis.onvoiceschanged = loadV;
+      if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", loadV);
+      else window.speechSynthesis.onvoiceschanged = loadV;
     }
   }
   function resume(){ if (ctx && ctx.state === "suspended") ctx.resume(); }
 
   /* ---------------- TTS ---------------- */
-  function pickVoice(lang){
-    const l = (lang||"id").toLowerCase();
-    const want = l === "en" ? ["en-us","en-gb","en"] : ["id-id","id"];
-    for (const w of want){
-      const v = voices.find(v=>v.lang && v.lang.toLowerCase().replace("_","-").startsWith(w));
-      if (v) return v;
-    }
-    return null;
+  const locales = {id:"id-ID",en:"en-US",ar:"ar-SA",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",ja:"ja-JP",ko:"ko-KR",pt:"pt-BR",ru:"ru-RU"};
+  function pickVoice(language){
+    // Refresh after a user gesture: mobile engines often load voices late.
+    try { voices = window.speechSynthesis.getVoices() || []; } catch(e){}
+    const locale = (locales[language] || "").toLowerCase();
+    if (!locale) return null;
+    const base = locale.split("-")[0];
+    const matching = voices.filter(v=>String(v.lang||"").replace(/_/g,"-").toLowerCase().split("-")[0]===base);
+    const exact = matching.filter(v=>String(v.lang).replace(/_/g,"-").toLowerCase()===locale);
+    const pool = exact.length ? exact : matching;
+    return pool.find(v=>/natural|neural|online|google/i.test(v.name||"")) || pool[0] || null;
   }
-
-  let curAudio = null;
-  async function speak(text, opts){
-    opts = opts || {};
-    const st = Store.settings();
-    if (!st.voice || !text) return;
-    // 1) bila guru sudah merekam kalimat ini -> putar rekaman guru
-    try{
-      const key = VoiceBank.hash(String(text));
-      const blob = await VoiceBank.get(key);
-      if (blob){
-        stopSpeak();
-        const url = URL.createObjectURL(blob);
-        curAudio = new Audio(url);
-        curAudio.onended = ()=> { URL.revokeObjectURL(url); curAudio = null; };
-        curAudio.play().catch(()=>{});
-        return;
-      }
-    }catch(e){ /* lanjut ke TTS */ }
-    stopSpeak();
-    const spokenLanguage=opts.language || (st.lang==='en'?'en':'id');
-    if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(spokenLanguage,text,()=>{console.warn('Narasi tidak dapat diputar. Ketuk ulang tombol suara.');}))return;
-    if (!ttsOk) return;
-    try{
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = st.lang === "en" ? "en-US" : "id-ID";
-      const v = pickVoice(st.lang);
-      if (v) u.voice = v;
-      u.rate = opts.rate || st.voiceRate || 0.92;
-      u.pitch = opts.pitch || 1.15;
-      u.volume = 1;
-      window.speechSynthesis.speak(u);
-    }catch(e){ /* diabaikan */ }
-  }
-  function stopSpeak(){
+  let curAudio = null, objectURL = null, speechEpoch = 0, sequenceEpoch = 0, currentFinish = null;
+  function stopCurrent(){
+    speechEpoch++;
+    const done=currentFinish; currentFinish=null; if(done) done(false);
     if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
-    if (curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
-    if (ttsOk) try{ window.speechSynthesis.cancel(); }catch(e){}
+    if(curAudio){curAudio.onended=null;curAudio.onerror=null;try{curAudio.pause();}catch(e){}curAudio=null;}
+    if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
+    if(ttsOk)try{window.speechSynthesis.cancel();}catch(e){}
   }
+  function stopSpeak(){sequenceEpoch++;stopCurrent();}
+  function unavailable(){
+    console.warn("Narasi tidak dapat diputar. Ketuk ulang tombol suara.");
+    if(window.dispatchEvent && typeof CustomEvent!=="undefined")window.dispatchEvent(new CustomEvent("hc-narration-unavailable"));
+  }
+  async function speak(text,opts){
+    opts=opts||{};
+    if(opts.sequenceTicket!==sequenceEpoch)sequenceEpoch++;
+    stopCurrent();
+    const ticket=speechEpoch,st=Store.settings();
+    if(!st.voice||!text)return false;
+    const active=()=>ticket===speechEpoch && Boolean(Store.settings().voice);
+    const finish=success=>{
+      if(!active())return;
+      const done=currentFinish;currentFinish=null;
+      if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
+      curAudio=null;
+      if(done)done(success);
+    };
+    function playFile(src,ownedURL){
+      if(!active())return Promise.resolve(false);
+      if(ownedURL)objectURL=src;
+      const audio=curAudio=new Audio(src);audio.preload="auto";
+      return new Promise(resolve=>{
+        currentFinish=resolve;
+        const fail=()=>{if(!active()||curAudio!==audio)return;unavailable();finish(false);};
+        audio.onended=()=>{if(active()&&curAudio===audio)finish(true);};audio.onerror=fail;
+        try{const started=audio.play();if(started&&started.catch)started.catch(fail);}catch(e){fail();}
+      });
+    }
+    // Keep intentionally recorded teacher overrides. A late IndexedDB lookup must
+    // never resurrect an obsolete question after another prompt or navigation.
+    try{
+      if(typeof VoiceBank!=="undefined"){
+        const blob=await VoiceBank.get(VoiceBank.hash(String(text)));
+        if(!active())return false;
+        if(blob)return playFile(URL.createObjectURL(blob),true);
+      }
+    }catch(e){if(!active())return false;}
+    const language=opts.language || (st.lang==="en"?"en":"id");
+    if(typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
+    const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
+    if(natural)return playFile(natural,false); // Never concatenate a replacement sentence.
+    // Indonesian legacy corpus includes synthetic whole clips AND stitched words.
+    // Prefer a matching natural-labelled voice for the entire uncatalogued utterance,
+    // not a different voice per word. Recorded teacher/curated/explicit file paths stay first.
+    // Other languages retain their existing offline-first routing.
+    const preferred=ttsOk && language==='id' ? pickVoice(language) : null;
+    const naturalDevice=preferred && /natural|neural|online|google/i.test(preferred.name||'') ? preferred : null;
+    if(!naturalDevice && window.HCOfflineSpeech){
+      const result=new Promise(resolve=>{currentFinish=resolve;});
+      if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true)))return result;
+      currentFinish=null;
+    }
+    if(!ttsOk)return false;
+    const voice=naturalDevice || pickVoice(language);
+    if(!voice){unavailable();return false;} // Never switch to a wrong-language default.
+    return new Promise(resolve=>{
+      currentFinish=resolve;
+      try{
+        const u=new SpeechSynthesisUtterance(String(text));u.lang=locales[language];u.voice=voice;
+        const rate=Number(opts.rate ?? st.voiceRate ?? 0.95);
+        u.rate=Number.isFinite(rate)?Math.min(1.2,Math.max(0.75,rate)):0.95;
+        u.pitch=1;u.volume=1; // Old game calls requested 1.25–1.3, distorting some voices.
+        u.onend=()=>finish(true);u.onerror=()=>{if(active()&&currentFinish){unavailable();finish(false);}};
+        window.speechSynthesis.speak(u);
+      }catch(e){unavailable();finish(false);}
+    });
+  }
+  async function speakSequence(texts,opts){
+    opts=opts||{};const ticket=++sequenceEpoch;
+    for(let i=0;i<texts.length;i++){
+      if(ticket!==sequenceEpoch)return false;
+      if(typeof opts.beforeEach==="function")opts.beforeEach(i);
+      if(!await speak(texts[i],{...opts,sequenceTicket:ticket}))return false;
+    }
+    return ticket===sequenceEpoch;
+  }
+  if(window.addEventListener)window.addEventListener("pagehide",stopSpeak);
 
   /* ---------------- Efek suara ---------------- */
   function beep(freq, dur, type, startAt, vol, target){
@@ -146,5 +198,5 @@ const Audio3 = (function(){
   }
   function applyMusicSetting(){ if (Store.settings().music) startMusic(); else stopMusic(); }
 
-  return { init, resume, speak, stopSpeak, sfx: SFX, startMusic, stopMusic, applyMusicSetting, hasTTS: ()=>ttsOk };
+  return { init, resume, speak, speakSequence, stopSpeak, sfx: SFX, startMusic, stopMusic, applyMusicSetting, hasTTS: ()=>ttsOk };
 })();

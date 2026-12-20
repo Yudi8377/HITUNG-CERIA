@@ -1,3 +1,5 @@
+> **Catatan 14 Desember 2026:** dokumen di bawah adalah audit historis 9 Desember, bukan status produksi terkini atau izin menjalankan ulang migrasi. Temuan database/versi dapat kedaluwarsa. Jangan menerapkan ulang SQL berdasarkan dokumen ini. Lihat `release-readiness.md` dan jalankan `npm run audit:release` untuk penghambat rilis saat ini. Kesiapan komersial belum disetujui.
+
 # Kesanggupan Komersial — Hitung Ceria
 
 Dokumen ini menjawab satu pertanyaan: **apa yang masih kurang sebelum aplikasi ini bisa
