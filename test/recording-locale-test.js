@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),{isRecordingForLanguage:matches}=require('./helpers/recording-locale');
+const id='audio/offline-v102/f44222e0ed2a0e9a468e0e271865.mp3',en='audio/offline-v102/opaque-english.mp3';
+const manifest={'id\u0000kelompok mana yang lebih banyak?':id,'en\u0000which group has more?':en};
+assert.equal(matches('id',id,manifest),true,'reported Pages failure: hashed Indonesian recording is valid');
+assert.equal(matches('en',en,manifest),true);
+assert.equal(matches('en',id,manifest),false,'a shared opaque folder must not bypass locale checks');
+assert.equal(matches('id',en,manifest),false);
+assert.equal(matches('id','audio/id/looks-indonesian.mp3',manifest),false,'a path containing the language is not evidence');
+assert.equal(matches('id',id,{'id-extra\u0000text':id}),false,'match language plus exact key separator');
+assert.equal(matches('id','audio/narration-id-v1/known.mp3',{},[{language:'id',file:'audio/narration-id-v1/known.mp3'}]),true);
+assert.equal(matches('en','audio/narration-id-v1/known.mp3',{},[{language:'id',file:'audio/narration-id-v1/known.mp3'}]),false);
+assert.equal(matches('id','audio/narration-id-v1/unknown.mp3',{},[]),false);
+assert.equal(matches('id',null,manifest),false);
+console.log('recording-locale-test: opaque production paths accepted only with exact manifest language evidence; wrong-language and undeclared paths rejected PASS.');
