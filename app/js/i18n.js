@@ -3,7 +3,7 @@
    Menambah bahasa baru = tambahkan satu objek di I18N.
    ============================================================ */
 const I18N = {
-  id: {time:"Waktu",timeUp:"Waktu habis",levelFirst:"Mainkan level {n} dulu ya",
+  id: {
     tagline: "Belajar berhitung & membaca di dunia 3D",
     whoPlays: "Siapa yang mau bermain?",
     newPlayer: "Pemain baru",
@@ -129,7 +129,7 @@ const I18N = {
     printReport: "Rapor",
     open: "Buka",
   },
-  en: {time:"Time",timeUp:"Time is up",levelFirst:"Complete level {n} first",
+  en: {
     tagline: "Learn counting & reading in a 3D world",
     whoPlays: "Who wants to play?",
     newPlayer: "New player",
