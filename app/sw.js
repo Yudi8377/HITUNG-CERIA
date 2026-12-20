@@ -202,10 +202,13 @@ self.addEventListener("fetch", e => {
       const c = await caches.open(CACHE_ASET);
       try {
         const r = await fetch(req);
-        if (r && r.ok) c.put(req, r.clone());
+        // Cache only complete responses; Cache.put rejects partial (206) media.
+        if (r && r.status === 200) await c.put(req, r.clone());
         return r;
       } catch (err) {
-        const hit = await c.match(req);
+        // Curated narration is precached in CACHE_INTI, not CACHE_ASET.
+        // Do not rely on the browser's HTTP media cache masking this lookup.
+        const hit = (await c.match(req)) || (await caches.match(req));
         return hit || Response.error();
       }
     })());
