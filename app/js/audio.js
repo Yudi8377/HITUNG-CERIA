@@ -27,19 +27,22 @@ const Audio3 = (function(){
 
   /* ---------------- TTS ---------------- */
   const locales = {id:"id-ID",en:"en-US",ar:"ar-SA",zh:"zh-CN",hi:"hi-IN",es:"es-ES",fr:"fr-FR",ja:"ja-JP",ko:"ko-KR",pt:"pt-BR",ru:"ru-RU"};
-  function pickVoice(language){
+  function pickVoice(language,voiceURI){
     // Refresh after a user gesture: mobile engines often load voices late.
     try { voices = window.speechSynthesis.getVoices() || []; } catch(e){}
     const locale = (locales[language] || "").toLowerCase();
     if (!locale) return null;
     const base = locale.split("-")[0];
     const matching = voices.filter(v=>String(v.lang||"").replace(/_/g,"-").toLowerCase().split("-")[0]===base);
+    if(voiceURI)return matching.find(v=>v.voiceURI===voiceURI)||null;
     const exact = matching.filter(v=>String(v.lang).replace(/_/g,"-").toLowerCase()===locale);
     const pool = exact.length ? exact : matching;
     return pool.find(v=>/natural|neural|online|google/i.test(v.name||"")) || pool[0] || null;
   }
+  let diagnostic=null;
   let curAudio = null, objectURL = null, speechEpoch = 0, sequenceEpoch = 0, currentFinish = null;
   function stopCurrent(){
+    if(diagnostic && ["pending","playing"].includes(diagnostic.status))diagnostic.status="cancelled";
     speechEpoch++;
     const done=currentFinish; currentFinish=null; if(done) done(false);
     if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
@@ -58,16 +61,20 @@ const Audio3 = (function(){
     stopCurrent();
     const ticket=speechEpoch,st=Store.settings();
     if(!st.voice||!text)return false;
+    diagnostic={text:String(text),language:opts.language || (locales[st.lang]?st.lang:"id"),source:"pending",status:"pending"};
     const active=()=>ticket===speechEpoch && Boolean(Store.settings().voice);
     const finish=success=>{
       if(!active())return;
+      diagnostic.status=success?"completed":"unavailable";
       const done=currentFinish;currentFinish=null;
       if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
       curAudio=null;
       if(done)done(success);
     };
-    function playFile(src,ownedURL){
+    function playFile(src,ownedURL,source="explicit"){
       if(!active())return Promise.resolve(false);
+      diagnostic.source=source;diagnostic.status="playing";
+      if(!ownedURL)diagnostic.file=src;
       if(ownedURL)objectURL=src;
       const audio=curAudio=new Audio(src);audio.preload="auto";
       return new Promise(resolve=>{
@@ -83,26 +90,28 @@ const Audio3 = (function(){
     // Keep intentionally recorded teacher overrides. A late IndexedDB lookup must
     // never resurrect an obsolete question after another prompt or navigation.
     try{
-      if(language==="id" && typeof VoiceBank!=="undefined"){
+      if(!opts.deviceOnly && !opts.skipTeacher && language==="id" && typeof VoiceBank!=="undefined"){
         const blob=await VoiceBank.get(VoiceBank.hash(String(text)));
         if(!active())return false;
-        if(blob)return playFile(URL.createObjectURL(blob),true);
+        if(blob)return playFile(URL.createObjectURL(blob),true,"teacher");
       }
     }catch(e){if(!active())return false;}
-    if(typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
+    if(!opts.deviceOnly && typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
-    if(natural)return playFile(natural,false); // Never concatenate a replacement sentence.
+    if(natural && !opts.deviceOnly)return playFile(natural,false,"curated"); // Never concatenate a replacement sentence.
     // The pinned v102 Indonesian overlay contains unreviewed eSpeak utterances.
     // A complete file is not evidence of clear Indonesian pronunciation. Keep
     // teacher/curated clips above, but never silently substitute that old voice.
-    if(language!=="id" && window.HCOfflineSpeech){
+    if(!opts.deviceOnly && language!=="id" && window.HCOfflineSpeech){
+      diagnostic.source="offline-whole";diagnostic.status="playing";
       const result=new Promise(resolve=>{currentFinish=resolve;});
       if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true),{wholeOnly:true}))return result;
       currentFinish=null;
     }
-    if(!ttsOk){unavailable();return false;}
-    const voice=pickVoice(language);
-    if(!voice){unavailable();return false;} // Never switch to a wrong-language default.
+    if(!ttsOk){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;}
+    const voice=pickVoice(language,opts.voiceURI);
+    if(!voice){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;} // Never switch to a wrong-language default.
+    diagnostic.source="device-tts";diagnostic.status="playing";diagnostic.voice={name:voice.name,lang:voice.lang,voiceURI:voice.voiceURI||""};
     return new Promise(resolve=>{
       currentFinish=resolve;
       try{
@@ -198,5 +207,5 @@ const Audio3 = (function(){
   }
   function applyMusicSetting(){ if (Store.settings().music) startMusic(); else stopMusic(); }
 
-  return { init, resume, speak, speakSequence, stopSpeak, sfx: SFX, startMusic, stopMusic, applyMusicSetting, hasTTS: ()=>ttsOk };
+  return { inspect:()=>diagnostic?JSON.parse(JSON.stringify(diagnostic)):null, init, resume, speak, speakSequence, stopSpeak, sfx: SFX, startMusic, stopMusic, applyMusicSetting, hasTTS: ()=>ttsOk };
 })();
