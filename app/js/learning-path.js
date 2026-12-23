@@ -100,6 +100,7 @@
   }
 
   function showLanguage() {
+    selected=LP.current();
     setText(selected);
     showScreen("language-step");
     const grid = $("lp-language-grid");
@@ -133,6 +134,7 @@
   }
 
   function showProfiles() {
+    selected=LP.current();
     setText(selected);
     showScreen("profile-step");
   }

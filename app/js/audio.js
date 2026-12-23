@@ -1,6 +1,7 @@
 /* ============================================================
    audio.js — narasi suara (TTS) + efek suara + musik latar
-   Prioritas: rekaman guru → rekaman eksplisit/kurasi → TTS natural Indonesia → audio lama → TTS.
+   Indonesia: rekaman guru → rekaman eksplisit/kurasi → TTS Indonesia.
+   Bahasa lain: rekaman eksplisit/kurasi → audio utuh → TTS dengan locale cocok.
    Tidak semua narasi lama telah diganti; lihat manifest paket narasi.
    ============================================================ */
 const Audio3 = (function(){
@@ -91,19 +92,16 @@ const Audio3 = (function(){
     if(typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural)return playFile(natural,false); // Never concatenate a replacement sentence.
-    // Indonesian legacy corpus includes synthetic whole clips AND stitched words.
-    // Prefer a matching natural-labelled voice for the entire uncatalogued utterance,
-    // not a different voice per word. Recorded teacher/curated/explicit file paths stay first.
-    // Other languages retain their existing offline-first routing.
-    const preferred=ttsOk && language==='id' ? pickVoice(language) : null;
-    const naturalDevice=preferred && /natural|neural|online|google/i.test(preferred.name||'') ? preferred : null;
-    if(!naturalDevice && window.HCOfflineSpeech){
+    // The pinned v102 Indonesian overlay contains unreviewed eSpeak utterances.
+    // A complete file is not evidence of clear Indonesian pronunciation. Keep
+    // teacher/curated clips above, but never silently substitute that old voice.
+    if(language!=="id" && window.HCOfflineSpeech){
       const result=new Promise(resolve=>{currentFinish=resolve;});
       if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true),{wholeOnly:true}))return result;
       currentFinish=null;
     }
     if(!ttsOk){unavailable();return false;}
-    const voice=naturalDevice || pickVoice(language);
+    const voice=pickVoice(language);
     if(!voice){unavailable();return false;} // Never switch to a wrong-language default.
     return new Promise(resolve=>{
       currentFinish=resolve;

@@ -539,7 +539,11 @@ const App = (function(){
   function speakCurrent(){
     const q = currentQ();
     if (!q) return;
-    return Audio3.speak(TX(q.speak != null ? q.speak : q.instruction));
+    const language=Store.settings().lang;
+    const text=q.speak?.[language] || q.instruction?.[language];
+    // Never silently fall back to Indonesian text with a different speech locale.
+    if(!text)return Promise.resolve(false);
+    return Audio3.speak(text,{language});
   }
 
   function buildScene(q){
