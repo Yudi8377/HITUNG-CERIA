@@ -38,9 +38,28 @@ const q=HC_GAME.currentQ(),answer=q.answer,select=document.querySelector('#world
 select.value='ja';select.dispatchEvent(new Event('change',{bubbles:true}));
 return q===HC_GAME.currentQ()&&q.answer===answer&&HC_GAME.state.taps===2&&HC_GAME.state.correct===3&&q.instruction.ja===document.querySelector('#task-instruction').textContent;
 });assert.equal(preserved,true);
+// Returning home must use the most recent world language, not the old home closure.
+await page.evaluate(()=>App.openProfiles());
+assert.equal(await page.locator('#kabi-guide').getAttribute('lang'),'ja');
+await page.evaluate(()=>{App.openMap();const select=document.querySelector('#world-language');select.value='id';select.dispatchEvent(new Event('change',{bubbles:true}));App.openProfiles();});
+assert.equal(await page.locator('#kabi-guide').getAttribute('lang'),'id');
+if(width===375){
+const repeats=await page.evaluate(async()=>{
+App.openMap();const original=Audio3.speak;let pending,request;
+Audio3.speak=(text,options)=>{request={text,options};return pending=original(text,options);};
+let checked=0;
+try{for(const island of Curriculum.islands)for(let level=0;level<6;level++){
+HC_GAME.startLevel(island.id,level);HC_GAME.state.busy=true;
+const q=HC_GAME.currentQ();document.querySelector('#btn-repeat').click();await pending;
+if(request.options?.language!=='id'||request.text!==q.speak.id)throw Error('Indonesian visible question/repeat language mismatch');
+if(document.querySelector('#task-instruction').textContent!==q.instruction.id)throw Error('Indonesian display mismatch');
+checked++;
+}return checked;}finally{Audio3.speak=original;}
+});assert.equal(repeats,48);
+}
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
 assert.deepEqual(errors,[]);await page.close();
 }
-console.log('world-language-controls-browser-test: visible 11-language selector, 8 islands in 11 languages at 3 widths, localized labels/instructions, narration routing and preserved active question PASS. Mock speech, not human listening or installed packs.');
+console.log('world-language-controls-browser-test: visible 11-language selector, 8 islands in 11 languages at 3 widths, localized labels/instructions, narration routing and preserved active question, latest home language and 48 actual Indonesian repeat-button routes PASS. Mock speech, not human listening or installed packs.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
