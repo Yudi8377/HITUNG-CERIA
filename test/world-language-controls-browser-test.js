@@ -7,7 +7,7 @@ try{
 browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 for(const width of [375,768,1440]){
 const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.addInitScript(()=>{window.__speech=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru'].map(lang=>({lang,name:'Test '+lang})),speak(u){__speech.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},cancel(){},addEventListener(){},removeEventListener(){}}});window.Audio=class{play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};navigator.serviceWorker.register=()=>new Promise(()=>{});});
+await page.addInitScript(()=>{window.__speech=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru'].map(lang=>({lang,name:'Test '+lang,voiceURI:'test-'+lang})),speak(u){__speech.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},cancel(){},addEventListener(){},removeEventListener(){}}});window.Audio=class{play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};navigator.serviceWorker.register=()=>new Promise(()=>{});});
 await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
 await page.evaluate(()=>{Store.addPlayer('World check','duck');Store.setSetting('reduceMotion',true);App.openMap();});
 assert.equal(await page.locator('#world-language option').count(),11);
@@ -57,9 +57,26 @@ checked++;
 }return checked;}finally{Audio3.speak=original;}
 });assert.equal(repeats,48);
 }
+await page.evaluate(()=>App.openMap());
+const preferences=await page.evaluate(()=>JSON.stringify(Store.settings()));
+await page.locator('#btn-settings').click();
+await page.locator('#btn-voice-diagnostics').click();
+assert.equal(await page.locator('#voice-diagnostics').count(),1);
+await page.getByRole('button',{name:'1. Rekaman bawaan Indonesia',exact:true}).click();
+await page.waitForFunction(()=>JSON.parse(document.querySelector('#voice-diagnostic-report').value).tests.length===1);
+await page.getByRole('button',{name:'2. Suara perangkat Indonesia',exact:true}).click();
+await page.waitForFunction(()=>JSON.parse(document.querySelector('#voice-diagnostic-report').value).tests.length===2);
+const evidence=JSON.parse(await page.locator('#voice-diagnostic-report').inputValue());
+assert.equal(evidence.tests[0].playback.source,'explicit');
+assert.equal(evidence.tests[1].playback.source,'device-tts');
+assert.equal(evidence.tests[1].playback.voice.lang,'id');
+assert.ok(!JSON.stringify(evidence).includes('World check'),'report must not include player profile');
+await page.locator('#voice-diagnostics').getByRole('button',{name:'Tutup',exact:true}).click();
+assert.equal(await page.locator('#voice-diagnostics').count(),0);
+assert.equal(await page.evaluate(()=>JSON.stringify(Store.settings())),preferences,'diagnostics cannot change preferences');
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
 assert.deepEqual(errors,[]);await page.close();
 }
-console.log('world-language-controls-browser-test: visible 11-language selector, 8 islands in 11 languages at 3 widths, localized labels/instructions, narration routing and preserved active question, latest home language and 48 actual Indonesian repeat-button routes PASS. Mock speech, not human listening or installed packs.');
+console.log('world-language-controls-browser-test: visible 11-language selector, 8 islands in 11 languages at 3 widths, localized labels/instructions, narration routing and preserved active question, latest home language and 48 actual Indonesian repeat-button routes, local recording/device comparison and unchanged preferences PASS. Mock speech, not human listening or installed packs.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

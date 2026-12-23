@@ -1257,6 +1257,7 @@ const App = (function(){
   function openSettings(){
     const st = Store.settings();
     const body = `
+      <div class="switch-row"><span>🔎 Periksa sumber suara<small>Bandingkan rekaman bawaan dan suara perangkat; laporan lokal tanpa menghapus data.</small></span><button class="btn btn-ghost btn-sm" id="btn-voice-diagnostics">Periksa</button></div>
       <div class="switch-row"><span>🗣 ${Lang.t("voice")}<small>${Lang.t("voiceSub")}</small></span>
         <button class="tog ${st.voice?"on":""}" data-k="voice"></button></div>
       <div class="switch-row"><span>🔔 ${Lang.t("sfx")}</span>
@@ -1315,6 +1316,10 @@ const App = (function(){
     const cloudBtn2 = $("btn-teacher-cloud");
     if (cloudBtn2) cloudBtn2.addEventListener("click", ()=>{ closeModal(); openTeacherCloud(); });
 
+    $("btn-voice-diagnostics")?.addEventListener("click",()=>{
+      const q=state.screen==="scr-play"?currentQ():null,language=Store.settings().lang;
+      window.HCVoiceDiagnostics?.open({audio:Audio3,enabled:Store.settings().voice,language,instruction:q?.instruction?.[language]||"",text:q?.speak?.[language]||"",returnFocus:$("btn-voice-diagnostics")});
+    });
     const rv = $("btn-record-voice");
     if (rv) rv.addEventListener("click", ()=>{ Audio3.stopSpeak(); openVoiceRecorder(); });
     const st2 = $("btn-settings-teacher");
