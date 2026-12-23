@@ -25,6 +25,7 @@ const App = (function(){
     built:[],
     slots:[],
     busy:false,
+    interacted:false,
     avatars:["🐰","🐱","🦊","🐼","🐯","🐨","🦁","🐸","🐧","🐢","🦄","🐝"]
   };
 
@@ -216,7 +217,7 @@ const App = (function(){
 
     /* saat bermain */
     $("btn-hint").addEventListener("click", giveHint);
-    $("btn-repeat").addEventListener("click", ()=> speakCurrent());
+    $("btn-repeat").addEventListener("click", ()=>{if(!state.busy)speakCurrent();});
     $("btn-teacher-close").addEventListener("click", ()=> openMap());
     $("btn-export").addEventListener("click", exportCsv);
     $("btn-print-report").addEventListener("click", printReport);
@@ -472,6 +473,7 @@ const App = (function(){
     Audio3.stopSpeak();
     if (state.qIndex >= state.questions.length) return finishLevel();
     state.busy = false;
+    state.interacted = false;
     state.triesThisQ = 0;
     state.markers = [];
     state.taps = 0;
@@ -497,13 +499,10 @@ const App = (function(){
     /* tombol jawaban */
     renderAnswers(q);
 
-    /* narasi suara */
+    /* Do not let the delayed welcome interrupt a child's first touch or hint. */
     setTimeout(()=>{
-      if(epoch!==state.questionEpoch || state.screen!=="scr-play" || state.busy)return;
-      Promise.resolve(speakCurrent()).then(()=>{
-        if(epoch!==state.questionEpoch || state.screen!=="scr-play" || state.busy)return;
-        if(q.scene && (q.scene.t==="wordPicture" || q.scene.t==="wordbuild"))bunyiKataSusun(q);
-      });
+      if(epoch!==state.questionEpoch || state.screen!=="scr-play" || state.busy || state.interacted)return;
+      speakCurrent();
     }, 260);
     startTimer(q);
   }
@@ -539,6 +538,7 @@ const App = (function(){
   function speakCurrent(){
     const q = currentQ();
     if (!q) return;
+    state.interacted=true;
     const language=Store.settings().lang;
     const text=q.speak?.[language] || q.instruction?.[language];
     // Never silently fall back to Indonesian text with a different speech locale.
@@ -717,6 +717,7 @@ const App = (function(){
       bar.appendChild(chk);
       const rst = el("button","btn btn-ghost btn-sm","↺ " + Lang.t("reset"));
       rst.addEventListener("click", ()=>{
+        if(state.busy)return;
         state.order = [];
         World.clearProps();
         buildScene(currentQ());
@@ -731,6 +732,7 @@ const App = (function(){
       bar.appendChild(chk);
       const rst = el("button","btn btn-ghost btn-sm","↺ " + Lang.t("reset"));
       rst.addEventListener("click", ()=>{
+        if(state.busy)return;
         state.built = [];
         World.clearProps();
         buildScene(currentQ());
@@ -771,6 +773,7 @@ const App = (function(){
     if (state.busy) return;
     const q = currentQ();
     if (!q) return;                     /* ketukan sisa dari soal sebelumnya: abaikan */
+    state.interacted=true;
     const correct = isCorrect(q, value);
     resolve(correct, value);
   }
@@ -783,12 +786,7 @@ const App = (function(){
       else World.pressTile(target, 250);
       if (payload.groupIndex != null) World.goyang(target, 0.06);
     }catch(e){}
-    /* sebut nama benda sekali (ramah anak yang belum bisa membaca) */
-    if (payload.type === "prop" && !target.userData.sedangHopTetap){
-      const nama = namaBenda(payload.kind);
-      const kata = Store.settings().lang === "en" ? nama : nama;
-      if (Store.settings().voice) Audio3.speak(kata, {rate:0.95});
-    }
+    // Visual animation only. The interaction handler owns the single utterance.
   }
 
   /* jawaban lewat objek 3D */
@@ -796,8 +794,9 @@ const App = (function(){
     if (!payload) return;
     const q = currentQ();
     if (!q || state.busy) return;
+    state.interacted=true;
 
-    /* ---- semua jenis peraga: sentuh = melompat + namanya disebut ---- */
+    /* ---- animate the touch; each accepted interaction owns its narration ---- */
     if (payload.type === "prop" || payload.type === "shape" || payload.type === "letter" ||
         payload.type === "number" || payload.type === "dice"){
       animasiSentuh(payload, target);
@@ -823,10 +822,10 @@ const App = (function(){
         state.markers.push(p);
         World.markProp(p, state.taps);
         Audio3.sfx.count();
-        if (Store.settings().voice) Audio3.speak(String(state.taps), {rate:0.95});
+        const narration=Audio3.speak(String(state.taps), {rate:0.95,language:Store.settings().lang});
         World.floatText(state.taps, new THREE.Vector3(p.position.x, p.position.y + 1.3, p.position.z), "#1d3557");
         if (state.taps >= q.answer){
-          setTimeout(()=> resolve(true, state.taps), 420);
+          afterInteractionSpeech(narration,()=>resolve(true,state.taps));
         }
         return;
       }
@@ -860,12 +859,12 @@ const App = (function(){
     if (payload.type === "shape"){
       answerChoice(payload.shape);
       const geoG = target;
-      World.floatText(payload.shape, new THREE.Vector3(geoG.position.x, geoG.position.y + 1.0, geoG.position.z), "#1d3557");
+      World.floatText(namaBentuk(payload.shape), new THREE.Vector3(geoG.position.x, geoG.position.y + 1.0, geoG.position.z), "#1d3557");
       return;
     }
     if (payload.type === "letter"){
-      bunyiHuruf(payload.value);
       if (q.mode === "build"){ handleBuildTap(payload, target); return; }
+      // Choice feedback owns playback; do not start and instantly cut a letter clip.
       answerChoice(payload.value);
       return;
     }
@@ -890,11 +889,13 @@ const App = (function(){
     const n = state.order.length;
     World.floatText(String(n), new THREE.Vector3(target.position.x, target.position.y + 2.6, target.position.z), "#ff7b6b");
     Audio3.sfx.count();
+    const narration=Audio3.speak(String(currentQ().groups[gi]),{language:Store.settings().lang});
     if (state.order.length === currentQ().groups.length){
-      setTimeout(checkOrder, 350);
+      afterInteractionSpeech(narration,checkOrder);
     }
   }
   function checkOrder(){
+    if(state.busy)return;
     const q = currentQ();
     if (state.order.length !== q.groups.length){
       toast("Ketuk semua kelompok dulu ya 🙂");
@@ -911,16 +912,19 @@ const App = (function(){
     if(!info)return;
     const lang=Store.settings().lang;
     const file=(typeof HCHurufAudio!=="undefined" && HCHurufAudio.huruf(lang, info.i))
-      || "audio/abc/huruf-"+("0"+info.i).slice(-2)+".mp3";
-    return Audio3.speak(info.nama || String(ch),{file,language:lang});
+      || (lang==="id"?"audio/abc/huruf-"+("0"+info.i).slice(-2)+".mp3":null);
+    return Audio3.speak(lang==="id"?info.nama:String(ch),{...(file?{file}:{}),language:lang});
   }
 
   /* Original word recordings are retained; one audio owner prevents overlap. */
   function bunyiKataSusun(q){
+    const language=Store.settings().lang;
+    // Current Latin word targets are Indonesian. Never append an unexpected
+    // Indonesian word clip to guidance in another language.
+    if(language!=="id")return Promise.resolve(false);
     const kunci=String(q.answer||"").toLowerCase();
     const info=(typeof HC_KATA_PETA!=="undefined")?HC_KATA_PETA[kunci]:null;
-    if(!info)return;
-    return Audio3.speak(kunci,{file:"audio/kata/"+kunci+".mp3",language:"id"});
+    return Audio3.speak(kunci,{...(info?{file:"audio/kata/"+kunci+".mp3"}:{}),language});
   }
 
   /* susun kata */
@@ -939,15 +943,28 @@ const App = (function(){
       slot.add(p);
     }
     Audio3.sfx.pop();
+    const narration=bunyiHuruf(payload.value);
     if (state.built.length === q.answer.length){
-      bunyiKataSusun(q);                       /* anak mendengar kata yang ia susun */
-      setTimeout(checkBuild, 300);
+      afterInteractionSpeech(narration,checkBuild);
     }
   }
   function checkBuild(){
+    if(state.busy)return;
     const q = currentQ();
     const word = state.built.map(b=>b.ch).join("");
-    resolve(word === q.answer, word);
+    if(word===q.answer)afterInteractionSpeech(bunyiKataSusun(q),()=>resolve(true,word));
+    else resolve(false,word); // Do not pronounce the target as if a wrong build were correct.
+  }
+
+  function afterInteractionSpeech(narration,action){
+    const epoch=state.questionEpoch;
+    state.busy=true;
+    let timeout;
+    Promise.race([Promise.resolve(narration).catch(()=>false),new Promise(resolve=>{timeout=setTimeout(resolve,8000);})]).then(()=>{
+      clearTimeout(timeout);
+      if(epoch!==state.questionEpoch || state.screen!=="scr-play")return;
+      state.busy=false;action();
+    });
   }
 
   /* ============================================================
@@ -1020,6 +1037,7 @@ const App = (function(){
     return Array.isArray(q.answer)?q.answer.join(", "):String(q.answer);
   }
   function displayAnswer(q){
+    if(q.answerType==="shape")return namaBentuk(q.answer);
     if (q.answer && q.answer.shape) return shapeEmoji(q.answer.shape);
     if (q.answer && q.answer.prop) return itemByKind(q.answer.prop).emoji;
     return String(q.answer);
@@ -1043,6 +1061,8 @@ const App = (function(){
   function giveHint(){
     const q = currentQ();
     if (!q) return;
+    if(state.busy)return;
+    state.interacted=true;
     state.triesThisQ = Math.max(0, state.triesThisQ); // hint tidak dihitung salah
     let hint = "";
     if (q.scene && q.scene.t === "counters"){
