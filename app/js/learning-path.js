@@ -116,6 +116,7 @@
   function showTrail(lang, save) {
     selected = LP.valid(lang) || "id";
     if (save !== false) LP.set(selected);
+    root.App?.setNarrationLanguage?.(selected);
     setText(selected);
     renderTrail(selected);
     showScreen("learning-step");

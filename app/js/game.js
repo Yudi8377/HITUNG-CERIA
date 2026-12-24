@@ -913,7 +913,8 @@ const App = (function(){
     const lang=Store.settings().lang;
     const file=(typeof HCHurufAudio!=="undefined" && HCHurufAudio.huruf(lang, info.i))
       || (lang==="id"?"audio/abc/huruf-"+("0"+info.i).slice(-2)+".mp3":null);
-    return Audio3.speak(lang==="id"?info.nama:String(ch),{...(file?{file}:{}),language:lang});
+    const foreign=typeof HC_ABJAD_BHS!=="undefined"?HC_ABJAD_BHS[info.i]?.huruf?.[lang]:null;
+    return Audio3.speak(lang==="id"?info.nama:(foreign||String(ch)),{...(file?{file}:{}),language:lang});
   }
 
   /* Original word recordings are retained; one audio owner prevents overlap. */
@@ -1030,6 +1031,11 @@ const App = (function(){
     }
   }
   function spokenAnswer(q){
+    if(Store.settings().lang==="ar" && /^[A-Za-z]$/.test(String(q.answer))){
+      const names=['إيه','بي','سي','دي','إي','إف','جي','إتش','آي','جيه','كيه','إل','إم','إن','أو','پي','كيو','آر','إس','تي','يو','ڤي','دبليو','إكس','واي','زد'];
+      return names[String(q.answer).toUpperCase().charCodeAt(0)-65];
+    }
+    if(Store.settings().lang==="ar" && q.mode==="build")return 'الكلمة المعروضة';
     if(q.answerType==="shape")return namaBentuk(q.answer);
     if(q.answer?.shape)return namaBentuk(q.answer.shape);
     if(q.answer?.prop)return namaBenda(q.answer.prop);
