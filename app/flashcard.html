@@ -173,6 +173,7 @@
   }
 
   function render(){
+    stopCardAudio();
     const it = kini();
     const [kata, ucap] = hcKata(it, lang);
     const L = HC_LANG[lang];
@@ -202,31 +203,32 @@
     setTimeout(pramuatKata, 400);
   }
 
-  /* ---------- suara ----------
-     Setiap kata di setiap bahasa memakai REKAMAN MP3 sendiri
-     (audio/kamus/<bahasa>/<grup>-<kunci>.mp3) dari penutur asli bahasa itu.
-     Sebelumnya modul ini memutar rekaman kata Arab hijaiyah untuk kata
-     Indonesia (mis. "Apel" berbunyi تُفَّاحَة) dan memakai suara bawaan
-     perangkat untuk Inggris/Arab — yang sering tidak tersedia sehingga
-     suara tidak keluar. */
-  let audioEl = null;
+  /* Use the selected card's dedicated recording, never the generated overlay. */
+  let audioEl = null, audioTicket = 0;
+  function stopCardAudio(){
+    audioTicket++;
+    if(audioEl){audioEl.onended=audioEl.onerror=null;audioEl.pause();audioEl=null;}
+    window.HCOfflineSpeech?.stop();
+  }
+  window.addEventListener('pagehide',stopCardAudio);
   function grupSuara(){
     return deckKey === "angka" ? "angka" : deckKey === "warna" ? "warna" : "benda";
   }
   function say(){
-    const it = kini();
+    stopCardAudio();
+    const it = kini(), ticket=audioTicket;
     const [kata] = hcKata(it, lang);
     if (!kata) return;
-    if(window.HCOfflineSpeech&&window.HCOfflineSpeech.play(lang,kata,()=>{ $("hint").textContent="Audio belum dapat diputar. Ketuk tombol suara lagi."; }))return;
     const src = `audio/kamus/${lang}/${grupSuara()}-${it.key}.mp3`;
+    const unavailable=()=>{
+      if(ticket!==audioTicket)return;
+      $("hint").textContent=lang==='ar'?'تعذّر تشغيل الصوت. اضغط زر الصوت للمحاولة مجددًا.':lang==='id'?'Audio belum dapat diputar. Ketuk tombol suara lagi.':'Audio unavailable. Tap the speaker to retry.';
+    };
     try{
-      if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
       audioEl = new Audio(src);
-      /* satu suara saja: rekaman asli. Bila gagal, coba sekali lagi; suara
-         bawaan perangkat TIDAK dipakai lagi supaya pelafalan tidak bercampur. */
-      audioEl.onerror = ()=>{ audioEl = new Audio(src); audioEl.play().catch(()=>{}); };
-      audioEl.play().catch(()=>{ /* menunggu ketukan anak */ });
-    }catch(e){}
+      audioEl.onerror=unavailable;
+      const playing=audioEl.play();if(playing?.catch)playing.catch(unavailable);
+    }catch(e){unavailable();}
   }
   /* ---------- kendali ---------- */
   $("card").onclick = ()=>{ $("card").classList.toggle("flip"); };

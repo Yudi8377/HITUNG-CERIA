@@ -17,8 +17,8 @@ function report(){
   const pending=inventory.rows.filter(r=>r.language==='id').map(r=>({island:r.island,sampledQuestions:r.sampledQuestions,curatedQuestions:r.curatedWholeSentenceQuestions,pendingUnique:r.pendingWholeSentence.length}));
   const blockers=[];
   if(assetErrors.length)blockers.push({id:'asset-integrity',owner:'engineering',detail:assetErrors.join('; ')});
-  if(pending.some(r=>r.pendingUnique))blockers.push({id:'narration-coverage',owner:'audio/content',detail:'Unreviewed legacy narration remains. Missing curated coverage is not proof existing audio is bad. Review before replacing good recordings.'});
-  if(!inventory.dynamicFeedback.curated)blockers.push({id:'dynamic-feedback',owner:'audio/engineering',detail:inventory.dynamicFeedback.expression+' has no curated complete recording; natural-device voice is preferred when available, otherwise legacy narration remains.'});
+  if(pending.some(r=>r.pendingUnique))blockers.push({id:'narration-coverage',owner:'audio/content',detail:'Curated Indonesian whole-sentence coverage is incomplete. Uncovered prompts require a matching device voice; the old id/ar generated overlay is disabled. Review existing recordings before replacement.'});
+  if(!inventory.dynamicFeedback.curated)blockers.push({id:'dynamic-feedback',owner:'audio/engineering',detail:inventory.dynamicFeedback.expression+' has no curated complete recording; a matching device voice is required when no explicit recording exists; otherwise speech is unavailable.'});
   blockers.push(
     {id:'human-listening',owner:'content reviewer',detail:'No recorded acceptance of pronunciation, intonation and consistent voice across all islands.'},
     {id:'android-acceptance',owner:'device tester',detail:'Real Android online/offline, upgrade and existing learner-progress preservation acceptance is not recorded.'},
