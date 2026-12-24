@@ -6,7 +6,11 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{
 browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 for(const width of [375,768,1440]){
-const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
+// Test-only access to the production pick callback; no debug hook is shipped.
+const gameSource=fs.readFileSync(path.join(root,'js/game.js'),'utf8');
+assert.ok(gameSource.includes('World.onPick(onPropPick);'));
+await page.route('**/js/game.js',route=>route.fulfill({contentType:'application/javascript',body:gameSource.replace('World.onPick(onPropPick);','World.onPick(onPropPick); window.__testWorldPick=onPropPick;')}));page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>{window.__speech=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru'].map(lang=>({lang,name:'Test '+lang,voiceURI:'test-'+lang})),speak(u){__speech.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},cancel(){},addEventListener(){},removeEventListener(){}}});window.Audio=class{play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};navigator.serviceWorker.register=()=>new Promise(()=>{});});
 await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
 await page.evaluate(()=>{Store.addPlayer('World check','duck');Store.setSetting('reduceMotion',true);App.openMap();});
@@ -49,13 +53,21 @@ App.openMap();const original=Audio3.speak;let pending,request;
 Audio3.speak=(text,options)=>{request={text,options};return pending=original(text,options);};
 let checked=0;
 try{for(const island of Curriculum.islands)for(let level=0;level<6;level++){
-HC_GAME.startLevel(island.id,level);HC_GAME.state.busy=true;
+HC_GAME.startLevel(island.id,level);HC_GAME.state.interacted=true;
 const q=HC_GAME.currentQ();document.querySelector('#btn-repeat').click();await pending;
 if(request.options?.language!=='id'||request.text!==q.speak.id)throw Error('Indonesian visible question/repeat language mismatch');
 if(document.querySelector('#task-instruction').textContent!==q.instruction.id)throw Error('Indonesian display mismatch');
 checked++;
 }return checked;}finally{Audio3.speak=original;}
 });assert.equal(repeats,48);
+}
+if(width===375){
+const actualTouch=await page.evaluate(async()=>{
+HC_GAME.startLevel('count',3);HC_GAME.state.interacted=true;
+const original=Audio3.speak,requests=[];let pending;
+Audio3.speak=(text,options)=>{requests.push(String(text));return pending=original(text,options);};
+try{const prop=World.allProps().find(p=>p.userData.pickPayload?.type==='prop');if(!prop)throw Error('No actual count prop');__testWorldPick(prop.userData.pickPayload,prop);await pending;return requests;}finally{Audio3.speak=original;App.openMap();}
+});assert.deepEqual(actualTouch,['1'],'actual rendered count interaction must not also start a noun utterance');
 }
 await page.evaluate(()=>App.openMap());
 const preferences=await page.evaluate(()=>JSON.stringify(Store.settings()));

@@ -1,0 +1,14 @@
+'use strict';
+/* Decode real reachable Indonesian media. This is NOT speech recognition/listening. */
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),http=require('node:http'),{chromium}=require('playwright');
+(async()=>{const root=path.resolve('www');const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new URL(req.url,'http://app').pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();res.setHeader('Content-Type',({'.js':'application/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.mp3':'audio/mpeg'})[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
+try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{navigator.serviceWorker.register=()=>new Promise(()=>{});});await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+const result=await page.evaluate(async()=>{
+const manifest=await (await fetch('audio/narration-id-v1/manifest.json')).json();
+const letters=HC_ABJAD.map(row=>HCHurufAudio.huruf('id',row.i));
+const words=KATA_HURUF.filter(row=>row[0].length<=5&&HC_KATA_PETA[row[0].toLowerCase()]).map(row=>'audio/kata/'+row[0].toLowerCase()+'.mp3');
+const files=[...new Set([...manifest.files.map(row=>row.file),...letters,...words])],decoder=new OfflineAudioContext(1,1,44100);
+for(const file of files){const response=await fetch(file);if(!response.ok)throw Error('Missing media: '+file);const bytes=await response.arrayBuffer(),buffer=await decoder.decodeAudioData(bytes);if(!(buffer.duration>.1&&buffer.duration<60))throw Error('Invalid duration: '+file);const pcm=buffer.getChannelData(0);let peak=0;for(let i=0;i<pcm.length;i++){if(!Number.isFinite(pcm[i]))throw Error('Invalid audio samples: '+file);peak=Math.max(peak,Math.abs(pcm[i]));}if(peak<.00001)throw Error('Silent audio file: '+file);}
+return {curated:manifest.files.length,letters:letters.length,words:words.length,total:files.length};
+});assert.equal(result.curated,60);assert.equal(result.letters,26);assert.equal(result.words,29);assert.equal(result.total,115);assert.deepEqual(errors,[]);console.log('world-id-media-browser-test: 115 real Indonesian assets decode with non-silent finite samples (60 curated, 26 letter, 29 reachable word recordings). No pronunciation/language certification.');
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}})().catch(error=>{console.error(error);process.exitCode=1;});
