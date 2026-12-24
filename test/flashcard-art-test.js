@@ -14,7 +14,7 @@ function element() {
 }
 const document = {documentElement:{},createElement:element,
   getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);}};
-const window = {document,localStorage:{getItem:()=> 'id'},location:{pathname:'/flashcard.html'}};
+const window = {addEventListener(){},document,localStorage:{getItem:()=> 'id'},location:{pathname:'/flashcard.html'}};
 const context = vm.createContext({window,document,setTimeout(){},Intl});
 for (const file of ['js/learning-language.js','js/kamus11.js']) vm.runInContext(read(file),context);
 vm.runInContext(read('flashcard.html').match(/<script>\s*([\s\S]*?)<\/script>/)[1],context);
@@ -50,3 +50,10 @@ for (const source of objectArtwork) {
 }
 assert.equal(window.HCLearningLanguage.artwork('kupu','benda','butterfly'), 'assets3d/learn-butterfly.png');
 assert.equal(window.HCLearningLanguage.artwork('kurakura','benda','turtle'), 'assets3d/learn-turtle.png');
+// Check every dedicated id/ar card recording, not just the first visible card.
+let media=0;
+for(const language of ['id','ar'])for(const [group,keys] of vm.runInContext(`[['benda',Object.keys(HC_BENDA)],['warna',Object.keys(HC_WARNA)],['angka',HC_ANGKA.map(a=>'n'+a.n)]]`,context))for(const key of keys){
+ const file=`app/audio/kamus/${language}/${group}-${key}.mp3`;
+ assert.ok(fs.existsSync(file),file);assert.ok(fs.statSync(file).size>380,file);media++;
+}
+console.log('flashcard-art-test: '+media+' dedicated id/ar card recording paths present; existence is not pronunciation certification.');

@@ -55,7 +55,7 @@ const HCKosakataAudio = (() => {
      tanpa sengaja melafalkan kata dengan bahasa lain. */
   function speak(language, text, platform, onUnavailable, isCurrent) {
     const audioHost=platform||(typeof window!=='undefined'?window:null);
-    if(audioHost&&audioHost.HCOfflineSpeech&&audioHost.HCOfflineSpeech.play(language,text,onUnavailable,isCurrent))return true;
+    if(!["id","ar"].includes(language)&&audioHost&&audioHost.HCOfflineSpeech&&audioHost.HCOfflineSpeech.play(language,text,onUnavailable,isCurrent))return true;
     const locale = LOCALE[language];
     const host = platform || (typeof window !== "undefined" ? window : null);
     const synth = host && host.speechSynthesis;
@@ -73,7 +73,7 @@ const HCKosakataAudio = (() => {
     const say = voice => {
       if (!active()) return false;
       try {
-        const utterance = new Utterance(text);
+        const utterance = new Utterance(host.HCSpeechText?.prepare(language,text)||text);
         utterance.lang = locale;
         utterance.voice = voice;
         utterance.rate = 0.84;

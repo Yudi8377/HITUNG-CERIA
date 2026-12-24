@@ -5,7 +5,7 @@ try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABL
 window.__spoken=[];window.__clips=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
 const locales=['id-ID','en-US','ar-SA','zh-CN','hi-IN','es-ES','fr-FR','ja-JP','ko-KR','pt-BR','ru-RU'];
 Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},getVoices:()=>locales.map(lang=>({lang,name:'Test '+lang})),speak(u){window.__spoken.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},addEventListener(){},removeEventListener(){}}});
-window.Audio=class{constructor(src){this.src=src;}play(){window.__clips.push(this.src);queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};
+window.Audio=class{constructor(src){this.src=src;}play(){window.__clips.push(this.src);queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){this.paused=true;}load(){}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register=()=>new Promise(()=>{});
 });const base='http://127.0.0.1:'+server.address().port;
 if(process.env.HC_TEST_OFFLINE_FIXTURE==='1')await page.route('**/js/offline-audio-manifest.js',route=>route.fulfill({contentType:'application/javascript',body:`window.HCOfflineAudioManifest=new Proxy({}, {get:(target,key)=>{const language=typeof key==='string'&&key.match(/^(id|en|ar|zh|hi|es|fr|ja|ko|pt|ru)/)?.[0];if(!language)return null;return target[key]||(target[key]='audio/offline-v102/routing-fixture-'+language+'.mp3');}});`}));
@@ -17,10 +17,27 @@ await page.selectOption('#math-language',lang);
 for(const lesson of ['tambah','kurang','banding']){await page.locator('[data-lesson="'+lesson+'"]').click();await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#math-listen').click();await assertNarration(lang,lang+'/'+lesson);}
 }
 await page.goto(base+'/belajar.html');for(const lang of ['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru']){await page.locator('[data-b="'+lang+'"]').click();await page.locator('[data-k="hitung"]').click();await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#quiz-listen').click();await assertNarration(lang,'hub/'+lang);await page.locator('[data-k="huruf"]').click();assert.ok(await page.locator('.pilihan button').count()>0,'non-Latin initial-letter quiz '+lang);await page.locator('#tutupArena').click();}
+// Exercise vocabulary fallback with the legacy overlay present, not merely media decoding.
+for(const route of ['kosakata.html','literasi.html','huruf.html','story.html']){
+await page.goto(base+'/'+route);
+for(const lang of ['id','ar']){
+const trace=await page.evaluate(lang=>{window.__spoken=[];window.__clips=[];let legacy=0;const old=window.HCOfflineSpeech;window.HCOfflineSpeech={play(){legacy++;return true;}};const ok=HCKosakataAudio.speak(lang,lang==='id'?'APEL':'تفاحة',window);window.HCOfflineSpeech=old;return {ok,legacy,spoken:window.__spoken};},lang);
+assert.equal(trace.ok,true,route);assert.equal(trace.legacy,0,route+' must not select old '+lang+' synthesis');assert.equal(trace.spoken[0].lang.split('-')[0],lang);if(lang==='id')assert.equal(trace.spoken[0].text,'apel');
+}}
+await page.goto(base+'/flashcard.html');
+for(const lang of ['id','ar']){
+await page.locator('#langs button[lang="'+lang+'"]').click();
+await page.evaluate(()=>{window.__spoken=[];window.__clips=[];window.__legacyCalls=0;window.HCOfflineSpeech.play=()=>{window.__legacyCalls++;return true;};});
+await page.locator('#say').click();const trace=await page.evaluate(()=>({clips:window.__clips,legacy:window.__legacyCalls,spoken:window.__spoken}));
+assert.equal(trace.legacy,0);assert.equal(trace.spoken.length,0);assert.equal(trace.clips.length,1);assert.ok(trace.clips[0].startsWith('audio/kamus/'+lang+'/'));
+}
+// A recording left playing must be stopped by card/language navigation.
+await page.evaluate(()=>{window.__lastCard=null;const OldAudio=window.Audio;window.Audio=class extends OldAudio{constructor(src){super(src);window.__lastCard=this;}};});
+await page.locator('#say').click();await page.locator('#next').click();assert.equal(await page.evaluate(()=>window.__lastCard.paused),true);
 await page.goto(base+'/huruf.html');await page.locator('#pilihBhs button').nth(1).click();await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#btnKata').click();assert.equal((await page.evaluate(()=>window.__clips)).length,1);assert.equal((await page.evaluate(()=>window.__spoken)).length,0,'word must not append automatic translator');await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#btnArti').click();await assertNarration('id','explicit Indonesian meaning');await page.goto(base+'/index.html');await page.waitForFunction(()=>window.HC_GAME&&window.HCWorldNarration);const world=await page.evaluate(async()=>{
 Store.addPlayer('Routing test','duck');let checked=0;
 for(const lang of window.HCWorldNarration.languages){Store.setSetting('lang',lang);Lang.set(lang);for(const island of window.Curriculum.islands){window.HC_GAME.startLevel(island.id,0);window.HC_GAME.state.busy=true;const q=window.HC_GAME.currentQ();if(document.getElementById('task-instruction').textContent!==q.instruction[lang])throw Error('Wrong visible question '+lang+'/'+island.id);window.__spoken=[];window.__clips=[];if(!await Audio3.speak(q.speak[lang]))throw Error('Missing narration '+lang+'/'+island.id);if(window.__spoken.length&&window.__spoken[0].lang.split('-')[0]!==lang)throw Error('Wrong narration voice '+lang);checked++;}}return checked;
 });assert.equal(world,88);await page.locator('#btn-settings').click();assert.equal(await page.locator('#sel-lang option').count(),11);await page.selectOption('#sel-lang','ja');assert.equal(await page.evaluate(()=>window.HC_GAME.currentQ().narrationLanguage),'ja');
 assert.deepEqual(errors,[]);
-console.log('learning-speech-browser-test: all 11 locales on addition/subtraction/comparison and hub, 88 world island/language combinations, 11 world settings, in-question language switch, repeat controls, non-Latin quizzes, no automatic duplicate meaning PASS. Mock audio/TTS routing (offline fixture: '+(process.env.HC_TEST_OFFLINE_FIXTURE==='1')+'), not auditory acceptance.');
+console.log('learning-speech-browser-test: all 11 locales on addition/subtraction/comparison and hub, 88 world island/language combinations, 11 world settings, in-question language switch, repeat controls, non-Latin quizzes, vocabulary fallbacks on four pages, dedicated flashcard source/cancellation and no automatic duplicate meaning PASS. Mock audio/TTS routing (offline fixture: '+(process.env.HC_TEST_OFFLINE_FIXTURE==='1')+'), not auditory acceptance.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
