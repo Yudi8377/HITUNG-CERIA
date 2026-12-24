@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright'),{isRecordingForLanguage}=require('./helpers/recording-locale');
 (async()=>{const root=path.resolve('www'),server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new URL(req.url,'http://app').pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();res.setHeader('Content-Type',({'.js':'application/javascript','.html':'text/html','.css':'text/css'})[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
-try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});const page=await browser.newPage(),errors=[];const curated=JSON.parse(fs.readFileSync(path.join(root,'audio/narration-id-v1/manifest.json'),'utf8')).files;await page.addInitScript({content:'window.__isRecordingForLanguage='+isRecordingForLanguage.toString()+';'});page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{
+try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});const page=await browser.newPage(),errors=[];const curated=JSON.parse(fs.readFileSync(path.join(root,'audio/narration-id-v1/manifest.json'),'utf8')).files.concat(JSON.parse(fs.readFileSync(path.join(root,'audio/questions-ar-v1/manifest.json'),'utf8')).files);await page.addInitScript({content:'window.__isRecordingForLanguage='+isRecordingForLanguage.toString()+';'});page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{
 window.__spoken=[];window.__clips=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
 const locales=['id-ID','en-US','ar-SA','zh-CN','hi-IN','es-ES','fr-FR','ja-JP','ko-KR','pt-BR','ru-RU'];
 Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},getVoices:()=>locales.map(lang=>({lang,name:'Test '+lang})),speak(u){window.__spoken.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},addEventListener(){},removeEventListener(){}}});
@@ -53,7 +53,8 @@ await page.evaluate(({lang,island})=>{Store.setSetting('lang',lang);Lang.set(lan
 await page.locator('#btn-repeat').click();await page.waitForFunction(()=>window.__clips.length>0);
 const trace=await page.evaluate(()=>({clips:window.__clips,spoken:window.__spoken,inspect:Audio3.inspect(),guidance:document.getElementById('recorded-guidance-status')?.textContent||''}));
 assert.equal(trace.spoken.length,0,'must not need native voices '+lang+'/'+island);
-assert.ok(trace.clips[0].startsWith(lang==='ar'?'audio/guidance-id-ar-v1/ar-':'audio/'),lang+'/'+island);
+assert.ok((lang==='ar'?(trace.clips[0].startsWith('audio/guidance-id-ar-v1/ar-')||trace.clips[0].startsWith('audio/questions-ar-v1/')):trace.clips[0].startsWith('audio/')),lang+'/'+island);
+if(trace.inspect.source==='exact-question'){assert.equal(trace.inspect.spokenText,trace.inspect.text);assert.equal(await page.locator('#recorded-guidance-status:visible').count(),0);}
 if(trace.inspect.source==='recorded-guidance')assert.ok(trace.guidance.includes(lang==='ar'?'إرشاد صوتي':'Panduan suara'));
 }
 assert.deepEqual(errors,[]);

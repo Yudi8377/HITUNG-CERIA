@@ -100,6 +100,8 @@ const Audio3 = (function(){
     if(!opts.deviceOnly && typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural && !opts.deviceOnly)return playFile(natural,false,"curated"); // Never concatenate a replacement sentence.
+    const exactQuestion=window.HCExactQuestionAudio?.source(language,text);
+    if(exactQuestion && !opts.deviceOnly){diagnostic.spokenText=String(text);return playFile(exactQuestion,false,"exact-question");}
     const packaged=window.HCSpeechText?.recording(language,text);
     if(packaged && !opts.deviceOnly)return playFile(packaged,false,"packaged-number");
     // The pinned v102 Indonesian/Arabic overlay contains unreviewed eSpeak utterances.
@@ -116,6 +118,7 @@ const Audio3 = (function(){
       // Only caller-selected, packaged guidance in the same language; never play
       // another language or pretend this reads the changing question verbatim.
       if(!opts.deviceOnly && g && g.language===language && window.HCRecordedGuidance?.files.some(f=>f.file===g.file&&f.text===g.text)){
+        diagnostic.spokenText=g.text;
         if(window.dispatchEvent && typeof CustomEvent!=="undefined")window.dispatchEvent(new CustomEvent("hc-recorded-guidance",{detail:{language,text:g.text}}));
         return playFile(g.file,false,"recorded-guidance");
       }
