@@ -19,7 +19,7 @@ function speak(language,text,options){
  voiceListener=()=>{if(!active())return;const v=pick();if(!v)return;synth.removeEventListener?.('voiceschanged',voiceListener);voiceListener=null;if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;say(v);};synth.addEventListener?.('voiceschanged',voiceListener);voiceTimer=setTimeout(unavailable,1200);
  };
  const fallback=()=>{if(!active())return;if((root.HCSpeechText?.allowLegacy(language) ?? !["id","ar"].includes(language))&&root.HCOfflineSpeech?.play(language,String(text),unavailable,active,()=>done(true)))return;tts();};
- const file=options.file||root.HCRecordedGuidance?.exact(language,text)||root.HCNaturalNarration?.source(language,text)||root.HCSpeechText?.recording(language,text);
+ const file=options.file||root.HCRecordedGuidance?.exact(language,text)||root.HCNaturalNarration?.source(language,text)||root.HCExactQuestionAudio?.source(language,text)||root.HCSpeechText?.recording(language,text);
  if(file&&/^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(file)){
  let failed=false;const fail=()=>{if(!active()||failed)return;failed=true;if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null;}fallback();};
  try{audio=new root.Audio(file);audio.onended=()=>done(true);audio.onerror=fail;const p=audio.play();if(p?.catch)p.catch(fail);}catch(e){fail();}

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "voice": "voice-04 (user selected)",
+  "scope": "Ten exact Arabic spoken instructions for count/tap-all, comparison/order, pattern and Latin-letter activities. No aliases for changing numbers, shapes, arithmetic or stories. Not complete curriculum narration.",
+  "humanPronunciationReview": false,
+  "physicalDeviceAcceptance": false,
+  "files": [
+    {
+      "language": "ar",
+      "text": "كم عدد الأشياء؟",
+      "file": "audio/questions-ar-v1/count.mp3",
+      "bytes": 13183,
+      "sha256": "00d00a2cd4b1075fb6ef9d7abf4af7b41be68bb6b1be84ee5711e532f5ebfc0e"
+    },
+    {
+      "language": "ar",
+      "text": "المس جميع الأشياء وعدّها.",
+      "file": "audio/questions-ar-v1/tap-all.mp3",
+      "bytes": 20915,
+      "sha256": "5fd92d568fec68dfb2dbdc5c2d9540ce85fe32b59b5141a814adbcb60c8155d4"
+    },
+    {
+      "language": "ar",
+      "text": "أي مجموعة فيها أشياء أكثر؟",
+      "file": "audio/questions-ar-v1/compare.mp3",
+      "bytes": 18408,
+      "sha256": "7df69693a47c87ff14964caa97f1070072caa939c6a1b80bea9d0c01cd60111d"
+    },
+    {
+      "language": "ar",
+      "text": "أي عدد أكبر؟",
+      "file": "audio/questions-ar-v1/bigger.mp3",
+      "bytes": 10675,
+      "sha256": "0ac4fe46b99c1d9ab340a3132a632c1dd9346792db726048401e85252139a028"
+    },
+    {
+      "language": "ar",
+      "text": "المس المجموعات من الأقل إلى الأكثر.",
+      "file": "audio/questions-ar-v1/order.mp3",
+      "bytes": 26140,
+      "sha256": "018942585c8c5286786c1d89a1e0e06ec5e27bad38ffbb54f36312fe1316e1c5"
+    },
+    {
+      "language": "ar",
+      "text": "ما الصورة التالية في النمط؟",
+      "file": "audio/questions-ar-v1/pattern.mp3",
+      "bytes": 15900,
+      "sha256": "d8a5ebbf46c3c18270bc2859600d848330c2153de8f4aabd889548fa8c52e27a"
+    },
+    {
+      "language": "ar",
+      "text": "ما الحرف الأول في الكلمة المعروضة والمكتوبة بالحروف اللاتينية؟",
+      "file": "audio/questions-ar-v1/first.mp3",
+      "bytes": 36380,
+      "sha256": "491fab51957050fa3646c5286bfcffa361478792b3cd938c19d57ce51bfa216d"
+    },
+    {
+      "language": "ar",
+      "text": "رتّب الحروف اللاتينية لتكوين الكلمة المعروضة.",
+      "file": "audio/questions-ar-v1/build.mp3",
+      "bytes": 28648,
+      "sha256": "ba0282016204bf05d9eb10ef9ad1ab1b5a83557fc829f97db526ac57d22c8e1c"
+    },
+    {
+      "language": "ar",
+      "text": "المس الحرف اللاتيني الصغير المطابق للحرف الكبير المعروض.",
+      "file": "audio/questions-ar-v1/lower.mp3",
+      "bytes": 36380,
+      "sha256": "f91afb62e57287b2a08595728c742b42a133f0c3db1a80f54bacd4cf20ee41a0"
+    },
+    {
+      "language": "ar",
+      "text": "المس الحرف اللاتيني الكبير المطابق للحرف الصغير المعروض.",
+      "file": "audio/questions-ar-v1/upper.mp3",
+      "bytes": 38888,
+      "sha256": "010d6806f412107a6f3e60088a5788e0b157d083c174ac548b4e774122cf9105"
+    }
+  ]
+}
