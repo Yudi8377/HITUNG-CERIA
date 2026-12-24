@@ -38,6 +38,24 @@ await page.goto(base+'/huruf.html');await page.locator('#pilihBhs button').nth(1
 Store.addPlayer('Routing test','duck');let checked=0;
 for(const lang of window.HCWorldNarration.languages){Store.setSetting('lang',lang);Lang.set(lang);for(const island of window.Curriculum.islands){window.HC_GAME.startLevel(island.id,0);window.HC_GAME.state.busy=true;const q=window.HC_GAME.currentQ();if(document.getElementById('task-instruction').textContent!==q.instruction[lang])throw Error('Wrong visible question '+lang+'/'+island.id);window.__spoken=[];window.__clips=[];if(!await Audio3.speak(q.speak[lang]))throw Error('Missing narration '+lang+'/'+island.id);if(window.__spoken.length&&window.__spoken[0].lang.split('-')[0]!==lang)throw Error('Wrong narration voice '+lang);checked++;}}return checked;
 });assert.equal(world,88);await page.locator('#btn-settings').click();assert.equal(await page.locator('#sel-lang option').count(),11);await page.selectOption('#sel-lang','ja');assert.equal(await page.evaluate(()=>window.HC_GAME.currentQ().narrationLanguage),'ja');
+// Acceptance regression: NO device voices. Exercise the actual Kabi/repeat controls.
+await page.goto(base+'/index.html');await page.waitForFunction(()=>window.HC_GAME&&window.HCRecordedGuidance);
+await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSetting('voice',true);localStorage.setItem('hc-pg-terlihat',JSON.stringify(window.AdminData?.pengumumanAktif?.().map(p=>p.id)||[]));document.querySelector('#hc-announcement button')?.click();});
+for(const lang of ['id','ar']){
+await page.evaluate(lang=>{window.HCKabiGuide.mount(lang,'learning-step');window.__spoken=[];window.__clips=[];},lang);
+await page.locator('[data-guide-play]').dispatchEvent('click');await page.waitForFunction(()=>window.__clips.length>0);
+let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/narration-id-v1/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
+}
+await page.evaluate(()=>{Store.addPlayer('No native voices','duck');});
+if(await page.locator('#hc-announcement button').count())await page.locator('#hc-announcement button').click();
+for(const lang of ['id','ar'])for(const island of ['count','compare','add','sub','pattern','shape','letters','story']){
+await page.evaluate(({lang,island})=>{Store.setSetting('lang',lang);Lang.set(lang);window.HC_GAME.startLevel(island,0);window.HC_GAME.state.busy=false;window.__clips=[];window.__spoken=[];},{lang,island});
+await page.locator('#btn-repeat').click();await page.waitForFunction(()=>window.__clips.length>0);
+const trace=await page.evaluate(()=>({clips:window.__clips,spoken:window.__spoken,inspect:Audio3.inspect(),guidance:document.getElementById('recorded-guidance-status')?.textContent||''}));
+assert.equal(trace.spoken.length,0,'must not need native voices '+lang+'/'+island);
+assert.ok(trace.clips[0].startsWith(lang==='ar'?'audio/guidance-id-ar-v1/ar-':'audio/'),lang+'/'+island);
+if(trace.inspect.source==='recorded-guidance')assert.ok(trace.guidance.includes(lang==='ar'?'إرشاد صوتي':'Panduan suara'));
+}
 assert.deepEqual(errors,[]);
-console.log('learning-speech-browser-test: all 11 locales on addition/subtraction/comparison and hub, 88 world island/language combinations, 11 world settings, in-question language switch, repeat controls, non-Latin quizzes, vocabulary fallbacks on four pages, dedicated flashcard source/cancellation and no automatic duplicate meaning PASS. Mock audio/TTS routing (offline fixture: '+(process.env.HC_TEST_OFFLINE_FIXTURE==='1')+'), not auditory acceptance.');
+console.log('learning-speech-browser-test: all 11 locales on addition/subtraction/comparison and hub, 88 world island/language combinations, 11 world settings, in-question language switch, repeat controls, non-Latin quizzes, vocabulary fallbacks on four pages, dedicated flashcard source/cancellation, actual id/ar Kabi and 16 world repeat controls WITHOUT device voices and no automatic duplicate meaning PASS. Mock audio/TTS routing (offline fixture: '+(process.env.HC_TEST_OFFLINE_FIXTURE==='1')+'), not auditory acceptance.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

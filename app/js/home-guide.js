@@ -4,7 +4,7 @@ const LP=root.HCLearningLanguage,Speech=root.HCLearningSpeech;
 if(!LP||!Speech)return;
 const stopLabels={id:'Berhenti',en:'Stop',ar:'إيقاف',zh:'停止',hi:'रोकें',es:'Detener',fr:'Arrêter',ja:'とめる',ko:'멈추기',pt:'Parar',ru:'Стоп'};
 let language='id',ticket=0,speaking=false,box=null;
-function text(){if(language==='id')return 'Mau belajar apa hari ini?';return LP.text(language,'welcomeTitle')+' '+LP.text(language,'trailText');}
+function text(){if(language==='ar'&&root.HCRecordedGuidance)return root.HCRecordedGuidance.welcome.text;if(language==='id')return 'Mau belajar apa hari ini?';return LP.text(language,'welcomeTitle')+' '+LP.text(language,'trailText');}
 function state(value,message){if(!box)return;box.dataset.state=value;box.setAttribute('aria-busy',String(value==='speaking'));box.querySelector('[data-guide-status]').textContent=message;}
 function stop(flush=true){ticket++;speaking=false;Speech.stop();state('ready',text());if(flush)root.HCUpdateGuard?.flush();}
 function create(){if(box)return;box=root.document.createElement('aside');box.id='kabi-guide';box.className='kabi-guide';box.innerHTML='<strong>🐰 Kabi</strong><div class="kabi-guide-actions"><button type="button" data-guide-play></button><button type="button" data-guide-stop></button><button type="button" data-guide-languages></button></div><p data-guide-status role="status" aria-live="polite"></p>';
