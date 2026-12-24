@@ -56,6 +56,7 @@ const Audio3 = (function(){
     if(window.dispatchEvent && typeof CustomEvent!=="undefined")window.dispatchEvent(new CustomEvent("hc-narration-unavailable"));
   }
   async function speak(text,opts){
+    window.HCLearningSpeech?.stop();
     opts=opts||{};
     if(opts.sequenceTicket!==sequenceEpoch)sequenceEpoch++;
     stopCurrent();
@@ -99,10 +100,12 @@ const Audio3 = (function(){
     if(!opts.deviceOnly && typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural && !opts.deviceOnly)return playFile(natural,false,"curated"); // Never concatenate a replacement sentence.
-    // The pinned v102 Indonesian overlay contains unreviewed eSpeak utterances.
+    const packaged=window.HCSpeechText?.recording(language,text);
+    if(packaged && !opts.deviceOnly)return playFile(packaged,false,"packaged-number");
+    // The pinned v102 Indonesian/Arabic overlay contains unreviewed eSpeak utterances.
     // A complete file is not evidence of clear Indonesian pronunciation. Keep
     // teacher/curated clips above, but never silently substitute that old voice.
-    if(!opts.deviceOnly && language!=="id" && window.HCOfflineSpeech){
+    if(!opts.deviceOnly && (window.HCSpeechText?.allowLegacy(language) ?? !["id","ar"].includes(language)) && window.HCOfflineSpeech){
       diagnostic.source="offline-whole";diagnostic.status="playing";
       const result=new Promise(resolve=>{currentFinish=resolve;});
       if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true),{wholeOnly:true}))return result;
@@ -111,11 +114,13 @@ const Audio3 = (function(){
     if(!ttsOk){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;}
     const voice=pickVoice(language,opts.voiceURI);
     if(!voice){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;} // Never switch to a wrong-language default.
+    const spokenText=window.HCSpeechText?.prepare(language,text)||String(text);
+    diagnostic.spokenText=spokenText;
     diagnostic.source="device-tts";diagnostic.status="playing";diagnostic.voice={name:voice.name,lang:voice.lang,voiceURI:voice.voiceURI||""};
     return new Promise(resolve=>{
       currentFinish=resolve;
       try{
-        const u=new SpeechSynthesisUtterance(String(text));u.lang=locales[language];u.voice=voice;
+        const u=new SpeechSynthesisUtterance(spokenText);u.lang=locales[language];u.voice=voice;
         const rate=Number(opts.rate ?? st.voiceRate ?? 0.95);
         u.rate=Number.isFinite(rate)?Math.min(1.2,Math.max(0.75,rate)):0.95;
         u.pitch=1;u.volume=1; // Old game calls requested 1.25–1.3, distorting some voices.
@@ -209,3 +214,6 @@ const Audio3 = (function(){
 
   return { inspect:()=>diagnostic?JSON.parse(JSON.stringify(diagnostic)):null, init, resume, speak, speakSequence, stopSpeak, sfx: SFX, startMusic, stopMusic, applyMusicSetting, hasTTS: ()=>ttsOk };
 })();
+
+// Public owner used by Kabi/learning speech to stop world playback, not just TTS.
+if(typeof window!=="undefined")window.Audio3=Audio3;

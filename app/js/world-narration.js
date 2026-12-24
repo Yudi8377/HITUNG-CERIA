@@ -3,7 +3,7 @@
 (function(root){'use strict';
 const keys=['count','tapAll','number','compare','bigger','order','add','sub','missing','dice','pattern','shape','first','build','lower','upper','storyAdd','storySub'];
 const data={
-ar:['كم عدد الأشياء؟','المس جميع الأشياء وعدّها.','المس العدد {n}.','أي مجموعة فيها أشياء أكثر؟','أي عدد أكبر؟','المس المجموعات من الأقل إلى الأكثر.','{a} زائد {b}. ما المجموع؟','{a} ناقص {b}. كم بقي؟','{a} زائد أي عدد يساوي {sum}؟','كم عدد النقاط على النردين معًا؟','ما الصورة التالية في النمط؟','أين شكل {shape}؟','{word}. ما أول حرف في هذه الكلمة المكتوبة بالحروف اللاتينية؟','رتّب الحروف لتكوين الكلمة المكتوبة بالحروف اللاتينية {word}.','أين الحرف اللاتيني الصغير المقابل للحرف {letter}؟','أين الحرف اللاتيني الكبير المقابل للحرف {letter}؟','لدى {name} {a} أشياء. أعطاه المعلم {b} أشياء أخرى. كم شيئًا لديه الآن؟','لدى {name} {a} أشياء. أعطى صديقه {b} منها. كم بقي؟'],
+ar:['كم عدد الأشياء؟','المس جميع الأشياء وعدّها.','المس العدد {n}.','أي مجموعة فيها أشياء أكثر؟','أي عدد أكبر؟','المس المجموعات من الأقل إلى الأكثر.','{a} زائد {b}. ما المجموع؟','{a} ناقص {b}. كم بقي؟','{a} زائد أي عدد يساوي {sum}؟','كم عدد النقاط على النردين معًا؟','ما الصورة التالية في النمط؟','أين شكل {shape}؟','{word}. ما أول حرف في هذه الكلمة المكتوبة بالحروف اللاتينية؟','رتّب الحروف لتكوين الكلمة المكتوبة بالحروف اللاتينية {word}.','أين الحرف اللاتيني الصغير المقابل للحرف {letter}؟','أين الحرف اللاتيني الكبير المقابل للحرف {letter}؟','مع {name} أشياء عددها {a}. أضيفت إليها أشياء أخرى عددها {b}. كم أصبح العدد؟','مع {name} أشياء عددها {a}. أُخذت منها أشياء عددها {b}. كم بقي؟'],
 zh:['一共有多少个物品？','点击每一个物品，一边点一边数。','点击数字{n}。','哪一组的物品更多？','哪个数字更大？','按物品数量从少到多点击各组。','{a}加{b}等于多少？','{a}减{b}还剩多少？','{a}加几等于{sum}？','两个骰子一共有多少个点？','按照规律，下一个图案是什么？','哪个是{shape}？','{word}。这个拉丁字母单词的第一个字母是什么？','把字母排好，拼出拉丁字母单词{word}。','哪个小写拉丁字母与{letter}对应？','哪个大写拉丁字母与{letter}对应？','{name}有{a}个物品。老师又给了{b}个。现在一共有多少个？','{name}有{a}个物品，分给朋友{b}个。还剩多少个？'],
 hi:['कुल कितनी वस्तुएँ हैं?','हर वस्तु को छूकर गिनो।','संख्या {n} को छुओ।','किस समूह में अधिक वस्तुएँ हैं?','कौन सी संख्या बड़ी है?','समूहों को सबसे कम से सबसे अधिक के क्रम में छुओ।','{a} में {b} जोड़ने पर कितना होगा?','{a} में से {b} घटाने पर कितना बचेगा?','{a} में कौन सी संख्या जोड़ने पर {sum} होगा?','दोनों पासों पर कुल कितने बिंदु हैं?','पैटर्न में अगला चित्र कौन सा है?','{shape} का आकार कौन सा है?','{word}। इस लैटिन अक्षरों वाले शब्द का पहला अक्षर क्या है?','अक्षरों को लगाकर लैटिन अक्षरों वाला शब्द {word} बनाओ।','{letter} से मेल खाने वाला छोटा लैटिन अक्षर कौन सा है?','{letter} से मेल खाने वाला बड़ा लैटिन अक्षर कौन सा है?','{name} के पास {a} वस्तुएँ हैं। शिक्षक ने {b} और दीं। अब कुल कितनी हैं?','{name} के पास {a} वस्तुएँ हैं। दोस्त को {b} दे दीं। कितनी बचीं?'],
 es:['¿Cuántos objetos hay?','Toca cada objeto y cuenta.','Toca el número {n}.','¿Qué grupo tiene más objetos?','¿Qué número es mayor?','Toca los grupos de menor a mayor cantidad.','¿Cuánto es {a} más {b}?','¿Cuánto es {a} menos {b}?','¿Qué número sumado a {a} da {sum}?','¿Cuántos puntos hay en los dos dados en total?','¿Qué imagen sigue en el patrón?','¿Dónde está la figura: {shape}?','{word}. ¿Cuál es la primera letra de esta palabra escrita con letras latinas?','Ordena las letras para formar la palabra {word}, escrita con letras latinas.','¿Qué letra latina minúscula corresponde a {letter}?','¿Qué letra latina mayúscula corresponde a {letter}?','{name} tiene {a} objetos. Su docente le da {b} más. ¿Cuántos tiene ahora?','{name} tiene {a} objetos y da {b} a una amistad. ¿Cuántos le quedan?'],
@@ -21,11 +21,25 @@ function localize(q,lang){if(!data[lang]){if(lang==='id'||lang==='en')q.narratio
  else if(s.t==='counters'&&q.skill==='add'){key='missing';const nums=q.equation.match(/\d+/g);v.a=nums[0];v.sum=nums[1];}
  else key={counters:q.mode==='tapAll'?'tapAll':'count',numbers:q.skill==='compare'?'bigger':'number',compareGroups:'compare',orderGroups:'order',add:'add',sub:'sub',dice:'dice',pattern:'pattern',shapes:'shape',wordPicture:'first',wordbuild:'build',letters:s.jenis==='besar'?'upper':'lower'}[s.t];
  if(!key)throw Error('Unlocalized 3D question: '+s.t);
+ if(lang==='ar'&&q.story)v.name=({Kabi:'كابي',Nia:'نيا',Budi:'بودي',Sari:'ساري',Dina:'دينا'})[v.name]||'الطفل';
  const template=data[lang][keys.indexOf(key)];const text=template.replace(/\{(\w+)\}/g,(_,k)=>{if(v[k]==null)throw Error('Missing narration value: '+k);return v[k];});
- q.speak={...q.speak,[lang]:text};q.instruction={...q.instruction,[lang]:text};q.narrationLanguage=lang;return q;
+ let spoken=text;
+ // The activity still displays a Latin target. Do not send Indonesian words or
+ // Latin letter IDs to an Arabic voice and pretend that is Arabic narration.
+ if(lang==='ar'){
+   if(key==='first')spoken='ما الحرف الأول في الكلمة المعروضة والمكتوبة بالحروف اللاتينية؟';
+   if(key==='build')spoken='رتّب الحروف اللاتينية لتكوين الكلمة المعروضة.';
+   if(key==='lower')spoken='المس الحرف اللاتيني الصغير المطابق للحرف الكبير المعروض.';
+   if(key==='upper')spoken='المس الحرف اللاتيني الكبير المطابق للحرف الصغير المعروض.';
+ }
+ q.speak={...q.speak,[lang]:spoken};q.instruction={...q.instruction,[lang]:text};q.narrationLanguage=lang;return q;
 }
 function ui(language,key){
  if(!data[language]||!root.HCLearningLanguage)return null;
+ if(language==='ar'){
+   const copy={whoPlays:'من يريد اللعب؟',whereTo:'ماذا تريد أن تتعلم اليوم؟',great:'أحسنت!',super:'رائع جدًا!',goodJob:'عمل جيد!',perfect:'ممتاز!',tryAgain:'حاول مرة أخرى.',almost:'الإجابة الصحيحة هي',levelDone:'اكتمل المستوى!',soundOn:'الصوت مفعّل',soundOff:'الصوت متوقف',language:'اللغة',repeat:'استمع مرة أخرى',hint:'مساعدة',nextIsland:'الجزيرة التالية'};
+   if(copy[key])return copy[key];
+ }
  const answerLead={ar:'الإجابة الصحيحة هي',zh:'正确答案是',hi:'सही उत्तर है',es:'La respuesta correcta es',fr:'La bonne réponse est',ja:'正しい答えは',ko:'정답은',pt:'A resposta correta é',ru:'Правильный ответ'};
  if(key==='almost')return answerLead[language];
  const map={whoPlays:'profiles',whereTo:'welcomeTitle',great:'correct',super:'correct',goodJob:'correct',perfect:'complete',tryAgain:'retry',almost:'retry',levelDone:'complete',soundOn:'listen',language:'language',repeat:'listen',hint:'listen'};

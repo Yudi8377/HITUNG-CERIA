@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),acorn=require('acorn');
 (async()=>{
-const source=fs.readFileSync('app/js/game.js','utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'}),names=['animasiSentuh','onPropPick','afterInteractionSpeech','handleBuildTap','checkBuild','bunyiKataSusun','handleOrderTap','checkOrder','displayAnswer'];
+const source=fs.readFileSync('app/js/game.js','utf8'),ast=acorn.parse(source,{ecmaVersion:'latest'}),names=['animasiSentuh','onPropPick','afterInteractionSpeech','handleBuildTap','checkBuild','bunyiKataSusun','handleOrderTap','checkOrder','displayAnswer','spokenAnswer'];
 const functions=new Map();let automatic;
 function walk(node){if(!node||typeof node!=='object')return;
  if(node.type==='FunctionDeclaration'&&names.includes(node.id?.name))functions.set(node.id.name,source.slice(node.start,node.end));
@@ -34,5 +34,6 @@ reset({mode:'order',groups:[3,1,2]});for(const gi of [1,2,0])context.onPropPick(
 // Execute the real initial-prompt timer callback under early-touch and untouched states.
 let prompts=0;context.epoch=state.questionEpoch;context.speakCurrent=()=>prompts++;
 state.busy=false;state.interacted=true;vm.runInContext('('+automatic+')()',context);assert.equal(prompts,0);state.interacted=false;vm.runInContext('('+automatic+')()',context);assert.equal(prompts,1);
+settings.lang='ar';assert.equal(context.spokenAnswer({mode:'build',answer:'APEL'}),'الكلمة المعروضة');assert.equal(context.spokenAnswer({answer:'B'}),'بي');settings.lang='id';
 console.log('world-interaction-speech-test: one utterance per touch, count/order/letter completion before feedback, no incorrect target-word playback, duplicate-touch and navigation guards, hung-engine bound, Indonesian shape labels and no delayed prompt interruption PASS.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

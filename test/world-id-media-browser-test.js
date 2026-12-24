@@ -6,9 +6,10 @@ try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABL
 const result=await page.evaluate(async()=>{
 const manifest=await (await fetch('audio/narration-id-v1/manifest.json')).json();
 const letters=HC_ABJAD.map(row=>HCHurufAudio.huruf('id',row.i));
+const arabic=[...HC_ABJAD.map(row=>HCHurufAudio.huruf('ar',row.i)),...Array.from({length:10},(_,i)=>HCSpeechText.recording('ar',String(i+1)))];
 const words=KATA_HURUF.filter(row=>row[0].length<=5&&HC_KATA_PETA[row[0].toLowerCase()]).map(row=>'audio/kata/'+row[0].toLowerCase()+'.mp3');
-const files=[...new Set([...manifest.files.map(row=>row.file),...letters,...words])],decoder=new OfflineAudioContext(1,1,44100);
+const files=[...new Set([...manifest.files.map(row=>row.file),...letters,...words,...arabic])],decoder=new OfflineAudioContext(1,1,44100);
 for(const file of files){const response=await fetch(file);if(!response.ok)throw Error('Missing media: '+file);const bytes=await response.arrayBuffer(),buffer=await decoder.decodeAudioData(bytes);if(!(buffer.duration>.1&&buffer.duration<60))throw Error('Invalid duration: '+file);const pcm=buffer.getChannelData(0);let peak=0;for(let i=0;i<pcm.length;i++){if(!Number.isFinite(pcm[i]))throw Error('Invalid audio samples: '+file);peak=Math.max(peak,Math.abs(pcm[i]));}if(peak<.00001)throw Error('Silent audio file: '+file);}
-return {curated:manifest.files.length,letters:letters.length,words:words.length,total:files.length};
-});assert.equal(result.curated,60);assert.equal(result.letters,26);assert.equal(result.words,29);assert.equal(result.total,115);assert.deepEqual(errors,[]);console.log('world-id-media-browser-test: 115 real Indonesian assets decode with non-silent finite samples (60 curated, 26 letter, 29 reachable word recordings). No pronunciation/language certification.');
+return {curated:manifest.files.length,letters:letters.length,words:words.length,arabic:arabic.length,total:files.length};
+});assert.equal(result.curated,60);assert.equal(result.letters,26);assert.equal(result.words,29);assert.equal(result.arabic,36);assert.equal(result.total,151);assert.deepEqual(errors,[]);console.log('world-id-media-browser-test: 151 real id/ar assets decode with non-silent finite samples (115 Indonesian assets plus 26 Arabic Latin-letter names and 10 Arabic numbers). No pronunciation/language certification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}})().catch(error=>{console.error(error);process.exitCode=1;});

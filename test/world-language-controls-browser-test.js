@@ -13,6 +13,11 @@ assert.ok(gameSource.includes('World.onPick(onPropPick);'));
 await page.route('**/js/game.js',route=>route.fulfill({contentType:'application/javascript',body:gameSource.replace('World.onPick(onPropPick);','World.onPick(onPropPick); window.__testWorldPick=onPropPick;')}));page.on('pageerror',e=>errors.push(e.message));
 await page.addInitScript(()=>{window.__speech=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>['id','en','ar','zh','hi','es','fr','ja','ko','pt','ru'].map(lang=>({lang,name:'Test '+lang,voiceURI:'test-'+lang})),speak(u){__speech.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},cancel(){},addEventListener(){},removeEventListener(){}}});window.Audio=class{play(){queueMicrotask(()=>this.onended?.());return Promise.resolve();}pause(){}};navigator.serviceWorker.register=()=>new Promise(()=>{});});
 await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+// Fresh home selections must synchronize the real world store before entry.
+await page.locator('[data-lp-lang="ar"]').click();
+assert.deepEqual(await page.evaluate(()=>({store:Store.settings().lang,ui:Lang.cur,document:document.documentElement.lang})),{store:'ar',ui:'ar',document:'ar'});
+await page.locator('[data-guide-languages]').click();await page.locator('[data-lp-lang="id"]').click();
+assert.deepEqual(await page.evaluate(()=>({store:Store.settings().lang,ui:Lang.cur,document:document.documentElement.lang})),{store:'id',ui:'id',document:'id'});
 await page.evaluate(()=>{Store.addPlayer('World check','duck');Store.setSetting('reduceMotion',true);App.openMap();});
 assert.equal(await page.locator('#world-language option').count(),11);
 console.log('world control width',width);
