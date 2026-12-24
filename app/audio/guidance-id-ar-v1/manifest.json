@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "scope": "Arabic home greeting and optional recorded WORLD GUIDANCE when full question TTS is unavailable. Guidance is NOT a complete reading of variable questions. Existing complete question recordings retain priority.",
+  "voiceSelection": "User selected id voice-03 and ar voice-04 in this session",
+  "humanPronunciationReview": false,
+  "physicalDeviceAcceptance": false,
+  "files": [
+    {
+      "key": "id-arithmetic",
+      "language": "id",
+      "text": "Perhatikan soal hitung di layar. Hitung dengan teliti, lalu pilih jawaban yang benar.",
+      "file": "audio/guidance-id-ar-v1/id-arithmetic.mp3",
+      "bytes": 41395,
+      "sha256": "ae0ed229d8b229b17d7cfb3125c7322c55a72fbc4d96b01c6774fb603163c321",
+      "voice": "voice-03"
+    },
+    {
+      "key": "id-letters",
+      "language": "id",
+      "text": "Perhatikan huruf dan kata di layar. Ikuti petunjuk untuk memilih atau menyusun huruf yang tepat.",
+      "file": "audio/guidance-id-ar-v1/id-letters.mp3",
+      "bytes": 51635,
+      "sha256": "b0fc23ee9eec6747463e6d8726602603c1bbf95445e8f4efc7abc1b786688f9c",
+      "voice": "voice-03"
+    },
+    {
+      "key": "id-story",
+      "language": "id",
+      "text": "Perhatikan soal cerita di layar. Hitung benda yang ditambahkan atau diambil, lalu pilih jawaban yang benar.",
+      "file": "audio/guidance-id-ar-v1/id-story.mp3",
+      "bytes": 56860,
+      "sha256": "03d3bbdef0201038ca69b98402bc35ed5105196dca8a52be95af01f6a27195c7",
+      "voice": "voice-03"
+    },
+    {
+      "key": "ar-welcome",
+      "language": "ar",
+      "text": "ماذا تريد أن تتعلم اليوم؟ هيا نلعب ونتعلم معًا. اختر النشاط الذي تحبه.",
+      "file": "audio/guidance-id-ar-v1/ar-welcome.mp3",
+      "bytes": 49128,
+      "sha256": "9a363de7b6b1edcb5ca2185976a685679efb1ced0e5477b75a7d118eb997f115",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-count",
+      "language": "ar",
+      "text": "انظر إلى السؤال والصور على الشاشة. عد الأشياء واحدًا واحدًا، ثم اتبع التعليمات واختر الإجابة الصحيحة.",
+      "file": "audio/guidance-id-ar-v1/ar-count.mp3",
+      "bytes": 64383,
+      "sha256": "27a546772e837c202adc97f172441cf36dbe0cb2c52a9452cfb2a2bae8fb593f",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-compare",
+      "language": "ar",
+      "text": "قارن الأعداد أو مجموعات الأشياء على الشاشة. انظر إلى السؤال، ثم اختر الإجابة الصحيحة أو رتّب المجموعات كما هو مطلوب.",
+      "file": "audio/guidance-id-ar-v1/ar-compare.mp3",
+      "bytes": 74623,
+      "sha256": "ccf34d972094e6f925e679d85f273de0bf79e61dee7f73a2aff472c191da5041",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-arithmetic",
+      "language": "ar",
+      "text": "انظر إلى مسألة الحساب على الشاشة. عد الأشياء التي أضيفت أو أُخذت، ثم اختر الإجابة الصحيحة.",
+      "file": "audio/guidance-id-ar-v1/ar-arithmetic.mp3",
+      "bytes": 59368,
+      "sha256": "5a82b2b62530b31eb89dae7944da9c052878b4e3ed1a88ac3f52c05ed85af9c6",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-pattern",
+      "language": "ar",
+      "text": "انظر إلى ترتيب الصور على الشاشة. اكتشف النمط، ثم اختر الصورة التي تأتي بعد ذلك.",
+      "file": "audio/guidance-id-ar-v1/ar-pattern.mp3",
+      "bytes": 54143,
+      "sha256": "dc182e64709ef38778aae5637958545b7f65e24d5c55078336593f7db31ed017",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-shape",
+      "language": "ar",
+      "text": "انظر إلى اسم الشكل المطلوب في السؤال على الشاشة، ثم المس الشكل الصحيح.",
+      "file": "audio/guidance-id-ar-v1/ar-shape.mp3",
+      "bytes": 43903,
+      "sha256": "43df4e5e7c1e91e75eaaae0d9406e6961c5c40eaad3914b0bb95bd5096cad798",
+      "voice": "voice-04"
+    },
+    {
+      "key": "ar-letters",
+      "language": "ar",
+      "text": "انظر إلى الحروف والكلمة على الشاشة. اتبع التعليمات لاختيار الحرف اللاتيني الصحيح أو ترتيب الحروف لتكوين الكلمة المطلوبة.",
+      "file": "audio/guidance-id-ar-v1/ar-letters.mp3",
+      "bytes": 82355,
+      "sha256": "55f807871f5183d7c43a0c7293d12341ca4c3a053da426c16dc94ffb0e77de4c",
+      "voice": "voice-04"
+    }
+  ]
+}

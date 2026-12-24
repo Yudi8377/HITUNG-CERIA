@@ -543,10 +543,12 @@ const App = (function(){
     const text=q.speak?.[language] || q.instruction?.[language];
     // Never silently fall back to Indonesian text with a different speech locale.
     if(!text)return Promise.resolve(false);
-    return Audio3.speak(text,{language});
+    const status=$("recorded-guidance-status");if(status)status.classList.add("hidden");
+    return Audio3.speak(text,{language,guidance:window.HCRecordedGuidance?.pick(q,language)});
   }
 
   function buildScene(q){
+    $("recorded-guidance-status")?.classList.add("hidden");
     const s = q.scene;
     if (!s) return;
 
@@ -1077,6 +1079,7 @@ const App = (function(){
       const props = World.allProps().filter(o=>o.userData.pickPayload && o.userData.pickPayload.type === "prop");
       props.sort((a,b)=> a.position.x - b.position.x);
       Audio3.speakSequence([TX(q.speak || q.instruction), ...props.map((p,i)=>String(i+1))], {
+        guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang),
         beforeEach(index){
           if(index===0)return;
           World.markProp(props[index-1],index);Audio3.sfx.count();
@@ -1086,10 +1089,10 @@ const App = (function(){
     }
     if (q.equation){
       // tampilkan jumlah dengan jari/angka
-      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "id" ? ["Coba hitung benda satu per satu"] : [])], {rate:0.95});
+      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "id" ? ["Coba hitung benda satu per satu"] : [])], {rate:0.95,guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
       return;
     }
-    Audio3.speak(TX(q.speak || q.instruction));
+    Audio3.speak(TX(q.speak || q.instruction),{guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
     toast("💡 " + Lang.t("hint"), 1200);
   }
 
@@ -1854,6 +1857,12 @@ const App = (function(){
     confirm_(Lang.t("resetConfirm"), ()=>{ Store.resetAll(); openTeacher(); });
   }
 
+  window.addEventListener("hc-recorded-guidance",event=>{
+    let status=$("recorded-guidance-status");
+    if(!status){status=document.createElement("p");status.id="recorded-guidance-status";status.setAttribute("role","status");$("task-instruction").after(status);}
+    const {language,text}=event.detail;status.lang=language;status.dir=language==="ar"?"rtl":"ltr";
+    status.textContent=(language==="ar"?"إرشاد صوتي، وليس قراءة كاملة للسؤال: ":"Panduan suara, bukan pembacaan soal lengkap: ")+text;status.classList.remove("hidden");
+  });
   window.addEventListener("hc-narration-unavailable", ()=>toast(window.HCLearningLanguage.unavailableText(Store.settings().lang), 5000));
 
   /* pegangan untuk pengujian otomatis & dasbor guru (tidak dipakai gameplay) */

@@ -111,22 +111,34 @@ const Audio3 = (function(){
       if(window.HCOfflineSpeech.play(language,text,()=>{if(active()){unavailable();finish(false);}},active,()=>finish(true),{wholeOnly:true}))return result;
       currentFinish=null;
     }
-    if(!ttsOk){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;}
+    const recordedGuidance=()=>{
+      const g=opts.guidance;
+      // Only caller-selected, packaged guidance in the same language; never play
+      // another language or pretend this reads the changing question verbatim.
+      if(!opts.deviceOnly && g && g.language===language && window.HCRecordedGuidance?.files.some(f=>f.file===g.file&&f.text===g.text)){
+        if(window.dispatchEvent && typeof CustomEvent!=="undefined")window.dispatchEvent(new CustomEvent("hc-recorded-guidance",{detail:{language,text:g.text}}));
+        return playFile(g.file,false,"recorded-guidance");
+      }
+      diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return Promise.resolve(false);
+    };
+    if(!ttsOk)return recordedGuidance();
     const voice=pickVoice(language,opts.voiceURI);
-    if(!voice){diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return false;} // Never switch to a wrong-language default.
+    if(!voice)return recordedGuidance(); // Never switch to a wrong-language default.
     const spokenText=window.HCSpeechText?.prepare(language,text)||String(text);
     diagnostic.spokenText=spokenText;
     diagnostic.source="device-tts";diagnostic.status="playing";diagnostic.voice={name:voice.name,lang:voice.lang,voiceURI:voice.voiceURI||""};
     return new Promise(resolve=>{
       currentFinish=resolve;
+      let ttsFailed=false;
+      const useGuidance=()=>{if(ttsFailed||!active()||!currentFinish)return;ttsFailed=true;const done=currentFinish;currentFinish=null;recordedGuidance().then(done);};
       try{
         const u=new SpeechSynthesisUtterance(spokenText);u.lang=locales[language];u.voice=voice;
         const rate=Number(opts.rate ?? st.voiceRate ?? 0.95);
         u.rate=Number.isFinite(rate)?Math.min(1.2,Math.max(0.75,rate)):0.95;
         u.pitch=1;u.volume=1; // Old game calls requested 1.25–1.3, distorting some voices.
-        u.onend=()=>finish(true);u.onerror=()=>{if(active()&&currentFinish){unavailable();finish(false);}};
+        u.onend=()=>{if(!ttsFailed)finish(true);};u.onerror=useGuidance;
         window.speechSynthesis.speak(u);
-      }catch(e){unavailable();finish(false);}
+      }catch(e){useGuidance();}
     });
   }
   async function speakSequence(texts,opts){
@@ -134,7 +146,7 @@ const Audio3 = (function(){
     for(let i=0;i<texts.length;i++){
       if(ticket!==sequenceEpoch)return false;
       if(typeof opts.beforeEach==="function")opts.beforeEach(i);
-      if(!await speak(texts[i],{...opts,sequenceTicket:ticket}))return false;
+      if(!await speak(texts[i],{...opts,guidance:i===0?opts.guidance:null,sequenceTicket:ticket}))return false;
     }
     return ticket===sequenceEpoch;
   }
