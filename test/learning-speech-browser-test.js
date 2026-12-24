@@ -40,7 +40,7 @@ for(const lang of window.HCWorldNarration.languages){Store.setSetting('lang',lan
 });assert.equal(world,88);await page.locator('#btn-settings').click();assert.equal(await page.locator('#sel-lang option').count(),11);await page.selectOption('#sel-lang','ja');assert.equal(await page.evaluate(()=>window.HC_GAME.currentQ().narrationLanguage),'ja');
 // Acceptance regression: NO device voices. Exercise the actual Kabi/repeat controls.
 await page.goto(base+'/index.html');await page.waitForFunction(()=>window.HC_GAME&&window.HCRecordedGuidance);
-await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSetting('voice',true);});
+await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSetting('voice',true);localStorage.setItem('hc-pg-terlihat',JSON.stringify(window.AdminData?.pengumumanAktif?.().map(p=>p.id)||[]));document.querySelector('#hc-announcement button')?.click();});
 for(const lang of ['id','ar']){
 await page.evaluate(lang=>{window.HCKabiGuide.mount(lang,'learning-step');window.__spoken=[];window.__clips=[];},lang);
 await page.locator('[data-guide-play]').dispatchEvent('click');await page.waitForFunction(()=>window.__clips.length>0);
