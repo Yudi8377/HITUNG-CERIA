@@ -1,7 +1,7 @@
 {
   "version": 1,
   "voice": "voice-03 (user selected Indonesian voice)",
-  "scope": "Replace two Indonesian home greetings and eight exact count-object questions only. Original recordings retained; arithmetic, letters and story coverage are not completed by this pack.",
+  "scope": "Two Indonesian home greetings, eight count-object questions, and all ten ordered positive-operand additions with sum at most five. Whole-sentence selected-voice recordings. Higher arithmetic, subtraction, letters and stories are not completed by this pack.",
   "humanPronunciationReview": false,
   "physicalDeviceAcceptance": false,
   "files": [
@@ -74,6 +74,86 @@
       "file": "audio/questions-id-v1/count-balloon.mp3",
       "bytes": 10675,
       "sha256": "8eef0388ab5bb08b7a3cb7ac274ae77d911b09e84fa5cccdcd662d2cede54b11"
+    },
+    {
+      "spokenText": "Satu ditambah satu sama dengan berapa?",
+      "language": "id",
+      "text": "1 ditambah 1 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-1-1.mp3",
+      "bytes": 23423,
+      "sha256": "2232d88e34f084f2aec4fe3659b503e26f44d403058752aad2209a5a593e0cbf"
+    },
+    {
+      "spokenText": "Satu ditambah dua sama dengan berapa?",
+      "language": "id",
+      "text": "1 ditambah 2 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-1-2.mp3",
+      "bytes": 23423,
+      "sha256": "4a4813c20e7d2f53f11c4b5c5fd4b85a688706ef0d8a750f609ec67fe6b4c48c"
+    },
+    {
+      "spokenText": "Satu ditambah tiga sama dengan berapa?",
+      "language": "id",
+      "text": "1 ditambah 3 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-1-3.mp3",
+      "bytes": 23423,
+      "sha256": "3ea90262ac151910d6be8b433f91374daea28c85f3747c9f1fb988658f63d4aa"
+    },
+    {
+      "spokenText": "Satu ditambah empat sama dengan berapa?",
+      "language": "id",
+      "text": "1 ditambah 4 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-1-4.mp3",
+      "bytes": 23423,
+      "sha256": "ace1ed5c0705191760e204251ac621dbe800b1956e2d34e83ceef5582cb7e9ab"
+    },
+    {
+      "spokenText": "Dua ditambah satu sama dengan berapa?",
+      "language": "id",
+      "text": "2 ditambah 1 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-2-1.mp3",
+      "bytes": 20915,
+      "sha256": "64e2ce7982a38682f0a19885c068d5f131fb8f7f5e6b063f252b911348c93f2c"
+    },
+    {
+      "spokenText": "Dua ditambah dua sama dengan berapa?",
+      "language": "id",
+      "text": "2 ditambah 2 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-2-2.mp3",
+      "bytes": 20915,
+      "sha256": "33ba4ac7da392c7e9f9578222e1456cb6698b92fe79e540608ded4d9691deb25"
+    },
+    {
+      "spokenText": "Dua ditambah tiga sama dengan berapa?",
+      "language": "id",
+      "text": "2 ditambah 3 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-2-3.mp3",
+      "bytes": 20915,
+      "sha256": "a0b19e7247cfff59d10be599f1914ae5b633e039d96d1302df16f8725a2b8cd0"
+    },
+    {
+      "spokenText": "Tiga ditambah satu sama dengan berapa?",
+      "language": "id",
+      "text": "3 ditambah 1 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-3-1.mp3",
+      "bytes": 20915,
+      "sha256": "b2325aef5a554e0355fafa86861c775e674e9121e362d96ebf94099408db461d"
+    },
+    {
+      "spokenText": "Tiga ditambah dua sama dengan berapa?",
+      "language": "id",
+      "text": "3 ditambah 2 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-3-2.mp3",
+      "bytes": 20915,
+      "sha256": "c45e75cbced5f23238694e2d83bda4abdc1a131fcbdee0868a7988a1c7a3d40b"
+    },
+    {
+      "spokenText": "Empat ditambah satu sama dengan berapa?",
+      "language": "id",
+      "text": "4 ditambah 1 sama dengan berapa?",
+      "file": "audio/questions-id-v1/add-4-1.mp3",
+      "bytes": 23423,
+      "sha256": "2e0633249bd8d180639a2203fe54ade258f8535615a2589bb08835ec3742d17a"
     }
   ]
 }
