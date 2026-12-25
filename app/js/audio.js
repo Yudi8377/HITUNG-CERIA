@@ -98,6 +98,8 @@ const Audio3 = (function(){
       }
     }catch(e){if(!active())return false;}
     if(!opts.deviceOnly && typeof opts.file==="string" && /^audio\/(?!.*\.\.)(?!.*[?#\\])[^\s]+$/.test(opts.file))return playFile(opts.file,false);
+    const selectedIndonesian=window.HCIndonesianQuestionAudio?.source(language,text);
+    if(selectedIndonesian && !opts.deviceOnly){diagnostic.spokenText=String(text);return playFile(selectedIndonesian,false,"selected-indonesian");}
     const natural=window.HCNaturalNarration && window.HCNaturalNarration.source(language,text);
     if(natural && !opts.deviceOnly)return playFile(natural,false,"curated"); // Never concatenate a replacement sentence.
     const exactQuestion=window.HCExactQuestionAudio?.source(language,text);

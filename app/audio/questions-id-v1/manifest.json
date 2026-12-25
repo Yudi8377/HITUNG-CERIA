@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "voice": "voice-03 (user selected Indonesian voice)",
+  "scope": "Replace two Indonesian home greetings and eight exact count-object questions only. Original recordings retained; arithmetic, letters and story coverage are not completed by this pack.",
+  "humanPronunciationReview": false,
+  "physicalDeviceAcceptance": false,
+  "files": [
+    {
+      "language": "id",
+      "text": "Mau belajar apa hari ini?",
+      "file": "audio/questions-id-v1/where-to.mp3",
+      "bytes": 15900,
+      "sha256": "9fa895de64ea787d06735dd3cd095ea3f9d6f502c32b1028de9d8064bc23c3f0"
+    },
+    {
+      "language": "id",
+      "text": "Siapa yang mau bermain?",
+      "file": "audio/questions-id-v1/who-plays.mp3",
+      "bytes": 13183,
+      "sha256": "557a947e9f65b62c9cf3651b16cb86d4f78bbdd6bfcdc89ba07d3ae8f7751740"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bebek?",
+      "file": "audio/questions-id-v1/count-duck.mp3",
+      "bytes": 10675,
+      "sha256": "7a061b51afd948d65c63159a60c995a158468ab0e02b9c24a74c4d77c7bda53a"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa apel?",
+      "file": "audio/questions-id-v1/count-apple.mp3",
+      "bytes": 10675,
+      "sha256": "15484562093e8f8c308d6d4a1a03a58577e0ff33e0d4313039bf18eec24fa8e6"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bola?",
+      "file": "audio/questions-id-v1/count-ball.mp3",
+      "bytes": 10675,
+      "sha256": "40fcb5fb088dd5d13b52092672e868e5b60e09588680db16c2f0fbb18c601901"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa bintang?",
+      "file": "audio/questions-id-v1/count-star.mp3",
+      "bytes": 10675,
+      "sha256": "d64c4fc1aafbf07fce80f5c590d71a791e9b18859ddd16943c215c6a7eac2349"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa ikan?",
+      "file": "audio/questions-id-v1/count-fish.mp3",
+      "bytes": 10675,
+      "sha256": "15657849ee4e81f41fde72714ec64f1ab2fc42755ce8a70c5e0ce904a23b78c5"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa wortel?",
+      "file": "audio/questions-id-v1/count-carrot.mp3",
+      "bytes": 13183,
+      "sha256": "6fee2ffdf829500c7185ebd99656be3d18ebb8911eb7c21c2b49eb8c4187c45e"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa kue?",
+      "file": "audio/questions-id-v1/count-cookie.mp3",
+      "bytes": 10675,
+      "sha256": "bee0b16060b719b11f9bb947364b8e02643b514f79ab662551c3793db1216205"
+    },
+    {
+      "language": "id",
+      "text": "Ada berapa balon?",
+      "file": "audio/questions-id-v1/count-balloon.mp3",
+      "bytes": 10675,
+      "sha256": "8eef0388ab5bb08b7a3cb7ac274ae77d911b09e84fa5cccdcd662d2cede54b11"
+    }
+  ]
+}
