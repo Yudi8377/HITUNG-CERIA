@@ -6,7 +6,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  const window={Audio,addEventListener(){},speechSynthesis:{getVoices:()=>[],cancel(){},speak(){tts++;},addEventListener(){},removeEventListener(){}},SpeechSynthesisUtterance:class{}};
  const c=vm.createContext({window,Audio,Math:math,Intl,console,setTimeout,clearTimeout,setInterval,clearInterval,Store:{settings:()=>({voice:true,lang:'id'})},VoiceBank:{hash:t=>t,get:async()=>teacher?{}:null},URL:{createObjectURL:()=> 'blob:teacher',revokeObjectURL(){}}});
  for(const f of ['indonesian-question-audio','exact-question-audio','natural-narration','speech-text','learning-language','curriculum','learning-speech','audio'])vm.runInContext(fs.readFileSync('app/js/'+f+'.js','utf8'),c);
- const manifest=require('../app/audio/questions-id-v1/manifest.json');assert.equal(manifest.files.length,30);
+ const manifest=require('../app/audio/questions-id-v1/manifest.json');assert.equal(manifest.files.length,50);
  for(const row of manifest.files){
   const raw=fs.readFileSync('app/'+row.file);assert.equal(raw.length,row.bytes);assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),row.sha256);assert.ok(fs.readFileSync('app/sw.js','utf8').includes('"./'+row.file+'"'));
   assert.equal(window.HCIndonesianQuestionAudio.source('id',row.text),row.file);
@@ -37,8 +37,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  assert.equal(await window.Audio3.speak('Ada berapa apel?',{language:'id',deviceOnly:true}),false,'device-only diagnostics do not play replacement');
  assert.equal(await window.Audio3.speak('Ada berapa apel?',{language:'id',file:'audio/abc/kata-00.mp3'}),true);assert.equal(played.at(-1),'audio/abc/kata-00.mp3','explicit recordings retained');
  teacher=true;assert.equal(await window.Audio3.speak('Ada berapa apel?',{language:'id'}),true);assert.equal(played.at(-1),'blob:teacher','teacher recording retains priority');teacher=false;
- assert.equal(await window.Audio3.speak('Coba lagi ya',{language:'id'}),true);assert.equal(played.at(-1),'audio/narration-id-v1/try-again.mp3','unrelated existing Indonesian recordings retained');
+ assert.equal(await window.Audio3.speak('Coba lagi ya',{language:'id'}),true);assert.equal(played.at(-1),'audio/questions-id-v1/try-again.mp3','retry uses same selected Indonesian voice');
  const ar=require('../app/audio/questions-ar-v1/manifest.json');for(const row of ar.files){assert.equal(window.HCIndonesianQuestionAudio.source('ar',row.text),null);assert.equal(await window.Audio3.speak(row.text,{language:'ar'}),true);assert.equal(played.at(-1),row.file,'accepted Arabic recordings unchanged');}
  assert.equal(tts,0);
- console.log('indonesian-selected-voice-test: thirty exact Indonesian recordings (including exhaustive ten additions and ten subtractions to five) route to selected files in BOTH owners without device TTS; hashes/precache, exact keys, teacher/explicit priority, other Indonesian clips, device-only isolation and ten unchanged Arabic routes PASS. Not physical-device pronunciation acceptance.');
+ console.log('indonesian-selected-voice-test: fifty exact Indonesian recordings (including exhaustive ten additions and ten subtractions to five) route to selected files in BOTH owners without device TTS; hashes/precache, exact keys, teacher/explicit priority, other Indonesian clips, device-only isolation and ten unchanged Arabic routes PASS. Not physical-device pronunciation acceptance.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

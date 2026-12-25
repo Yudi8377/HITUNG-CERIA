@@ -10,8 +10,8 @@
       "language": "id",
       "text": "Perhatikan soal hitung di layar. Hitung dengan teliti, lalu pilih jawaban yang benar.",
       "file": "audio/guidance-id-ar-v1/id-arithmetic.mp3",
-      "bytes": 41395,
-      "sha256": "ae0ed229d8b229b17d7cfb3125c7322c55a72fbc4d96b01c6774fb603163c321",
+      "bytes": 62110,
+      "sha256": "42e1f173e9527a60b5c7c765ad9b5f9a76d1640ac921f3ef0b91b354ebfd7e51",
       "voice": "voice-03"
     },
     {
@@ -19,8 +19,8 @@
       "language": "id",
       "text": "Perhatikan huruf dan kata di layar. Ikuti petunjuk untuk memilih atau menyusun huruf yang tepat.",
       "file": "audio/guidance-id-ar-v1/id-letters.mp3",
-      "bytes": 51635,
-      "sha256": "b0fc23ee9eec6747463e6d8726602603c1bbf95445e8f4efc7abc1b786688f9c",
+      "bytes": 77470,
+      "sha256": "dbec3cf477083bc35f398d047d7688059bc03261101ef1fc714415f07bf53758",
       "voice": "voice-03"
     },
     {
@@ -28,8 +28,8 @@
       "language": "id",
       "text": "Perhatikan soal cerita di layar. Hitung benda yang ditambahkan atau diambil, lalu pilih jawaban yang benar.",
       "file": "audio/guidance-id-ar-v1/id-story.mp3",
-      "bytes": 56860,
-      "sha256": "03d3bbdef0201038ca69b98402bc35ed5105196dca8a52be95af01f6a27195c7",
+      "bytes": 85307,
+      "sha256": "c443d670a615a65d73cce48ccd7ce09ad16cd185980a6044bd7b0874882d0df9",
       "voice": "voice-03"
     },
     {
