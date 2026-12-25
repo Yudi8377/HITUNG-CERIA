@@ -13,8 +13,8 @@ for (const file of ["scripts/deploy.js", "scripts/build-web.js"]){
 }
 
 const worker = read("app/sw.js");
-assert.match(worker, /const VERSI = "v125-id-voice-mix"/, "service worker cache version is bumped for local-only activity language choices");
-assert.match(read("app/js/perbarui.js"), /VERSI_APLIKASI = "v125-id-voice-mix"/, "in-app version label matches the service worker");
+assert.match(worker, /const VERSI = "v126-id-language-lifecycle"/, "service worker cache version is bumped for local-only activity language choices");
+assert.match(read("app/js/perbarui.js"), /VERSI_APLIKASI = "v126-id-language-lifecycle"/, "in-app version label matches the service worker");
 assert.doesNotMatch(worker, /"\.\/admin\//, "service worker no longer pre-caches internal admin code");
 const teacherPortal = read("app/guru/index.html");
 assert.doesNotMatch(teacherPortal, /href="\.\.\/admin\//, "school portal does not link to the old admin prototype");

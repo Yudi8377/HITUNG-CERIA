@@ -47,9 +47,26 @@ const Audio3 = (function(){
     const pool = exact.length ? exact : matching;
     return pool.find(v=>/natural|neural|online|google/i.test(v.name||"")) || pool[0] || null;
   }
+  let voiceWaitCleanup=null,playbackTimer=null;
+  const exhaustedVoiceWaits=new Set();
+  function waitForVoice(language,voiceURI,active){
+    const immediate=pickVoice(language,voiceURI);
+    if(immediate || !ttsOk || exhaustedVoiceWaits.has(language))return Promise.resolve(immediate);
+    return new Promise(resolve=>{
+      let timer=null,closed=false;
+      const cleanup=value=>{if(closed)return;closed=true;clearTimeout(timer);window.speechSynthesis.removeEventListener?.("voiceschanged",changed);voiceWaitCleanup=null;resolve(value);};
+      const changed=()=>{if(!active()){cleanup(null);return;}const voice=pickVoice(language,voiceURI);if(voice)cleanup(voice);};
+      voiceWaitCleanup=()=>cleanup(null);
+      window.speechSynthesis.addEventListener?.("voiceschanged",changed);
+      timer=setTimeout(()=>{exhaustedVoiceWaits.add(language);cleanup(null);},1200);
+      changed();
+    });
+  }
   let diagnostic=null;
   let curAudio = null, objectURL = null, speechEpoch = 0, sequenceEpoch = 0, currentFinish = null;
   function stopCurrent(){
+    if(voiceWaitCleanup)voiceWaitCleanup();
+    clearTimeout(playbackTimer);playbackTimer=null;
     setNarrationActive("world",false);
     if(diagnostic && ["pending","playing"].includes(diagnostic.status))diagnostic.status="cancelled";
     speechEpoch++;
@@ -73,9 +90,10 @@ const Audio3 = (function(){
     if(!st.voice||!text)return false;
     setNarrationActive("world",true);
     diagnostic={text:String(text),language:opts.language || (locales[st.lang]?st.lang:"id"),source:"pending",status:"pending"};
-    const active=()=>ticket===speechEpoch && Boolean(Store.settings().voice);
+    const active=()=>ticket===speechEpoch;
     const finish=success=>{
       if(!active())return;
+      clearTimeout(playbackTimer);playbackTimer=null;
       setNarrationActive("world",false);
       diagnostic.status=success?"completed":"unavailable";
       const done=currentFinish;currentFinish=null;
@@ -83,12 +101,14 @@ const Audio3 = (function(){
       curAudio=null;
       if(done)done(success);
     };
+    playbackTimer=setTimeout(()=>{if(!active())return;stopCurrent();diagnostic.status="unavailable";unavailable();},Math.min(180000,Math.max(30000,String(text).length*120+10000)));
     function playFile(src,ownedURL,source="explicit"){
       if(!active())return Promise.resolve(false);
       diagnostic.source=source;diagnostic.status="playing";
       if(!ownedURL)diagnostic.file=src;
       if(ownedURL)objectURL=src;
-      const audio=curAudio=new Audio(src);audio.preload="auto";
+      let audio;
+      try{audio=curAudio=new Audio(src);audio.preload="auto";}catch(e){unavailable();finish(false);return Promise.resolve(false);}
       return new Promise(resolve=>{
         currentFinish=resolve;
         const fail=()=>{if(!active()||curAudio!==audio)return;unavailable();finish(false);};
@@ -135,10 +155,11 @@ const Audio3 = (function(){
         if(window.dispatchEvent && typeof CustomEvent!=="undefined")window.dispatchEvent(new CustomEvent("hc-recorded-guidance",{detail:{language,text:g.text}}));
         return playFile(g.file,false,"recorded-guidance");
       }
-      setNarrationActive("world",false);diagnostic.source="unavailable";diagnostic.status="unavailable";unavailable();return Promise.resolve(false);
+      finish(false);diagnostic.source="unavailable";unavailable();return Promise.resolve(false);
     };
     if(!ttsOk)return recordedGuidance();
-    const voice=pickVoice(language,opts.voiceURI);
+    const voice=pickVoice(language,opts.voiceURI) || (exhaustedVoiceWaits.has(language)?null:await waitForVoice(language,opts.voiceURI,active));
+    if(!active())return false;
     if(!voice)return recordedGuidance(); // Never switch to a wrong-language default.
     const spokenText=window.HCSpeechText?.prepare(language,text)||String(text);
     diagnostic.spokenText=spokenText;

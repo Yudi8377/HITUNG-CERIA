@@ -1,7 +1,7 @@
 {
   "version": 1,
   "voice": "voice-03 (user selected Indonesian voice)",
-  "scope": "Two Indonesian home greetings, eight count-object questions, all ten ordered positive-operand additions with sum at most five, and all ten positive-result subtractions with starting values two through five. Four randomized praise lines, first retry, three result messages, count hint and voice-enabled confirmation also use the same voice. Whole-sentence selected-voice recordings. Higher arithmetic, dynamic answer feedback, letters and stories are not completed by this pack.",
+  "scope": "Two Indonesian home greetings, eight count-object questions, all ten ordered positive-operand additions with sum at most five, and all ten positive-result subtractions with starting values two through five. Four randomized praise lines, first retry, three result messages, count hint and voice-enabled confirmation also use the same voice. Whole-sentence selected-voice recordings. Includes exact second-error numeric answers zero through five and shared math feedback. Higher arithmetic, other dynamic answers, letters and stories are not completed by this pack.",
   "humanPronunciationReview": false,
   "physicalDeviceAcceptance": false,
   "files": [
@@ -307,6 +307,82 @@
       "file": "audio/questions-id-v1/voice-on.mp3",
       "bytes": 16030,
       "sha256": "1441b6be170c7f8425dfde3f5cbe42a495882c827b461c41ee99b01ea805fa76"
+    },
+    {
+      "spokenText": "Hampir benar! Nol.",
+      "language": "id",
+      "text": "Hampir benar! 0",
+      "file": "audio/questions-id-v1/answer-0.mp3",
+      "bytes": 23867,
+      "sha256": "5beb2739ca3a2aa6c024efea69f6be503c0385c644015dac7b09c9deab440dff"
+    },
+    {
+      "spokenText": "Hampir benar! Satu.",
+      "language": "id",
+      "text": "Hampir benar! 1",
+      "file": "audio/questions-id-v1/answer-1.mp3",
+      "bytes": 23867,
+      "sha256": "fbac72ddd30c43b3124c3109dbbd32c692f7f441a114cc9908bf1457fb4a7018"
+    },
+    {
+      "spokenText": "Hampir benar! Dua.",
+      "language": "id",
+      "text": "Hampir benar! 2",
+      "file": "audio/questions-id-v1/answer-2.mp3",
+      "bytes": 23867,
+      "sha256": "c89e63121d98acd69e69357496a94e38e6a5c2c1903cbe9966b6b681414ad2e9"
+    },
+    {
+      "spokenText": "Hampir benar! Tiga.",
+      "language": "id",
+      "text": "Hampir benar! 3",
+      "file": "audio/questions-id-v1/answer-3.mp3",
+      "bytes": 23867,
+      "sha256": "fd790ebd7511d3b1fefca70f84a6c7a047cefe754cb66de4421cad40b1205acb"
+    },
+    {
+      "spokenText": "Hampir benar! Empat.",
+      "language": "id",
+      "text": "Hampir benar! 4",
+      "file": "audio/questions-id-v1/answer-4.mp3",
+      "bytes": 23867,
+      "sha256": "7990875f9130496f1f5fe18c02c3e979f468703723b8935126e897da70206d80"
+    },
+    {
+      "spokenText": "Hampir benar! Lima.",
+      "language": "id",
+      "text": "Hampir benar! 5",
+      "file": "audio/questions-id-v1/answer-5.mp3",
+      "bytes": 23867,
+      "sha256": "ea3d668c3b2492a3baf40ea64e8ee30dfcdf73d39d62f9ce741f02315b0130cf"
+    },
+    {
+      "language": "id",
+      "text": "Hebat! Jawabanmu benar!",
+      "file": "audio/questions-id-v1/math-correct.mp3",
+      "bytes": 27629,
+      "sha256": "6434f970da0e81fbe3db1953a8d14c042cfd614ada2ca6f1d049457edbd50258"
+    },
+    {
+      "language": "id",
+      "text": "Belum tepat. Coba lagi!",
+      "file": "audio/questions-id-v1/math-retry.mp3",
+      "bytes": 27629,
+      "sha256": "c8a9d09ce582aa9ff053cc9a52fac9fb6fb4919e5be81c0b543fa996270248b8"
+    },
+    {
+      "language": "id",
+      "text": "Selesai! Kamu hebat!",
+      "file": "audio/questions-id-v1/math-complete.mp3",
+      "bytes": 27629,
+      "sha256": "496b0fc36dba752384569f072a9db965f7c22173e5a12498bd4894b73aa44cc0"
+    },
+    {
+      "language": "id",
+      "text": "Bagus! Kamu berhasil menyusun katanya!",
+      "file": "audio/questions-id-v1/word-correct.mp3",
+      "bytes": 39227,
+      "sha256": "17857ab1ad949583ebd1e27bc15b803051ea65ceb247e9d3c75ca2fe900f41ff"
     }
   ]
 }

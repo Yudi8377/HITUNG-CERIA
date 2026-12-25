@@ -6,7 +6,7 @@ const window={Audio,addEventListener(){},speechSynthesis:{getVoices:()=>voices,c
 const c=vm.createContext({window,Audio,SpeechSynthesisUtterance:window.SpeechSynthesisUtterance,Intl,console,setTimeout,clearTimeout,setInterval,clearInterval,Store:{settings:()=>({voice:true,lang:'id'})}});
 for(const f of ['speech-text','recorded-guidance','learning-language','world-narration','curriculum','natural-narration','learning-speech','audio'])vm.runInContext(fs.readFileSync('app/js/'+f+'.js','utf8'),c);
 const manifest=require('../app/audio/guidance-id-ar-v1/manifest.json');
-for(const row of manifest.files){const raw=fs.readFileSync('app/'+row.file);assert.equal(raw.length,row.bytes);assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),row.sha256);assert.ok(fs.readFileSync('app/sw.js','utf8').includes('"./'+row.file+'"'));assert.equal(window.HCRecordedGuidance.files.find(f=>f.file===row.file).text,row.text);}
+for(const row of manifest.files){const raw=fs.readFileSync('app/'+row.file);assert.equal(raw.length,row.bytes);assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),row.sha256);assert.ok(fs.readFileSync('app/sw.js','utf8').includes('"./'+row.file+'"'));assert.equal(window.HCRecordedGuidance.files.find(f=>f.file===row.file).text,row.text);assert.equal(window.HCRecordedGuidance.files.find(f=>f.file===row.file).sha256,row.sha256);}
 assert.equal(await window.HCLearningSpeech.speak('ar',window.HCRecordedGuidance.welcome.text),true);assert.equal(made.at(-1).src,'audio/guidance-id-ar-v1/ar-welcome.mp3');
 assert.equal(await window.HCLearningSpeech.speak('id','Mau belajar apa hari ini?'),true);assert.equal(made.at(-1).src,'audio/narration-id-v1/where-to.mp3','preserve existing Indonesian greeting');
 let checked=0;
