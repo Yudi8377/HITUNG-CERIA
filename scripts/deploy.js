@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, "..");
 require("./build-natural-narration").build(root);
 require("./build-recorded-guidance").build(root);
 require("./build-exact-question-audio").build(root);
+require("./build-indonesian-question-audio").build(root);
 const appDir = path.join(root, "app");
 const outputs = [
   path.join(root, "www"),

@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const phrases=[['where-to','Mau belajar apa hari ini?'],['who-plays','Siapa yang mau bermain?'],['count-duck','Ada berapa bebek?'],['count-apple','Ada berapa apel?'],['count-ball','Ada berapa bola?'],['count-star','Ada berapa bintang?'],['count-fish','Ada berapa ikan?'],['count-carrot','Ada berapa wortel?'],['count-cookie','Ada berapa kue?'],['count-balloon','Ada berapa balon?']];
+function build(root=path.resolve(__dirname,'..')){
+ const mapping={},files=phrases.map(([name,text])=>{const file='audio/questions-id-v1/'+name+'.mp3',raw=fs.readFileSync(path.join(root,'app',file));if(raw.length<1000)throw Error('Missing/truncated Indonesian recording '+file);const key=text.normalize('NFC').trim().replace(/\s+/g,' ');if(mapping[key])throw Error('Duplicate Indonesian transcript');mapping[key]=file;return {language:'id',text,file,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex')};});
+ const manifest={version:1,voice:'voice-03 (user selected Indonesian voice)',scope:'Replace two Indonesian home greetings and eight exact count-object questions only. Original recordings retained; arithmetic, letters and story coverage are not completed by this pack.',humanPronunciationReview:false,physicalDeviceAcceptance:false,files};
+ fs.writeFileSync(path.join(root,'app/audio/questions-id-v1/manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+ fs.writeFileSync(path.join(root,'app/js/indonesian-question-audio.js'),`/* Explicit selected-voice replacements for ten Indonesian transcripts only. */\n(function(root){'use strict';const files=${JSON.stringify(mapping)};\nroot.HCIndonesianQuestionAudio={source:function(language,text){if(language!=='id')return null;return files[String(text||'').normalize('NFC').trim().replace(/\\s+/g,' ')]||null;}};\n})(typeof window!=='undefined'?window:globalThis);\n`);return manifest;
+}
+if(require.main===module)console.log('Indonesian selected-voice recordings:',build().files.length);module.exports={build,phrases};

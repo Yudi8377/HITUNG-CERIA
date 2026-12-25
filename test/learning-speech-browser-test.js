@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright'),{isRecordingForLanguage}=require('./helpers/recording-locale');
 (async()=>{const root=path.resolve('www'),server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new URL(req.url,'http://app').pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();res.setHeader('Content-Type',({'.js':'application/javascript','.html':'text/html','.css':'text/css'})[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
-try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});const page=await browser.newPage(),errors=[];const curated=JSON.parse(fs.readFileSync(path.join(root,'audio/narration-id-v1/manifest.json'),'utf8')).files.concat(JSON.parse(fs.readFileSync(path.join(root,'audio/questions-ar-v1/manifest.json'),'utf8')).files);await page.addInitScript({content:'window.__isRecordingForLanguage='+isRecordingForLanguage.toString()+';'});page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{
+try{browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});const page=await browser.newPage(),errors=[];const curated=JSON.parse(fs.readFileSync(path.join(root,'audio/narration-id-v1/manifest.json'),'utf8')).files.concat(JSON.parse(fs.readFileSync(path.join(root,'audio/questions-ar-v1/manifest.json'),'utf8')).files,JSON.parse(fs.readFileSync(path.join(root,'audio/questions-id-v1/manifest.json'),'utf8')).files);await page.addInitScript({content:'window.__isRecordingForLanguage='+isRecordingForLanguage.toString()+';'});page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{
 window.__spoken=[];window.__clips=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
 const locales=['id-ID','en-US','ar-SA','zh-CN','hi-IN','es-ES','fr-FR','ja-JP','ko-KR','pt-BR','ru-RU'];
 Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){},getVoices:()=>locales.map(lang=>({lang,name:'Test '+lang})),speak(u){window.__spoken.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend?.());},addEventListener(){},removeEventListener(){}}});
@@ -32,7 +32,7 @@ await page.locator('#say').click();const trace=await page.evaluate(()=>({clips:w
 assert.equal(trace.legacy,0);assert.equal(trace.spoken.length,0);assert.equal(trace.clips.length,1);assert.ok(trace.clips[0].startsWith('audio/kamus/'+lang+'/'));
 }
 // A recording left playing must be stopped by card/language navigation.
-await page.evaluate(()=>{window.__lastCard=null;const OldAudio=window.Audio;window.Audio=class extends OldAudio{constructor(src){super(src);window.__lastCard=this;}};});
+await page.evaluate(()=>{window.__lastCard=null;const OldAudio=window.Audio;window.Audio=class extends OldAudio{play(){window.__lastCard=this;return super.play();}};});
 await page.locator('#say').click();await page.locator('#next').click();assert.equal(await page.evaluate(()=>window.__lastCard.paused),true);
 await page.goto(base+'/huruf.html');await page.locator('#pilihBhs button').nth(1).click();await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#btnKata').click();assert.equal((await page.evaluate(()=>window.__clips)).length,1);assert.equal((await page.evaluate(()=>window.__spoken)).length,0,'word must not append automatic translator');await page.evaluate(()=>{window.__spoken=[];window.__clips=[];});await page.locator('#btnArti').click();await assertNarration('id','explicit Indonesian meaning');await page.goto(base+'/index.html');await page.waitForFunction(()=>window.HC_GAME&&window.HCWorldNarration);const world=await page.evaluate(async()=>{
 Store.addPlayer('Routing test','duck');let checked=0;
@@ -44,7 +44,7 @@ await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSettin
 for(const lang of ['id','ar']){
 await page.evaluate(lang=>{window.HCKabiGuide.mount(lang,'learning-step');window.__spoken=[];window.__clips=[];},lang);
 await page.locator('[data-guide-play]').dispatchEvent('click');await page.waitForFunction(()=>window.__clips.length>0);
-let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/narration-id-v1/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
+let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/questions-id-v1/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
 }
 await page.evaluate(()=>{Store.addPlayer('No native voices','duck');});
 if(await page.locator('#hc-announcement button').count())await page.locator('#hc-announcement button').click();
@@ -54,6 +54,7 @@ await page.locator('#btn-repeat').click();await page.waitForFunction(()=>window.
 const trace=await page.evaluate(()=>({clips:window.__clips,spoken:window.__spoken,inspect:Audio3.inspect(),guidance:document.getElementById('recorded-guidance-status')?.textContent||''}));
 assert.equal(trace.spoken.length,0,'must not need native voices '+lang+'/'+island);
 assert.ok((lang==='ar'?(trace.clips[0].startsWith('audio/guidance-id-ar-v1/ar-')||trace.clips[0].startsWith('audio/questions-ar-v1/')):trace.clips[0].startsWith('audio/')),lang+'/'+island);
+if(lang==='id'&&island==='count'){assert.equal(trace.inspect.source,'selected-indonesian');assert.ok(trace.clips[0].startsWith('audio/questions-id-v1/'));}
 if(trace.inspect.source==='exact-question'){assert.equal(trace.inspect.spokenText,trace.inspect.text);assert.equal(await page.locator('#recorded-guidance-status:visible').count(),0);}
 if(trace.inspect.source==='recorded-guidance')assert.ok(trace.guidance.includes(lang==='ar'?'إرشاد صوتي':'Panduan suara'));
 }

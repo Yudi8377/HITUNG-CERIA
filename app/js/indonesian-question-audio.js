@@ -1,0 +1,4 @@
+/* Explicit selected-voice replacements for ten Indonesian transcripts only. */
+(function(root){'use strict';const files={"Mau belajar apa hari ini?":"audio/questions-id-v1/where-to.mp3","Siapa yang mau bermain?":"audio/questions-id-v1/who-plays.mp3","Ada berapa bebek?":"audio/questions-id-v1/count-duck.mp3","Ada berapa apel?":"audio/questions-id-v1/count-apple.mp3","Ada berapa bola?":"audio/questions-id-v1/count-ball.mp3","Ada berapa bintang?":"audio/questions-id-v1/count-star.mp3","Ada berapa ikan?":"audio/questions-id-v1/count-fish.mp3","Ada berapa wortel?":"audio/questions-id-v1/count-carrot.mp3","Ada berapa kue?":"audio/questions-id-v1/count-cookie.mp3","Ada berapa balon?":"audio/questions-id-v1/count-balloon.mp3"};
+root.HCIndonesianQuestionAudio={source:function(language,text){if(language!=='id')return null;return files[String(text||'').normalize('NFC').trim().replace(/\s+/g,' ')]||null;}};
+})(typeof window!=='undefined'?window:globalThis);
