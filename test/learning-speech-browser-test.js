@@ -44,7 +44,7 @@ await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSettin
 for(const lang of ['id','ar']){
 await page.evaluate(lang=>{window.HCKabiGuide.mount(lang,'learning-step');window.__spoken=[];window.__clips=[];},lang);
 await page.locator('[data-guide-play]').dispatchEvent('click');await page.waitForFunction(()=>window.__clips.length>0);
-let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/questions-id-v1/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
+let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/questions-id-v2/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
 }
 await page.evaluate(()=>{Store.addPlayer('No native voices','duck');});
 if(await page.locator('#hc-announcement button').count())await page.locator('#hc-announcement button').click();

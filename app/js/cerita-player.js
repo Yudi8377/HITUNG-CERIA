@@ -217,6 +217,11 @@
     if(audioEl){audioEl.pause();audioEl.currentTime=0;audioEl=null;}
     if(window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
   }
+  function selectedIndonesianStorySource(story,at){
+    if(lang!=="id" || !story)return null;
+    const text=at===0?story.judul+". "+story.moral:story.halaman[at-1];
+    return window.HCIndonesianQuestionAudio?.source("id",text)||null;
+  }
   function dengar(){
     hentikanSuara();
     if(!cur || !cur.translated) return;
@@ -230,7 +235,7 @@
       if(result===false) unavailable();
     };
     const recorded=window.HCStoryAudio && window.HCStoryAudio[lang] && window.HCStoryAudio[lang][cur.id];
-    const src=lang==="id" ? `audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`
+    const src=lang==="id" ? (selectedIndonesianStorySource(cur,page)||`audio/cerita/${cur.id}-${String(page).padStart(2,"0")}.mp3`)
       : lang==="ar" ? (recorded && recorded[page] && recorded[page].file || `audio/cerita/ar-neural-v1/${cur.id}-${String(page).padStart(2,"0")}.mp3`)
       : recorded && recorded[page] && recorded[page].file;
     if(!src){speakFallback();return;}
@@ -277,7 +282,7 @@
     const recorded=window.HCStoryAudio && window.HCStoryAudio[lang] && window.HCStoryAudio[lang][cur.id];
     [page+1,page+2].forEach(p=>{
       if(p>cur.halaman.length)return;
-      const src=lang==="id" ? `audio/cerita/${cur.id}-${String(p).padStart(2,"0")}.mp3` : recorded && recorded[p] && recorded[p].file;
+      const src=lang==="id" ? (selectedIndonesianStorySource(cur,p)||`audio/cerita/${cur.id}-${String(p).padStart(2,"0")}.mp3`) : recorded && recorded[p] && recorded[p].file;
       if(src){const audio=new Audio(src);audio.preload="auto";audio.load();}
     });
   }

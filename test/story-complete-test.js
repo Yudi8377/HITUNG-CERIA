@@ -70,7 +70,9 @@ for(const lang of languages){
    const beforeAudio=s.audio.length,beforeSpeech=s.spoken.length;
    click('btnDengar');
    if(lang==='id'||lang==='ar'){
-    const expected=lang==='ar'?window.HCStoryAudio.ar[base.id][page].file:'audio/cerita/'+base.id+'-'+String(page).padStart(2,'0')+'.mp3';
+    const exactText=page===0?translated.judul+'. '+translated.moral:translated.halaman[page-1];
+    const expected=lang==='ar'?window.HCStoryAudio.ar[base.id][page].file:(window.HCIndonesianQuestionAudio.source(lang,exactText)||'audio/cerita/'+base.id+'-'+String(page).padStart(2,'0')+'.mp3');
+    if(lang==='id'&&base.id==='toba'&&page<2)assert.equal(expected,'audio/questions-id-v2/toba-0'+page+'.mp3','new selected voice is used by actual reader');
     assert.equal(s.audio.at(-1).src,expected);
     assert.equal(s.audio.at(-1).played,true);
     assert.ok(fs.existsSync('app/'+expected));
