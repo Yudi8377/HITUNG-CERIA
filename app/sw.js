@@ -1,11 +1,22 @@
 /* Hitung Ceria — service worker
    Prinsip: inti aplikasi di-precache (kecil & cepat), aset besar (audio, PDF, gambar)
    disimpan saat dipakai sehingga pemasangan pertama tidak berat. */
-const VERSI = "v122-id-selected-voice";
+const VERSI = "v123-id-add-to-five";
 const CACHE_INTI = "hitung-ceria-inti-" + VERSI;
 const CACHE_ASET = "hitung-ceria-aset-" + VERSI;
 
 const INTI = [
+  "./audio/questions-id-v1/add-1-1.mp3",
+  "./audio/questions-id-v1/add-1-2.mp3",
+  "./audio/questions-id-v1/add-1-3.mp3",
+  "./audio/questions-id-v1/add-1-4.mp3",
+  "./audio/questions-id-v1/add-2-1.mp3",
+  "./audio/questions-id-v1/add-2-2.mp3",
+  "./audio/questions-id-v1/add-2-3.mp3",
+  "./audio/questions-id-v1/add-3-1.mp3",
+  "./audio/questions-id-v1/add-3-2.mp3",
+  "./audio/questions-id-v1/add-4-1.mp3",
+
   "./js/indonesian-question-audio.js",
   "./audio/questions-id-v1/where-to.mp3",
   "./audio/questions-id-v1/who-plays.mp3",
