@@ -41,7 +41,7 @@ def main():
         if abs(float(data['input_i']) - TARGET) > 1.5 or float(data['input_tp']) > -1.0:
             raise ValueError('Outside speech loudness/headroom bounds: ' + file + ' ' + str(stats(data)))
     def process(file):
-        if not file.startswith(('audio/questions-id-v1/', 'audio/guidance-id-ar-v1/id-')):
+        if not file.startswith(('audio/questions-id-v1/', 'audio/questions-id-v2/', 'audio/guidance-id-ar-v1/id-')):
             raise ValueError('Refusing unrelated asset: ' + file)
         path = ROOT / 'app' / file
         digest = sha(path)

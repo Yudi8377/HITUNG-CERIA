@@ -44,7 +44,7 @@ await page.evaluate(()=>{window.speechSynthesis.getVoices=()=>[];Store.setSettin
 for(const lang of ['id','ar']){
 await page.evaluate(lang=>{window.HCKabiGuide.mount(lang,'learning-step');window.__spoken=[];window.__clips=[];},lang);
 await page.locator('[data-guide-play]').dispatchEvent('click');await page.waitForFunction(()=>window.__clips.length>0);
-let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/questions-id-v1/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
+let clips=await page.evaluate(()=>window.__clips);assert.equal(clips[0],lang==='id'?'audio/questions-id-v2/where-to.mp3':'audio/guidance-id-ar-v1/ar-welcome.mp3');
 }
 await page.evaluate(()=>{Store.addPlayer('No native voices','duck');});
 if(await page.locator('#hc-announcement button').count())await page.locator('#hc-announcement button').click();
@@ -54,7 +54,7 @@ await page.locator('#btn-repeat').click();await page.waitForFunction(()=>window.
 const trace=await page.evaluate(()=>({clips:window.__clips,spoken:window.__spoken,inspect:Audio3.inspect(),guidance:document.getElementById('recorded-guidance-status')?.textContent||''}));
 assert.equal(trace.spoken.length,0,'must not need native voices '+lang+'/'+island);
 assert.ok((lang==='ar'?(trace.clips[0].startsWith('audio/guidance-id-ar-v1/ar-')||trace.clips[0].startsWith('audio/questions-ar-v1/')):trace.clips[0].startsWith('audio/')),lang+'/'+island);
-if(lang==='id'&&['count','add','sub'].includes(island)){assert.equal(trace.inspect.source,'selected-indonesian');assert.ok(trace.clips[0].startsWith('audio/questions-id-v1/'));}
+if(lang==='id'&&['count','add','sub'].includes(island)){assert.equal(trace.inspect.source,'selected-indonesian');assert.equal(trace.clips[0],await page.evaluate(text=>window.HCIndonesianQuestionAudio.source('id',text),trace.inspect.text),'repeat must use the exact active recording, including a newly selected v2 replacement');}
 if(trace.inspect.source==='exact-question'){assert.equal(trace.inspect.spokenText,trace.inspect.text);assert.equal(await page.locator('#recorded-guidance-status:visible').count(),0);}
 if(trace.inspect.source==='recorded-guidance')assert.ok(trace.guidance.includes(lang==='ar'?'إرشاد صوتي':'Panduan suara'));
 }

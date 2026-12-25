@@ -1,18 +1,20 @@
 {
-  "version": 1,
-  "voice": "voice-03 (user selected Indonesian voice)",
-  "scope": "Two Indonesian home greetings, eight count-object questions, all ten ordered positive-operand additions with sum at most five, and all ten positive-result subtractions with starting values two through five. Four randomized praise lines, first retry, three result messages, count hint and voice-enabled confirmation also use the same voice. Whole-sentence selected-voice recordings. Includes exact second-error numeric answers zero through five and shared math feedback. Higher arithmetic, other dynamic answers, letters and stories are not completed by this pack.",
+  "version": 2,
+  "voice": "Transition: ten exact recordings use newly auditioned voice-05; remaining selected entries retain voice-03. See each file voice field.",
+  "scope": "Exact Indonesian greetings, count questions, additions/subtractions to five, feedback and numeric second-error answers zero through five. Voice-05 revision covers home greeting, 3 minus 1, all four short world praises, first retry, apple initial-letter question, and Danau Toba cover/first page. This is NOT complete voice unification; other questions, feedback, letters and stories remain pending.",
   "humanPronunciationReview": false,
   "physicalDeviceAcceptance": false,
   "files": [
     {
+      "voice": "voice-05",
       "language": "id",
       "text": "Mau belajar apa hari ini?",
-      "file": "audio/questions-id-v1/where-to.mp3",
-      "bytes": 23867,
-      "sha256": "2c492fe3c743b588e2c02f3ebfda011e73390c3e5d53c46077ed8703a64601db"
+      "file": "audio/questions-id-v2/where-to.mp3",
+      "bytes": 19792,
+      "sha256": "235ff94f15612e2725ccfb5c7d44e4efecd77acbb7219db1e10b2ff6f4351cea"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Siapa yang mau bermain?",
       "file": "audio/questions-id-v1/who-plays.mp3",
@@ -20,6 +22,7 @@
       "sha256": "50df59ec1c341a7128639ef08c01b4d41247d912558a3518036567d90abb4b60"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa bebek?",
       "file": "audio/questions-id-v1/count-duck.mp3",
@@ -27,6 +30,7 @@
       "sha256": "83bd401007641e68572224cc32862b4254b888d857821a8a475c80f6fb6872df"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa apel?",
       "file": "audio/questions-id-v1/count-apple.mp3",
@@ -34,6 +38,7 @@
       "sha256": "bd315ad4a7223990487254c4f2ea799450326d14d52beea6abe99de130dab726"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa bola?",
       "file": "audio/questions-id-v1/count-ball.mp3",
@@ -41,6 +46,7 @@
       "sha256": "a11e135054b30854ad5ef3e184101d6e582cfe2fd416a478b45d255c53aea63a"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa bintang?",
       "file": "audio/questions-id-v1/count-star.mp3",
@@ -48,6 +54,7 @@
       "sha256": "c55b9a0c31947adf64774a356945aaf50467967e5dccee032034cde3945f4bd8"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa ikan?",
       "file": "audio/questions-id-v1/count-fish.mp3",
@@ -55,6 +62,7 @@
       "sha256": "d86dace4714c913610763cb64d2131a282bc4895b37f450c455b69bbdb207ea5"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa wortel?",
       "file": "audio/questions-id-v1/count-carrot.mp3",
@@ -62,6 +70,7 @@
       "sha256": "7057dcf574a0460cbc5f4199e99cabcb7b6ba433b5f2e15f026482b8204ea59f"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa kue?",
       "file": "audio/questions-id-v1/count-cookie.mp3",
@@ -69,6 +78,7 @@
       "sha256": "ffff1b7649e05949f743e261712e7e7487d6f0d3fa25004cd3a79df83d334a3c"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Ada berapa balon?",
       "file": "audio/questions-id-v1/count-balloon.mp3",
@@ -76,6 +86,7 @@
       "sha256": "582b24ba3bbc271cf53d1d079cda9e933cd02635492c2db29c480db9f9781c9e"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Satu ditambah satu sama dengan berapa?",
       "language": "id",
       "text": "1 ditambah 1 sama dengan berapa?",
@@ -84,6 +95,7 @@
       "sha256": "6e5382fb52d8044618a8e4ca2b5cb3406e86ebc1f8f6bfabcce8cffd1757b0bc"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Satu ditambah dua sama dengan berapa?",
       "language": "id",
       "text": "1 ditambah 2 sama dengan berapa?",
@@ -92,6 +104,7 @@
       "sha256": "3e75adfef234819a202a92ce25681a422798bc5b3a99a3776271406770319208"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Satu ditambah tiga sama dengan berapa?",
       "language": "id",
       "text": "1 ditambah 3 sama dengan berapa?",
@@ -100,6 +113,7 @@
       "sha256": "cce0d6f8698f28e8a9d547aaa3699bb796a852aa100113273cd0ce6116d6f532"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Satu ditambah empat sama dengan berapa?",
       "language": "id",
       "text": "1 ditambah 4 sama dengan berapa?",
@@ -108,6 +122,7 @@
       "sha256": "9ca379a5fc1a5a5417cfb8692f8e7e5554e1247bc7f4268e083a40a215cb1cfc"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Dua ditambah satu sama dengan berapa?",
       "language": "id",
       "text": "2 ditambah 1 sama dengan berapa?",
@@ -116,6 +131,7 @@
       "sha256": "5f43577f5532179ae3101e09b7dd93020c786f5aa1d8988c21d639f7ad3b8373"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Dua ditambah dua sama dengan berapa?",
       "language": "id",
       "text": "2 ditambah 2 sama dengan berapa?",
@@ -124,6 +140,7 @@
       "sha256": "b114647fbb25dd81c705541d3deb031292cc7af01f90088a55f1518e01a81bf7"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Dua ditambah tiga sama dengan berapa?",
       "language": "id",
       "text": "2 ditambah 3 sama dengan berapa?",
@@ -132,6 +149,7 @@
       "sha256": "b8db6d2a4311732906e2d17579203ec8de409f26836d4715dffe73613e98c13d"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Tiga ditambah satu sama dengan berapa?",
       "language": "id",
       "text": "3 ditambah 1 sama dengan berapa?",
@@ -140,6 +158,7 @@
       "sha256": "028f49ba1dc8f07bfa86c57933aed546b001cd9535722fe0025cec91a01b96a2"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Tiga ditambah dua sama dengan berapa?",
       "language": "id",
       "text": "3 ditambah 2 sama dengan berapa?",
@@ -148,6 +167,7 @@
       "sha256": "aea1b97e774802d66f179c08c693d746a585a85a21dca1d2d5e0940623134b77"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Empat ditambah satu sama dengan berapa?",
       "language": "id",
       "text": "4 ditambah 1 sama dengan berapa?",
@@ -156,6 +176,7 @@
       "sha256": "c0abae143023fe850f517dfffd6a1096dff298313da8d80c9f757ee94cb3a115"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Dua dikurangi satu sama dengan berapa?",
       "language": "id",
       "text": "2 dikurangi 1 sama dengan berapa?",
@@ -164,14 +185,16 @@
       "sha256": "b02c78d625649677f2467b72da69902a3727ae6582bafd3b71d71d168efe8bb4"
     },
     {
+      "voice": "voice-05",
       "spokenText": "Tiga dikurangi satu sama dengan berapa?",
       "language": "id",
       "text": "3 dikurangi 1 sama dengan berapa?",
-      "file": "audio/questions-id-v1/sub-3-1.mp3",
+      "file": "audio/questions-id-v2/sub-3-1.mp3",
       "bytes": 31390,
-      "sha256": "279a366544367c4867c5918923f5194b3fa545743138bfa2d46ee8eddf95a42c"
+      "sha256": "553c47bd4f7c9d32e2474906aa5bc6da4a9094f99a5df6337905a1ba13d77794"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Tiga dikurangi dua sama dengan berapa?",
       "language": "id",
       "text": "3 dikurangi 2 sama dengan berapa?",
@@ -180,6 +203,7 @@
       "sha256": "0d17f5c3d67609354f5d83b5b88cee5680332f78d9b68bf1ece8c43c2f30efee"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Empat dikurangi satu sama dengan berapa?",
       "language": "id",
       "text": "4 dikurangi 1 sama dengan berapa?",
@@ -188,6 +212,7 @@
       "sha256": "546d44e01f2ade5b45efb6c26461a9fb6334bd8a3cfd7f9d404b03b904a19aea"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Empat dikurangi dua sama dengan berapa?",
       "language": "id",
       "text": "4 dikurangi 2 sama dengan berapa?",
@@ -196,6 +221,7 @@
       "sha256": "3aefb09adb2a9a2b4c0c05fe69ffc4ed708c1c6dc986a97eae84de882c2bd063"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Empat dikurangi tiga sama dengan berapa?",
       "language": "id",
       "text": "4 dikurangi 3 sama dengan berapa?",
@@ -204,6 +230,7 @@
       "sha256": "e633f5263067d59595aa8299b568d8502e503d392cc6ae84cd7518bccf9c5497"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Lima dikurangi satu sama dengan berapa?",
       "language": "id",
       "text": "5 dikurangi 1 sama dengan berapa?",
@@ -212,6 +239,7 @@
       "sha256": "6541a44d4fa731ceecc4fe14fcde4b63deb7ffffd0ea6b3e808f6fda9e473614"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Lima dikurangi dua sama dengan berapa?",
       "language": "id",
       "text": "5 dikurangi 2 sama dengan berapa?",
@@ -220,6 +248,7 @@
       "sha256": "707bdf482ff4266ea65e20ddb42bebeadf369eeef1e36990e43d6213ca8788f9"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Lima dikurangi tiga sama dengan berapa?",
       "language": "id",
       "text": "5 dikurangi 3 sama dengan berapa?",
@@ -228,6 +257,7 @@
       "sha256": "fc61370ed546bbb3c81f13b7c2501171cfa41c5bcf20ffce532d270a3b21bec3"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Lima dikurangi empat sama dengan berapa?",
       "language": "id",
       "text": "5 dikurangi 4 sama dengan berapa?",
@@ -236,42 +266,48 @@
       "sha256": "315fac69569d59c7fc32e33838afd36cb82128a9924da10f18f0cd4fb78580fa"
     },
     {
+      "voice": "voice-05",
       "language": "id",
       "text": "Hebat!",
-      "file": "audio/questions-id-v1/praise-great.mp3",
+      "file": "audio/questions-id-v2/praise-great.mp3",
       "bytes": 12269,
-      "sha256": "695f40de24a93aeb2fef6a9d55c267f078ccbedd768934618f8d5204b9f0f17a"
+      "sha256": "7b7dbd9ac3768b2152291ea1c5efacf1d090bf4ca59579876a0d815c7fc49ca8"
     },
     {
+      "voice": "voice-05",
       "language": "id",
       "text": "Keren sekali!",
-      "file": "audio/questions-id-v1/praise-super.mp3",
+      "file": "audio/questions-id-v2/praise-super.mp3",
       "bytes": 16030,
-      "sha256": "e9d39403db423f5a901992d8df2d36ec47de2996a15a10692f091fda10295b1d"
+      "sha256": "add8552eebaa75aacb926afab008b6eaae67aec4b4b69e7df342fbe96aeb13e7"
     },
     {
+      "voice": "voice-05",
       "language": "id",
       "text": "Bagus!",
-      "file": "audio/questions-id-v1/praise-good.mp3",
+      "file": "audio/questions-id-v2/praise-good.mp3",
       "bytes": 12269,
-      "sha256": "f5b6a0aa2b12b0d4835d2febf559a0dc703732d0af1f03b14a3505042850dad8"
+      "sha256": "eab082db1038a6ffc11d977d7847f15adddfc4ded70b660c286e39929db378d5"
     },
     {
+      "voice": "voice-05",
       "language": "id",
       "text": "Sempurna!",
-      "file": "audio/questions-id-v1/praise-perfect.mp3",
+      "file": "audio/questions-id-v2/praise-perfect.mp3",
       "bytes": 16030,
-      "sha256": "057baceba32f25af3604af1ed5901bbe9634034fa750b4b12efe9d97bc1fd2c5"
+      "sha256": "d6365dbea1a59a7c324996471823f8d992a41d2fd08347c3ce56262c26e1a870"
     },
     {
+      "voice": "voice-05",
       "spokenText": "Coba lagi ya.",
       "language": "id",
       "text": "Coba lagi ya",
-      "file": "audio/questions-id-v1/try-again.mp3",
+      "file": "audio/questions-id-v2/try-again.mp3",
       "bytes": 16030,
-      "sha256": "7d3972affe3cf7480773c6b1698288e56e0dfaf7513b208b9ec58b80d082ced4"
+      "sha256": "b74db972d655771175651145eb2c834d0a3703727c39feb1025a6eb6234239a8"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Sempurna! Kamu hebat!",
       "file": "audio/questions-id-v1/result-perfect.mp3",
@@ -279,6 +315,7 @@
       "sha256": "55001a3b05fc8a50618146d4f58ef73f7d7fd1a8e8f440d3533f7e89855ae697"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Bagus! Ayo main lagi.",
       "file": "audio/questions-id-v1/result-good.mp3",
@@ -286,6 +323,7 @@
       "sha256": "185ff05cb7a5594163dbc9e9f524db31daf659e119d77a1866390f69da5c2490"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Tidak apa-apa, ayo coba lagi.",
       "file": "audio/questions-id-v1/result-retry.mp3",
@@ -293,6 +331,7 @@
       "sha256": "ebefb1c650e5117033b70e1a7ed8b9d0d48417e29ea2126be7d2713a7c67baf6"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Coba hitung benda satu per satu.",
       "language": "id",
       "text": "Coba hitung benda satu per satu",
@@ -301,6 +340,7 @@
       "sha256": "1c2dc1da166bf1200b87a17cd644ee3dcc75951c3bd117e0b623bab737a758f1"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Suara aktif.",
       "language": "id",
       "text": "Suara aktif",
@@ -309,6 +349,7 @@
       "sha256": "1441b6be170c7f8425dfde3f5cbe42a495882c827b461c41ee99b01ea805fa76"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Nol.",
       "language": "id",
       "text": "Hampir benar! 0",
@@ -317,6 +358,7 @@
       "sha256": "5beb2739ca3a2aa6c024efea69f6be503c0385c644015dac7b09c9deab440dff"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Satu.",
       "language": "id",
       "text": "Hampir benar! 1",
@@ -325,6 +367,7 @@
       "sha256": "fbac72ddd30c43b3124c3109dbbd32c692f7f441a114cc9908bf1457fb4a7018"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Dua.",
       "language": "id",
       "text": "Hampir benar! 2",
@@ -333,6 +376,7 @@
       "sha256": "c89e63121d98acd69e69357496a94e38e6a5c2c1903cbe9966b6b681414ad2e9"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Tiga.",
       "language": "id",
       "text": "Hampir benar! 3",
@@ -341,6 +385,7 @@
       "sha256": "fd790ebd7511d3b1fefca70f84a6c7a047cefe754cb66de4421cad40b1205acb"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Empat.",
       "language": "id",
       "text": "Hampir benar! 4",
@@ -349,6 +394,7 @@
       "sha256": "7990875f9130496f1f5fe18c02c3e979f468703723b8935126e897da70206d80"
     },
     {
+      "voice": "voice-03",
       "spokenText": "Hampir benar! Lima.",
       "language": "id",
       "text": "Hampir benar! 5",
@@ -357,6 +403,7 @@
       "sha256": "ea3d668c3b2492a3baf40ea64e8ee30dfcdf73d39d62f9ce741f02315b0130cf"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Hebat! Jawabanmu benar!",
       "file": "audio/questions-id-v1/math-correct.mp3",
@@ -364,6 +411,7 @@
       "sha256": "6434f970da0e81fbe3db1953a8d14c042cfd614ada2ca6f1d049457edbd50258"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Belum tepat. Coba lagi!",
       "file": "audio/questions-id-v1/math-retry.mp3",
@@ -371,6 +419,7 @@
       "sha256": "c8a9d09ce582aa9ff053cc9a52fac9fb6fb4919e5be81c0b543fa996270248b8"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Selesai! Kamu hebat!",
       "file": "audio/questions-id-v1/math-complete.mp3",
@@ -378,11 +427,37 @@
       "sha256": "496b0fc36dba752384569f072a9db965f7c22173e5a12498bd4894b73aa44cc0"
     },
     {
+      "voice": "voice-03",
       "language": "id",
       "text": "Bagus! Kamu berhasil menyusun katanya!",
       "file": "audio/questions-id-v1/word-correct.mp3",
       "bytes": 39227,
       "sha256": "17857ab1ad949583ebd1e27bc15b803051ea65ceb247e9d3c75ca2fe900f41ff"
+    },
+    {
+      "voice": "voice-05",
+      "spokenText": "Apel. Huruf apa di awal kata apel?",
+      "language": "id",
+      "text": "APEL. Huruf apa di awal kata APEL?",
+      "file": "audio/questions-id-v2/letters-apple-initial.mp3",
+      "bytes": 31390,
+      "sha256": "d45eff6f584f012e6f87fe012adb2eb088cfeb900115b3f77d2293653a0812a2"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Danau Toba. Tepati janji, dan jangan pernah malu pada keluarga sendiri.",
+      "file": "audio/questions-id-v2/toba-00.mp3",
+      "bytes": 62110,
+      "sha256": "06ef591ba66c1864afe87ef65eae0b1254270f931a1887aa4b49dc43d06758e8"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Di sebuah lembah hijau di Sumatera Utara, hiduplah seorang petani muda bernama Toba. Rumahnya kecil, beratap ijuk, dan berdiri di tepi sungai yang airnya sangat jernih. Setiap pagi Toba pergi ke ladang, dan setiap sore ia duduk di batu besar sambil memancing.",
+      "file": "audio/questions-id-v2/toba-01.mp3",
+      "bytes": 215710,
+      "sha256": "c0552ef90ea8181920c887d2fad6dfd189d7b16da45dada1a0d6b7ac65fd738b"
     }
   ]
 }
