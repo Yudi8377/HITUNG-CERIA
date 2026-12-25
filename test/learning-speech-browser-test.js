@@ -54,7 +54,7 @@ await page.locator('#btn-repeat').click();await page.waitForFunction(()=>window.
 const trace=await page.evaluate(()=>({clips:window.__clips,spoken:window.__spoken,inspect:Audio3.inspect(),guidance:document.getElementById('recorded-guidance-status')?.textContent||''}));
 assert.equal(trace.spoken.length,0,'must not need native voices '+lang+'/'+island);
 assert.ok((lang==='ar'?(trace.clips[0].startsWith('audio/guidance-id-ar-v1/ar-')||trace.clips[0].startsWith('audio/questions-ar-v1/')):trace.clips[0].startsWith('audio/')),lang+'/'+island);
-if(lang==='id'&&['count','add'].includes(island)){assert.equal(trace.inspect.source,'selected-indonesian');assert.ok(trace.clips[0].startsWith('audio/questions-id-v1/'));}
+if(lang==='id'&&['count','add','sub'].includes(island)){assert.equal(trace.inspect.source,'selected-indonesian');assert.ok(trace.clips[0].startsWith('audio/questions-id-v1/'));}
 if(trace.inspect.source==='exact-question'){assert.equal(trace.inspect.spokenText,trace.inspect.text);assert.equal(await page.locator('#recorded-guidance-status:visible').count(),0);}
 if(trace.inspect.source==='recorded-guidance')assert.ok(trace.guidance.includes(lang==='ar'?'إرشاد صوتي':'Panduan suara'));
 }
