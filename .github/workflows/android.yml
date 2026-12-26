@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      artifact_only:
+        description: Build and verify APK artifact only, without deploying website or publishing a release
+        type: boolean
+        default: false
       esm_release:
         description: Validate and publish updated ESM workspace bundle
         type: boolean
@@ -73,7 +77,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.local_audio_research == true
     uses: ./.github/workflows/local-speech-research.yml
   deliver:
-    if: github.event_name == 'workflow_dispatch' && inputs.esm_release != true && inputs.child_lite != true && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
+    if: github.event_name == 'workflow_dispatch' && inputs.artifact_only != true && inputs.esm_release != true && inputs.child_lite != true && inputs.audit_size != true && inputs.local_audio_build != true && inputs.local_audio_research != true && inputs.neural_arabic != true && inputs.parent_app != true && inputs.repair_audio != true && inputs.teacher_app != true
     uses: ./.github/workflows/deliver-app.yml
     secrets: inherit
   parent:
@@ -89,7 +93,7 @@ jobs:
     uses: ./.github/workflows/repair-audio.yml
     secrets: inherit
   apk:
-    if: github.event_name != 'workflow_dispatch'
+    if: github.event_name != 'workflow_dispatch' || inputs.artifact_only == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -139,11 +143,27 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Verify bundled APK assets match the tested web build
+        run: python3 tools/verify-apk-assets.py
+
+      - name: Prepare installer checksum and build provenance
+        env:
+          BUILD_COMMIT: ${{ github.sha }}
+          BUILD_BRANCH: ${{ github.ref_name }}
+          BUILD_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p android-artifact
+          cp android/app/build/outputs/apk/debug/app-debug.apk android-artifact/Hitung-Ceria-debug.apk
+          cd android-artifact
+          sha256sum Hitung-Ceria-debug.apk > SHA256SUMS.txt
+          printf 'Hitung Ceria — Android debug installer\nCommit: %s\nBranch: %s\nBuild: %s\nPackage: id.hitungceria.app.debug\nDebug/test APK; not a Play Store release.\n' "$BUILD_COMMIT" "$BUILD_BRANCH" "$BUILD_URL" > BUILD-INFO.txt
+
       - uses: actions/upload-artifact@v4
         with:
           name: hitung-ceria-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: warn
+          path: android-artifact/
+          if-no-files-found: error
+          retention-days: 30
 
   neural-arabic:
     if: github.event_name == 'workflow_dispatch' && inputs.neural_arabic == true
