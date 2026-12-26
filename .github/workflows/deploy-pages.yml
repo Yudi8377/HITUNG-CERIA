@@ -59,7 +59,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Verifikasi narasi utuh dan cache offline pada output rilis
-        run: node test/natural-narration-browser-test.js && node test/learning-speech-browser-test.js && HC_TEST_OFFLINE_FIXTURE=1 node test/learning-speech-browser-test.js && node test/world-language-controls-browser-test.js && node test/world-id-media-browser-test.js && node test/indonesian-voice-browser-test.js && node test/story-audio-focus-browser-test.js
+        run: node test/natural-narration-browser-test.js && node test/learning-speech-browser-test.js && HC_TEST_OFFLINE_FIXTURE=1 node test/learning-speech-browser-test.js && node test/world-language-controls-browser-test.js && node test/world-id-media-browser-test.js && node test/indonesian-voice-browser-test.js && node test/story-audio-focus-browser-test.js && node test/profile-back-browser-test.js
 
       - name: Susun folder _site (situs + aplikasi)
         env:

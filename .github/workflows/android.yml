@@ -128,7 +128,7 @@ jobs:
       - name: Browser world language controls
         run: node test/world-language-controls-browser-test.js
       - name: Browser real id-ar media decode
-        run: node test/world-id-media-browser-test.js && node test/indonesian-voice-browser-test.js && node test/story-audio-focus-browser-test.js
+        run: node test/world-id-media-browser-test.js && node test/indonesian-voice-browser-test.js && node test/story-audio-focus-browser-test.js && node test/profile-back-browser-test.js
 
       - name: Sinkronkan web ke Android (Capacitor)
         run: npx cap sync android

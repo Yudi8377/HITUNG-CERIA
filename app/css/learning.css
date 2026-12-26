@@ -160,7 +160,9 @@
 .home-links{justify-content:flex-start;gap:clamp(3px,1vw,12px);margin:5px 2px 0;min-height:28px}
 .home-links .link{font-size:clamp(9px,1vw,12px);padding:4px 6px}
 .profile-step{padding:clamp(16px,3vw,38px);overflow:auto}
-.profile-back{align-self:flex-start}
+.profile-back{align-self:flex-start;position:sticky;top:0;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;background:#e4f5ff;border:2px solid #3185ad;white-space:normal;text-align:start;font-size:clamp(14px,1.3vw,17px);box-shadow:0 3px 0 #b5d8e8}
+.profile-back:focus-visible{outline:3px solid #173b54;outline-offset:3px}
+[dir="rtl"] .profile-back>span[aria-hidden]{transform:rotate(180deg)}
 .profile-intro{display:flex;align-items:center;justify-content:center;gap:14px;margin:clamp(10px,3vh,30px) 0 16px;text-align:start}
 .profile-mascot{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;background:#e8f8ff;font-size:34px;box-shadow:0 5px 0 #cde6ef}
 .profile-intro .sec-title{margin:0}

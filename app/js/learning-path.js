@@ -178,7 +178,10 @@
       return;
     }
     if (event.target.closest("#lp-profile-back")) {
-      showTrail(selected, false);
+      root.HCKabiGuide?.stop(false);
+      showTrail(LP.current(), false);
+      const heading=$("lp-trail-title");
+      if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
       return;
     }
     if (event.target.closest("#lp-open-profile")) {
