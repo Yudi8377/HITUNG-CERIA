@@ -286,3 +286,6 @@ body{ font-family:"HitungRounded", var(--font); }
 .world-language-control{display:flex;align-items:center;gap:3px;background:#fff;border-radius:12px;padding:4px;color:#173b54;font-size:14px;max-width:140px}
 .world-language-control select{min-height:36px;min-width:0;max-width:108px;border:0;background:white;color:inherit;font:inherit;font-weight:700}
 @media(max-width:520px){.hud{gap:5px;padding-left:7px;padding-right:7px}.hud-right{gap:4px}.world-language-control{max-width:92px}.world-language-control select{max-width:66px;font-size:12px}#pill-stars{display:none}.hud-center{overflow:hidden}.hud-title{overflow-wrap:anywhere;font-size:14px}}
+
+/* Pattern answers use the same object artwork as the 3D row, not a different emoji fish. */
+.pattern-choice-image{display:block;width:clamp(40px,5vw,62px);height:clamp(40px,5vw,62px);object-fit:contain;margin:auto;pointer-events:none}

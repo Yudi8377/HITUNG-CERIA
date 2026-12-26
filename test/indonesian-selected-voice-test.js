@@ -6,8 +6,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  const window={Audio,addEventListener(){},speechSynthesis:{getVoices:()=>[],cancel(){},speak(){tts++;},addEventListener(){},removeEventListener(){}},SpeechSynthesisUtterance:class{}};
  const c=vm.createContext({window,Audio,Math:math,Intl,console,setTimeout,clearTimeout,setInterval,clearInterval,Store:{settings:()=>({voice:true,lang:'id'})},VoiceBank:{hash:t=>t,get:async()=>teacher?{}:null},URL:{createObjectURL:()=> 'blob:teacher',revokeObjectURL(){}}});
  for(const f of ['indonesian-question-audio','exact-question-audio','natural-narration','speech-text','learning-language','curriculum','learning-speech','audio'])vm.runInContext(fs.readFileSync('app/js/'+f+'.js','utf8'),c);
- const manifest=require('../app/audio/questions-id-v1/manifest.json');assert.equal(manifest.files.length,53);
- assert.equal(manifest.files.filter(row=>row.voice==='voice-05').length,20,'all twenty newly auditioned clips integrated, not a global relabel of old recordings');
+ const manifest=require('../app/audio/questions-id-v1/manifest.json');assert.equal(manifest.files.length,63);
+ assert.equal(manifest.files.filter(row=>row.voice==='voice-05').length,30,'all thirty newly auditioned clips integrated, not a global relabel of old recordings');
  const stories=vm.createContext({window:{}});vm.runInContext(fs.readFileSync('app/js/cerita.js','utf8'),stories);const toba=stories.window.HC_CERITA.find(s=>s.id==='toba');
  assert.equal(window.HCIndonesianQuestionAudio.source('id',toba.judul+'. '+toba.moral),'audio/questions-id-v2/toba-00.mp3');
  assert.equal(window.HCIndonesianQuestionAudio.source('id',toba.halaman[0]),'audio/questions-id-v2/toba-01.mp3');
@@ -45,5 +45,5 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  assert.equal(await window.Audio3.speak('Coba lagi ya',{language:'id'}),true);assert.equal(played.at(-1),'audio/questions-id-v2/try-again.mp3','retry uses same selected Indonesian voice');
  const ar=require('../app/audio/questions-ar-v1/manifest.json');for(const row of ar.files){assert.equal(window.HCIndonesianQuestionAudio.source('ar',row.text),null);assert.equal(await window.Audio3.speak(row.text,{language:'ar'}),true);assert.equal(played.at(-1),row.file,'accepted Arabic recordings unchanged');}
  assert.equal(tts,0);
- console.log('indonesian-selected-voice-test: fifty-three exact Indonesian recordings (including exhaustive ten additions and ten subtractions to five) route to selected files in BOTH owners without device TTS; hashes/precache, exact keys, teacher/explicit priority, other Indonesian clips, device-only isolation and ten unchanged Arabic routes PASS. Not physical-device pronunciation acceptance.');
+ console.log('indonesian-selected-voice-test: sixty-three exact Indonesian recordings (including exhaustive ten additions and ten subtractions to five) route to selected files in BOTH owners without device TTS; hashes/precache, exact keys, teacher/explicit priority, other Indonesian clips, device-only isolation and ten unchanged Arabic routes PASS. Not physical-device pronunciation acceptance.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

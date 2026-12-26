@@ -787,11 +787,40 @@ const World = (function(){
       tickers.push({temp:true, t:(dt,t)=>{
         if (t < p.userData.t0) return true;
         const k = Math.min(1, (t - p.userData.t0)/0.3);
-        p.scale.setScalar(baseScale * (1 - Math.pow(1-k, 3)));
+        p.scale.setScalar((p.userData.baseScale || baseScale) * (1 - Math.pow(1-k, 3)));
         return k < 1;
       }});
     });
     return items;
+  }
+
+  // Comparison objects occupy one camera-facing counting plane. Ground-depth
+  // rows hide the rear ducks behind the front ducks in a low camera view.
+  function showCompareGroups(kind,groups){
+    const cols=2,aspect=window.innerWidth/window.innerHeight;
+    const sets=groups.map(count=>showCounters(kind,count,{scale:1,maxPerRow:cols}));
+    let width=1,height=1;
+    sets.flat().forEach(p=>{
+      const sprite=p.userData.sprite,base=p.userData.baseScale||1;
+      if(sprite){width=Math.max(width,sprite.scale.x*base);height=Math.max(height,sprite.scale.y*base);}
+    });
+    const rows=Math.max(...groups.map(n=>Math.ceil(n/cols)));
+    const dx=width+0.22,dy=height*1.16+0.22,gap=0.65;
+    const groupWidth=width+(cols-1)*dx;
+    const availableWidth=aspect<0.9?4.5:6.6;
+    const factor=Math.min(1,availableWidth/(groups.length*groupWidth+(groups.length-1)*gap),2.9/(height+(rows-1)*dy));
+    sets.forEach((items,gi)=>{
+      const cx=(gi-(groups.length-1)/2)*(groupWidth+gap)*factor;
+      items.forEach((p,i)=>{
+        const row=Math.floor(i/cols),inRow=Math.min(cols,items.length-row*cols);
+        p.userData.baseScale*=factor;
+        p.position.set(cx+((i%cols)-(inRow-1)/2)*dx*factor,0.48+(rows-1-row)*dy*factor,0);
+        p.userData.home.copy(p.position);
+        setPick(p,{type:'prop',kind,index:i,groupIndex:gi});
+      });
+      showBadge(String(gi+1),cx,0.48+(rows-1)*dy*factor+height*factor+0.38,0.12,'#173b54');
+    });
+    return sets;
   }
 
   /* ============================================================
@@ -1021,7 +1050,7 @@ const World = (function(){
     } else if (kind === "triangle" || kind === "hexagon"){
       const sides = kind === "triangle" ? 3 : 6;
       const geo = new THREE.CylinderGeometry(s*1.25, s*1.25, 0.24, sides);
-      geo.rotateX(Math.PI/2);
+      geo.rotateX(-Math.PI/2); // triangle apex up, consistent with its answer icon
       m = new THREE.Mesh(geo, mat(col));
     } else if (kind === "star"){
       const shape = new THREE.Shape();
@@ -1140,8 +1169,10 @@ const World = (function(){
         const g = new THREE.Group();
         const t = roundedTile(0.95, 0.95, 0.1, 0.14, 0xe6eef7, {transparent:true, opacity:0.85});
         g.add(t);
-        const q = textPlane("?", 0.72, 0.72, {color:"#a7bcd1", fontSize:190, stroke:false});
-        q.position.z = 0.07; g.add(q);
+        const q = textPlane("?", 0.72, 0.72, {color:"#173b54", fontSize:190, stroke:false});
+        // Tile front includes its bevel (0.05 + 0.03), so 0.07 hid the glyph.
+        q.position.z = 0.12;q.material.toneMapped=false;
+        q.userData.isPatternQuestionMark=true; g.add(q);
         obj = g;
         obj.userData.isSlot = true;
       } else if (item.shape){
@@ -1161,8 +1192,14 @@ const World = (function(){
                          kind: isi && isi.prop ? isi.prop : null, index: i2});
     });
     const aspect = window.innerWidth / window.innerHeight;
-    const sp = Math.min(1.2, 5.0 / seq.length) * (aspect < 0.9 ? 0.96 : 1);
-    autoFit(items, {maxPerRow: seq.length, spacing: sp, y: 2.0, z: 0.5, itemW: 1.05});
+    // Preserve all six positions on one row, with a gap based on actual
+    // geometry/sprite width (fish are deliberately wider than other props).
+    const widths=items.map(obj=>new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()).x);
+    const width=Math.max(1,...widths),gap=0.28,spacing=width+gap;
+    const available=(aspect<0.85?5.4:aspect<1.3?7.6:9.6)*0.88;
+    const scale=Math.min(1,available/(width+Math.max(0,seq.length-1)*spacing));
+    items.forEach(obj=>obj.scale.multiplyScalar(scale));
+    autoFit(items, {maxPerRow: seq.length, spacing: spacing*scale, y: 1.45, z: 0.5, itemW: width*scale});
     return items;
   }
 
@@ -1401,7 +1438,7 @@ const World = (function(){
 
   return {
     init, resize, setMood, setReducedMotion,
-    clearProps, showCounters, markProp, unmarkProp, numberTile, showNumberChoices,
+    clearProps, showCounters, showCompareGroups, markProp, unmarkProp, numberTile, showNumberChoices,
     showNumberLine, showShapes, showLetters, showWordSlots, showPatternRow, showDicePair,
     buildProp, buildShape, letterTile, textPlane,
     sparkleBurst, floatText, onPick, mascotMood, mascotPose, placeMascot, resetCamera,
@@ -1409,6 +1446,7 @@ const World = (function(){
     hopProp, pressTile, goyang, showPicture, emojiTexture,
     get scene(){ return scene; },
     get camera(){ return camera; },
+    propImage:kind=>TEX_FILES[kind]?TEX_BASE+TEX_FILES[kind]:null,
     PROP_KINDS, SHAPE_COLORS, buildSpriteProp, texFor, preloadTextures
   };
 })();

@@ -79,3 +79,7 @@ html[data-home-view="language-step"] #hc-announcement{display:none!important}
 .hc-auto-footer:not([open]) > .hc-auto-footer-panel{display:none!important}
 .hc-auto-footer[open] > .hc-auto-footer-panel{margin-top:5px}
 .hc-auto-footer-floating{max-width:calc(100vw - 24px);z-index:50!important}
+
+/* Defer announcements during questions, without acknowledging/deleting them.
+   State-driven CSS also covers announcements inserted after a level starts. */
+html[data-game-screen="scr-play"] #hc-announcement{display:none!important}
