@@ -21,6 +21,7 @@ for(const lesson of ['tambah','kurang'])for(let a=1;a<=5;a++)for(let b=1;b<=5;b+
 assert.equal(count,20);assert.equal(spoken.length,0,'twenty covered math questions cannot bypass recordings for device TTS');
 c.lesson='tambah';c.question={kind:'operation',a:4,b:2,answer:6};assert.equal(await c.speakQuestion(),true);assert.equal(spoken.at(-1).lang,'id-ID');assert.equal(spoken.at(-1).text,'empat ditambah dua sama dengan berapa?','uncovered equation remains exact, never aliases a smaller question');
 assert.equal(window.HCSpeechText.prepare('id','3 - 1 = 2'),'tiga dikurangi satu sama dengan dua');assert.equal(window.HCSpeechText.prepare('id','kata-kata A-B'),'kata-kata A-B','word hyphens are not minus signs');
+assert.ok(!window.HCSpeechText.prepare('id','A12-34').includes('dikurangi'),'embedded code must not become a subtraction');
 const vocabulary=require('../app/js/kosakata-audio');let voices=[{lang:'en-US'}],listeners=new Set(),callbacks=[],said=[],errors=0;
 const host={SpeechSynthesisUtterance:class{constructor(text){this.text=text;}},setTimeout:()=>1,clearTimeout(){},speechSynthesis:{cancel(){},getVoices:()=>voices,speak:u=>said.push(u),addEventListener:(e,f)=>{listeners.add(f);callbacks.push(f);},removeEventListener:(e,f)=>listeners.delete(f)}};
 assert.equal(vocabulary.speak('id','apel',host,()=>errors++),'pending','partial English list must wait for Indonesian');voices.push({lang:'id-ID'});callbacks.at(-1)();assert.equal(said.length,1);assert.equal(said[0].voice.lang,'id-ID');assert.equal(listeners.size,0);said[0].onend();
