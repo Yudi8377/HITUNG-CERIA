@@ -342,7 +342,7 @@ assert.match(pageSource, /js\/kosakata-kerja-11\.js/, "page loads the generated 
 assert.match(pageSource, /js\/kosakata-audio\.js/, "page loads language-aware audio handling");
 assert.doesNotMatch(pageSource, /audio\/kosakata\/\$\{kunci\}/, "the old Arabic audio is not used as a fallback");
 const worker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
-assert.match(worker, /const VERSI = "v128-id-shared-routing"/, "service worker cache is invalidated for local-only activity language choices");
+assert.match(worker, /const VERSI = "v129-three-islands"/, "service worker cache is invalidated for local-only activity language choices");
 assert.match(worker, /\.\/js\/kosakata-kerja-11\.js/);
 assert.match(worker, /\.\/js\/kosakata-audio\.js/);
 

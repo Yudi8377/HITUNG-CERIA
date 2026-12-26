@@ -638,6 +638,36 @@
       }
     },
     {
+      "file": "audio/questions-id-v2/compare-number.mp3",
+      "originalSHA256": "141f3c6aa95baf355947d931655045e41032153bbe6eaae8e123a5bf136b6860",
+      "before": {
+        "integratedLUFS": -19.44,
+        "truePeakDBTP": -2.62,
+        "rangeLU": 0.0
+      },
+      "sha256": "6a8b7d52548c66417410d15b1f3d46a8dec857e4673bacb3100a6f2dc0cbf725",
+      "after": {
+        "integratedLUFS": -16.48,
+        "truePeakDBTP": -2.35,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/compare-quantity.mp3",
+      "originalSHA256": "0a771a48f8ad84e7f5525fa1f7c05cbbdbe10b0e7c9ba7a31d3aeca3e9431702",
+      "before": {
+        "integratedLUFS": -19.48,
+        "truePeakDBTP": -4.25,
+        "rangeLU": 0.0
+      },
+      "sha256": "70a2fd8ddd0afc0fef785212b62fb17da7017ce8308b1c74e44218edf4d683d6",
+      "after": {
+        "integratedLUFS": -16.47,
+        "truePeakDBTP": -2.45,
+        "rangeLU": 0.0
+      }
+    },
+    {
       "file": "audio/questions-id-v2/letters-apple-initial.mp3",
       "originalSHA256": "b65f1fb7be8f48e44deb384350bb4822d7e3a8fff757f91303f0b3520a51614e",
       "before": {
@@ -698,6 +728,21 @@
       }
     },
     {
+      "file": "audio/questions-id-v2/pattern-next.mp3",
+      "originalSHA256": "6754eb8ec56f40faaab1bfaff38827d3c4ba7ff88fc2ebd5a7159e13f262932d",
+      "before": {
+        "integratedLUFS": -34.32,
+        "truePeakDBTP": -16.67,
+        "rangeLU": 0.0
+      },
+      "sha256": "9f1544c8e18ab7a05639ce00fe09e840082cd646b0774a2ff8bbca71a456d813",
+      "after": {
+        "integratedLUFS": -16.59,
+        "truePeakDBTP": -2.29,
+        "rangeLU": 0.0
+      }
+    },
+    {
       "file": "audio/questions-id-v2/praise-good.mp3",
       "originalSHA256": "704e8ad6e906518c0f205df7923f7fc89a18c4f2244cd47e780eb83409b9ffe9",
       "before": {
@@ -754,6 +799,111 @@
       "after": {
         "integratedLUFS": -16.46,
         "truePeakDBTP": -2.36,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-circle.mp3",
+      "originalSHA256": "8ef53e472a9268e3f8c845d30fe5c13c6e02c6b39bd518acfade3cf7f0306478",
+      "before": {
+        "integratedLUFS": -19.47,
+        "truePeakDBTP": -2.37,
+        "rangeLU": 0.0
+      },
+      "sha256": "daa940a254e5cada6ff31b56d2bbf316ccf038467eac172d9a9e2b053dae30e0",
+      "after": {
+        "integratedLUFS": -16.45,
+        "truePeakDBTP": -2.43,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-heart.mp3",
+      "originalSHA256": "bcb97a08ef9f40d334a7ea9ad8c9616cc81f81db228b81b8412718a6bb164efe",
+      "before": {
+        "integratedLUFS": -19.48,
+        "truePeakDBTP": -4.06,
+        "rangeLU": 0.0
+      },
+      "sha256": "6ac58e4ed4dfc9cb8c14fcc12e9c6380ec5608d93e1e7a03acdd078ded6f9f14",
+      "after": {
+        "integratedLUFS": -16.44,
+        "truePeakDBTP": -2.45,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-hexagon.mp3",
+      "originalSHA256": "54b4fbd651cee8d5d36dc3d37f778e111e8534def0426887aa45bbe4b7c3f067",
+      "before": {
+        "integratedLUFS": -19.44,
+        "truePeakDBTP": -2.41,
+        "rangeLU": 0.0
+      },
+      "sha256": "9fcc937bf3ac53fc3809d374a380e77d4a8164817edefd5c2bea7d4c3ec698cd",
+      "after": {
+        "integratedLUFS": -16.44,
+        "truePeakDBTP": -3.21,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-rectangle.mp3",
+      "originalSHA256": "49c2861dccd6782a1c7ef82256bd4eef3d655f17c2d8aa3da184c6bc912e7254",
+      "before": {
+        "integratedLUFS": -19.43,
+        "truePeakDBTP": -2.51,
+        "rangeLU": 0.0
+      },
+      "sha256": "d9052183389ddfdd9c4dbfa3a9329b67271841bd21334c5b9f368e4d105776ae",
+      "after": {
+        "integratedLUFS": -16.5,
+        "truePeakDBTP": -2.42,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-square.mp3",
+      "originalSHA256": "0746eb31e374e688038669d282abca8e38cf1e7b01ff46e332b2b60f5f8b3b9a",
+      "before": {
+        "integratedLUFS": -36.12,
+        "truePeakDBTP": -17.67,
+        "rangeLU": 0.0
+      },
+      "sha256": "29f35e051bf60173e99efbe1c283dc03a0eea3d2c8eb1859f883311495e63f13",
+      "after": {
+        "integratedLUFS": -16.68,
+        "truePeakDBTP": -2.36,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-star.mp3",
+      "originalSHA256": "34c9f3d479641b55dad1886d34d5d6b12afa656e2e7847fa049be136b7530dcb",
+      "before": {
+        "integratedLUFS": -19.44,
+        "truePeakDBTP": -2.97,
+        "rangeLU": 0.0
+      },
+      "sha256": "d4735a30edc3529bca8e96b6d463f5282c951288a3cceb2b220e72461faaff8d",
+      "after": {
+        "integratedLUFS": -16.47,
+        "truePeakDBTP": -2.31,
+        "rangeLU": 0.0
+      }
+    },
+    {
+      "file": "audio/questions-id-v2/shape-triangle.mp3",
+      "originalSHA256": "822a19cfc33183df4486ec9a81dad131a0057db53ec416ff76d5539c0fd8e964",
+      "before": {
+        "integratedLUFS": -19.47,
+        "truePeakDBTP": -2.7,
+        "rangeLU": 0.0
+      },
+      "sha256": "1508aa534ef02c730d49e3e15add353a152f68026636c18425ac5ccbc97ed38a",
+      "after": {
+        "integratedLUFS": -16.44,
+        "truePeakDBTP": -2.47,
         "rangeLU": 0.0
       }
     },

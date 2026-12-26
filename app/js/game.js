@@ -38,6 +38,7 @@ const App = (function(){
     document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
     const s = $(id); if (s) s.classList.remove("hidden");
     state.screen = id;
+    document.documentElement.dataset.gameScreen=id;
     if(id!=="scr-profiles")window.HCKabiGuide?.stop(false);
     window.HCUpdateGuard?.flush();
     $("hud").classList.toggle("hidden", id === "scr-profiles");
@@ -560,7 +561,7 @@ const App = (function(){
       World.showNumberChoices(s.values, {scale: window.innerWidth < window.innerHeight ? 1.15 : 1.45});
     }
     else if (s.t === "compareGroups"){
-      buildTwoGroups(s.kind, s.groups, {spacing: 1.0, cols: 2, groupGap: 2.7, scale: 1.0});
+      World.showCompareGroups(s.kind,s.groups);
     }
     else if (s.t === "orderGroups"){
       buildTwoGroups(s.kind, s.groups, {spacing: 0.8, cols: 3, groupGap: 3.2, scale: 0.86, badgeY: 2.5, order:true});
@@ -674,7 +675,13 @@ const App = (function(){
         q.options.forEach((opt, i)=>{
           const b = el("button","ans-btn word-btn");
           b.style.background = "#4cc3f0";
-          b.innerHTML = opt.shape ? shapeEmoji(opt.shape) : itemByKind(opt.prop).emoji;
+          const label=opt.shape?namaBentuk(opt.shape):namaBenda(opt.prop);
+          b.setAttribute("aria-label",label);b.dataset.optionIndex=String(i);
+          const image=opt.prop&&World.propImage(opt.prop);
+          if(image){
+            const img=document.createElement("img");img.src=image;img.alt="";img.className="pattern-choice-image";
+            img.onerror=()=>{b.textContent=itemByKind(opt.prop).emoji;};b.appendChild(img);
+          }else b.textContent=opt.shape?shapeEmoji(opt.shape):itemByKind(opt.prop).emoji;
           b.addEventListener("click", ()=> answerChoice(opt));
           bar.appendChild(b);
         });
@@ -1210,6 +1217,7 @@ const App = (function(){
   window.HC_tampilPengumuman = function(){ tampilPengumumanAdmin(); };
   function tampilPengumumanAdmin(){
     try{
+      if(document.getElementById("hc-announcement"))return;
       const D = window.AdminData;
       if (!D || !D.pengumumanAktif) return;
       const list = D.pengumumanAktif();

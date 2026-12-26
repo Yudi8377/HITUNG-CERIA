@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "voice": "Transition: twenty exact recordings use newly auditioned voice-05; remaining selected entries retain voice-03. See each file voice field.",
-  "scope": "Exact Indonesian greetings, count questions, additions/subtractions to five, feedback and numeric second-error answers zero through five. Voice-05 revision covers both home greetings, 3 minus 1, all four short world praises, first retry, numeric second-error answers zero through five, shared math feedback, apple initial-letter question, and Danau Toba cover/first page. This is NOT complete voice unification; other questions, feedback, letters and stories remain pending.",
+  "voice": "Transition: thirty exact recordings use newly auditioned voice-05; remaining selected entries retain voice-03. See each file voice field.",
+  "scope": "Exact Indonesian greetings, count questions, additions/subtractions to five, feedback and numeric second-error answers zero through five. Voice-05 revision covers both home greetings, 3 minus 1, all four short world praises, first retry, numeric second-error answers zero through five, shared math feedback, apple initial-letter question, Danau Toba cover/first page, quantity/numeric comparison, next-pattern question and all seven shape questions. This is NOT complete voice unification; other questions, feedback, letters and stories remain pending.",
   "humanPronunciationReview": false,
   "physicalDeviceAcceptance": false,
   "files": [
@@ -433,6 +433,86 @@
       "file": "audio/questions-id-v1/word-correct.mp3",
       "bytes": 39227,
       "sha256": "17857ab1ad949583ebd1e27bc15b803051ea65ceb247e9d3c75ca2fe900f41ff"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana yang lebih banyak?",
+      "file": "audio/questions-id-v2/compare-quantity.mp3",
+      "bytes": 19792,
+      "sha256": "70a2fd8ddd0afc0fef785212b62fb17da7017ce8308b1c74e44218edf4d683d6"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bilangan yang lebih besar?",
+      "file": "audio/questions-id-v2/compare-number.mp3",
+      "bytes": 23867,
+      "sha256": "6a8b7d52548c66417410d15b1f3d46a8dec857e4673bacb3100a6f2dc0cbf725"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Apa gambar berikutnya?",
+      "file": "audio/questions-id-v2/pattern-next.mp3",
+      "bytes": 19792,
+      "sha256": "9f1544c8e18ab7a05639ce00fe09e840082cd646b0774a2ff8bbca71a456d813"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk lingkaran?",
+      "file": "audio/questions-id-v2/shape-circle.mp3",
+      "bytes": 19792,
+      "sha256": "daa940a254e5cada6ff31b56d2bbf316ccf038467eac172d9a9e2b053dae30e0"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk persegi?",
+      "file": "audio/questions-id-v2/shape-square.mp3",
+      "bytes": 19792,
+      "sha256": "29f35e051bf60173e99efbe1c283dc03a0eea3d2c8eb1859f883311495e63f13"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk segitiga?",
+      "file": "audio/questions-id-v2/shape-triangle.mp3",
+      "bytes": 19792,
+      "sha256": "1508aa534ef02c730d49e3e15add353a152f68026636c18425ac5ccbc97ed38a"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk persegi panjang?",
+      "file": "audio/questions-id-v2/shape-rectangle.mp3",
+      "bytes": 23867,
+      "sha256": "d9052183389ddfdd9c4dbfa3a9329b67271841bd21334c5b9f368e4d105776ae"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk bintang?",
+      "file": "audio/questions-id-v2/shape-star.mp3",
+      "bytes": 19792,
+      "sha256": "d4735a30edc3529bca8e96b6d463f5282c951288a3cceb2b220e72461faaff8d"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk segi enam?",
+      "file": "audio/questions-id-v2/shape-hexagon.mp3",
+      "bytes": 19792,
+      "sha256": "9fcc937bf3ac53fc3809d374a380e77d4a8164817edefd5c2bea7d4c3ec698cd"
+    },
+    {
+      "voice": "voice-05",
+      "language": "id",
+      "text": "Mana bentuk hati?",
+      "file": "audio/questions-id-v2/shape-heart.mp3",
+      "bytes": 16030,
+      "sha256": "6ac58e4ed4dfc9cb8c14fcc12e9c6380ec5608d93e1e7a03acdd078ded6f9f14"
     },
     {
       "voice": "voice-05",
