@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "voice": "Transition: ten exact recordings use newly auditioned voice-05; remaining selected entries retain voice-03. See each file voice field.",
-  "scope": "Exact Indonesian greetings, count questions, additions/subtractions to five, feedback and numeric second-error answers zero through five. Voice-05 revision covers home greeting, 3 minus 1, all four short world praises, first retry, apple initial-letter question, and Danau Toba cover/first page. This is NOT complete voice unification; other questions, feedback, letters and stories remain pending.",
+  "voice": "Transition: twenty exact recordings use newly auditioned voice-05; remaining selected entries retain voice-03. See each file voice field.",
+  "scope": "Exact Indonesian greetings, count questions, additions/subtractions to five, feedback and numeric second-error answers zero through five. Voice-05 revision covers both home greetings, 3 minus 1, all four short world praises, first retry, numeric second-error answers zero through five, shared math feedback, apple initial-letter question, and Danau Toba cover/first page. This is NOT complete voice unification; other questions, feedback, letters and stories remain pending.",
   "humanPronunciationReview": false,
   "physicalDeviceAcceptance": false,
   "files": [
@@ -14,12 +14,12 @@
       "sha256": "235ff94f15612e2725ccfb5c7d44e4efecd77acbb7219db1e10b2ff6f4351cea"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "language": "id",
       "text": "Siapa yang mau bermain?",
-      "file": "audio/questions-id-v1/who-plays.mp3",
+      "file": "audio/questions-id-v2/who-plays.mp3",
       "bytes": 19792,
-      "sha256": "50df59ec1c341a7128639ef08c01b4d41247d912558a3518036567d90abb4b60"
+      "sha256": "44560a4537569dc29e2231936c4d1bbf5b9d4087b1b0b6be4ee9d0d8826f3ab0"
     },
     {
       "voice": "voice-03",
@@ -349,82 +349,82 @@
       "sha256": "1441b6be170c7f8425dfde3f5cbe42a495882c827b461c41ee99b01ea805fa76"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Nol.",
       "language": "id",
       "text": "Hampir benar! 0",
-      "file": "audio/questions-id-v1/answer-0.mp3",
+      "file": "audio/questions-id-v2/answer-0.mp3",
       "bytes": 23867,
-      "sha256": "5beb2739ca3a2aa6c024efea69f6be503c0385c644015dac7b09c9deab440dff"
+      "sha256": "d31bedc971ee49c1a11021575bfd907733dca244ee7b9a44bf775c2f45fdbcf3"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Satu.",
       "language": "id",
       "text": "Hampir benar! 1",
-      "file": "audio/questions-id-v1/answer-1.mp3",
+      "file": "audio/questions-id-v2/answer-1.mp3",
       "bytes": 23867,
-      "sha256": "fbac72ddd30c43b3124c3109dbbd32c692f7f441a114cc9908bf1457fb4a7018"
+      "sha256": "f83cc5390e8b38903635785d4df28ba4f1e818bf95bdb23a81334d00de9af410"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Dua.",
       "language": "id",
       "text": "Hampir benar! 2",
-      "file": "audio/questions-id-v1/answer-2.mp3",
+      "file": "audio/questions-id-v2/answer-2.mp3",
       "bytes": 23867,
-      "sha256": "c89e63121d98acd69e69357496a94e38e6a5c2c1903cbe9966b6b681414ad2e9"
+      "sha256": "cd937a5341e13ba76463322ac4cfb9a32f80e65dbd77fb9a5032da3e2e7cc5f6"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Tiga.",
       "language": "id",
       "text": "Hampir benar! 3",
-      "file": "audio/questions-id-v1/answer-3.mp3",
-      "bytes": 23867,
-      "sha256": "fd790ebd7511d3b1fefca70f84a6c7a047cefe754cb66de4421cad40b1205acb"
+      "file": "audio/questions-id-v2/answer-3.mp3",
+      "bytes": 27629,
+      "sha256": "0998d5e23d3ef0bcb420fe91b0aa890c5d089816f27490251ebe34ec1895337e"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Empat.",
       "language": "id",
       "text": "Hampir benar! 4",
-      "file": "audio/questions-id-v1/answer-4.mp3",
+      "file": "audio/questions-id-v2/answer-4.mp3",
       "bytes": 23867,
-      "sha256": "7990875f9130496f1f5fe18c02c3e979f468703723b8935126e897da70206d80"
+      "sha256": "48d5aa87179d3253323a5b86c87980799ea5c738b28110c945f44ddd02332ec6"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "spokenText": "Hampir benar! Lima.",
       "language": "id",
       "text": "Hampir benar! 5",
-      "file": "audio/questions-id-v1/answer-5.mp3",
+      "file": "audio/questions-id-v2/answer-5.mp3",
       "bytes": 23867,
-      "sha256": "ea3d668c3b2492a3baf40ea64e8ee30dfcdf73d39d62f9ce741f02315b0130cf"
+      "sha256": "35ae9b8239684859735ab73b93d1c01ff33710aa4a1c6d31466ac9d278cc424f"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "language": "id",
       "text": "Hebat! Jawabanmu benar!",
-      "file": "audio/questions-id-v1/math-correct.mp3",
-      "bytes": 27629,
-      "sha256": "6434f970da0e81fbe3db1953a8d14c042cfd614ada2ca6f1d049457edbd50258"
+      "file": "audio/questions-id-v2/math-correct.mp3",
+      "bytes": 23867,
+      "sha256": "3098e08bd780a0a7df1e4d8b2035c0fe123ef57d105f7238a82622970d8173e6"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "language": "id",
       "text": "Belum tepat. Coba lagi!",
-      "file": "audio/questions-id-v1/math-retry.mp3",
+      "file": "audio/questions-id-v2/math-retry.mp3",
       "bytes": 27629,
-      "sha256": "c8a9d09ce582aa9ff053cc9a52fac9fb6fb4919e5be81c0b543fa996270248b8"
+      "sha256": "66e13e57442f5ae4a264524aad6f6ac87885c68573982009b4ba634178ce24eb"
     },
     {
-      "voice": "voice-03",
+      "voice": "voice-05",
       "language": "id",
       "text": "Selesai! Kamu hebat!",
-      "file": "audio/questions-id-v1/math-complete.mp3",
+      "file": "audio/questions-id-v2/math-complete.mp3",
       "bytes": 27629,
-      "sha256": "496b0fc36dba752384569f072a9db965f7c22173e5a12498bd4894b73aa44cc0"
+      "sha256": "4ab71d73e5389a11090f8d58a1471de0ef69c2a2f38c722785d3cf8d1bcfcb1e"
     },
     {
       "voice": "voice-03",

@@ -343,7 +343,7 @@
     putar(urutan.shift(), function(){ jalan(token); }, token);
   }
   function batalkanTTS(){
-    try{ if (window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop(); }catch(e){}
+    try{ HCKosakataAudio.stop?.(window); if (window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop(); }catch(e){}
   }
   function hentikanSuara(){
     ++tokenPemutaran;
@@ -352,6 +352,7 @@
     if (audioEl){ audioEl.pause(); audioEl.currentTime = 0; }
     batalkanTTS();
   }
+  window.addEventListener?.("pagehide",hentikanSuara);
   function toast(msg){
     toastEl.textContent = msg;
     toastEl.classList.add("show");

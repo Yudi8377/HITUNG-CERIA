@@ -53,82 +53,61 @@ const HCKosakataAudio = (() => {
   /* Jangan menyerahkan bahasa yang tidak tersedia ke suara default perangkat:
      jika tak ada suara dengan locale yang sesuai, laporkan gagal agar UI tidak
      tanpa sengaja melafalkan kata dengan bahasa lain. */
+  // Every fallback request owns a session. Native cancel() alone does not
+  // remove a pending voiceschanged listener, which can otherwise speak later.
+  const sessions=new WeakMap();
+  function stop(platform){
+    const host=platform||(typeof window!=="undefined"?window:null);
+    const current=host&&sessions.get(host);
+    if(!current)return;
+    current.cancel();sessions.delete(host);
+    try{host.HCOfflineSpeech?.stop();}catch(e){}
+    try{host.speechSynthesis?.cancel();}catch(e){}
+  }
   function speak(language, text, platform, onUnavailable, isCurrent) {
-    const audioHost=platform||(typeof window!=='undefined'?window:null);
-    if(!["id","ar"].includes(language)&&audioHost&&audioHost.HCOfflineSpeech&&audioHost.HCOfflineSpeech.play(language,text,onUnavailable,isCurrent))return true;
-    const locale = LOCALE[language];
-    const host = platform || (typeof window !== "undefined" ? window : null);
-    const synth = host && host.speechSynthesis;
-    const Utterance = host && host.SpeechSynthesisUtterance;
-    if (!locale || !String(text || "").trim() || !synth || typeof Utterance !== "function") return false;
-    const active = () => {
-      try { return typeof isCurrent !== "function" || isCurrent() !== false; }
-      catch (error) { return false; }
+    const host=platform||(typeof window!=="undefined"?window:null),locale=LOCALE[language];
+    if(!host||!locale||!String(text||"").trim())return false;
+    stop(host);
+    let closed=false,timer=null,listener=null;
+    const synth=host.speechSynthesis,Utterance=host.SpeechSynthesisUtterance;
+    const cleanup=()=>{
+      if(listener)synth?.removeEventListener?.("voiceschanged",listener);
+      listener=null;
+      if(timer!==null)(host.clearTimeout?.bind(host)||clearTimeout)(timer);
+      timer=null;
     };
-
-    const voicesNow = () => {
-      try { return typeof synth.getVoices === "function" ? synth.getVoices() : []; }
-      catch (error) { return []; }
+    const session={cancel(){closed=true;cleanup();}};
+    sessions.set(host,session);
+    const active=()=>{if(closed)return false;try{return typeof isCurrent!=="function"||isCurrent()!==false;}catch(e){return false;}};
+    const complete=()=>{closed=true;cleanup();if(sessions.get(host)===session)sessions.delete(host);};
+    const unavailable=()=>{const notify=active();complete();if(notify&&typeof onUnavailable==="function")onUnavailable();};
+    if(!active()){complete();return false;}
+    if(!["id","ar"].includes(language)&&host.HCOfflineSpeech?.play(language,text,unavailable,active,complete))return true;
+    if(!synth||typeof Utterance!=="function"){complete();return false;}
+    const voicesNow=()=>{try{return synth.getVoices?.()||[];}catch(e){return[];}};
+    const say=voice=>{
+      if(!active()){complete();return false;}
+      cleanup();
+      try{
+        const u=new Utterance(host.HCSpeechText?.prepare(language,text)||text);
+        u.lang=locale;u.voice=voice;u.rate=.84;
+        u.onend=complete;
+        u.onerror=event=>{if(event&&["canceled","interrupted"].includes(event.error)){complete();return;}unavailable();};
+        synth.cancel();synth.speak(u);return true;
+      }catch(e){complete();return false;}
     };
-    const say = voice => {
-      if (!active()) return false;
-      try {
-        const utterance = new Utterance(host.HCSpeechText?.prepare(language,text)||text);
-        utterance.lang = locale;
-        utterance.voice = voice;
-        utterance.rate = 0.84;
-        // A matching voice may still fail (missing downloaded voice data or a
-        // device synthesis error). Do not leave the caller silently waiting.
-        utterance.onerror = event => {
-          if (active() && (!event || !["canceled", "interrupted"].includes(event.error)) && typeof onUnavailable === "function") onUnavailable();
-        };
-        synth.cancel();
-        synth.speak(utterance);
-        return true;
-      } catch (error) {
-        return false;
-      }
+    const voice=matchingVoice(voicesNow(),locale);
+    if(voice)return say(voice);
+    // A partial list (e.g. only English) is not proof that Indonesian will
+    // never arrive. Wait for the requested locale, never speak the default.
+    if(typeof synth.addEventListener!=="function"){complete();return false;}
+    listener=()=>{
+      if(!active()){complete();return;}
+      const voice=matchingVoice(voicesNow(),locale);
+      if(voice&&!say(voice)&&typeof onUnavailable==="function")onUnavailable();
     };
-
-    const voices = voicesNow();
-    const voice = matchingVoice(voices, locale);
-    if (voice) return say(voice);
-    if (voices.length || typeof synth.addEventListener !== "function") return false;
-
-    /* Sebagian browser baru mengisi daftar voice setelah voiceschanged. Tunggu
-       sebentar, lalu gagal secara eksplisit daripada memilih voice default. */
-    let selesai = false;
-    let timer = null;
-    const hapusListener = () => {
-      if (typeof synth.removeEventListener === "function")
-        synth.removeEventListener("voiceschanged", cobaLagi);
-      if (timer !== null) {
-        const clear = host && typeof host.clearTimeout === "function" ? host.clearTimeout.bind(host) : clearTimeout;
-        clear(timer);
-      }
-    };
-    const gagal = () => {
-      if (selesai) return;
-      selesai = true;
-      hapusListener();
-      if (active() && typeof onUnavailable === "function") onUnavailable();
-    };
-    const cobaLagi = () => {
-      if (selesai) return;
-      if (!active()) {
-        selesai = true;
-        hapusListener();
-        return;
-      }
-      const tersedia = matchingVoice(voicesNow(), locale);
-      if (!tersedia) return;
-      selesai = true;
-      hapusListener();
-      say(tersedia);
-    };
-    synth.addEventListener("voiceschanged", cobaLagi);
-    const schedule = host && typeof host.setTimeout === "function" ? host.setTimeout.bind(host) : setTimeout;
-    timer = schedule(gagal, 1200);
+    synth.addEventListener("voiceschanged",listener);
+    timer=(host.setTimeout?.bind(host)||setTimeout)(unavailable,1200);
     return "pending";
   }
 
@@ -137,7 +116,8 @@ const HCKosakataAudio = (() => {
     locale: language => LOCALE[language] || null,
     hasRecording,
     source,
-    speak
+    speak,
+    stop
   });
 })();
 

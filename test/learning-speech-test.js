@@ -9,6 +9,7 @@ p=api.speak('id','fallback',{file:'audio/fails.mp3'});const b=clips.at(-1),oldFa
 p=api.speak('id','finished',{file:'audio/finished.mp3'});const ended=clips.at(-1),lateFailure=ended.onerror;ended.onended();assert.equal(await p,true);const afterEnd=spoken.length;lateFailure();assert.equal(spoken.length,afterEnd,'late media error after success cannot resurrect a second speaker');assert.equal(ended.onerror,null);assert.equal(ended.onended,null);
 window.speechSynthesis.getVoices=()=>[];p=api.speak('ru','pending');assert.equal(listeners.length,1);api.stop();assert.equal(await p,false);assert.equal(listeners.length,0,'cancel late voiceschanged');
 let missing=0;p=api.speak('ru','hung engine',{onUnavailable:()=>missing++});const beforeTimeout=cancels;timers.findLast(t=>!t.cancelled&&t.ms===30000).fn();assert.equal(cancels,beforeTimeout+1,'watchdog must also cancel device speech');assert.equal(await p,false);assert.equal(missing,1,'hung narration has a bounded unavailable result');assert.equal(listeners.length,0);
+p=api.speak('id','Cerita panjang. '.repeat(200));assert.ok(timers.some(t=>!t.cancelled&&t.ms===180000),'long narration must not be cut by the old fixed 30-second watchdog');api.stop();assert.equal(await p,false);
 offline=true;assert.equal(await api.speak('ja','offline'),true);assert.equal(await api.speak('unknown','invalid'),false);
 console.log('learning-speech-test: 11 matching locales, cancellation, stale callbacks, one fallback, late voice listener cleanup and offline completion PASS.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

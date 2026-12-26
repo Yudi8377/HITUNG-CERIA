@@ -196,7 +196,7 @@
   function stopAudio() {
     audioRequest++;
     if (activeAudio) { activeAudio.pause(); activeAudio = null; }
-    if (window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
+    HCKosakataAudio.stop?.(window); if (window.speechSynthesis) window.speechSynthesis.cancel(); if(window.HCOfflineSpeech)window.HCOfflineSpeech.stop();
   }
   function playWordAudio(entry, word) {
     stopAudio();
@@ -209,7 +209,8 @@
     const fallback = () => {
       if (fellBack || !isCurrent()) return;
       fellBack = true;
-      HCKosakataAudio.speak(spokenLanguage, word, window, () => {}, isCurrent);
+      const unavailable=()=>{if(isCurrent())$("literacy-feedback").textContent=LP.unavailableText(spokenLanguage);};
+      if(HCKosakataAudio.speak(spokenLanguage,word,window,unavailable,isCurrent)===false)unavailable();
     };
     if (!src) { fallback(); return; }
     const audio = activeAudio = new Audio(src);

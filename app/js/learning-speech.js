@@ -12,7 +12,7 @@ function speak(language,text,options){
  return new Promise(resolve=>{finish=resolve;
  const done=ok=>{if(!active())return;settled=true;root.Audio3?.setNarrationActive?.("learning",false);if(!ok){root.HCOfflineSpeech?.stop();try{root.speechSynthesis?.cancel();}catch(e){}}const f=finish;finish=null;if(playbackTimer)clearTimeout(playbackTimer);playbackTimer=null;if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null;}if(voiceTimer)clearTimeout(voiceTimer);voiceTimer=null;if(voiceListener)root.speechSynthesis?.removeEventListener?.('voiceschanged',voiceListener);voiceListener=null;if(f)f(ok);};
  const unavailable=()=>{if(!active())return;try{options.onUnavailable?.();}finally{done(false);}};
- playbackTimer=setTimeout(unavailable,30000);
+ playbackTimer=setTimeout(unavailable,Math.min(180000,Math.max(30000,String(text).length*120+10000)));
  const tts=()=>{if(!active())return;const synth=root.speechSynthesis;if(!synth||!root.SpeechSynthesisUtterance){unavailable();return;}
  const pick=()=>{let available=[];try{available=synth.getVoices()||[];}catch(e){}const voices=available.filter(v=>String(v.lang).replace(/_/g,'-').toLowerCase().split('-')[0]===language);return voices.find(v=>/natural|neural|google/i.test(v.name))||voices[0];};
  const say=v=>{if(!active())return;try{const u=new root.SpeechSynthesisUtterance(root.HCSpeechText?.prepare(language,text)||String(text));u.lang=locale;u.voice=v;u.pitch=1;u.rate=.95;u.onend=()=>done(true);u.onerror=unavailable;synth.speak(u);}catch(e){unavailable();}};

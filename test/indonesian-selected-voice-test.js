@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  const c=vm.createContext({window,Audio,Math:math,Intl,console,setTimeout,clearTimeout,setInterval,clearInterval,Store:{settings:()=>({voice:true,lang:'id'})},VoiceBank:{hash:t=>t,get:async()=>teacher?{}:null},URL:{createObjectURL:()=> 'blob:teacher',revokeObjectURL(){}}});
  for(const f of ['indonesian-question-audio','exact-question-audio','natural-narration','speech-text','learning-language','curriculum','learning-speech','audio'])vm.runInContext(fs.readFileSync('app/js/'+f+'.js','utf8'),c);
  const manifest=require('../app/audio/questions-id-v1/manifest.json');assert.equal(manifest.files.length,53);
- assert.equal(manifest.files.filter(row=>row.voice==='voice-05').length,10,'all ten newly auditioned clips integrated, not a global relabel of old recordings');
+ assert.equal(manifest.files.filter(row=>row.voice==='voice-05').length,20,'all twenty newly auditioned clips integrated, not a global relabel of old recordings');
  const stories=vm.createContext({window:{}});vm.runInContext(fs.readFileSync('app/js/cerita.js','utf8'),stories);const toba=stories.window.HC_CERITA.find(s=>s.id==='toba');
  assert.equal(window.HCIndonesianQuestionAudio.source('id',toba.judul+'. '+toba.moral),'audio/questions-id-v2/toba-00.mp3');
  assert.equal(window.HCIndonesianQuestionAudio.source('id',toba.halaman[0]),'audio/questions-id-v2/toba-01.mp3');
