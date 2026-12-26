@@ -10,6 +10,7 @@ function prepare(lang,value){let text=String(value);
  if(lang!=='id'&&lang!=='ar')return text;
  const operators=lang==='id'?{'+':'ditambah','−':'dikurangi','×':'dikali','÷':'dibagi','=':'sama dengan'}:{'+':'زائد','−':'ناقص','×':'ضرب','÷':'قسمة','=':'يساوي'};
  text=text.replace(/[+−×÷=]/g,token=>' '+operators[token]+' ').replace(/\s+/g,' ').trim();
+ if(lang==='id')text=text.replace(/(?<=[0-9])\s*-\s*(?=[0-9])/g,' dikurangi ');
  if(lang==='id')text=text.replace(/\b[A-Z]{2,}\b/g,word=>word.toLowerCase());
  // Do not reinterpret decimals, versions, embedded identifiers or zero-padded codes.
  return text.replace(/(?<![\p{L}\p{N}])(?:[0-9]+|[٠-٩]+)(?![\p{L}\p{N}])/gu,(token,offset)=>{if(/[0-9٠-٩][.,]$/.test(text.slice(0,offset))||/^[.,][0-9٠-٩]/.test(text.slice(offset+token.length)))return token;const latin=token.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(latin.length>1&&latin[0]==='0')return token;return number(Number(latin),lang);});

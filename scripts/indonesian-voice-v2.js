@@ -2,6 +2,9 @@
 // Exact transcripts for the newly auditioned voice. Never derive a recording's
 // transcript from changing lesson data: that could alias stale audio to new text.
 module.exports=[
+ ['who-plays','Siapa yang mau bermain?'],
+ ['math-correct','Hebat! Jawabanmu benar!'],['math-retry','Belum tepat. Coba lagi!'],['math-complete','Selesai! Kamu hebat!'],
+ ...['Nol','Satu','Dua','Tiga','Empat','Lima'].map((word,n)=>['answer-'+n,'Hampir benar! '+n,'Hampir benar! '+word+'.']),
  ['where-to','Mau belajar apa hari ini?'],
  ['sub-3-1','3 dikurangi 1 sama dengan berapa?','Tiga dikurangi satu sama dengan berapa?'],
  ['praise-great','Hebat!'],['praise-super','Keren sekali!'],['praise-good','Bagus!'],['praise-perfect','Sempurna!'],

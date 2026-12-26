@@ -222,6 +222,9 @@
   function speakQuestion(){
     if(!question||!Speech)return Promise.resolve(false);
     if(question.kind==="number")return speakNumber(question.answer);
+    // Share the exact world-question key, rather than bypass whole recordings
+    // with a second, independently phrased sentence for the same equation.
+    if(lang==="id" && question.kind!=="compare")return Speech.speak(lang,`${question.a} ${operators.id[lesson==="tambah"?0:1]} ${question.b} sama dengan berapa?`,{onUnavailable:()=>{$("math-feedback").textContent=Speech.unavailableText(lang);}});
     const text=question.kind==="compare"?label("askCompare"):
       `${numberWord(question.a)} ${operators[lang][lesson==="tambah"?0:1]} ${numberWord(question.b)}. ${label(lesson==="tambah"?"askAdd":"askSubtract")}`;
     return Speech.speak(lang,text,{onUnavailable:()=>{$("math-feedback").textContent=Speech.unavailableText(lang);}});

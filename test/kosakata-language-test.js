@@ -204,7 +204,7 @@ function makePage(language = "id", failAudio = true) {
   }
   class MissingOrFailedAudio {
     constructor(src) { this.src = src; this.currentTime = 0; this.played = false; players.push(this); }
-    pause() {}
+    pause() {this.paused=true;}
     play() {
       this.played = true;
       return failAudio ? Promise.reject(new Error("simulate missing localized recording")) : Promise.resolve();
@@ -290,6 +290,20 @@ for (const language of languages) {
   if (language !== "ar") assert.ok(!hasArabic.test(page.spoken[0].text), `${language}: Arabic did not leak into fallback speech`);
 }
 
+// A media failure or late OS voice must never read an old card in a new locale.
+const stalePage=makePage("id",false);
+vm.runInContext('putar("apel","apel","apel")',stalePage.context);
+const stalePlayer=stalePage.players.find(p=>p.played),staleError=stalePlayer.onerror;
+vm.runInContext('bhs="en"; gambar();',stalePage.context);
+assert.equal(stalePlayer.paused,true,'language/render change stops the previous recording');
+assert.equal(stalePlayer.onerror,null);staleError();
+assert.equal(stalePage.spoken.length,0,'late old-card error cannot speak Indonesian text with new English locale');
+const pendingPage=makePage("id",false);
+vm.runInContext('window.__late=[]; window.speechSynthesis.getVoices=()=>[{lang:"en-US"}]; window.speechSynthesis.addEventListener=(e,f)=>window.__late.push(f); window.speechSynthesis.removeEventListener=()=>{}; bhs="id";mode="kerja"; putar("bangun","bangun","bangun");',pendingPage.context);
+assert.equal(vm.runInContext('window.__late.length',pendingPage.context),1,'partial English voice list must wait for Indonesian');
+vm.runInContext('bhs="en";gambar();window.speechSynthesis.getVoices=()=>[{lang:"id-ID"}];window.__late[0]();',pendingPage.context);
+assert.equal(pendingPage.spoken.length,0,'late Indonesian voice cannot resurrect canceled card');
+
 const arVerbPage = makePage("ar", false);
 vm.runInContext('bhs = "ar"; mode = "kerja"; gambar();', arVerbPage.context);
 const arMakanCard = { dataset: { kunci: "makan" }, classList: { add() {} } };
@@ -328,7 +342,7 @@ assert.match(pageSource, /js\/kosakata-kerja-11\.js/, "page loads the generated 
 assert.match(pageSource, /js\/kosakata-audio\.js/, "page loads language-aware audio handling");
 assert.doesNotMatch(pageSource, /audio\/kosakata\/\$\{kunci\}/, "the old Arabic audio is not used as a fallback");
 const worker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
-assert.match(worker, /const VERSI = "v127-id-voice-reselection"/, "service worker cache is invalidated for local-only activity language choices");
+assert.match(worker, /const VERSI = "v128-id-shared-routing"/, "service worker cache is invalidated for local-only activity language choices");
 assert.match(worker, /\.\/js\/kosakata-kerja-11\.js/);
 assert.match(worker, /\.\/js\/kosakata-audio\.js/);
 
