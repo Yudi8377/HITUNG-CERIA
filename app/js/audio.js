@@ -10,12 +10,18 @@ const Audio3 = (function(){
   let ttsOk = ("speechSynthesis" in window);
 
   // Owners release on completion, failure and cancellation; no delayed restore timer.
-  const narrationOwners = new Set();
-  function setNarrationActive(owner, active){
+  // Variable story problems may use quieter device voices. Remove backing
+  // tracks while reading them rather than boosting speech into clipping.
+  const narrationOwners = new Set(), focusOwners = new Set();
+  function narrationMusicLevel(){return focusOwners.size ? 0 : narrationOwners.size ? 0.008 : 0.075;}
+  function applyNarrationMix(){
+    if(musicGain && ctx)musicGain.gain.setTargetAtTime(Store.settings().music && musicTimer ? narrationMusicLevel() : 0,ctx.currentTime,focusOwners.size?0.01:0.04);
+    if(sfxGain && ctx)sfxGain.gain.setTargetAtTime(focusOwners.size?0:narrationOwners.size?0.08:0.32,ctx.currentTime,focusOwners.size?0.01:0.025);
+  }
+  function setNarrationActive(owner, active, focus=false){
     if(active)narrationOwners.add(owner);else narrationOwners.delete(owner);
-    const speaking=narrationOwners.size>0;
-    if(musicGain && ctx)musicGain.gain.setTargetAtTime(Store.settings().music && musicTimer ? (speaking?0.008:0.075) : 0,ctx.currentTime,0.04);
-    if(sfxGain && ctx)sfxGain.gain.setTargetAtTime(speaking?0.08:0.32,ctx.currentTime,0.025);
+    if(active && focus)focusOwners.add(owner);else focusOwners.delete(owner);
+    applyNarrationMix();
   }
   function init(){
     if (ctx) return;
@@ -23,6 +29,7 @@ const Audio3 = (function(){
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       sfxGain = ctx.createGain(); sfxGain.gain.value = 0.32; sfxGain.connect(ctx.destination);
       musicGain = ctx.createGain(); musicGain.gain.value = 0.0; musicGain.connect(ctx.destination);
+      applyNarrationMix();
     }catch(e){ console.warn("WebAudio tidak tersedia", e); }
     if (ttsOk){
       const loadV = () => { voices = window.speechSynthesis.getVoices() || []; };
@@ -88,7 +95,7 @@ const Audio3 = (function(){
     stopCurrent();
     const ticket=speechEpoch,st=Store.settings();
     if(!st.voice||!text)return false;
-    setNarrationActive("world",true);
+    setNarrationActive("world",true,opts.focus===true);
     diagnostic={text:String(text),language:opts.language || (locales[st.lang]?st.lang:"id"),source:"pending",status:"pending"};
     const active=()=>ticket===speechEpoch;
     const finish=success=>{
@@ -108,7 +115,7 @@ const Audio3 = (function(){
       if(!ownedURL)diagnostic.file=src;
       if(ownedURL)objectURL=src;
       let audio;
-      try{audio=curAudio=new Audio(src);audio.preload="auto";}catch(e){unavailable();finish(false);return Promise.resolve(false);}
+      try{audio=curAudio=new Audio(src);audio.preload="auto";audio.volume=1;}catch(e){unavailable();finish(false);return Promise.resolve(false);}
       return new Promise(resolve=>{
         currentFinish=resolve;
         const fail=()=>{if(!active()||curAudio!==audio)return;unavailable();finish(false);};
@@ -243,7 +250,7 @@ const Audio3 = (function(){
   const PENTA = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
   function startMusic(){
     if (!ctx || musicTimer) return;
-    musicGain.gain.setTargetAtTime(narrationOwners.size?0.008:0.075, ctx.currentTime, 0.04);
+    musicGain.gain.setTargetAtTime(narrationMusicLevel(), ctx.currentTime, focusOwners.size?0.01:0.04);
     const pattern = [0,2,4,5,4,2,3,1, 0,2,4,6,5,3,2,0];
     musicStep = 0;
     musicTimer = setInterval(()=>{

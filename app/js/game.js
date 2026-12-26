@@ -545,7 +545,7 @@ const App = (function(){
     // Never silently fall back to Indonesian text with a different speech locale.
     if(!text)return Promise.resolve(false);
     const status=$("recorded-guidance-status");if(status)status.classList.add("hidden");
-    return Audio3.speak(text,{language,guidance:window.HCRecordedGuidance?.pick(q,language)});
+    return Audio3.speak(text,{language,focus:q.story===true,guidance:window.HCRecordedGuidance?.pick(q,language)});
   }
 
   function buildScene(q){
@@ -1086,7 +1086,7 @@ const App = (function(){
       const props = World.allProps().filter(o=>o.userData.pickPayload && o.userData.pickPayload.type === "prop");
       props.sort((a,b)=> a.position.x - b.position.x);
       Audio3.speakSequence([TX(q.speak || q.instruction), ...props.map((p,i)=>String(i+1))], {
-        guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang),
+        focus:q.story===true,guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang),
         beforeEach(index){
           if(index===0)return;
           World.markProp(props[index-1],index);Audio3.sfx.count();
@@ -1096,10 +1096,10 @@ const App = (function(){
     }
     if (q.equation){
       // tampilkan jumlah dengan jari/angka
-      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "id" ? ["Coba hitung benda satu per satu"] : [])], {rate:0.95,guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
+      Audio3.speakSequence([TX(q.speak || q.instruction), ...(Store.settings().lang === "id" ? ["Coba hitung benda satu per satu"] : [])], {rate:0.95,focus:q.story===true,guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
       return;
     }
-    Audio3.speak(TX(q.speak || q.instruction),{guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
+    Audio3.speak(TX(q.speak || q.instruction),{focus:q.story===true,guidance:window.HCRecordedGuidance?.pick(q,Store.settings().lang)});
     toast("💡 " + Lang.t("hint"), 1200);
   }
 
